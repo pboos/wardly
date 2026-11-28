@@ -35,6 +35,7 @@ export function SpeakerCell({
     return <EmptyCell />;
   }
   const talk = speakersOfMeeting(meeting.items)[index] ?? null;
+  if (meeting.type === "fast_testimony" && !talk) return <EmptyCell />;
 
   return (
     <SundayPeoplePicker

@@ -91,7 +91,8 @@ export function SundayLeadingAgenda({
             />
           )}
           {section === "program" &&
-            meeting.type !== "childrens_sacrament_presentation" && (
+            meeting.type !== "childrens_sacrament_presentation" &&
+            meeting.type !== "fast_testimony" && (
               <div>
                 <SundayAddSpeaker meetingId={meeting.id} members={members} />
               </div>

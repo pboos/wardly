@@ -50,6 +50,11 @@ for the shared model and [agenda](agenda.md) for ordering and meeting-type trans
 - Removing a speaker clears the person; a topic-only talk stays. Adding a person
   to an existing talk keeps its topic; filling an unused speaker cell appends a talk.
   Desktop reserves at least three speaker columns and expands for existing talks.
+  Sacrament and ward conference rows offer at least three speaker editors.
+  Fast/testimony rows show only saved program talks, with no vacant speaker
+  editors; mobile cards omit speaker rows entirely when none are saved.
+  Add the first talk through the dated agenda’s Program + → Talk → Add item,
+  then choose its speaker. Manually saved talks survive meeting-type changes.
 - Information uses a text dialog. Ward settings store a validated content locale
   and time zone. Initial setup and [ward settings](../ward-settings/README.md) expose the time zone and sacrament start time;
   [task reminders](../tasks/reminders.md) use these every Sunday independently of
