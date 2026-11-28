@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
+import { resolveStateAssignee } from "@/lib/tasks/assignment";
 import { loadTaskTypes } from "@/lib/tasks/loader";
 import {
   findTaskState,
@@ -88,36 +89,50 @@ export async function changeTaskState(
   identity: SessionIdentity | null,
   taskId: string,
   toState: string,
+  ownerUpdate?: { ownerUserId: string | null },
 ) {
   return authenticatedAction(identity, async (user) => {
-    const task = await prisma.task.findFirst({
-      where: { id: taskId, ward_id: user.ward_id },
-      select: { id: true, type: true, state: true },
-    });
-    if (!task) throw new Error("Task not found.");
+    await prisma.$transaction(async (tx) => {
+      const task = await tx.task.findFirst({
+        where: { id: taskId, ward_id: user.ward_id },
+        select: { id: true, type: true, state: true, owner_user_id: true },
+      });
+      if (!task) throw new Error("Task not found.");
 
-    const taskTypes = await loadTaskTypes(user.ward_id);
-    const typeDef = findTaskType(taskTypes, task.type);
-    if (!typeDef) throw new Error("Task type not found.");
+      const taskTypes = await loadTaskTypes(user.ward_id, tx);
+      const typeDef = findTaskType(taskTypes, task.type);
+      if (!typeDef) throw new Error("Task type not found.");
 
-    const targetState = findTaskState(typeDef, toState);
-    if (!targetState) throw new Error(`Unknown state "${toState}".`);
+      const targetState = findTaskState(typeDef, toState);
+      if (!targetState) throw new Error(`Unknown state "${toState}".`);
 
-    const assignToUserId = targetState.assign_to_user_id;
+      if (ownerUpdate?.ownerUserId) {
+        const owner = await tx.user.findFirst({
+          where: { id: ownerUpdate.ownerUserId, ward_id: user.ward_id },
+          select: { id: true },
+        });
+        if (!owner) throw new Error("Invalid owner.");
+      }
+      const ownerUserId = ownerUpdate
+        ? ownerUpdate.ownerUserId : task.owner_user_id;
+      const assignToUserId = targetState.assign_to_owner && task.state === toState
+        ? undefined : resolveStateAssignee(targetState, ownerUserId);
 
-    await prisma.task.update({
-      where: { id: task.id },
-      data: {
-        state: toState,
-        completed_at:
-          targetState.state_group === "closed"
-            ? new Date().toISOString()
-            : null,
-        ...(assignToUserId !== null
-          ? { assigned_user_id: assignToUserId }
-          : {}),
-        updated_at: new Date(),
-      },
+      await tx.task.update({
+        where: { id: task.id },
+        data: {
+          state: toState,
+          ...(ownerUpdate ? { owner_user_id: ownerUserId } : {}),
+          completed_at:
+            targetState.state_group === "closed"
+              ? new Date().toISOString()
+              : null,
+          ...(assignToUserId !== undefined
+            ? { assigned_user_id: assignToUserId }
+            : {}),
+          updated_at: new Date(),
+        },
+      });
     });
 
     revalidatePath("/tasks");
@@ -247,29 +262,36 @@ export async function reopenTask(
   taskId: string,
 ) {
   return authenticatedAction(identity, async (user) => {
-    const task = await prisma.task.findFirst({
-      where: { id: taskId, ward_id: user.ward_id },
-      select: { id: true, type: true, state: true },
-    });
-    if (!task) throw new Error("Task not found.");
+    await prisma.$transaction(async (tx) => {
+      const task = await tx.task.findFirst({
+        where: { id: taskId, ward_id: user.ward_id },
+        select: { id: true, type: true, state: true, owner_user_id: true },
+      });
+      if (!task) throw new Error("Task not found.");
 
-    const taskTypes = await loadTaskTypes(user.ward_id);
-    const typeDef = findTaskType(taskTypes, task.type);
-    if (!typeDef) throw new Error("Task type not found.");
+      const taskTypes = await loadTaskTypes(user.ward_id, tx);
+      const typeDef = findTaskType(taskTypes, task.type);
+      if (!typeDef) throw new Error("Task type not found.");
 
-    const current = findTaskState(typeDef, task.state);
-    const newState =
-      current?.state_group === "closed"
-        ? (getPreviousState(typeDef, task.state)?.state ?? task.state)
-        : task.state;
+      const current = findTaskState(typeDef, task.state);
+      const newState =
+        current?.state_group === "closed"
+          ? (getPreviousState(typeDef, task.state)?.state ?? task.state)
+          : task.state;
 
-    await prisma.task.update({
-      where: { id: task.id },
-      data: {
-        completed_at: null,
-        state: newState,
-        updated_at: new Date(),
-      },
+      const targetState = findTaskState(typeDef, newState);
+      const assignToUserId = targetState?.assign_to_owner && newState !== task.state
+        ? resolveStateAssignee(targetState, task.owner_user_id) : undefined;
+
+      await tx.task.update({
+        where: { id: task.id },
+        data: {
+          ...(assignToUserId !== undefined ? { assigned_user_id: assignToUserId } : {}),
+          completed_at: null,
+          state: newState,
+          updated_at: new Date(),
+        },
+      });
     });
 
     revalidatePath("/tasks");

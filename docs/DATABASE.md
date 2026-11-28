@@ -165,3 +165,8 @@ Task ownership uses the additive `20261031120000_task_owner` migration. Apply
 pending migrations and regenerate the Prisma client. Existing tasks retain their
 data and links, with their current assignee copied to the new nullable owner
 reference. No reset is required. See [tasks](features/tasks/README.md).
+
+State assignment's **Owner** policy uses the additive
+`20261128120000_state_assign_owner` migration. Apply pending migrations and
+regenerate the client. Existing fixed-user and keep-current assignments retain
+their behavior; no reset is required. See [tasks](features/tasks/README.md).

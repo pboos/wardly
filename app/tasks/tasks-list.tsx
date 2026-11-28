@@ -1,4 +1,5 @@
 "use client";
+import { resolveStateAssignee } from "@/lib/tasks/assignment";
 import {
   Table,
   TableBody,
@@ -162,7 +163,7 @@ export function TasksList({
                               completed_at: isClosed
                                 ? new Date().toISOString()
                                 : null,
-                              ...(assignToUserId !== null
+                              ...(assignToUserId !== undefined
                                 ? { assigned_user_id: assignToUserId }
                                 : {}),
                             });
@@ -227,7 +228,8 @@ export function TasksList({
               ? findTaskState(typeDef, draft.state)
               : null;
             const isClosed = targetStateDef?.state_group === "closed";
-            const stateAssignTo = targetStateDef?.assign_to_user_id ?? null;
+            const stateAssignTo = targetStateDef
+              ? resolveStateAssignee(targetStateDef, draft.ownerUserId) : undefined;
 
             const localPatch: Partial<Task> = {};
             const ops: Promise<void>[] = [];
@@ -245,16 +247,19 @@ export function TasksList({
               localPatch.completed_at = isClosed
                 ? new Date().toISOString()
                 : null;
-              if (stateAssignTo !== null)
+              if (stateAssignTo !== undefined)
                 localPatch.assigned_user_id = stateAssignTo;
-              ops.push(changeTaskState(id, draft.state));
+              ops.push(changeTaskState(id, draft.state,
+                draft.ownerUserId !== editTask.owner_user_id
+                  ? { ownerUserId: draft.ownerUserId } : undefined));
             } else if (draft.assignedUserId !== editTask.assigned_user_id) {
               localPatch.assigned_user_id = draft.assignedUserId;
               ops.push(updateTaskAssignee(id, draft.assignedUserId));
             }
             if (draft.ownerUserId !== editTask.owner_user_id) {
               localPatch.owner_user_id = draft.ownerUserId;
-              ops.push(updateTaskOwner(id, draft.ownerUserId));
+              if (draft.state === editTask.state)
+                ops.push(updateTaskOwner(id, draft.ownerUserId));
             }
             if (draft.description !== editTask.description) {
               localPatch.description = draft.description;

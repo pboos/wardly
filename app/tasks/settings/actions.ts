@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { DEFAULT_TASK_TYPES, parseConfiguration } from "@/lib/tasks/defaults";
 import { loadTaskTypes } from "@/lib/tasks/loader";
 import type { TaskTypeConfiguration } from "@/lib/tasks/types";
+import type { StateAssignment } from "@/lib/tasks/assignment";
 import { findTaskState, findTaskType } from "@/lib/tasks/utils";
 
 export async function updateTaskType(
@@ -54,7 +55,7 @@ export async function updateStateAssignee(
   identity: SessionIdentity | null,
   taskType: string,
   state: string,
-  userId: string | null,
+  assignment: StateAssignment,
 ) {
   return authenticatedAction(identity, async (user) => {
     const wardId = user.ward_id;
@@ -63,6 +64,14 @@ export async function updateStateAssignee(
     const typeDef = findTaskType(taskTypes, taskType);
     if (!typeDef || !findTaskState(typeDef, state)) {
       throw new Error("Task state not found.");
+    }
+
+    if (!assignment || !["keep", "owner", "user"].includes(assignment.kind)) {
+      throw new Error("Invalid assignment policy.");
+    }
+    const userId = assignment.kind === "user" ? assignment.userId : null;
+    if (assignment.kind === "user" && (typeof userId !== "string" || !userId)) {
+      throw new Error("Invalid assignee.");
     }
 
     if (userId) {
@@ -75,7 +84,7 @@ export async function updateStateAssignee(
       }
     }
 
-    if (userId) {
+    if (assignment.kind !== "keep") {
       await prisma.task_type_state_assignment.upsert({
         where: {
           ward_id_task_type_state: {
@@ -89,8 +98,13 @@ export async function updateStateAssignee(
           task_type: taskType,
           state,
           assign_to_user_id: userId,
+          assign_to_owner: assignment.kind === "owner",
         },
-        update: { assign_to_user_id: userId, updated_at: new Date() },
+        update: {
+          assign_to_user_id: userId,
+          assign_to_owner: assignment.kind === "owner",
+          updated_at: new Date(),
+        },
       });
     } else {
       await prisma.task_type_state_assignment.deleteMany({

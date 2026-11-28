@@ -14,6 +14,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import type { StateGroup, TaskState, TaskType } from "@/lib/tasks/types";
+import { resolveStateAssignee } from "@/lib/tasks/assignment";
 import { findTaskState } from "@/lib/tasks/utils";
 import { cn } from "@/lib/utils";
 import { IconCheck } from "@tabler/icons-react";
@@ -28,6 +29,7 @@ const STATE_GROUP_ORDER: StateGroup[] = ["not_started", "active", "closed"];
 export function StatePicker({
   typeDef,
   value,
+  ownerUserId = null,
   onSelect,
   showLabel = false,
   align = "start",
@@ -35,10 +37,11 @@ export function StatePicker({
 }: {
   typeDef: TaskType;
   value: string;
+  ownerUserId?: string | null;
   onSelect: (
     toState: string,
     isClosed: boolean,
-    assignToUserId: string | null,
+    assignToUserId: string | null | undefined,
   ) => void;
   showLabel?: boolean;
   align?: "start" | "center" | "end";
@@ -101,7 +104,8 @@ export function StatePicker({
                       onSelect(
                         s.state,
                         s.state_group === "closed",
-                        s.assign_to_user_id,
+                        s.assign_to_owner && s.state === value
+                          ? undefined : resolveStateAssignee(s, ownerUserId),
                       );
                       setOpen(false);
                     }}

@@ -380,7 +380,10 @@ causes tasks currently in that state to be listed as Sunday-meeting candidates.
 
 ## 10. `task_type_state_assignment`
 
-Optional user-assignment overlay for each resolved task lifecycle state.
+Optional assignment overlay for each resolved task lifecycle state. `assign_to_owner`
+resolves the task’s stored owner at transition time; otherwise `assign_to_user_id`
+selects a fixed user, or null keeps the current assignee. Owner policies store a null
+user reference. Existing rows default to their previous fixed-user/keep behavior.
 
 ```sql
 CREATE TABLE task_type_state_assignment (
@@ -388,6 +391,7 @@ CREATE TABLE task_type_state_assignment (
   task_type           TEXT NOT NULL,
   state               TEXT NOT NULL,
   assign_to_user_id   TEXT REFERENCES user (id) ON DELETE SET NULL,
+  assign_to_owner     BOOLEAN NOT NULL DEFAULT false,
   created_at          TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at          TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (ward_id, task_type, state)

@@ -22,6 +22,7 @@ export type TaskState = {
   /** Calculated on load — progress percentage 0.00–1.00 for active states. */
   progress_percentage: number;
   assign_to_user_id: string | null;
+  assign_to_owner: boolean;
   sunday_meeting_item_type: SundayMeetingTaskItemType | null;
 };
 

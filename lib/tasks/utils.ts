@@ -9,7 +9,7 @@ type DefaultTaskType = Omit<TaskType, "states"> & {
   states: Array<
     Omit<
       TaskState,
-      "order_index" | "progress_percentage" | "sunday_meeting_item_type"
+      "order_index" | "progress_percentage" | "sunday_meeting_item_type" | "assign_to_owner"
     > & {
       sunday_meeting_item_type?: SundayMeetingTaskItemType | null;
     }
@@ -26,6 +26,7 @@ export function withDefaultStateValues(
       taskType.states.map((state, order_index) => ({
         ...state,
         order_index,
+        assign_to_owner: false,
         sunday_meeting_item_type: state.sunday_meeting_item_type ?? null,
       })),
     ),
