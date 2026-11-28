@@ -79,7 +79,7 @@ export const AARONIC_TASK_TYPES: DefaultTaskType[] = [
       {
         ...sustain,
         label: "Sustain in front of ward",
-        sunday_meeting_item_type: "calling_sustain",
+        sunday_meeting_item_type: "sustain",
       },
       { ...ordination, label: "Confer & Ordain" },
       record,

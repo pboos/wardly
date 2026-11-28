@@ -15,7 +15,8 @@ content language. Their labels live in the reader component, outside the script 
 
 The reading view uses large responsive text, bold participant names, simple lists,
 subheadings and horizontal separators. It has no editing controls and does not
-advance tasks or record completion. It generates no waiting instructions.
+advance tasks or record completion. Adult Aaronic Priesthood sustaining text
+includes two visible bracketed pause instructions.
 
 ## Script rules
 
@@ -56,7 +57,13 @@ advance tasks or record completion. It generates no waiting instructions.
   and vote wording. Offices use content, falling back to task title; task
   descriptions are omitted. Sustainings include opposition and thanks. Custom,
   unrelated and Aaronic-information rows end the run. Aaronic information adds no
-  ward vote, ordination claim, or setting-apart location/time.
+  ward vote, ordination claim, or setting-apart location/time. Adult Aaronic
+  Priesthood sustaining items instead read a separate localized proposal to
+  receive the priesthood and be ordained a priest, with a bold name, votes for
+  and against, and two pauses. They end calling runs and use the linked task
+  type in both modes, including for previously linked items. A custom task mapped
+  to `sustain` receives a neutral proposal and vote. Its saved agenda text or
+  task title supplies the detail. Task descriptions stay out of sustaining votes.
 - Contiguous announcements receive one localized heading. A different item starts
   a new announcement group. Ordinary member welcomes invite support; child-baptism
   welcomes instead recognize baptism and confirmation. Confirmations, child

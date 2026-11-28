@@ -437,12 +437,12 @@ export const DEFAULT_TASK_TYPES: TaskType[] = withDefaultStateValues([
         assign_to_user_id: null,
       },
       {
-        state: "in_front_of_ward",
+        state: "sustain",
         label: "Sustain in front of ward",
         color: "#06b6d4",
         state_group: "active",
         assign_to_user_id: null,
-        sunday_meeting_item_type: "calling_sustain",
+        sunday_meeting_item_type: "sustain",
       },
       {
         state: "set_apart",

@@ -240,7 +240,7 @@ sacrament_blessing
 sacrament_passing
 musical_number
 primary_presentation
-calling_sustain
+sustain
 calling_release
 priesthood_aaronic_inform
 child_naming_blessing
@@ -276,7 +276,7 @@ Person-carrying program/business types keep their people on the row and use
 | `child_naming_blessing` | The child | "Blessed by John Doe" |
 | `member_welcome` | The new member | Introduction text |
 | `convert_confirmation` | The convert | — |
-| `calling_sustain` / `calling_release` / `priesthood_aaronic_inform` | The member concerned | Calling text (kept via the `task_id` link when added from a task) |
+| `sustain` / `calling_release` / `priesthood_aaronic_inform` | The member concerned | Optional details. The linked task identifies the kind of sustaining, release, or announcement. |
 
 `hymn` uses `metadata.hymnNumber`. `musical_number` may use the person columns
 for a main performer and `content` for a description. `announcement`,
@@ -373,8 +373,8 @@ CREATE UNIQUE INDEX idx_task_type_state_ward_type_state
 ```
 
 `sunday_meeting_item_type` is nullable. When set, it must be one of
-`calling_sustain`, `calling_release`, or `priesthood_aaronic_inform`, and
-causes tasks currently in that state to be listed as Sunday-meeting candidates.
+`sustain`, `calling_release`, `priesthood_aaronic_inform`, `child_naming_blessing`,
+or `member_welcome`. Tasks in a mapped state appear as Sunday meeting candidates.
 
 ---
 
