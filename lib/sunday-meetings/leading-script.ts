@@ -152,6 +152,8 @@ export function buildLeadingScript({ meeting, contentLocale, hymns, mode = "note
       case "talk":
         return [spoken("talk", values)];
       case "calling_sustain":
+        return item.task?.type === "priesthood_aaronic_adult"
+          ? [spoken("adultPriesthoodSustain", values)] : [];
       case "calling_release":
         return [];
       case "leader":
@@ -165,7 +167,8 @@ export function buildLeadingScript({ meeting, contentLocale, hymns, mode = "note
     }
   };
   const isCalling = (row: SundayAgendaRow | undefined) =>
-    row?.item.type === "calling_release" || row?.item.type === "calling_sustain";
+    row?.item.type === "calling_release" ||
+    (row?.item.type === "calling_sustain" && row.item.task?.type !== "priesthood_aaronic_adult");
   let thankedMusicians = false;
   const sections = AGENDA_SECTIONS.map(section => {
     const sectionRows = rows.filter(row => row.item.section === section);
