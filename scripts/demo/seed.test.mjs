@@ -116,7 +116,7 @@ test("demo fixture is atomic, relationally valid, and preserves edits on restart
       where: { task_id: { not: null } },
       include: { task: true },
     });
-    assert.equal(linked.task.state, "in_front_of_ward");
+    assert.equal(linked.task.state, "sustain");
     assert.equal(linked.person_member_id, linked.task.member_id);
     await prisma.ward.update({
       where: { id: ward.id },

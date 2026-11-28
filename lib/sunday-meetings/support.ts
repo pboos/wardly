@@ -17,7 +17,7 @@ function wordingForItem(item: SundayMeetingItem): string | null {
   const detail = item.content?.trim() || item.task?.title?.trim() || null;
 
   switch (item.type) {
-    case "calling_sustain":
+    case "sustain":
       return `Placeholder: present ${subject ?? "the member"}${detail ? ` for ${detail}` : " for sustaining"}.`;
     case "calling_release":
       return `Placeholder: present ${subject ?? "the member"}${detail ? ` for release from ${detail}` : " for release"}.`;

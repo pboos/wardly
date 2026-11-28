@@ -136,12 +136,13 @@ controls, task suggestions, and standard-slot movement rules are unchanged.
   moving uses carry-forward without a confirmation dialog. Candidates are derived
   from resolved task state configuration (`sunday_meeting_item_type`), including
   code defaults when the ward has no database lifecycle override. Supported
-  types are `calling_sustain`, `calling_release`, `priesthood_aaronic_inform`,
+  types are `sustain`, `calling_release`, `priesthood_aaronic_inform`,
   `child_naming_blessing`, and `member_welcome`. The automatic child-blessing
   workflow maps its Blessing state to `child_naming_blessing`; the child-baptism
-  workflow maps its In front of ward state to `member_welcome`. Aaronic Priesthood
-  (Adult) maps Sustain in front of ward to `calling_sustain` and uses the existing
-  calling sustain grouping and wording in Leading mode.
+  workflow maps its In front of ward state to `member_welcome`. Calling and adult Aaronic
+  Priesthood tasks map their ward sustaining to `sustain`. In leading mode, the linked
+  task type selects the calling vote or the adult priesthood proposal. Quorum and
+  stake sustainings take place outside Sunday Ward business.
 - Unselected candidates have no agenda row. Tasks already in this meeting are
   excluded; tasks on other Sundays show “Moves from [date]”. Each added task saves
   atomically as a separate business entry with the mapped type, task member/title,

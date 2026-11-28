@@ -61,7 +61,9 @@ includes two visible bracketed pause instructions.
   Priesthood sustaining items instead read a separate localized proposal to
   receive the priesthood and be ordained a priest, with a bold name, votes for
   and against, and two pauses. They end calling runs and use the linked task
-  type, including items linked before this wording was introduced, in both modes.
+  type in both modes, including for previously linked items. A custom task mapped
+  to `sustain` receives a neutral proposal and vote. Its saved agenda text or
+  task title supplies the detail. Task descriptions stay out of sustaining votes.
 - Contiguous announcements receive one localized heading. A different item starts
   a new announcement group. Ordinary member welcomes invite support; child-baptism
   welcomes instead recognize baptism and confirmation. Confirmations, child

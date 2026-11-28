@@ -113,7 +113,7 @@ export async function seedDemo(
       ["todo", "todo", "Besuch bei Familie Fischer planen", 3, 3, "normal"],
       [
         "calling",
-        "in_front_of_ward",
+        "sustain",
         "Lehrerin in der Primarvereinigung",
         5,
         0,
@@ -235,7 +235,7 @@ export async function seedDemo(
         await tx.sunday_meeting_item.create({
           data: {
             sunday_meeting_id: meeting.id,
-            type: "calling_sustain",
+            type: "sustain",
             section: "business",
             order_index: order++,
             task_id: tasks[2].id,
