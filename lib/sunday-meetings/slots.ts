@@ -1,4 +1,8 @@
-import type { SundayMeetingItem, SundayMeetingItemType } from "./types.ts";
+import type {
+  SundayMeetingItem,
+  SundayMeetingItemType,
+  SundayMeeting,
+} from "./types.ts";
 import { type SundayStandardSlot } from "./templates.ts";
 import { sortSundayItems } from "./order.ts";
 
@@ -17,6 +21,11 @@ export function speakersOfMeeting(
   return sortSundayItems(items).filter(
     (item) => item.section === "program" && item.type === "talk",
   );
+}
+
+export function mobileSpeakerRowCount(meeting: SundayMeeting): number {
+  const saved = speakersOfMeeting(meeting.items).length;
+  return meeting.type === "fast_testimony" ? saved : Math.max(3, saved);
 }
 
 /** All items of one type (typically participants rows), in final order. */

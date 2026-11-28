@@ -35,7 +35,7 @@ export const SUNDAY_MEETING_ITEM_TYPES = [
   "sacrament_passing",
   "musical_number",
   "primary_presentation",
-  "calling_sustain",
+  "sustain",
   "calling_release",
   "priesthood_aaronic_inform",
   "child_naming_blessing",
@@ -57,7 +57,7 @@ export type SundayMeetingItemType = (typeof SUNDAY_MEETING_ITEM_TYPES)[number];
 
 export type SundayMeetingTaskItemType = Extract<
   SundayMeetingItemType,
-  | "calling_sustain"
+  | "sustain"
   | "calling_release"
   | "priesthood_aaronic_inform"
   | "child_naming_blessing"
@@ -65,7 +65,7 @@ export type SundayMeetingTaskItemType = Extract<
 >;
 
 export const SUNDAY_MEETING_TASK_ITEM_TYPES = [
-  "calling_sustain",
+  "sustain",
   "calling_release",
   "priesthood_aaronic_inform",
   "child_naming_blessing",
@@ -73,7 +73,7 @@ export const SUNDAY_MEETING_TASK_ITEM_TYPES = [
 ] as const satisfies readonly SundayMeetingTaskItemType[];
 
 const TASK_EXCLUSIVE_SUNDAY_MEETING_ITEM_TYPES = [
-  "calling_sustain",
+  "sustain",
   "calling_release",
   "priesthood_aaronic_inform",
 ] as const satisfies readonly SundayMeetingTaskItemType[];
@@ -237,7 +237,7 @@ export function isLocalMeetingType(
 
 export function isCarryForwardEligible(type: SundayMeetingItemType): boolean {
   return [
-    "calling_sustain",
+    "sustain",
     "calling_release",
     "priesthood_aaronic_inform",
     "child_naming_blessing",

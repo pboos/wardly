@@ -13,7 +13,7 @@ export const PERSON_EDITORS: Partial<
   sacrament_blessing: {},
   sacrament_passing: {},
   primary_presentation: {},
-  calling_sustain: {},
+  sustain: {},
   calling_release: {},
   priesthood_aaronic_inform: {},
   child_naming_blessing: {},

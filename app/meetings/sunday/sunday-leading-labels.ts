@@ -15,7 +15,7 @@ export const ITEM_LABELS: Record<SundayMeetingItemType, string> = {
   sacrament_passing: "Passing the sacrament",
   musical_number: "Musical number",
   primary_presentation: "Primary presentation",
-  calling_sustain: "Calling sustain",
+  sustain: "Sustain",
   calling_release: "Calling release",
   priesthood_aaronic_inform: "Aaronic Priesthood information",
   child_naming_blessing: "Naming and blessing a child",

@@ -170,3 +170,10 @@ State assignment's **Owner** policy uses the additive
 `20261128120000_state_assign_owner` migration. Apply pending migrations and
 regenerate the client. Existing fixed-user and keep-current assignments retain
 their behavior; no reset is required. See [tasks](features/tasks/README.md).
+
+The `20261128130000_sustain` migration renames saved Sunday sustaining items
+and their state mappings to `sustain`. It also updates the calling workflow's
+former `in_front_of_ward` state and explicit `calling_sustain` lifecycle keys
+on task definitions, tasks, and assignment settings. Custom
+lifecycles keep distinct states if the keys conflict. An existing assignment
+for `sustain` takes precedence. Apply the migration to upgrade existing databases.

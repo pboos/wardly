@@ -90,6 +90,10 @@ lifecycle (or a development database reset).
 
 ## Automatic ordinance and recommendation workflows
 
+Calling, Aaronic Priesthood (adult and quorum), and Melchizedek Priesthood all
+use the `sustain` state key. Each task type labels where the vote takes place.
+Only the calling and adult Aaronic states offer a sustaining in Sunday Ward business.
+
 **Aaronic Priesthood (Adult)** follows Interview → Sustain in front of ward →
 Confer & Ordain → Record in LCR → Done. The sustaining step is available in
 [Sunday Ward business](../sunday-meetings/agenda.md) as a sustaining item. The
