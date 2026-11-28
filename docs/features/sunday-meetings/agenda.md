@@ -59,6 +59,10 @@ Read the [overview](README.md) first; schedule-specific editing is in [schedule]
   offers only permitted item types plus optional details. New entries append;
   the service also supports insertion after an item in that section.
   “Add speaker” is a control outside the ordered list and appends a program talk.
+  Fast/testimony meetings omit this shortcut, including after a talk is saved.
+  To add the first speaker, use Program +, select Talk, save Add item, and
+  choose the person on the new row. Saved talks remain visible and editable
+  when changing between sacrament and fast/testimony in either direction.
 
 ## Adding items by section
 

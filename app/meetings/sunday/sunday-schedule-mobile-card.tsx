@@ -29,7 +29,7 @@ import { MeetingTypePicker } from "./sunday-meeting-type-picker";
 import { PrayerCell } from "./sunday-prayer-cell";
 import { SpeakerCell } from "./sunday-speaker-cell";
 import { formatDate } from "./sunday-schedule-format";
-import { speakerCount } from "./sunday-schedule-format";
+import { mobileSpeakerRowCount } from "@/lib/sunday-meetings/slots";
 
 /** One Sunday as a card on small screens. */
 export function ScheduleMobileCard({
@@ -134,7 +134,7 @@ export function ScheduleMobileCard({
             />
           </MobileEditorRow>
           {Array.from(
-            { length: Math.max(3, speakerCount(meeting)) },
+            { length: mobileSpeakerRowCount(meeting) },
             (_, index) => (
               <MobileEditorRow key={index} label={`Speaker ${index + 1}`}>
                 <SpeakerCell
