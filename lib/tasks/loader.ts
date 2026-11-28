@@ -36,7 +36,7 @@ export async function loadTaskTypes(wardId: string, db: Prisma.TransactionClient
     }),
     db.task_type_state_assignment.findMany({
       where: { ward_id: wardId },
-      select: { task_type: true, state: true, assign_to_user_id: true },
+      select: { task_type: true, state: true, assign_to_user_id: true, assign_to_owner: true },
     }),
   ]);
 
@@ -52,16 +52,22 @@ export async function loadTaskTypes(wardId: string, db: Prisma.TransactionClient
       state_group: s.state_group as StateGroup,
       progress_percentage: 0,
       assign_to_user_id: null,
+      assign_to_owner: false,
       sunday_meeting_item_type:
         (s.sunday_meeting_item_type as SundayMeetingTaskItemType | null) ?? null,
     });
     statesByType.set(s.task_type, list);
   }
 
-  const assignmentsByType = new Map<string, Map<string, string | null>>();
+  const assignmentsByType = new Map<
+    string, Map<string, Pick<TaskState, "assign_to_user_id" | "assign_to_owner">>
+  >();
   for (const assignment of assignmentRows) {
     const assignmentsByState = assignmentsByType.get(assignment.task_type) ?? new Map();
-    assignmentsByState.set(assignment.state, assignment.assign_to_user_id);
+    assignmentsByState.set(assignment.state, {
+      assign_to_user_id: assignment.assign_to_user_id,
+      assign_to_owner: assignment.assign_to_owner,
+    });
     assignmentsByType.set(assignment.task_type, assignmentsByState);
   }
 
@@ -71,7 +77,9 @@ export async function loadTaskTypes(wardId: string, db: Prisma.TransactionClient
     return withProgress(
       states.map((state) => ({
         ...state,
-        assign_to_user_id: assignmentsByState?.get(state.state) ?? null,
+        assign_to_user_id: null,
+        assign_to_owner: false,
+        ...assignmentsByState?.get(state.state),
       })),
     );
   }

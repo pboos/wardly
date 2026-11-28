@@ -12,7 +12,7 @@ export function StatusCell({
   onChangeState: (
     toState: string,
     isClosed: boolean,
-    assignToUserId: string | null,
+    assignToUserId: string | null | undefined,
   ) => void;
 }) {
   const typeDef = findTaskType(taskTypes, task.type);
@@ -24,6 +24,7 @@ export function StatusCell({
     <StatePicker
       typeDef={typeDef}
       value={task.state}
+      ownerUserId={task.owner_user_id}
       showLabel={false}
       align="start"
       onSelect={(toState, isClosed, assignToUserId) =>

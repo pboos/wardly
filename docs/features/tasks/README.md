@@ -31,6 +31,25 @@ also include unfinished owned tasks, showing delegated work muted with its curre
 assignee and identifying unassigned owned tasks. Meeting follow-up tasks use the same
 initial ownership rule.
 
+## State assignment settings
+
+Each state offers **Keep current**, **Owner**, then ward users. Keep current
+preserves the assignee. Owner resolves the task’s stored owner whenever a task
+changes into that state, including reopening into it; a task without an owner
+becomes unassigned. A fixed user assigns that user when changing status through
+the status picker or task editor. Reopening preserves the current assignee for
+fixed-user and Keep current policies; only Owner resolves an assignee on reopen.
+These policies do not change ownership or apply during task creation. Selecting
+the current state again does not apply Owner, preserving manual delegation.
+Editing owner and state together uses the newly selected owner. State policies
+retain precedence over a separate
+assignee selection when the edit also changes state.
+
+Policies live in the existing state-assignment overlay, including automatic types.
+[Assignment resolution](../../../lib/tasks/assignment.ts) is shared by server
+transitions and optimistic status updates. Apply the additive
+`20261128120000_state_assign_owner` migration; existing policies are preserved.
+
 ## Quick entry
 
 - Click + or press **N** on this page to open the dialog focused on task-type

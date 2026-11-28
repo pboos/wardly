@@ -172,6 +172,7 @@ model task_type_state_assignment {
   task_type         String
   state             String
   assign_to_user_id String?
+  assign_to_owner   Boolean @default(false)
   created_at        DateTime @default(now())
   updated_at        DateTime @default(now())
 

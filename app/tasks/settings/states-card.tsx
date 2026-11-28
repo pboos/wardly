@@ -1,5 +1,9 @@
 "use client";
 import { Combobox } from "@/components/ui/combobox";
+import {
+  OWNER_ASSIGNMENT_VALUE,
+  type StateAssignment,
+} from "@/lib/tasks/assignment";
 import type { TaskType } from "@/lib/tasks/types";
 import { TaskTypeIcon } from "../task-type-icon";
 
@@ -10,7 +14,7 @@ export function StatesCard({
 }: {
   typeDef: TaskType;
   userItems: { value: string; label: string }[];
-  onSave: (taskType: string, state: string, userId: string | null) => void;
+  onSave: (taskType: string, state: string, assignment: StateAssignment) => void;
 }) {
   return (
     <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4">
@@ -34,9 +38,19 @@ export function StatesCard({
             </span>
             <div className="sm:w-56">
               <Combobox
-                items={userItems}
-                value={s.assign_to_user_id}
-                onChange={(v) => onSave(typeDef.type, s.state, v)}
+                items={[
+                  { value: OWNER_ASSIGNMENT_VALUE, label: "Owner" },
+                  ...userItems,
+                ]}
+                value={s.assign_to_owner
+                  ? OWNER_ASSIGNMENT_VALUE : s.assign_to_user_id}
+                onChange={(value) => onSave(typeDef.type, s.state,
+                  value === null
+                    ? { kind: "keep" }
+                    : value === OWNER_ASSIGNMENT_VALUE
+                      ? { kind: "owner" }
+                      : { kind: "user", userId: value },
+                )}
                 placeholder="Keep current assignee"
                 searchPlaceholder="Search users…"
                 emptyText="No users found."
