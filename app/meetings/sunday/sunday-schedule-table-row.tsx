@@ -50,19 +50,21 @@ export function ScheduleTableRow({
     "group",
     displayState.hasSubtleFill && "bg-accent/60 hover:bg-accent/60",
     displayState.isCurrent &&
-      "font-semibold [&>td]:border-y-2 [&>td:first-child]:border-l-2 [&>td:last-child]:border-r-2 [&>td]:border-primary",
+      "bg-current-sunday font-bold hover:bg-current-sunday [&_button]:font-bold [&_[data-slot=badge]]:font-bold",
   );
   const dateCellClassName = cn(
-    "sticky left-0 z-10 w-(--date-width) min-w-(--date-width) max-w-(--date-width) bg-background",
-    displayState.hasSubtleFill
-      ? "group-hover:bg-accent"
-      : "group-hover:bg-muted",
-    displayState.hasSubtleFill && "bg-accent",
+    "sticky left-0 z-10 w-(--date-width) min-w-(--date-width) max-w-(--date-width)",
+    displayState.isCurrent
+      ? "bg-inherit"
+      : cn(
+          "bg-background font-medium group-hover:bg-muted",
+          displayState.hasSubtleFill && "bg-accent group-hover:bg-accent",
+        ),
   );
 
   return (
     <TableRow className={rowClassName}>
-      <ScheduleCell className={cn("font-medium", dateCellClassName)}>
+      <ScheduleCell className={dateCellClassName}>
         <Link
           className="underline-offset-4 hover:underline"
           href={`/meetings/sunday/${meeting.date}`}

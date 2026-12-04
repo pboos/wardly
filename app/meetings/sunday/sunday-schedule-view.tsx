@@ -157,9 +157,7 @@ export function SundayScheduleView({
           <SundayScheduleGrid>
             <TableHeader>
               <TableRow>
-                <TableHead className="sticky left-0 z-20 bg-background">
-                  Date
-                </TableHead>
+                <TableHead className="sticky left-0 z-20">Date</TableHead>
                 <TableHead>Type</TableHead>
                 <TableHead>Leading</TableHead>
                 <TableHead>Organist(s)</TableHead>

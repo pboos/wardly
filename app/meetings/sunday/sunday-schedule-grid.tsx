@@ -58,7 +58,7 @@ export function SundayScheduleGrid({ children }: { children: ReactNode }) {
   return (
     <div
       ref={container}
-      className="min-h-32 min-w-0 flex-1 overflow-auto overscroll-contain rounded-md border scroll-pl-(--date-width) scroll-pt-10 [--date-width:6rem] sm:[--date-width:9.5rem] [&_[data-slot=table-container]]:overflow-visible [&_thead]:sticky [&_thead]:top-0 [&_thead]:z-30 [&_th]:border-r [&_th]:bg-background"
+      className="min-h-32 min-w-0 flex-1 overflow-auto overscroll-contain rounded-md border scroll-pl-(--date-width) scroll-pt-10 [--date-width:6rem] sm:[--date-width:9.5rem] [&_[data-slot=table-container]]:overflow-visible [&_thead]:sticky [&_thead]:top-0 [&_thead]:z-30 [&_th]:border-r [&_th]:bg-muted [&_th]:font-bold"
       onFocusCapture={(event) => {
         if (!event.currentTarget.contains(event.target)) return;
         const cell = event.target.closest<HTMLTableCellElement>(cellSelector);

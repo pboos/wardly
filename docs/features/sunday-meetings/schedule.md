@@ -23,10 +23,10 @@ for the shared model and [agenda](agenda.md) for ordering and meeting-type trans
 
 ## Editing and display
 
-- Desktop and mobile share a full-width grid. The column headings stay visible
-  during vertical scrolling, and Date stays visible during horizontal scrolling.
-  The current/upcoming Sunday has an outline. Types other than sacrament and
-  fast/testimony receive a subtle fill.
+- Desktop and mobile share a full-width grid. Bold column headings sit on a muted background
+  and stay visible during vertical scrolling. Date stays visible during horizontal scrolling.
+  The current/upcoming Sunday has a subtle yellow background and bold text.
+  On other dates, types other than sacrament and fast/testimony receive a neutral fill.
 - Arrow keys select adjacent cells. Home and End select the first and last cell
   in the row. Enter opens the selected editor or follows a date link.
 - Click a person, hymn or meeting type cell to open its picker. Typing from the

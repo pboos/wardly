@@ -6,6 +6,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-current-sunday: var(--current-sunday);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -47,6 +48,7 @@
 }
 
 :root {
+  --current-sunday: oklch(0.97 0.045 96);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0.008 326);
   --popover: oklch(1 0 0);
@@ -82,6 +84,7 @@
 }
 
 .dark {
+  --current-sunday: oklch(0.28 0.035 96);
   --background: oklch(0.145 0.008 326);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.212 0.019 322.12);
