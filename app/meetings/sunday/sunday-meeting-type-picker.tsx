@@ -1,22 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { flushSync } from "react-dom";
-import { useScheduleCellEditor } from "./use-schedule-cell-editor";
+import { IconSelector } from "@tabler/icons-react";
+import { Button } from "@/components/ui/button";
 import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import {
   SUNDAY_MEETING_TYPE_LABELS,
   SUNDAY_MEETING_TYPES,
   type SundayMeeting,
   type SundayMeetingType,
 } from "@/lib/sunday-meetings/types";
+import { useScheduleCellEditor } from "./use-schedule-cell-editor";
 
 export function MeetingTypePicker({
   meeting,
@@ -25,69 +32,67 @@ export function MeetingTypePicker({
   meeting: SundayMeeting;
   onChange: (type: SundayMeetingType) => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const seedRef = useRef<string | undefined>(undefined);
-  const itemsRef = useRef(new Map<SundayMeetingType, HTMLDivElement>());
-  const restoreCell = useScheduleCellEditor((seed) => {
-    seedRef.current = seed;
-    flushSync(() => setOpen(true));
-  });
-  useEffect(() => {
-    if (!open || !seedRef.current) return;
-    const seed = seedRef.current.toLowerCase();
-    const match = SUNDAY_MEETING_TYPES.find((type) =>
-      SUNDAY_MEETING_TYPE_LABELS[type].toLowerCase().startsWith(seed),
-    );
-    const frame = requestAnimationFrame(() => {
-      if (match) itemsRef.current.get(match)?.focus();
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [open]);
+  const [query, setQuery] = useState<string | null>(null);
+  const open = (seed = "") => flushSync(() => setQuery(seed));
+  const restoreCell = useScheduleCellEditor(open);
+
   return (
-    <Select
-      open={open}
-      onOpenChange={(value) => {
-        seedRef.current = undefined;
-        setOpen(value);
-      }}
-      value={meeting.type}
-      onValueChange={(value) => {
-        const type = SUNDAY_MEETING_TYPES.find((type) => type === value);
-        if (type) onChange(type);
-      }}
+    <Popover
+      modal
+      open={query !== null}
+      onOpenChange={(next) => (next ? open() : setQuery(null))}
     >
-      <SelectTrigger
-        aria-label={`Meeting type for ${meeting.date}`}
-        size="sm"
-        className="min-w-40"
+      <PopoverTrigger asChild>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="w-full justify-between font-normal"
+          aria-label={`Meeting type for ${meeting.date}: ${SUNDAY_MEETING_TYPE_LABELS[meeting.type]}`}
+        >
+          <span className="truncate">
+            {SUNDAY_MEETING_TYPE_LABELS[meeting.type]}
+          </span>
+          <IconSelector data-icon="inline-end" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        aria-label="Meeting type"
+        align="start"
+        className="w-64 max-w-[calc(100vw-1rem)] p-0"
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          restoreCell?.();
+        }}
       >
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent
-        onCloseAutoFocus={
-          restoreCell
-            ? (event) => {
-                event.preventDefault();
-                restoreCell();
-              }
-            : undefined
-        }
-      >
-        <SelectGroup>
-          {SUNDAY_MEETING_TYPES.map((type) => (
-            <SelectItem
-              key={type}
-              value={type}
-              ref={(item) => {
-                if (item) itemsRef.current.set(type, item);
-                else itemsRef.current.delete(type);
-              }}
-            >
-              {SUNDAY_MEETING_TYPE_LABELS[type]}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+        <Command defaultValue={meeting.type}>
+          <CommandInput
+            autoFocus
+            aria-label="Search meeting types"
+            placeholder="Search meeting types…"
+            value={query ?? ""}
+            onValueChange={setQuery}
+          />
+          <CommandList>
+            <CommandEmpty>No matching meeting types.</CommandEmpty>
+            <CommandGroup>
+              {SUNDAY_MEETING_TYPES.map((type) => (
+                <CommandItem
+                  key={type}
+                  value={type}
+                  keywords={[SUNDAY_MEETING_TYPE_LABELS[type]]}
+                  onSelect={() => {
+                    setQuery(null);
+                    if (type !== meeting.type) onChange(type);
+                  }}
+                >
+                  {SUNDAY_MEETING_TYPE_LABELS[type]}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
   );
 }

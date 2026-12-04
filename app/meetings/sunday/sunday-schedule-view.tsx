@@ -33,8 +33,7 @@ import {
   bootstrapSundaySchedule as bootstrapSundayScheduleAction,
 } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
-import { formatDate } from "./sunday-schedule-format";
-import { speakerCount } from "./sunday-schedule-format";
+import { formatDate, speakerCount } from "./sunday-schedule-format";
 import { SundayScheduleGrid } from "./sunday-schedule-grid";
 import { ScheduleTableRow } from "./sunday-schedule-table-row";
 import { SundayScheduleBoundaryAction } from "./sunday-schedule-boundary-action";
@@ -75,10 +74,13 @@ export function SundayScheduleView({
   const speakerColumns = Math.max(3, ...schedule.rows.map(speakerCount));
 
   return (
-    <div data-sunday-schedule className="flex h-[calc(100svh-8rem)] min-h-96 min-w-0 flex-col gap-4">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div
+      data-sunday-schedule
+      className="flex h-full min-w-0 flex-col gap-2 sm:gap-3"
+    >
+      <header className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold text-foreground">
+          <h1 className="text-xl font-semibold text-foreground sm:text-2xl">
             Sunday sacrament meeting
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -109,7 +111,8 @@ export function SundayScheduleView({
           />
           <Button size="sm" asChild>
             <Link href="/meetings/sunday/upcoming">
-              Open upcoming meeting
+              <span className="sm:hidden">Upcoming meeting</span>
+              <span className="hidden sm:inline">Open upcoming meeting</span>
               <IconChevronRight data-icon="inline-end" />
             </Link>
           </Button>
@@ -144,60 +147,64 @@ export function SundayScheduleView({
 
       {schedule.rows.length > 0 && (
         <>
-          <p className="text-xs text-muted-foreground">Use arrow keys to move, type to replace, or press Enter to edit. Double-click text cells to edit; on touch, tap.</p>
+          <p
+            id="schedule-keyboard-help"
+            className="sr-only text-xs text-muted-foreground sm:not-sr-only"
+          >
+            Use the arrow keys to move. Type to start an entry, or press Enter
+            to edit the selected cell.
+          </p>
           <SundayScheduleGrid>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="sticky left-0 z-20 bg-background">
-                    Date
-                  </TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Leading</TableHead>
-                  <TableHead>Organist(s)</TableHead>
-                  <TableHead>Conductor(s)</TableHead>
-                  <TableHead>Opening hymn</TableHead>
-                  <TableHead>Sacrament hymn</TableHead>
-                  <TableHead>Interlude hymn</TableHead>
-                  <TableHead>Closing hymn</TableHead>
-                  <TableHead>Information</TableHead>
-                  <TableHead>Opening prayer</TableHead>
-                  <TableHead>Closing prayer</TableHead>
-                  {Array.from({ length: speakerColumns }, (_, index) => (
-                    <TableHead key={index}>Speaker {index + 1}</TableHead>
-                  ))}
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {schedule.showBefore && (
-                  <SundayScheduleBoundaryAction
-                    colSpan={12 + speakerColumns}
-                    accessibleName="Add Sunday before the earliest meeting"
-                    action={() => addSundayMeetingBeforeEarliest()}
-                    run={run}
-                  />
-                )}
-                {schedule.rows.map((row) => (
-                  <ScheduleTableRow
-                    key={row.id}
-                    meeting={row}
-                    speakerColumns={speakerColumns}
-                    members={members}
-                    run={run}
-                    currentSunday={schedule.currentSunday}
-                  />
+            <TableHeader>
+              <TableRow>
+                <TableHead className="sticky left-0 z-20 bg-background">
+                  Date
+                </TableHead>
+                <TableHead>Type</TableHead>
+                <TableHead>Leading</TableHead>
+                <TableHead>Organist(s)</TableHead>
+                <TableHead>Conductor(s)</TableHead>
+                <TableHead>Opening hymn</TableHead>
+                <TableHead>Sacrament hymn</TableHead>
+                <TableHead>Interlude hymn</TableHead>
+                <TableHead>Closing hymn</TableHead>
+                <TableHead>Information</TableHead>
+                <TableHead>Opening prayer</TableHead>
+                <TableHead>Closing prayer</TableHead>
+                {Array.from({ length: speakerColumns }, (_, index) => (
+                  <TableHead key={index}>Speaker {index + 1}</TableHead>
                 ))}
-                {schedule.showAfter && (
-                  <SundayScheduleBoundaryAction
-                    colSpan={12 + speakerColumns}
-                    accessibleName="Add Sunday after the latest meeting"
-                    action={() => addSundayMeetingAfterLatest()}
-                    run={run}
-                  />
-                )}
-              </TableBody>
-            </SundayScheduleGrid>
-
-
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {schedule.showBefore && (
+                <SundayScheduleBoundaryAction
+                  colSpan={12 + speakerColumns}
+                  accessibleName="Add Sunday before the earliest meeting"
+                  action={() => addSundayMeetingBeforeEarliest()}
+                  run={run}
+                />
+              )}
+              {schedule.rows.map((row) => (
+                <ScheduleTableRow
+                  key={row.id}
+                  meeting={row}
+                  speakerColumns={speakerColumns}
+                  members={members}
+                  run={run}
+                  currentSunday={schedule.currentSunday}
+                />
+              ))}
+              {schedule.showAfter && (
+                <SundayScheduleBoundaryAction
+                  colSpan={12 + speakerColumns}
+                  accessibleName="Add Sunday after the latest meeting"
+                  action={() => addSundayMeetingAfterLatest()}
+                  run={run}
+                />
+              )}
+            </TableBody>
+          </SundayScheduleGrid>
         </>
       )}
     </div>

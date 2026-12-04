@@ -62,7 +62,6 @@ export function SundayHymnPicker({
   const restoreCell = useScheduleCellEditor(openEditor);
   function close() {
     setOpen(false);
-    restoreCell?.();
   }
   function save(input: SundayHymnSlotInput) {
     if (saving.current) return;

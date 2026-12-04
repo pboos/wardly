@@ -64,7 +64,6 @@ export function SundayPeoplePicker({
     openRef.current = value;
     setOpen(value);
     setError(null);
-    if (!value) restoreCell?.();
   }
 
   function mutate(action: () => Promise<unknown>, adding = false) {

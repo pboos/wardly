@@ -5,12 +5,12 @@ export function speakerCount(meeting: SundayMeeting): number {
   return speakersOfMeeting(meeting.items).length;
 }
 
-export function formatDate(date: string): string {
+export function formatDate(date: string, compact = false): string {
   return new Intl.DateTimeFormat("en", {
-    weekday: "short",
+    weekday: compact ? undefined : "short",
     month: "short",
     day: "numeric",
-    year: "numeric",
+    year: compact ? "2-digit" : "numeric",
     timeZone: "UTC",
   }).format(new Date(`${date}T12:00:00Z`));
 }

@@ -48,16 +48,15 @@ export function ScheduleTableRow({
   );
   const rowClassName = cn(
     "group",
-    displayState.hasSubtleFill &&
-      "bg-accent/60 hover:bg-accent/60",
+    displayState.hasSubtleFill && "bg-accent/60 hover:bg-accent/60",
     displayState.isCurrent &&
       "font-semibold [&>td]:border-y-2 [&>td:first-child]:border-l-2 [&>td:last-child]:border-r-2 [&>td]:border-primary",
   );
   const dateCellClassName = cn(
-    "sticky left-0 z-10 min-w-28 max-w-28 bg-background",
+    "sticky left-0 z-10 w-(--date-width) min-w-(--date-width) max-w-(--date-width) bg-background",
     displayState.hasSubtleFill
       ? "group-hover:bg-accent"
-      : "group-hover:bg-muted/50",
+      : "group-hover:bg-muted",
     displayState.hasSubtleFill && "bg-accent",
   );
 
@@ -68,7 +67,10 @@ export function ScheduleTableRow({
           className="underline-offset-4 hover:underline"
           href={`/meetings/sunday/${meeting.date}`}
         >
-          {formatDate(meeting.date)}
+          <time dateTime={meeting.date}>
+            <span className="sm:hidden">{formatDate(meeting.date, true)}</span>
+            <span className="hidden sm:inline">{formatDate(meeting.date)}</span>
+          </time>
         </Link>
       </ScheduleCell>
       <ScheduleCell>

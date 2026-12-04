@@ -44,10 +44,14 @@ export function SundayHymnPickerDialog({
 }) {
   const { hymns, lastSung } = useSundayHymns();
   const inputRef = useRef<HTMLInputElement>(null);
-  const focusInput = useCallback((input: HTMLInputElement | null) => {
-    inputRef.current = input;
-    input?.focus();
-  }, []);
+  const focusInput = useCallback(
+    (input: HTMLInputElement | null) => {
+      inputRef.current = input;
+      input?.focus();
+      if (selectOnOpen) input?.select();
+    },
+    [selectOnOpen],
+  );
   const [query, setQuery] = useState(
     initialText ?? initialNumber?.toString() ?? "",
   );

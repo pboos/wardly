@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import type { SundayMeeting } from "@/lib/sunday-meetings/types";
 import { updateSundayMeetingInformation as updateSundayMeetingInformationAction } from "./actions";
@@ -13,21 +12,22 @@ import { useScheduleCellEditor } from "./use-schedule-cell-editor";
 export function InformationCell({ meeting }: { meeting: SundayMeeting }) {
   const router = useRouter();
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
   const busy = useRef(false);
   const cancelled = useRef(false);
-  const [editing, setEditing] = useState(false);
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const { execute: updateSundayMeetingInformation, isPending } = useAppMutation(
     updateSundayMeetingInformationAction,
   );
   function open(seed?: string) {
+    if (value !== null) {
+      inputRef.current?.focus();
+      return;
+    }
     cancelled.current = false;
     flushSync(() => {
       setValue(seed ?? meeting.information ?? "");
       setError(null);
-      setEditing(true);
     });
     inputRef.current?.focus();
     const input = inputRef.current;
@@ -35,14 +35,11 @@ export function InformationCell({ meeting }: { meeting: SundayMeeting }) {
   }
   const restoreCell = useScheduleCellEditor(open, "text");
   function close(restoreFocus = true) {
-    setEditing(false);
-    if (restoreFocus) {
-      if (restoreCell) restoreCell();
-      else requestAnimationFrame(() => triggerRef.current?.focus());
-    }
+    setValue(null);
+    if (restoreFocus) restoreCell?.();
   }
   async function save(restoreFocus = true) {
-    if (busy.current || cancelled.current) return;
+    if (value === null || busy.current || cancelled.current) return;
     if (value.trim() === (meeting.information ?? "")) {
       close(restoreFocus);
       return;
@@ -51,7 +48,7 @@ export function InformationCell({ meeting }: { meeting: SundayMeeting }) {
     setError(null);
     try {
       await updateSundayMeetingInformation(meeting.id, value.trim() || null);
-      close(restoreFocus);
+      close(restoreFocus && document.activeElement === inputRef.current);
       router.refresh();
     } catch (cause) {
       setError(
@@ -61,18 +58,14 @@ export function InformationCell({ meeting }: { meeting: SundayMeeting }) {
       busy.current = false;
     }
   }
-  if (!editing)
+  if (value === null)
     return (
-      <Button
-        ref={triggerRef}
-        type="button"
-        variant="ghost"
-        size="sm"
-        className="h-auto min-h-8 max-w-48 whitespace-pre-wrap break-words text-left"
-        onClick={() => open()}
+      <span
+        className="block line-clamp-2 whitespace-pre-wrap break-words"
+        title={meeting.information ?? undefined}
       >
         {meeting.information || "Add information"}
-      </Button>
+      </span>
     );
   return (
     <div className="flex min-w-40 flex-col gap-1">
@@ -82,7 +75,7 @@ export function InformationCell({ meeting }: { meeting: SundayMeeting }) {
         aria-invalid={Boolean(error)}
         value={value}
         rows={3}
-        disabled={isPending}
+        readOnly={isPending}
         onChange={(event) => setValue(event.target.value)}
         onBlur={() => {
           void save(false);
@@ -91,6 +84,7 @@ export function InformationCell({ meeting }: { meeting: SundayMeeting }) {
           if (event.key === "Escape") {
             event.preventDefault();
             event.stopPropagation();
+            if (busy.current) return;
             cancelled.current = true;
             close();
           } else if (
