@@ -24,11 +24,14 @@ includes two visible bracketed pause instructions.
   Regional English/German locales resolve to their language. Unsupported locales
   use English with a visible notice. Hymn lookup never substitutes another
   language's numbering; unavailable titles and required assignments stay explicit.
-- The introduction starts with presiding/conducting rows, then the welcome.
-  Visitors have their own heading and one row per person, including an optional
-  saved role. Assigned organists/pianists and music conductors appear once under
-  **Thanks**/**Dank**, in labeled role rows before the first closing hymn/prayer,
-  or at the start of closing if neither exists. Unassigned musicians are omitted.
+- The introduction lists presiding and conducting roles, followed by any visitors
+  and meeting information. Visitors have their own heading and one row per person,
+  including an optional saved role.
+- In both modes, the welcome is the first paragraph under **Opening**/**Eröffnung**.
+  Saved opening items follow it.
+- Assigned organists/pianists and music conductors appear once under **Thanks**/**Dank**,
+  in labeled role rows before the first closing hymn/prayer, or at the start of
+  closing if neither exists. Unassigned musicians are omitted.
 - The script follows `buildAgendaRows(meeting, true)` and saved section/order.
   Authored conductor text, meeting information and ordinary free text remain
   literal, including line breaks. Names come from structured assignments,
