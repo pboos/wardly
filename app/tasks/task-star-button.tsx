@@ -1,0 +1,49 @@
+"use client";
+
+import { useTransition } from "react";
+import { IconStar, IconStarFilled } from "@tabler/icons-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { useAppMutation } from "@/lib/actions/use-app-mutation";
+import { setTaskStarred } from "./star-actions";
+
+export function TaskStarButton({
+  taskId,
+  taskName,
+  starred,
+}: {
+  taskId: string;
+  taskName: string;
+  starred: boolean;
+}) {
+  const { execute, isPending } = useAppMutation(setTaskStarred);
+  const [isRefreshing, startTransition] = useTransition();
+  const label = starred ? "Unstar task" : "Star task for me";
+  const Icon = starred ? IconStarFilled : IconStar;
+
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon-sm"
+      aria-label={`Star ${taskName}`}
+      title={label}
+      aria-pressed={starred}
+      disabled={isPending || isRefreshing}
+      onClick={(event) => {
+        event.stopPropagation();
+        startTransition(async () => {
+          try {
+            await execute(taskId, !starred);
+          } catch (error) {
+            toast.error(
+              error instanceof Error ? error.message : "Failed to save star.",
+            );
+          }
+        });
+      }}
+    >
+      <Icon aria-hidden="true" data-icon="inline-start" />
+    </Button>
+  );
+}

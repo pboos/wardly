@@ -4,8 +4,14 @@
 The page retains its Tasks heading and Settings link; a + beside the filters
 opens the add dialog. Active tasks can be filtered by All, Mine, or enabled type.
 Past tasks are collapsible and load the latest 50 completed records.
-Active tasks sort by resolved lifecycle completion percentage, highest first,
+Active tasks starred by the current user sort first. Within starred and unstarred
+groups, tasks sort by resolved lifecycle completion percentage, highest first,
 then by type display name A–Z. Equal ties retain newest-created-first order.
+Each active row has a visible star button beside its name. Stars are personal and
+do not change other users' lists or the Mine/type filters. Saving a star revalidates
+the page and reorders the list; failures show a toast and leave the saved order.
+The button exposes its pressed state, a stable task label, and an action hover title. Stars
+survive completion and reopening; past tasks have no star control.
 Status edits immediately re-sort the local list. Unknown types/states count as
 0%; unknown types sort by their stored type key. Past tasks remain ordered by
 completion date, newest first.
@@ -155,6 +161,9 @@ in code, with no icon setting or database change.
   provides searchable keyboard selection.
 - [TasksList](../../../app/tasks/tasks-list.tsx) composes the extracted row cells,
   state picker, actions, and [edit modal](../../../app/tasks/edit-task-modal.tsx).
+- [Star actions](../../../app/tasks/star-actions.ts) validate the authenticated
+  user and task ward, then set a desired personal star state idempotently. The
+  page returns only the current viewer's `is_starred` boolean.
 - [Actions](../../../app/tasks/actions.ts) validate current-user ward ownership,
   enabled type and initial state, member/assignee membership, and title-or-member
   requirements. Creation copies the type's duration and initial lifecycle state.

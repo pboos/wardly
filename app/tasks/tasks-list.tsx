@@ -29,6 +29,7 @@ import { EditTaskModal } from "./edit-task-modal";
 import { MemberTitleCell } from "./member-title-cell";
 import { StatusCell } from "./status-cell";
 import { TaskActions } from "./task-actions";
+import { TaskStarButton } from "./task-star-button";
 import { TypeBadge } from "./type-badge";
 export function TasksList({
   tasks,
@@ -175,13 +176,24 @@ export function TasksList({
                         <TypeBadge taskType={typeDef} />
                       </TableCell>
                       <TableCell>
-                        <MemberTitleCell
-                          title={task.title}
-                          showTitle={
-                            typeDef?.configuration.showTaskTitle ?? true
-                          }
-                          memberName={memberName}
-                        />
+                        <div className="flex items-center gap-1">
+                          {!past && (
+                            <TaskStarButton
+                              taskId={task.id}
+                              taskName={
+                                memberName || task.title || typeDef?.name || task.type
+                              }
+                              starred={task.is_starred}
+                            />
+                          )}
+                          <MemberTitleCell
+                            title={task.title}
+                            showTitle={
+                              typeDef?.configuration.showTaskTitle ?? true
+                            }
+                            memberName={memberName}
+                          />
+                        </div>
                       </TableCell>
                       <TableCell onClick={(e) => e.stopPropagation()}>
                         <AssigneeCell
