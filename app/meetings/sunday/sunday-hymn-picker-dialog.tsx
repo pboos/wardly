@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -20,6 +20,7 @@ import { useSundayHymns } from "./sunday-hymn-provider";
 import type { SundayHymnSlotInput } from "./sunday-hymn-picker";
 
 export function SundayHymnPickerDialog({
+  selectOnOpen = true,
   initialNumber,
   initialText,
   allowMusicalNumber,
@@ -28,7 +29,9 @@ export function SundayHymnPickerDialog({
   error,
   onSave,
   onCancel,
+  onCloseAutoFocus,
 }: {
+  selectOnOpen?: boolean;
   initialNumber?: number;
   initialText?: string;
   allowMusicalNumber: boolean;
@@ -37,9 +40,14 @@ export function SundayHymnPickerDialog({
   error: string | null;
   onSave: (input: SundayHymnSlotInput) => void;
   onCancel: () => void;
+  onCloseAutoFocus?: (event: Event) => void;
 }) {
   const { hymns, lastSung } = useSundayHymns();
   const inputRef = useRef<HTMLInputElement>(null);
+  const focusInput = useCallback((input: HTMLInputElement | null) => {
+    inputRef.current = input;
+    input?.focus();
+  }, []);
   const [query, setQuery] = useState(
     initialText ?? initialNumber?.toString() ?? "",
   );
@@ -80,10 +88,11 @@ export function SundayHymnPickerDialog({
   return (
     <DialogContent
       className="max-h-[calc(100svh-2rem)] overflow-y-auto sm:max-w-lg"
+      onCloseAutoFocus={onCloseAutoFocus}
       onOpenAutoFocus={(event) => {
         event.preventDefault();
         inputRef.current?.focus();
-        inputRef.current?.select();
+        if (selectOnOpen) inputRef.current?.select();
       }}
     >
       <DialogHeader>
@@ -115,7 +124,7 @@ export function SundayHymnPickerDialog({
           }}
         >
           <CommandInput
-            ref={inputRef}
+            ref={focusInput}
             aria-label={
               allowMusicalNumber
                 ? "Hymn number or musical number"

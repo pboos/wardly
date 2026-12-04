@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { useScheduleCellEditor } from "./use-schedule-cell-editor";
 import {
   Select,
   SelectContent,
@@ -22,10 +25,36 @@ export function MeetingTypePicker({
   meeting: SundayMeeting;
   onChange: (type: SundayMeetingType) => void;
 }) {
+  const [open, setOpen] = useState(false);
+  const seedRef = useRef<string | undefined>(undefined);
+  const itemsRef = useRef(new Map<SundayMeetingType, HTMLDivElement>());
+  const restoreCell = useScheduleCellEditor((seed) => {
+    seedRef.current = seed;
+    flushSync(() => setOpen(true));
+  });
+  useEffect(() => {
+    if (!open || !seedRef.current) return;
+    const seed = seedRef.current.toLowerCase();
+    const match = SUNDAY_MEETING_TYPES.find((type) =>
+      SUNDAY_MEETING_TYPE_LABELS[type].toLowerCase().startsWith(seed),
+    );
+    const frame = requestAnimationFrame(() => {
+      if (match) itemsRef.current.get(match)?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
   return (
     <Select
+      open={open}
+      onOpenChange={(value) => {
+        seedRef.current = undefined;
+        setOpen(value);
+      }}
       value={meeting.type}
-      onValueChange={(value) => onChange(value as SundayMeetingType)}
+      onValueChange={(value) => {
+        const type = SUNDAY_MEETING_TYPES.find((type) => type === value);
+        if (type) onChange(type);
+      }}
     >
       <SelectTrigger
         aria-label={`Meeting type for ${meeting.date}`}
@@ -34,10 +63,26 @@ export function MeetingTypePicker({
       >
         <SelectValue />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent
+        onCloseAutoFocus={
+          restoreCell
+            ? (event) => {
+                event.preventDefault();
+                restoreCell();
+              }
+            : undefined
+        }
+      >
         <SelectGroup>
           {SUNDAY_MEETING_TYPES.map((type) => (
-            <SelectItem key={type} value={type}>
+            <SelectItem
+              key={type}
+              value={type}
+              ref={(item) => {
+                if (item) itemsRef.current.set(type, item);
+                else itemsRef.current.delete(type);
+              }}
+            >
               {SUNDAY_MEETING_TYPE_LABELS[type]}
             </SelectItem>
           ))}

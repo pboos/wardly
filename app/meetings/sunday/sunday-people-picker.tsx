@@ -1,5 +1,7 @@
 "use client";
 import { useRef, useState, useTransition, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+import { useScheduleCellEditor } from "./use-schedule-cell-editor";
 import { useRouter } from "next/navigation";
 import { IconPlus } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
@@ -41,6 +43,7 @@ export function SundayPeoplePicker({
   const rootRef = useRef<HTMLDivElement>(null);
   const addRef = useRef<HTMLButtonElement>(null);
   const busy = useRef(false);
+  const [initialQuery, setInitialQuery] = useState("");
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,10 +51,20 @@ export function SundayPeoplePicker({
   const people = items.filter((item) => item.personNameResolved);
   const canAdd = maxPeople === undefined || people.length < maxPeople;
 
+  function openEditor(seed?: string) {
+    if (pending || busy.current) return;
+    flushSync(() => {
+      setInitialQuery(seed ?? "");
+      changeOpen(true);
+    });
+  }
+  const restoreCell = useScheduleCellEditor(openEditor);
+
   function changeOpen(value: boolean) {
     openRef.current = value;
     setOpen(value);
     setError(null);
+    if (!value) restoreCell?.();
   }
 
   function mutate(action: () => Promise<unknown>, adding = false) {
@@ -95,7 +108,10 @@ export function SundayPeoplePicker({
   );
 
   return (
-    <Dialog open={open} onOpenChange={changeOpen}>
+    <Dialog
+      open={open}
+      onOpenChange={(value) => (value ? openEditor() : changeOpen(false))}
+    >
       <div
         ref={rootRef}
         role="group"
@@ -119,7 +135,7 @@ export function SundayPeoplePicker({
                   item={item}
                   label={label}
                   pending={pending}
-                  onEdit={maxPeople === 1 ? () => changeOpen(true) : undefined}
+                  onEdit={maxPeople === 1 ? () => openEditor() : undefined}
                   onRemove={() => mutate(() => onRemove(item))}
                 />
                 {index === people.length - 1 && addButton}
@@ -138,6 +154,7 @@ export function SundayPeoplePicker({
       {open && (
         <SundayPersonPickerDialog
           label={label}
+          initialQuery={initialQuery}
           members={members}
           pending={pending}
           error={error}
@@ -147,7 +164,10 @@ export function SundayPeoplePicker({
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             // A previous closing modal must not steal focus after a quick reopen.
-            if (!openRef.current) (addRef.current ?? rootRef.current)?.focus();
+            if (!openRef.current) {
+              if (restoreCell) restoreCell();
+              else (addRef.current ?? rootRef.current)?.focus();
+            }
           }}
         />
       )}
