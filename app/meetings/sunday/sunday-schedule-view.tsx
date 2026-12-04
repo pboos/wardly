@@ -18,7 +18,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import {
-  Table,
   TableBody,
   TableHead,
   TableHeader,
@@ -36,7 +35,7 @@ import {
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
 import { formatDate } from "./sunday-schedule-format";
 import { speakerCount } from "./sunday-schedule-format";
-import { ScheduleMobileCard } from "./sunday-schedule-mobile-card";
+import { SundayScheduleGrid } from "./sunday-schedule-grid";
 import { ScheduleTableRow } from "./sunday-schedule-table-row";
 import { SundayScheduleBoundaryAction } from "./sunday-schedule-boundary-action";
 import { SundaySettingsDialog } from "./sunday-settings-dialog";
@@ -76,7 +75,7 @@ export function SundayScheduleView({
   const speakerColumns = Math.max(3, ...schedule.rows.map(speakerCount));
 
   return (
-    <div className="flex flex-col gap-6">
+    <div data-sunday-schedule className="flex h-[calc(100svh-8rem)] min-h-96 min-w-0 flex-col gap-4">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold text-foreground">
@@ -145,8 +144,8 @@ export function SundayScheduleView({
 
       {schedule.rows.length > 0 && (
         <>
-          <div className="hidden md:block">
-            <Table>
+          <p className="text-xs text-muted-foreground">Use arrow keys to move, type to replace, or press Enter to edit. Double-click text cells to edit; on touch, tap.</p>
+          <SundayScheduleGrid>
               <TableHeader>
                 <TableRow>
                   <TableHead className="sticky left-0 z-20 bg-background">
@@ -171,7 +170,6 @@ export function SundayScheduleView({
               <TableBody>
                 {schedule.showBefore && (
                   <SundayScheduleBoundaryAction
-                    desktop
                     colSpan={12 + speakerColumns}
                     accessibleName="Add Sunday before the earliest meeting"
                     action={() => addSundayMeetingBeforeEarliest()}
@@ -190,7 +188,6 @@ export function SundayScheduleView({
                 ))}
                 {schedule.showAfter && (
                   <SundayScheduleBoundaryAction
-                    desktop
                     colSpan={12 + speakerColumns}
                     accessibleName="Add Sunday after the latest meeting"
                     action={() => addSundayMeetingAfterLatest()}
@@ -198,34 +195,9 @@ export function SundayScheduleView({
                   />
                 )}
               </TableBody>
-            </Table>
-          </div>
+            </SundayScheduleGrid>
 
-          <div className="flex flex-col gap-3 md:hidden">
-            {schedule.showBefore && (
-              <SundayScheduleBoundaryAction
-                accessibleName="Add Sunday before the earliest meeting"
-                action={() => addSundayMeetingBeforeEarliest()}
-                run={run}
-              />
-            )}
-            {schedule.rows.map((row) => (
-              <ScheduleMobileCard
-                key={row.id}
-                meeting={row}
-                members={members}
-                run={run}
-                currentSunday={schedule.currentSunday}
-              />
-            ))}
-            {schedule.showAfter && (
-              <SundayScheduleBoundaryAction
-                accessibleName="Add Sunday after the latest meeting"
-                action={() => addSundayMeetingAfterLatest()}
-                run={run}
-              />
-            )}
-          </div>
+
         </>
       )}
     </div>

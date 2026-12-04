@@ -8,13 +8,11 @@ export function SundayScheduleBoundaryAction({
   action,
   run,
   accessibleName,
-  desktop = false,
   colSpan,
 }: {
   action: () => Promise<unknown>;
   run: (action: () => Promise<unknown>, errorMessage: string) => void;
   accessibleName: string;
-  desktop?: boolean;
   colSpan?: number;
 }) {
   const button = (
@@ -30,19 +28,11 @@ export function SundayScheduleBoundaryAction({
     </Button>
   );
 
-  if (desktop) {
-    return (
-      <TableRow>
-        <TableCell colSpan={colSpan} className="text-left">
-          {button}
-        </TableCell>
-      </TableRow>
-    );
-  }
-
   return (
-    <div className="flex justify-start">
-      {button}
-    </div>
+    <TableRow>
+      <TableCell colSpan={colSpan} className="text-left">
+        <div className="sticky left-2 w-fit">{button}</div>
+      </TableCell>
+    </TableRow>
   );
 }

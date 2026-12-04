@@ -41,7 +41,7 @@ export default async function RootLayout({
         >
           {userName && <SiteHeader userName={userName} />}
           {userName ? (
-            <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+            <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 has-[[data-sunday-schedule]]:max-w-none has-[[data-sunday-schedule]]:py-4">
               {children}
             </main>
           ) : (

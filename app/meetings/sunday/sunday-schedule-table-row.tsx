@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { TableCell, TableRow } from "@/components/ui/table";
+import { ScheduleCell } from "./sunday-schedule-cell";
+import { TableRow } from "@/components/ui/table";
 import type {
   SundayMeeting,
   SundayMeetingMemberHistory,
@@ -21,7 +22,7 @@ import { PrayerCell } from "./sunday-prayer-cell";
 import { SpeakerCell } from "./sunday-speaker-cell";
 import { formatDate } from "./sunday-schedule-format";
 
-/** One Sunday in the desktop schedule table. */
+/** One Sunday in the shared desktop and mobile planner. */
 export function ScheduleTableRow({
   meeting,
   speakerColumns,
@@ -48,29 +49,29 @@ export function ScheduleTableRow({
   const rowClassName = cn(
     "group",
     displayState.hasSubtleFill &&
-      "bg-yellow-100/60 hover:bg-yellow-100/60 dark:bg-yellow-900/20 dark:hover:bg-yellow-900/20",
+      "bg-accent/60 hover:bg-accent/60",
     displayState.isCurrent &&
       "font-semibold [&>td]:border-y-2 [&>td:first-child]:border-l-2 [&>td:last-child]:border-r-2 [&>td]:border-primary",
   );
   const dateCellClassName = cn(
-    "sticky left-0 z-10 bg-background",
+    "sticky left-0 z-10 min-w-28 max-w-28 bg-background",
     displayState.hasSubtleFill
-      ? "group-hover:bg-yellow-100/60 dark:group-hover:bg-yellow-900/20"
+      ? "group-hover:bg-accent"
       : "group-hover:bg-muted/50",
-    displayState.hasSubtleFill && "bg-yellow-100/60 dark:bg-yellow-900/20",
+    displayState.hasSubtleFill && "bg-accent",
   );
 
   return (
     <TableRow className={rowClassName}>
-      <TableCell className={cn("font-medium", dateCellClassName)}>
+      <ScheduleCell className={cn("font-medium", dateCellClassName)}>
         <Link
           className="underline-offset-4 hover:underline"
           href={`/meetings/sunday/${meeting.date}`}
         >
           {formatDate(meeting.date)}
         </Link>
-      </TableCell>
-      <TableCell>
+      </ScheduleCell>
+      <ScheduleCell>
         <MeetingTypePicker
           meeting={meeting}
           onChange={(type) =>
@@ -80,15 +81,15 @@ export function ScheduleTableRow({
             )
           }
         />
-      </TableCell>
-      <TableCell>
+      </ScheduleCell>
+      <ScheduleCell>
         {local ? (
           <LeaderPicker meeting={meeting} members={members} />
         ) : (
           <EmptyCell />
         )}
-      </TableCell>
-      <TableCell>
+      </ScheduleCell>
+      <ScheduleCell>
         {local ? (
           <MeetingPeopleCell
             meeting={meeting}
@@ -98,8 +99,8 @@ export function ScheduleTableRow({
         ) : (
           <EmptyCell />
         )}
-      </TableCell>
-      <TableCell>
+      </ScheduleCell>
+      <ScheduleCell>
         {local ? (
           <MeetingPeopleCell
             meeting={meeting}
@@ -109,37 +110,37 @@ export function ScheduleTableRow({
         ) : (
           <EmptyCell />
         )}
-      </TableCell>
-      <TableCell>
+      </ScheduleCell>
+      <ScheduleCell>
         <HymnCell meeting={meeting} slot="opening_hymn" />
-      </TableCell>
-      <TableCell>
+      </ScheduleCell>
+      <ScheduleCell>
         <HymnCell meeting={meeting} slot="sacrament_hymn" />
-      </TableCell>
-      <TableCell>
+      </ScheduleCell>
+      <ScheduleCell>
         <HymnCell meeting={meeting} slot="interlude" />
-      </TableCell>
-      <TableCell>
+      </ScheduleCell>
+      <ScheduleCell>
         <HymnCell meeting={meeting} slot="closing_hymn" />
-      </TableCell>
-      <TableCell>
+      </ScheduleCell>
+      <ScheduleCell>
         {local ? <InformationCell meeting={meeting} /> : <EmptyCell />}
-      </TableCell>
-      <TableCell>
+      </ScheduleCell>
+      <ScheduleCell>
         <PrayerCell meeting={meeting} slot="opening_prayer" members={members} />
-      </TableCell>
-      <TableCell>
+      </ScheduleCell>
+      <ScheduleCell>
         <PrayerCell meeting={meeting} slot="closing_prayer" members={members} />
-      </TableCell>
+      </ScheduleCell>
       {Array.from({ length: speakerColumns }, (_, index) => (
-        <TableCell key={index}>
+        <ScheduleCell key={index}>
           <SpeakerCell
             meeting={meeting}
             index={index}
             local={local}
             members={members}
           />
-        </TableCell>
+        </ScheduleCell>
       ))}
     </TableRow>
   );
