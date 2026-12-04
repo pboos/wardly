@@ -44,6 +44,7 @@ export type TaskType = {
 
 /** Client shape of a task row. */
 export type Task = {
+  is_starred: boolean;
   id: string;
   ward_id: string;
   type: string;

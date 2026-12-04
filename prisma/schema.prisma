@@ -47,6 +47,7 @@ model user {
   // Tasks assigned to this user
   task                       task[] @relation("TaskAssignee")
   owned_tasks                task[] @relation("TaskOwner")
+  task_stars                 task_star[]
   // States that reassign to this user
   task_type_state_assignment task_type_state_assignment[]
 
@@ -120,6 +121,7 @@ model task {
   member                   member?                    @relation(fields: [member_id], references: [id], onDelete: SetNull)
   sunday_meeting_item      sunday_meeting_item[]
   meeting_agenda_item_task meeting_agenda_item_task[]
+  stars                    task_star[]
 
   @@index([ward_id])
   @@index([ward_id, type, state])
@@ -421,4 +423,17 @@ model meeting_suggestion_receipt {
   created_at  DateTime @default(now())
   updated_at  DateTime @default(now())
   meeting     leadership_meeting @relation(fields: [meeting_id], references: [id], onDelete: Cascade)
+}
+
+model task_star {
+  user_id    String
+  task_id    String
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
+
+  user user @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  task task @relation(fields: [task_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, task_id])
+  @@index([task_id])
 }

@@ -13,7 +13,8 @@ This project uses **Prisma ORM** with **SQLite**.
 ## Conventions
 
 - **Table names are singular** (`ward`, `user`, `member`, ...). This applies across code, API routes, and database references.
-- All primary keys are UUIDs stored as `TEXT` (Prisma `@default(uuid())`).
+- Entity primary keys are UUIDs stored as `TEXT` (Prisma `@default(uuid())`);
+  join tables can use composite foreign-key primary keys.
 - Prisma `DateTime` columns use SQLite `DATETIME` declarations in migrations, with
   `CURRENT_TIMESTAMP` defaults. The Prisma driver handles timestamp serialization.
 - Every table has `created_at` and `updated_at` columns.
@@ -177,3 +178,7 @@ former `in_front_of_ward` state and explicit `calling_sustain` lifecycle keys
 on task definitions, tasks, and assignment settings. Custom
 lifecycles keep distinct states if the keys conflict. An existing assignment
 for `sustain` takes precedence. Apply the migration to upgrade existing databases.
+
+Personal task stars use the additive `20261204120000_personal_task_stars`
+migration. Apply pending migrations and regenerate the client. Existing tasks
+start unstarred; no reset is required. See [tasks](features/tasks/README.md).
