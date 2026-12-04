@@ -71,7 +71,7 @@ export function buildLeadingScript({ meeting, contentLocale, hymns, mode = "note
     rows: (["presiding", "leader"] as const).filter(role => role === "leader" || assigned(role).length > 0).map(role => expandCopy(copy[role], {
       people: assigned(role).length ? people(assigned(role)) : missing(copy.missingPerson),
     })),
-  }, spoken(meeting.type === "fast_testimony" ? "fastGreeting" : "greeting")];
+  }];
   const visitors = assigned("visitor");
   if (visitors.length) {
     introduction.push(heading("visitor"), {
@@ -180,7 +180,9 @@ export function buildLeadingScript({ meeting, contentLocale, hymns, mode = "note
   let thankedMusicians = false;
   const sections = AGENDA_SECTIONS.map(section => {
     const sectionRows = rows.filter(row => row.item.section === section);
-    const blocks: LeadingBlock[] = [];
+    const blocks: LeadingBlock[] = section === "opening"
+      ? [{ id: "greeting", paragraphs: [spoken(meeting.type === "fast_testimony" ? "fastGreeting" : "greeting")] }]
+      : [];
     const thanksIndex = section === "closing"
       ? Math.max(0, sectionRows.findIndex(row => row.item.type === "hymn" || row.item.type === "prayer")) : -1;
     let announcedPrayer: string | null = null;
