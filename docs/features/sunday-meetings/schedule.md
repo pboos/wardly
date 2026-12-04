@@ -23,10 +23,19 @@ for the shared model and [agenda](agenda.md) for ordering and meeting-type trans
 
 ## Editing and display
 
-- Desktop uses a horizontally scrollable table with a sticky Date column;
-  below the `md` breakpoint the same data and editors appear in stacked cards.
-  The current/upcoming Sunday is outlined. Types other than sacrament and
-  fast/testimony receive a subtle fill.
+- Desktop and mobile share a full-width grid. Bold column headings sit on a muted background
+  and stay visible during vertical scrolling. Date stays visible during horizontal scrolling.
+  The current/upcoming Sunday has a subtle yellow background and bold text.
+  On other dates, types other than sacrament and fast/testimony receive a neutral fill.
+- Arrow keys select adjacent cells. Home and End select the first and last cell
+  in the row. Enter opens the selected editor or follows a date link.
+- Click a person, hymn or meeting type cell to open its picker. Typing from the
+  selected cell opens the picker with that text in its search field. Escape
+  dismisses the picker and returns focus to the cell.
+- Click Information to select it and type to replace its contents. Double-click
+  or press Enter to edit the existing text. On a touchscreen, one tap focuses
+  the text editor or picker input. Enter or leaving the text field saves,
+  Shift+Enter inserts a line break, and Escape discards the edit.
 - Cells expose type, leader, organists, music conductors, four hymn slots,
   information, opening/closing prayers, and speakers. Conference rows omit
   local editing. Children's presentations omit speaker editing.
@@ -49,13 +58,13 @@ for the shared model and [agenda](agenda.md) for ordering and meeting-type trans
   and wrap when needed, with no permanent text input or enclosing input border.
 - Removing a speaker clears the person; a topic-only talk stays. Adding a person
   to an existing talk keeps its topic; filling an unused speaker cell appends a talk.
-  Desktop reserves at least three speaker columns and expands for existing talks.
+  The grid reserves at least three speaker columns and expands for existing talks.
   Sacrament and ward conference rows offer at least three speaker editors.
   Fast/testimony rows show only saved program talks, with no vacant speaker
-  editors; mobile cards omit speaker rows entirely when none are saved.
+  editors.
   Add the first talk through the dated agenda’s Program + → Talk → Add item,
   then choose its speaker. Manually saved talks survive meeting-type changes.
-- Information uses a text dialog. Ward settings store a validated content locale
+- Ward settings store a validated content locale
   and time zone. Initial setup and [ward settings](../ward-settings/README.md) expose the time zone and sacrament start time;
   [task reminders](../tasks/reminders.md) use these every Sunday independently of
   saved meetings and conference types. Schedule dates display in English; [leading mode](leading.md) uses the ward
@@ -113,7 +122,7 @@ contains moved-out and default-excluded members and retains its last/next rules.
 | Paging queries, batched item loading, history | [loaders.ts](../../../lib/sunday-meetings/loaders.ts) |
 | Page limits, cursor validation, boundary/display flags | [schedule.ts](../../../lib/sunday-meetings/schedule.ts) |
 | Calendar arithmetic and creation defaults | [calendar.ts](../../../lib/sunday-meetings/calendar.ts), [meeting-service.ts](../../../lib/sunday-meetings/meeting-service.ts) |
-| Schedule composition and responsive layouts | [sunday-schedule-view.tsx](../../../app/meetings/sunday/sunday-schedule-view.tsx), [table row](../../../app/meetings/sunday/sunday-schedule-table-row.tsx), [mobile card](../../../app/meetings/sunday/sunday-schedule-mobile-card.tsx) |
+| Schedule layout and keyboard navigation | [sunday-schedule-view.tsx](../../../app/meetings/sunday/sunday-schedule-view.tsx), [table row](../../../app/meetings/sunday/sunday-schedule-table-row.tsx), [grid](../../../app/meetings/sunday/sunday-schedule-grid.tsx), [cell interaction](../../../app/meetings/sunday/sunday-schedule-cell.tsx) |
 | Shared editors and slot lookup | [people picker](../../../app/meetings/sunday/sunday-people-picker.tsx), [picker modal](../../../app/meetings/sunday/sunday-person-picker-dialog.tsx), [hymn editor](../../../app/meetings/sunday/sunday-hymn-picker.tsx), [slots.ts](../../../lib/sunday-meetings/slots.ts) |
 | Detail history modal | [modal](../../../app/meetings/sunday/sunday-assignment-history-dialog.tsx), [category list](../../../app/meetings/sunday/sunday-assignment-history-list.tsx) |
 | History calculation | [history.ts](../../../lib/sunday-meetings/history.ts) |
@@ -123,5 +132,9 @@ contains moved-out and default-excluded members and retains its last/next rules.
 `npm test` includes `schedule.test.mjs`, `history.test.mjs`, and `slots.test.mjs`.
 For UI changes check empty schedules, both paging boundaries, ward-local dates,
 Enter/Escape hymn selection, title completion, last-sung dates, musical-number creation, modal autofocus/dismissal, member/free-text Enter selection,
-chip removal, pending/error states, and horizontal/vertical layouts.
+chip removal, pending/error states, sticky headings and dates, inline text save/cancel,
+type-to-open, touch input focus, and focus restoration after Escape.
+Run the [grid interaction check](../../../scripts/check-sunday-schedule.mjs) against
+the local demo with the [check-ui runner](../../../.agents/skills/check-ui/SKILL.md).
+It exercises type-to-replace, inline editing, rapid picker switching, and touch focus.
 `sunday-person-choices.test.mjs` checks member matching and non-member choices.

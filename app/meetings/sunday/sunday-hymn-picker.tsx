@@ -1,5 +1,7 @@
 "use client";
 import { useRef, useState, useTransition } from "react";
+import { flushSync } from "react-dom";
+import { useScheduleCellEditor } from "./use-schedule-cell-editor";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
@@ -33,6 +35,7 @@ export function SundayHymnPicker({
 }) {
   const router = useRouter();
   const { hymns } = useSundayHymns();
+  const [seed, setSeed] = useState<string | undefined>();
   const [open, setOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -48,6 +51,18 @@ export function SundayHymnPicker({
       : number
         ? `${number}${title ? ` · ${title}` : ""}`
         : "+ Add hymn";
+  function openEditor(value?: string) {
+    if (saving.current) return;
+    flushSync(() => {
+      setSeed(value);
+      setError(null);
+      setOpen(true);
+    });
+  }
+  const restoreCell = useScheduleCellEditor(openEditor);
+  function close() {
+    setOpen(false);
+  }
   function save(input: SundayHymnSlotInput) {
     if (saving.current) return;
     saving.current = true;
@@ -55,7 +70,7 @@ export function SundayHymnPicker({
     startTransition(async () => {
       try {
         await onSave(input);
-        setOpen(false);
+        close();
         router.refresh();
       } catch (cause) {
         setError(
@@ -71,7 +86,8 @@ export function SundayHymnPicker({
       open={open}
       onOpenChange={(value) => {
         if (!saving.current) {
-          setOpen(value);
+          if (value) openEditor();
+          else close();
           setError(null);
         }
       }}
@@ -90,9 +106,10 @@ export function SundayHymnPicker({
       </DialogTrigger>
       {open && (
         <SundayHymnPickerDialog
+          selectOnOpen={seed === undefined}
           initialNumber={number}
           initialText={
-            item?.type === "musical_number" ? musicalText : undefined
+            seed ?? (item?.type === "musical_number" ? musicalText : undefined)
           }
           allowMusicalNumber={allowMusicalNumber}
           canClear={Boolean(
@@ -101,7 +118,15 @@ export function SundayHymnPicker({
           pending={pending}
           error={error}
           onSave={save}
-          onCancel={() => setOpen(false)}
+          onCancel={close}
+          onCloseAutoFocus={
+            restoreCell
+              ? (event) => {
+                  event.preventDefault();
+                  restoreCell();
+                }
+              : undefined
+          }
         />
       )}
     </Dialog>

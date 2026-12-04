@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { MemberChoiceLabel } from "@/components/member-choice-label";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,6 +25,7 @@ import { sundayPersonChoices } from "./sunday-person-choices";
 
 export function SundayPersonPickerDialog({
   label,
+  initialQuery = "",
   members,
   pending,
   error,
@@ -34,6 +35,7 @@ export function SundayPersonPickerDialog({
   onCloseAutoFocus,
 }: {
   label: string;
+  initialQuery?: string;
   members: SundayMeetingMemberHistory[];
   pending: boolean;
   error: string | null;
@@ -43,7 +45,11 @@ export function SundayPersonPickerDialog({
   onCloseAutoFocus: (event: Event) => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState("");
+  const focusInput = useCallback((input: HTMLInputElement | null) => {
+    inputRef.current = input;
+    input?.focus();
+  }, []);
+  const [query, setQuery] = useState(initialQuery);
   const [selectedValue, setSelectedValue] = useState("");
   const choices = sundayPersonChoices(members, query);
   const selected =
@@ -97,7 +103,7 @@ export function SundayPersonPickerDialog({
           }}
         >
           <CommandInput
-            ref={inputRef}
+            ref={focusInput}
             autoFocus
             aria-label={`${label} name`}
             placeholder="Search members or enter a name…"

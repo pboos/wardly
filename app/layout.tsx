@@ -27,7 +27,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={cn("h-full", "antialiased", geistSans.variable)}>
-      <body className="min-h-svh flex flex-col">
+      <body className="min-h-svh flex flex-col has-[[data-sunday-schedule]]:h-dvh">
         <SessionProvider
           key={user ? `${user.id}:${user.ward_id}` : "anonymous"}
           identity={
@@ -41,7 +41,7 @@ export default async function RootLayout({
         >
           {userName && <SiteHeader userName={userName} />}
           {userName ? (
-            <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+            <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 has-[[data-sunday-schedule]]:min-h-0 has-[[data-sunday-schedule]]:max-w-none has-[[data-sunday-schedule]]:p-2 sm:has-[[data-sunday-schedule]]:p-4">
               {children}
             </main>
           ) : (
