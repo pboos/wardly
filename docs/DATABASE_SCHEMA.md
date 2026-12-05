@@ -635,3 +635,21 @@ CREATE TABLE "meeting_suggestion_receipt" (
     "updated_at" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 ```
+
+## Personal task stars
+
+`task_star` stores each user's personal task ordering preference. The composite
+primary key allows each user to star a task once. Stars survive completion and
+reopening; deleting the task or user deletes their stars. Actions validate that
+the task belongs to the authenticated user's ward.
+
+```sql
+CREATE TABLE task_star (
+  user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  task_id TEXT NOT NULL REFERENCES task(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, task_id)
+);
+CREATE INDEX task_star_task_id_idx ON task_star(task_id);
+```

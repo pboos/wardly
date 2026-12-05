@@ -23,6 +23,7 @@ export default async function TasksPage({
         where: { ward_id: wardId, completed_at: null },
         orderBy: [{ created_at: "desc" }, { type: "asc" }],
         include: {
+          stars: { where: { user_id: user.id }, select: { user_id: true } },
           assigned_user: { select: { name: true } },
           member: { select: { first_name: true, last_name: true } },
         },
@@ -108,10 +109,12 @@ function mapTask(t: {
   duration_minutes: number | null;
   completed_at: string | null;
   created_at: Date;
+  stars?: { user_id: string }[];
   assigned_user?: { name: string } | null;
   member?: { first_name: string; last_name: string } | null;
 }): Task {
   return {
+    is_starred: (t.stars?.length ?? 0) > 0,
     id: t.id,
     ward_id: t.ward_id,
     type: t.type,

@@ -1,7 +1,9 @@
 import type { Task, TaskType } from "./types";
 
 /** Stable sorting preserves the incoming newest-first order for equal ties. */
-export function sortTasksByProgress<T extends Pick<Task, "type" | "state">>(
+export function sortTasksByProgress<
+  T extends Pick<Task, "type" | "state" | "is_starred">,
+>(
   tasks: T[],
   taskTypes: TaskType[],
 ): T[] {
@@ -12,6 +14,7 @@ export function sortTasksByProgress<T extends Pick<Task, "type" | "state">>(
 
   return [...tasks].sort(
     (a, b) =>
+      Number(b.is_starred) - Number(a.is_starred) ||
       progress(b) - progress(a) ||
       (types.get(a.type)?.name ?? a.type).localeCompare(
         types.get(b.type)?.name ?? b.type,
