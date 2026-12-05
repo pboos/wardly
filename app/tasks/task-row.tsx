@@ -20,7 +20,6 @@ type TaskRowProps = {
   today: string;
   past: boolean;
   grouped: boolean;
-  showType: boolean;
   onEdit: () => void;
   onReopen: () => void;
   onAssign: (id: string | null) => void;
@@ -32,7 +31,7 @@ type TaskRowProps = {
 };
 
 export function TaskRow({
-  task, taskType, memberName, userItems, today, past, grouped, showType,
+  task, taskType, memberName, userItems, today, past, grouped,
   onEdit, onReopen, onAssign, onChangeState,
 }: TaskRowProps) {
   const taskName = memberName || task.title || taskType?.name || task.type;
@@ -73,10 +72,7 @@ export function TaskRow({
           <MemberTitleCell title={task.title} showTitle={taskType?.configuration.showTaskTitle ?? true} memberName={memberName} />
         </span>
       </Button>
-      <div className={cn(styles.metadata, "flex min-w-0 flex-wrap items-center gap-x-1.5")}>
-        {showType && <span className={cn(styles.type, "min-w-0 text-xs text-muted-foreground [overflow-wrap:anywhere]")}>{typeName}</span>}
-        <div className={cn(styles.status, "min-w-0 max-w-full")}>{status}</div>
-      </div>
+      <div className={cn(styles.status, "min-w-0 max-w-full")}>{status}</div>
       <div className={cn(styles.assignee, "min-w-0")}>
         <AssigneeCell task={task} userItems={userItems} onUpdate={onAssign} showName={!grouped} />
       </div>
