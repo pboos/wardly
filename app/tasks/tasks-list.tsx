@@ -123,7 +123,7 @@ export function TasksList({
     return memberItems.find((m) => m.value === task.member_id)?.label ?? null;
   }
 
-  function renderTasks(rows: Task[], layout: "compact" | "type" | "starred" = "compact") {
+  function renderTasks(rows: Task[], grouped = false) {
     return (
       <ul className="min-w-0 divide-y divide-border">
         {rows.map((task) => (
@@ -135,8 +135,7 @@ export function TasksList({
             userItems={userItems}
             today={today}
             past={task.completed_at !== null}
-            grouped={layout !== "compact"}
-            showType={layout !== "type"}
+            grouped={grouped}
             onEdit={() => setEditTaskId(task.id)}
             onReopen={() => {
               const typeDef = findTaskType(taskTypes, task.type);
@@ -186,7 +185,7 @@ export function TasksList({
             {localTasks.length ? "No visible tasks." : "No tasks yet."}
           </p>
         ) : grouped ? (
-          <TaskGroups tasks={visibleTasks} taskTypes={taskTypes} renderRows={(rows, starred) => renderTasks(rows, starred ? "starred" : "type")} />
+          <TaskGroups tasks={visibleTasks} taskTypes={taskTypes} renderRows={(rows) => renderTasks(rows, true)} />
         ) : (
           <div className="overflow-hidden rounded-lg border">
             <div aria-hidden="true" className={cn(styles.header, "items-center border-b bg-muted/50 py-1 text-xs font-medium text-muted-foreground")}>

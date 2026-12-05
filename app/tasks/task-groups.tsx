@@ -8,13 +8,13 @@ import { TaskGroupSection } from "./task-group-section";
 export function TaskGroups({ tasks, taskTypes, renderRows }: {
   tasks: Task[];
   taskTypes: TaskType[];
-  renderRows: (tasks: Task[], showType: boolean) => ReactNode;
+  renderRows: (tasks: Task[]) => ReactNode;
 }) {
   return (
     <div className="grid min-w-0 grid-cols-1 items-start gap-3 lg:grid-cols-2">
       {groupTasks(tasks, taskTypes).map((group) => (
         <TaskGroupSection key={`${group.starred ? "starred" : "type"}:${group.key}`} group={group}>
-          {renderRows(group.tasks, group.starred)}
+          {renderRows(group.tasks)}
         </TaskGroupSection>
       ))}
     </div>

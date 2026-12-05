@@ -2,8 +2,9 @@
 
 `/tasks` manages ward tasks, their owners, assignees, members, and lifecycle states.
 Use the + beside the filters to add a task. All, Mine, and the type selector
-filter unfinished tasks. The default compact list puts the type icon before the
-first line of the member name or task title. Click or tap anywhere on the row
+filter unfinished tasks. Each row shows the type icon before the member name
+or task title. The name button exposes the task type to screen readers and on hover.
+Click or tap anywhere on the row
 to open the editor. The star, status, assignee, and actions menu each handle
 their own clicks. The status and assignee buttons each have a minimum
 44 × 44 pixel target in both layouts. Keyboard users can open the editor
@@ -147,7 +148,7 @@ and theme color. Calling/release use a briefcase with a bottom-right +/−;
 temple recommends use an ID-card outline containing a stepped temple and central
 spire. Limited recommends reserve the same bottom-right corner for an L drawn
 as a path. Youth interviews use a close-up round face with a short hair tuft,
-two eyes, and a subtle smile; the visible type name provides the interview context.
+two eyes, and a subtle smile.
 The custom shapes live in [CallingIcon](../../../app/tasks/calling-icon.tsx),
 [TempleRecommendIcon](../../../app/tasks/temple-recommend-icon.tsx), and
 [YouthInterviewIcon](../../../app/tasks/youth-interview-icon.tsx).
@@ -158,9 +159,8 @@ recommendations use a globe. Custom/unknown keys fall back to a tag. Corner
 markers have gaps around them and need no background fill.
 
 Symbols appear before task names, in group headings, task details, the creation picker,
-the type filter, and settings. The task type name appears below compact row titles and in the group heading
-for rows grouped by type. Pickers, details, and settings show the type name. Symbols use semantic theme
-colors; task state/progress indicators remain separate. The mapping is defined
+the type filter, and settings. Group headings, pickers, details, and settings also
+show the type name. Symbols use semantic theme colors. The mapping is defined
 in code, with no icon setting or database change.
 
 ## Data and entry points
