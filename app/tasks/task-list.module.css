@@ -12,7 +12,11 @@
 }
 
 .star { grid-area: star; }
-.name { grid-area: name; }
+.name {
+  grid-area: name;
+  background-color: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
 .name::after {
   content: "";
   position: absolute;
