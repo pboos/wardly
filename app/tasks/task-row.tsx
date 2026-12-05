@@ -43,7 +43,7 @@ export function TaskRow({
       value={task.state}
       ownerUserId={task.owner_user_id}
       buttonVariant="ghost"
-      buttonClassName="h-auto min-h-6 max-w-full justify-start px-0 py-0.5 text-xs"
+      buttonClassName="h-auto min-h-6 w-fit max-w-full justify-start px-0 py-0.5 text-xs"
       onSelect={onChangeState}
     />
   ) : <span className="text-xs text-muted-foreground">{task.state}</span>;
@@ -68,7 +68,7 @@ export function TaskRow({
         title={typeName}
         onClick={onEdit}
       >
-        <span className="shrink-0 text-primary"><TaskTypeIcon type={task.type} /></span>
+        <span className="flex h-5 shrink-0 items-center self-start text-primary"><TaskTypeIcon type={task.type} /></span>
         <span className="min-w-0 [overflow-wrap:anywhere]">
           <MemberTitleCell title={task.title} showTitle={taskType?.configuration.showTaskTitle ?? true} memberName={memberName} />
         </span>

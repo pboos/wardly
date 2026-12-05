@@ -3,8 +3,9 @@
 `/tasks` manages ward tasks, their owners, assignees, members, and lifecycle states.
 Use the + beside the filters to add a task. All, Mine, and the type selector
 filter unfinished tasks. The default compact list puts the type icon before the
-member name or task title. Select the name to edit, the status to advance the
-workflow, or the assignee to reassign the task.
+first line of the member name or task title. Click or tap anywhere on the row
+to open the editor. The star, status, assignee, and actions menu each handle
+their own clicks. Keyboard users can open the editor from the task name.
 
 **Group by task type**, beside Settings, switches between compact rows and
 collapsible groups. The page remembers this choice in the current browser.

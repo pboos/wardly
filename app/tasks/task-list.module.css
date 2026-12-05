@@ -1,4 +1,6 @@
 .row {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr) 2rem 2rem;
   grid-template-areas:
@@ -11,6 +13,21 @@
 
 .star { grid-area: star; }
 .name { grid-area: name; }
+.name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+/* A pressed button's translation would shrink the overlay to the button. */
+.name:active { translate: none; }
+
+.row button:not(.name) {
+  position: relative;
+  z-index: 1;
+}
+.row button:disabled { pointer-events: auto; }
 .assignee { grid-area: assignee; }
 .actions { grid-area: actions; }
 .due { grid-area: due; }

@@ -18,19 +18,15 @@ export function AssigneeCell({
     : null;
 
   return (
-    <div className="flex min-w-0 items-center gap-1 [&_button]:size-8">
+    <div className="flex min-w-0 items-center [&_button]:h-8 [&_button]:min-w-8">
       <UserAssignee
         items={userItems}
         value={task.assigned_user_id}
         name={name}
         onChange={onUpdate}
         label={task.assigned_user_id ? "Change assignee" : "Assign user"}
+        showNameOnDesktop={showName}
       />
-      {showName && (
-        <span className="hidden truncate text-xs md:inline" title={name ?? "No assignee"}>
-          {name ?? "Unassigned"}
-        </span>
-      )}
     </div>
   );
 }

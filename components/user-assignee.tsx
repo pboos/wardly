@@ -26,6 +26,7 @@ export function UserAssignee({
   onChange,
   disabled = false,
   label,
+  showNameOnDesktop = false,
 }: {
   items: UserItem[];
   value: string | null;
@@ -33,6 +34,7 @@ export function UserAssignee({
   onChange: (value: string | null) => void;
   disabled?: boolean;
   label: string;
+  showNameOnDesktop?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const assigneeName =
@@ -48,17 +50,21 @@ export function UserAssignee({
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
+          size={showNameOnDesktop ? "sm" : "icon-sm"}
           disabled={disabled}
           aria-label={label}
           title={value ? assigneeName : "No assignee"}
           className={cn(
             "size-6 rounded-full p-0",
             !value && "border border-dashed border-border text-muted-foreground",
+            showNameOnDesktop && "md:w-auto md:max-w-full md:justify-start md:gap-1 md:rounded-md md:px-1",
           )}
           onClick={(event) => event.stopPropagation()}
         >
           {value ? <UserAvatar name={assigneeName} size="sm" /> : "+"}
+          {showNameOnDesktop && (
+            <span className="hidden truncate text-xs font-normal md:inline">{value ? assigneeName : "Unassigned"}</span>
+          )}
         </Button>
       </PopoverTrigger>
       <PopoverContent
