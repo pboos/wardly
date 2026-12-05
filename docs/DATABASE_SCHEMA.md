@@ -300,6 +300,7 @@ CREATE TABLE task (
   owner_user_id     TEXT REFERENCES user (id) ON DELETE SET NULL,
   member_id         TEXT REFERENCES member (id) ON DELETE SET NULL,
   due_date          TEXT,
+  hide_until_date   TEXT,
   priority          TEXT NOT NULL DEFAULT 'normal',
   duration_minutes  INTEGER,
   completed_at      TEXT,
@@ -318,6 +319,12 @@ CREATE INDEX idx_task_ward_completed ON task (ward_id, completed_at);
 ```
 
 ---
+
+Task `due_date` and `hide_until_date` are nullable calendar dates stored as
+`YYYY-MM-DD`. Writes through the task editor validate real calendar dates.
+A future hide-until date moves an unfinished task into the collapsed Hidden
+group on `/tasks` only, using the ward time zone. It does not affect reminders
+or meeting task queries.
 
 Ownership is independent of the current workflow assignee. New tasks copy their
 initial assignee into `owner_user_id`; later assignment and state changes preserve

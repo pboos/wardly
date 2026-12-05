@@ -182,3 +182,7 @@ for `sustain` takes precedence. Apply the migration to upgrade existing database
 Personal task stars use the additive `20261204120000_personal_task_stars`
 migration. Apply pending migrations and regenerate the client. Existing tasks
 start unstarred; no reset is required. See [tasks](features/tasks/README.md).
+
+Task hiding uses the additive `20261205120000_task_hide_until_date` migration.
+Apply pending migrations and regenerate the client. Existing tasks remain visible;
+no reset is required. See [task dates and hiding](features/tasks/dates.md).

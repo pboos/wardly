@@ -109,6 +109,7 @@ model task {
   owner_user_id    String?
   member_id        String?
   due_date         String?
+  hide_until_date  String?
   priority         String   @default("normal") // 'urgent' | 'normal' | 'whenever'
   duration_minutes Int?
   completed_at     String?

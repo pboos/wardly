@@ -4,6 +4,8 @@
 The page retains its Tasks heading and Settings link; a + beside the filters
 opens the add dialog. Active tasks can be filtered by All, Mine, or enabled type.
 Past tasks are collapsible and load the latest 50 completed records.
+[Due dates and hiding](dates.md) are editable in the task modal. Future-hidden
+unfinished tasks appear in a collapsed Hidden group below active tasks.
 Active tasks starred by the current user sort first. Within starred and unstarred
 groups, tasks sort by resolved lifecycle completion percentage, highest first,
 then by type display name A–Z. Equal ties retain newest-created-first order.
@@ -159,7 +161,8 @@ in code, with no icon setting or database change.
   owns the page shortcut and dialog lifecycle; [NewTaskDialog](../../../app/tasks/new-task-dialog.tsx)
   handles draft/steps/saving; [TaskChoiceStep](../../../app/tasks/task-choice-step.tsx)
   provides searchable keyboard selection.
-- [TasksList](../../../app/tasks/tasks-list.tsx) composes the extracted row cells,
+- [TasksList](../../../app/tasks/tasks-list.tsx) groups visible and hidden tasks
+  using the ward date, and composes the extracted row cells,
   state picker, actions, and [edit modal](../../../app/tasks/edit-task-modal.tsx).
 - [Star actions](../../../app/tasks/star-actions.ts) validate the authenticated
   user and task ward, then set a desired personal star state idempotently. The

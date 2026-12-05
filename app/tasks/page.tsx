@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { PAST_LIMIT } from "@/lib/tasks/types";
 import { loadTaskTypes } from "@/lib/tasks/loader";
 import type { Task, WardMember, WardUser } from "@/lib/tasks/types";
+import { localToday } from "@/lib/sunday-meetings/calendar";
 import { TasksView } from "./tasks-view";
 
 export default async function TasksPage({
@@ -16,6 +17,9 @@ export default async function TasksPage({
   const initialFilter = (await searchParams).filter === "mine" ? "mine" : "all";
   const user = await getCurrentUser();
   const wardId = user.ward_id;
+  const ward = await prisma.ward.findUniqueOrThrow({
+    where: { id: wardId }, select: { time_zone: true },
+  });
 
   const [activeTasks, pastTasks, users, members, taskTypes] = await Promise.all(
     [
@@ -89,6 +93,8 @@ export default async function TasksPage({
         members={mappedMembers}
         taskTypes={taskTypes}
         currentUserId={user.id}
+        timeZone={ward.time_zone}
+        initialToday={localToday(ward.time_zone)}
       />
     </div>
   );
@@ -105,6 +111,7 @@ function mapTask(t: {
   owner_user_id: string | null;
   member_id: string | null;
   due_date: string | null;
+  hide_until_date: string | null;
   priority: string;
   duration_minutes: number | null;
   completed_at: string | null;
@@ -128,6 +135,7 @@ function mapTask(t: {
     member_first_name: t.member?.first_name ?? null,
     member_last_name: t.member?.last_name ?? null,
     due_date: t.due_date,
+    hide_until_date: t.hide_until_date,
     priority: t.priority,
     duration_minutes: t.duration_minutes,
     completed_at: t.completed_at,

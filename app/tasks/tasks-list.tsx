@@ -1,4 +1,8 @@
 "use client";
+import { IconChevronRight } from "@tabler/icons-react";
+import { isTaskHidden } from "@/lib/tasks/dates";
+import { TaskDates } from "./task-dates";
+import { updateTaskDates as updateTaskDatesAction } from "./date-actions";
 import { resolveStateAssignee } from "@/lib/tasks/assignment";
 import {
   Table,
@@ -37,12 +41,14 @@ export function TasksList({
   members,
   taskTypes,
   past,
+  today,
 }: {
   tasks: Task[];
   users: WardUser[];
   members: WardMember[];
   taskTypes: TaskType[];
   past: boolean;
+  today: string;
 }) {
   const { execute: changeTaskState } = useAppMutation(changeTaskStateAction);
   const { execute: reopenTask } = useAppMutation(reopenTaskAction);
@@ -55,6 +61,8 @@ export function TasksList({
   );
   const { execute: updateTaskMember } = useAppMutation(updateTaskMemberAction);
   const { execute: updateTaskTitle } = useAppMutation(updateTaskTitleAction);
+
+  const { execute: updateTaskDates } = useAppMutation(updateTaskDatesAction);
 
   const router = useRouter();
   const [, start] = useTransition();
@@ -117,15 +125,13 @@ export function TasksList({
     return memberItems.find((m) => m.value === task.member_id)?.label ?? null;
   }
 
-  return (
-    <>
-      {localTasks.length === 0 ? (
+  function renderTasks(rows: Task[]) {
+    return rows.length === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">
-          {past ? "No past tasks." : "No tasks yet."}
+          {past ? "No past tasks." : localTasks.length ? "No visible tasks." : "No tasks yet."}
         </p>
       ) : (
         <>
-          {/* Desktop: table */}
           <div>
             <Table>
               <TableHeader>
@@ -140,7 +146,7 @@ export function TasksList({
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {sortedTasks.map((task) => {
+                {rows.map((task) => {
                   const typeDef = findTaskType(taskTypes, task.type);
                   const memberName = getMemberName(task);
 
@@ -194,6 +200,7 @@ export function TasksList({
                             memberName={memberName}
                           />
                         </div>
+                        <TaskDates task={task} today={today} />
                       </TableCell>
                       <TableCell onClick={(e) => e.stopPropagation()}>
                         <AssigneeCell
@@ -223,12 +230,30 @@ export function TasksList({
             </Table>
           </div>
         </>
+      );
+  }
+
+  const hiddenTasks = past ? [] : sortedTasks.filter((task) => isTaskHidden(task, today));
+  const visibleTasks = past ? sortedTasks : sortedTasks.filter((task) => !isTaskHidden(task, today));
+
+  return (
+    <>
+      {renderTasks(visibleTasks)}
+      {hiddenTasks.length > 0 && (
+        <details className="group/hidden rounded-lg border border-border">
+          <summary className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-sm font-medium">
+            <span className="flex items-center gap-2"><IconChevronRight className="size-4 transition-transform group-open/hidden:rotate-90" aria-hidden="true" />Hidden</span>
+            <span className="text-muted-foreground">{hiddenTasks.length}</span>
+          </summary>
+          <div className="border-t border-border p-3">{renderTasks(hiddenTasks)}</div>
+        </details>
       )}
 
       {editTask && (
         <EditTaskModal
           key={editTask.id}
           task={editTask}
+          today={today}
           taskTypes={taskTypes}
           memberItems={memberItems}
           userItems={userItems}
@@ -272,6 +297,15 @@ export function TasksList({
               localPatch.owner_user_id = draft.ownerUserId;
               if (draft.state === editTask.state)
                 ops.push(updateTaskOwner(id, draft.ownerUserId));
+            }
+            if (draft.dueDate !== editTask.due_date || draft.hideUntilDate !== editTask.hide_until_date) {
+              const datePatch = {
+                ...(draft.dueDate !== editTask.due_date ? { dueDate: draft.dueDate } : {}),
+                ...(draft.hideUntilDate !== editTask.hide_until_date ? { hideUntilDate: draft.hideUntilDate } : {}),
+              };
+              if ("dueDate" in datePatch) localPatch.due_date = draft.dueDate;
+              if ("hideUntilDate" in datePatch) localPatch.hide_until_date = draft.hideUntilDate;
+              ops.push(updateTaskDates(id, datePatch));
             }
             if (draft.description !== editTask.description) {
               localPatch.description = draft.description;

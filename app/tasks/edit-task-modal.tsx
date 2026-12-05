@@ -16,6 +16,8 @@ import type { Task, TaskType } from "@/lib/tasks/types";
 import { findTaskType } from "@/lib/tasks/utils";
 import { useState } from "react";
 import { StatePicker } from "./state-picker";
+import { TaskDateFields } from "./task-date-fields";
+import { parseTaskDate, resolveHideUntil, taskDateLabel } from "@/lib/tasks/dates";
 import { TypeBadge } from "./type-badge";
 type Item = import("@/lib/members/choices").MemberChoice;
 export function EditTaskModal({
@@ -25,11 +27,13 @@ export function EditTaskModal({
   userItems,
   onClose,
   onSave,
+  today,
 }: {
   task: Task;
   taskTypes: TaskType[];
   memberItems: Item[];
   userItems: Item[];
+  today: string;
   onClose: () => void;
   onSave: (draft: {
     title: string | null;
@@ -38,6 +42,8 @@ export function EditTaskModal({
     ownerUserId: string | null;
     state: string;
     description: string | null;
+    dueDate: string | null;
+    hideUntilDate: string | null;
   }) => void;
 }) {
   const typeDef = findTaskType(taskTypes, task.type);
@@ -50,8 +56,20 @@ export function EditTaskModal({
   const [state, setState] = useState(task.state);
   const [description, setDescription] = useState(task.description ?? "");
 
+  const [dueDate, setDueDate] = useState(task.due_date ?? "");
+  const [hideUntil, setHideUntil] = useState(task.hide_until_date ?? "");
+  let dueError: string | null = null;
+  let hideError: string | null = null;
+  let parsedDueDate: string | null = null;
+  let parsedHideUntil: string | null = null;
+  try { parsedDueDate = parseTaskDate(dueDate, "Due date"); }
+  catch (error) { dueError = error instanceof Error ? error.message : "Invalid due date."; }
+  try { parsedHideUntil = resolveHideUntil(hideUntil, today); }
+  catch (error) { hideError = error instanceof Error ? error.message : "Invalid hide until date."; }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (dueError || hideError) return;
     onSave({
       title: title.trim() || null,
       memberId,
@@ -59,6 +77,8 @@ export function EditTaskModal({
       ownerUserId,
       state,
       description: description.trim() || null,
+      dueDate: parsedDueDate,
+      hideUntilDate: parsedHideUntil,
     });
   }
 
@@ -179,11 +199,18 @@ export function EditTaskModal({
             />
           </div>
 
+          <TaskDateFields dueDate={dueDate} hideUntil={hideUntil}
+            onDueDateChange={setDueDate} onHideUntilChange={setHideUntil}
+            dueError={dueError} hideError={hideError}
+            hidePreview={parsedHideUntil
+              ? parsedHideUntil > today ? `Visible on ${taskDateLabel(parsedHideUntil)}.` : "Visible now."
+              : null} />
+
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>
               Cancel
             </Button>
-            <Button type="submit">Save</Button>
+            <Button type="submit" disabled={!!dueError || !!hideError}>Save</Button>
           </DialogFooter>
         </form>
       </DialogContent>
