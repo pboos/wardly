@@ -5,7 +5,9 @@ Use the + beside the filters to add a task. All, Mine, and the type selector
 filter unfinished tasks. The default compact list puts the type icon before the
 first line of the member name or task title. Click or tap anywhere on the row
 to open the editor. The star, status, assignee, and actions menu each handle
-their own clicks. Keyboard users can open the editor from the task name.
+their own clicks. The status and assignee buttons each have a minimum
+44 × 44 pixel target in both layouts. Keyboard users can open the editor
+from the task name.
 
 **Group by task type**, beside Settings, switches between compact rows and
 collapsible groups. The page remembers this choice in the current browser.

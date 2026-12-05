@@ -18,7 +18,7 @@ export function AssigneeCell({
     : null;
 
   return (
-    <div className="flex min-w-0 items-center [&_button]:h-8 [&_button]:min-w-8">
+    <div className="flex min-w-0 items-center [&_button]:h-11 [&_button]:min-w-11 [&_button]:rounded-md [&_button]:px-2">
       <UserAssignee
         items={userItems}
         value={task.assigned_user_id}

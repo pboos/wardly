@@ -2,9 +2,10 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) 2rem 2rem;
+  grid-template-columns: 2rem minmax(0, 1fr) 2.75rem 2rem;
   grid-template-areas:
     "star name assignee actions"
+    "star metadata assignee actions"
     "star metadata due due";
   align-items: center;
   column-gap: 0.25rem;

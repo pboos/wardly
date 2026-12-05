@@ -43,7 +43,7 @@ export function TaskRow({
       value={task.state}
       ownerUserId={task.owner_user_id}
       buttonVariant="ghost"
-      buttonClassName="h-auto min-h-6 w-fit max-w-full justify-start px-0 py-0.5 text-xs"
+      buttonClassName="h-auto min-h-11 min-w-11 w-fit max-w-full justify-start px-2 text-xs"
       onSelect={onChangeState}
     />
   ) : <span className="text-xs text-muted-foreground">{task.state}</span>;
