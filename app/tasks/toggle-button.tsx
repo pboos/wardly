@@ -13,11 +13,11 @@ export function ToggleButton({
   return (
     <Button
       type="button"
-      variant={active ? "default" : "outline"}
+      variant="ghost"
       size="sm"
       onClick={onClick}
       aria-pressed={active}
-      className={cn(!active && "text-muted-foreground")}
+      className={cn("h-8 text-muted-foreground", active && "bg-background text-foreground shadow-xs")}
     >
       {children}
     </Button>

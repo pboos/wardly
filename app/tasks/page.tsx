@@ -1,8 +1,5 @@
-import Link from "next/link";
-import { IconSettings } from "@tabler/icons-react";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { prisma } from "@/lib/prisma";
-import { Button } from "@/components/ui/button";
 import { PAST_LIMIT } from "@/lib/tasks/types";
 import { loadTaskTypes } from "@/lib/tasks/loader";
 import type { Task, WardMember, WardUser } from "@/lib/tasks/types";
@@ -74,29 +71,18 @@ export default async function TasksPage({
   );
 
   return (
-    <div className="flex flex-col gap-6">
-      <header className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold text-foreground">Tasks</h1>
-        <Button variant="ghost" size="sm" asChild>
-          <Link href="/tasks/settings" aria-label="Task settings">
-            <IconSettings className="size-4" />
-            <span className="hidden sm:inline">Settings</span>
-          </Link>
-        </Button>
-      </header>
-      <TasksView
-        key={initialFilter}
-        initialFilter={initialFilter}
-        activeTasks={mappedActive}
-        pastTasks={mappedPast}
-        users={mappedUsers}
-        members={mappedMembers}
-        taskTypes={taskTypes}
-        currentUserId={user.id}
-        timeZone={ward.time_zone}
-        initialToday={localToday(ward.time_zone)}
-      />
-    </div>
+    <TasksView
+      key={initialFilter}
+      initialFilter={initialFilter}
+      activeTasks={mappedActive}
+      pastTasks={mappedPast}
+      users={mappedUsers}
+      members={mappedMembers}
+      taskTypes={taskTypes}
+      currentUserId={user.id}
+      timeZone={ward.time_zone}
+      initialToday={localToday(ward.time_zone)}
+    />
   );
 }
 

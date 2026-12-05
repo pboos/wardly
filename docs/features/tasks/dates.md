@@ -5,7 +5,7 @@ Both dates use the ward's configured time zone for their day boundary.
 
 ## Due dates
 
-The list shows a concise due date beneath the task name. Unfinished tasks with
+The list shows a concise due date on each dated row and omits the year for dates in the current ward year. Unfinished tasks with
 a due date before today show **Overdue** in the destructive theme color.
 A task due today is not overdue. Completed tasks retain their due date without
 an overdue warning. Due dates do not change the existing task sort order.
@@ -23,7 +23,7 @@ month after January 31 is February 28, or February 29 in a leap year.
 The editor previews the resolved date and rejects invalid input.
 
 Before the hide-until day, an unfinished task appears in the collapsed
-**Hidden** group below active tasks and above past tasks. Hidden rows show their
+**Hidden** section, accessible beside **Past tasks** at the bottom of the list. Hidden rows show their
 visibility date and keep the same edit, status, assignee, and personal star
 controls. **Clear** removes the hiding date. A date today or in the past keeps
 the task visible. Completed tasks always remain in past tasks.

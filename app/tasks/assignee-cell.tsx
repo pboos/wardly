@@ -5,18 +5,32 @@ export function AssigneeCell({
   task,
   userItems,
   onUpdate,
+  showName = false,
 }: {
+  showName?: boolean;
   task: Task;
   userItems: { value: string; label: string }[];
   onUpdate: (value: string | null) => void;
 }) {
+  const name = task.assigned_user_id
+    ? userItems.find((item) => item.value === task.assigned_user_id)?.label
+      ?? task.assigned_user_name
+    : null;
+
   return (
-    <UserAssignee
-      items={userItems}
-      value={task.assigned_user_id}
-      name={task.assigned_user_name}
-      onChange={onUpdate}
-      label={task.assigned_user_id ? "Change assignee" : "Assign user"}
-    />
+    <div className="flex min-w-0 items-center gap-1 [&_button]:size-8">
+      <UserAssignee
+        items={userItems}
+        value={task.assigned_user_id}
+        name={name}
+        onChange={onUpdate}
+        label={task.assigned_user_id ? "Change assignee" : "Assign user"}
+      />
+      {showName && (
+        <span className="hidden truncate text-xs md:inline" title={name ?? "No assignee"}>
+          {name ?? "Unassigned"}
+        </span>
+      )}
+    </div>
   );
 }

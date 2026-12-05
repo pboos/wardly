@@ -13,17 +13,17 @@ export function MemberTitleCell({
 
   if (hasTitle && hasMember) {
     return (
-      <div className="flex flex-wrap items-baseline gap-1.5">
-        <span className="text-sm font-medium">{memberName}</span>
-        <span className="text-sm text-muted-foreground">{title}</span>
-      </div>
+      <span className="min-w-0 [overflow-wrap:anywhere]">
+        <span className="break-words text-sm font-medium">{memberName}</span>
+        <span className="ml-1 break-words text-xs text-muted-foreground">{title}</span>
+      </span>
     );
   }
   if (hasTitle) {
-    return <span className="text-sm font-medium">{title}</span>;
+    return <span className="break-words text-sm font-medium">{title}</span>;
   }
   if (hasMember) {
-    return <span className="text-sm font-medium">{memberName}</span>;
+    return <span className="break-words text-sm font-medium">{memberName}</span>;
   }
-  return <span className="text-sm text-muted-foreground">Untitled</span>;
+  return <span className="break-words text-sm text-muted-foreground">Untitled</span>;
 }
