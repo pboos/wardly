@@ -58,6 +58,7 @@ export type Task = {
   member_first_name: string | null;
   member_last_name: string | null;
   due_date: string | null;
+  hide_until_date: string | null;
   priority: string;
   duration_minutes: number | null;
   completed_at: string | null;

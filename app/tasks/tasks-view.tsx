@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { AddTaskButton } from "./add-task-button";
 import { Filters } from "./filters";
 import { PastTasks } from "./past-tasks";
+import { useWardToday } from "./use-ward-today";
 import { TasksList } from "./tasks-list";
 type Filter = "all" | "mine" | string;
 export function TasksView({
@@ -14,6 +15,8 @@ export function TasksView({
   members,
   taskTypes,
   currentUserId,
+  timeZone,
+  initialToday,
   initialFilter = "all",
 }: {
   activeTasks: Task[];
@@ -22,8 +25,11 @@ export function TasksView({
   members: WardMember[];
   taskTypes: TaskType[];
   currentUserId: string;
+  timeZone: string;
+  initialToday: string;
   initialFilter?: "all" | "mine";
 }) {
+  const today = useWardToday(timeZone, initialToday);
   const enabledTaskTypes = taskTypes.filter((taskType) => taskType.enabled);
 
   // Filters
@@ -65,9 +71,11 @@ export function TasksView({
         members={members}
         taskTypes={taskTypes}
         past={false}
+        today={today}
       />
 
       <PastTasks
+        today={today}
         tasks={
           filter === "mine"
             ? pastTasks.filter((t) => t.assigned_user_id === currentUserId)

@@ -7,11 +7,13 @@ export function PastTasks({
   users,
   members,
   taskTypes,
+  today,
 }: {
   tasks: Task[];
   users: WardUser[];
   members: WardMember[];
   taskTypes: TaskType[];
+  today: string;
 }) {
   const [open, setOpen] = useState(false);
   if (tasks.length === 0) return null;
@@ -33,6 +35,7 @@ export function PastTasks({
           members={members}
           taskTypes={taskTypes}
           past
+          today={today}
         />
       </div>
     </details>
