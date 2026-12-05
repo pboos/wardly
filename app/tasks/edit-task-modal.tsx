@@ -140,7 +140,6 @@ export function EditTaskModal({
                     <StatePicker
                       typeDef={typeDef}
                       value={state}
-                      showLabel
                       align="start"
                       onSelect={(toState) => setState(toState)}
                     />

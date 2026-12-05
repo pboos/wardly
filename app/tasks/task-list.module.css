@@ -1,0 +1,57 @@
+.row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 2.75rem 2rem;
+  grid-template-areas:
+    "star name assignee actions"
+    "star metadata assignee actions"
+    "star metadata due due";
+  align-items: center;
+  column-gap: 0.25rem;
+  padding: 0.2rem 0.35rem;
+}
+
+.star { grid-area: star; }
+.name {
+  grid-area: name;
+  background-color: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+/* A pressed button's translation would shrink the overlay to the button. */
+.name:active { translate: none; }
+
+.row button:not(.name) {
+  position: relative;
+  z-index: 1;
+}
+.row button:disabled { pointer-events: auto; }
+.assignee { grid-area: assignee; }
+.actions { grid-area: actions; }
+.due { grid-area: due; }
+.metadata { grid-area: metadata; }
+.header { display: none; }
+
+@media (min-width: 48rem) {
+  .compact, .header {
+    grid-template-columns: 2rem minmax(0, 1fr) minmax(8rem, 0.44fr) minmax(7rem, 0.32fr) 7rem 2rem;
+    column-gap: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+  .compact {
+    grid-template-areas:
+      "star name status assignee due actions"
+      "star type status assignee due actions";
+  }
+  .compact .metadata { display: contents; }
+  .compact .type { grid-area: type; }
+  .compact .status { grid-area: status; }
+  .header { display: grid; }
+}

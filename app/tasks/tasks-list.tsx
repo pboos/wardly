@@ -1,19 +1,9 @@
 "use client";
-import { IconChevronRight } from "@tabler/icons-react";
 import { isTaskHidden } from "@/lib/tasks/dates";
-import { TaskDates } from "./task-dates";
 import { updateTaskDates as updateTaskDatesAction } from "./date-actions";
 import { resolveStateAssignee } from "@/lib/tasks/assignment";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import type { Task, TaskType, WardMember, WardUser } from "@/lib/tasks/types";
-import { findTaskState, findTaskType } from "@/lib/tasks/utils";
+import { findTaskState, findTaskType, getPreviousState } from "@/lib/tasks/utils";
 import { sortTasksByProgress } from "@/lib/tasks/sort";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
@@ -28,26 +18,28 @@ import {
   updateTaskTitle as updateTaskTitleAction,
 } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
-import { AssigneeCell } from "./assignee-cell";
 import { EditTaskModal } from "./edit-task-modal";
-import { MemberTitleCell } from "./member-title-cell";
-import { StatusCell } from "./status-cell";
-import { TaskActions } from "./task-actions";
-import { TaskStarButton } from "./task-star-button";
-import { TypeBadge } from "./type-badge";
+import { TaskRow } from "./task-row";
+import styles from "./task-list.module.css";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+import { TaskGroups } from "./task-groups";
+import { TaskListFooter } from "./task-list-footer";
 export function TasksList({
   tasks,
   users,
   members,
   taskTypes,
-  past,
+  pastTasks,
+  grouped,
   today,
 }: {
   tasks: Task[];
   users: WardUser[];
   members: WardMember[];
   taskTypes: TaskType[];
-  past: boolean;
+  pastTasks: Task[];
+  grouped: boolean;
   today: string;
 }) {
   const { execute: changeTaskState } = useAppMutation(changeTaskStateAction);
@@ -67,16 +59,21 @@ export function TasksList({
   const router = useRouter();
   const [, start] = useTransition();
 
-  const [localTasks, setLocalTasks] = useState<Task[]>(tasks);
+  const [localTasks, setLocalTasks] = useState<Task[]>(() => [...tasks, ...pastTasks]);
   const [prevTasks, setPrevTasks] = useState(tasks);
-  if (tasks !== prevTasks) {
+  const [prevPastTasks, setPrevPastTasks] = useState(pastTasks);
+  if (tasks !== prevTasks || pastTasks !== prevPastTasks) {
+    setPrevPastTasks(pastTasks);
     setPrevTasks(tasks);
-    setLocalTasks(tasks);
+    setLocalTasks([...tasks, ...pastTasks]);
   }
 
   const sortedTasks = useMemo(
-    () => (past ? localTasks : sortTasksByProgress(localTasks, taskTypes)),
-    [localTasks, taskTypes, past],
+    () => sortTasksByProgress(localTasks.filter((task) => !task.completed_at), taskTypes),
+    [localTasks, taskTypes],
+  );
+  const localPastTasks = localTasks.filter((task) => task.completed_at).sort(
+    (a, b) => (b.completed_at ?? "").localeCompare(a.completed_at ?? ""),
   );
 
   const memberItems = useMemo(
@@ -109,6 +106,7 @@ export function TasksList({
       try {
         await fn();
       } catch (e) {
+        router.refresh();
         toast.error(e instanceof Error ? e.message : "Action failed.", {
           action: { label: "Reload", onClick: () => router.refresh() },
         });
@@ -125,129 +123,85 @@ export function TasksList({
     return memberItems.find((m) => m.value === task.member_id)?.label ?? null;
   }
 
-  function renderTasks(rows: Task[]) {
-    return rows.length === 0 ? (
-        <p className="py-8 text-center text-sm text-muted-foreground">
-          {past ? "No past tasks." : localTasks.length ? "No visible tasks." : "No tasks yet."}
-        </p>
-      ) : (
-        <>
-          <div>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-10"></TableHead>
-                  <TableHead className="w-16">
-                    <span className="sr-only">Task type</span>
-                  </TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead className="w-28">Assignee</TableHead>
-                  <TableHead className="w-10" />
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {rows.map((task) => {
-                  const typeDef = findTaskType(taskTypes, task.type);
-                  const memberName = getMemberName(task);
-
-                  return (
-                    <TableRow
-                      key={task.id}
-                      className="cursor-pointer"
-                      onClick={() => setEditTaskId(task.id)}
-                    >
-                      <TableCell onClick={(e) => e.stopPropagation()}>
-                        <StatusCell
-                          task={task}
-                          taskTypes={taskTypes}
-                          onChangeState={(
-                            toState,
-                            isClosed,
-                            assignToUserId,
-                          ) => {
-                            updateLocal(task.id, {
-                              state: toState,
-                              completed_at: isClosed
-                                ? new Date().toISOString()
-                                : null,
-                              ...(assignToUserId !== undefined
-                                ? { assigned_user_id: assignToUserId }
-                                : {}),
-                            });
-                            runAction(() => changeTaskState(task.id, toState));
-                          }}
-                        />
-                      </TableCell>
-                      <TableCell>
-                        <TypeBadge taskType={typeDef} />
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-1">
-                          {!past && (
-                            <TaskStarButton
-                              taskId={task.id}
-                              taskName={
-                                memberName || task.title || typeDef?.name || task.type
-                              }
-                              starred={task.is_starred}
-                            />
-                          )}
-                          <MemberTitleCell
-                            title={task.title}
-                            showTitle={
-                              typeDef?.configuration.showTaskTitle ?? true
-                            }
-                            memberName={memberName}
-                          />
-                        </div>
-                        <TaskDates task={task} today={today} />
-                      </TableCell>
-                      <TableCell onClick={(e) => e.stopPropagation()}>
-                        <AssigneeCell
-                          task={task}
-                          userItems={userItems}
-                          onUpdate={(v) => {
-                            updateLocal(task.id, { assigned_user_id: v });
-                            runAction(() => updateTaskAssignee(task.id, v));
-                          }}
-                        />
-                      </TableCell>
-                      <TableCell onClick={(e) => e.stopPropagation()}>
-                        <TaskActions
-                          task={task}
-                          past={past}
-                          onEdit={() => setEditTaskId(task.id)}
-                          onReopen={() => {
-                            updateLocal(task.id, { completed_at: null });
-                            runAction(() => reopenTask(task.id));
-                          }}
-                        />
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </div>
-        </>
-      );
+  function renderTasks(rows: Task[], layout: "compact" | "type" | "starred" = "compact") {
+    return (
+      <ul className="min-w-0 divide-y divide-border">
+        {rows.map((task) => (
+          <TaskRow
+            key={task.id}
+            task={task}
+            taskType={findTaskType(taskTypes, task.type)}
+            memberName={getMemberName(task)}
+            userItems={userItems}
+            today={today}
+            past={task.completed_at !== null}
+            grouped={layout !== "compact"}
+            showType={layout !== "type"}
+            onEdit={() => setEditTaskId(task.id)}
+            onReopen={() => {
+              const typeDef = findTaskType(taskTypes, task.type);
+              const current = typeDef && findTaskState(typeDef, task.state);
+              const state = typeDef && current?.state_group === "closed"
+                ? getPreviousState(typeDef, task.state)?.state ?? task.state
+                : task.state;
+              const target = typeDef && findTaskState(typeDef, state);
+              updateLocal(task.id, {
+                completed_at: null,
+                state,
+                ...(target?.assign_to_owner && state !== task.state
+                  ? { assigned_user_id: resolveStateAssignee(target, task.owner_user_id) }
+                  : {}),
+              });
+              runAction(() => reopenTask(task.id));
+            }}
+            onAssign={(value) => {
+              updateLocal(task.id, { assigned_user_id: value });
+              runAction(() => updateTaskAssignee(task.id, value));
+            }}
+            onChangeState={(toState, isClosed, assignToUserId) => {
+              updateLocal(task.id, {
+                state: toState,
+                completed_at: isClosed ? new Date().toISOString() : null,
+                ...(assignToUserId !== undefined ? { assigned_user_id: assignToUserId } : {}),
+              });
+              runAction(() => changeTaskState(task.id, toState));
+            }}
+          />
+        ))}
+      </ul>
+    );
   }
 
-  const hiddenTasks = past ? [] : sortedTasks.filter((task) => isTaskHidden(task, today));
-  const visibleTasks = past ? sortedTasks : sortedTasks.filter((task) => !isTaskHidden(task, today));
+  const hiddenTasks = sortedTasks.filter((task) => isTaskHidden(task, today));
+  const visibleTasks = sortedTasks.filter((task) => !isTaskHidden(task, today));
 
   return (
     <>
-      {renderTasks(visibleTasks)}
-      {hiddenTasks.length > 0 && (
-        <details className="group/hidden rounded-lg border border-border">
-          <summary className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-sm font-medium">
-            <span className="flex items-center gap-2"><IconChevronRight className="size-4 transition-transform group-open/hidden:rotate-90" aria-hidden="true" />Hidden</span>
-            <span className="text-muted-foreground">{hiddenTasks.length}</span>
-          </summary>
-          <div className="border-t border-border p-3">{renderTasks(hiddenTasks)}</div>
-        </details>
-      )}
+      <section aria-labelledby="active-tasks-title" className="min-w-0">
+        <h2 id="active-tasks-title" className="mb-2 flex items-center gap-2 text-xs font-medium text-muted-foreground">
+          Active tasks <Badge variant="secondary">{visibleTasks.length}</Badge>
+        </h2>
+        {visibleTasks.length === 0 ? (
+          <p className="py-6 text-center text-sm text-muted-foreground">
+            {localTasks.length ? "No visible tasks." : "No tasks yet."}
+          </p>
+        ) : grouped ? (
+          <TaskGroups tasks={visibleTasks} taskTypes={taskTypes} renderRows={(rows, starred) => renderTasks(rows, starred ? "starred" : "type")} />
+        ) : (
+          <div className="overflow-hidden rounded-lg border">
+            <div aria-hidden="true" className={cn(styles.header, "items-center border-b bg-muted/50 py-1 text-xs font-medium text-muted-foreground")}>
+              <span /><span>Task</span><span>Status</span><span>Assignee</span><span>Due</span>
+            </div>
+            {renderTasks(visibleTasks)}
+          </div>
+        )}
+      </section>
+      <TaskListFooter
+        hiddenCount={hiddenTasks.length}
+        pastCount={localPastTasks.length}
+        hiddenContent={renderTasks(hiddenTasks)}
+        pastContent={renderTasks(localPastTasks)}
+      />
 
       {editTask && (
         <EditTaskModal

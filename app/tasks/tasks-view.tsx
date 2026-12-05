@@ -1,13 +1,18 @@
 "use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { IconLayoutGrid, IconSettings } from "@tabler/icons-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import type { Task, TaskType, WardMember, WardUser } from "@/lib/tasks/types";
-import { useMemo, useState } from "react";
 import { AddTaskButton } from "./add-task-button";
 import { Filters } from "./filters";
-import { PastTasks } from "./past-tasks";
-import { useWardToday } from "./use-ward-today";
 import { TasksList } from "./tasks-list";
-type Filter = "all" | "mine" | string;
+import { useWardToday } from "./use-ward-today";
+
+const GROUP_BY_TYPE_KEY = "wardly.tasks.groupByType";
+
 export function TasksView({
   activeTasks,
   pastTasks,
@@ -32,8 +37,28 @@ export function TasksView({
   const today = useWardToday(timeZone, initialToday);
   const enabledTaskTypes = taskTypes.filter((taskType) => taskType.enabled);
 
-  // Filters
-  const [filter, setFilter] = useState<Filter>(initialFilter);
+  const [filter, setFilter] = useState<string>(initialFilter);
+  const [grouped, setGrouped] = useState(false);
+
+  useEffect(() => {
+    try {
+      // Restore this browser's preference after hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setGrouped(localStorage.getItem(GROUP_BY_TYPE_KEY) === "true");
+    } catch {
+      // Storage can be blocked in a private browsing session.
+    }
+  }, []);
+
+  function toggleGrouping() {
+    const next = !grouped;
+    setGrouped(next);
+    try {
+      localStorage.setItem(GROUP_BY_TYPE_KEY, String(next));
+    } catch {
+      // The current page still uses the selected layout.
+    }
+  }
 
   const filteredActive = useMemo(() => {
     if (filter === "all") return activeTasks;
@@ -42,8 +67,37 @@ export function TasksView({
     return activeTasks.filter((t) => t.type === filter);
   }, [activeTasks, filter, currentUserId]);
 
+  const filteredPast = useMemo(
+    () => filter === "mine"
+      ? pastTasks.filter((task) => task.assigned_user_id === currentUserId)
+      : pastTasks,
+    [pastTasks, filter, currentUserId],
+  );
+
   return (
-    <div className="flex flex-col gap-6">
+    <div className="-mt-4 flex flex-col gap-3 md:mt-0 md:gap-4">
+      <header className="flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-semibold tracking-tight">Tasks</h1>
+        <div className="flex items-center gap-1">
+          <Button
+            type="button"
+            size="icon"
+            variant={grouped ? "secondary" : "ghost"}
+            aria-label="Group by task type"
+            aria-pressed={grouped}
+            title={grouped ? "Switch to compact rows" : "Group by task type"}
+            onClick={toggleGrouping}
+          >
+            <IconLayoutGrid />
+          </Button>
+          <Button variant="ghost" size="sm" asChild>
+            <Link href="/tasks/settings" aria-label="Task settings">
+              <IconSettings />
+              <span className="hidden sm:inline">Settings</span>
+            </Link>
+          </Button>
+        </div>
+      </header>
       <div className="flex items-start justify-between gap-3">
         <Filters
           filter={filter}
@@ -70,20 +124,9 @@ export function TasksView({
         users={users}
         members={members}
         taskTypes={taskTypes}
-        past={false}
+        grouped={grouped}
+        pastTasks={filteredPast}
         today={today}
-      />
-
-      <PastTasks
-        today={today}
-        tasks={
-          filter === "mine"
-            ? pastTasks.filter((t) => t.assigned_user_id === currentUserId)
-            : pastTasks
-        }
-        users={users}
-        members={members}
-        taskTypes={taskTypes}
       />
     </div>
   );

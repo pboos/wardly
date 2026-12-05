@@ -11,7 +11,9 @@ export function TaskStarButton({
   taskId,
   taskName,
   starred,
+  className,
 }: {
+  className?: string;
   taskId: string;
   taskName: string;
   starred: boolean;
@@ -23,6 +25,7 @@ export function TaskStarButton({
 
   return (
     <Button
+      className={className}
       type="button"
       variant="ghost"
       size="icon-sm"

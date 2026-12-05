@@ -1,11 +1,25 @@
 # Tasks
 
 `/tasks` manages ward tasks, their owners, assignees, members, and lifecycle states.
-The page retains its Tasks heading and Settings link; a + beside the filters
-opens the add dialog. Active tasks can be filtered by All, Mine, or enabled type.
-Past tasks are collapsible and load the latest 50 completed records.
-[Due dates and hiding](dates.md) are editable in the task modal. Future-hidden
-unfinished tasks appear in a collapsed Hidden group below active tasks.
+Use the + beside the filters to add a task. All, Mine, and the type selector
+filter unfinished tasks. The default compact list puts the type icon before the
+first line of the member name or task title. Click or tap anywhere on the row
+to open the editor. The star, status, assignee, and actions menu each handle
+their own clicks. The status and assignee buttons each have a minimum
+44 × 44 pixel target in both layouts. Keyboard users can open the editor
+from the task name.
+
+**Group by task type**, beside Settings, switches between compact rows and
+collapsible groups. The page remembers this choice in the current browser.
+Starred tasks appear once in the first group. Other groups appear alphabetically
+by type name and retain the active list's sort order within each group.
+Groups use one column on phones and two on wide screens.
+
+**Hidden** and **Past tasks** sit below the list with counts. Each opens
+independently when it contains tasks. Hidden shows future-hidden unfinished
+tasks. Past lists the latest 50 completed records. Edit [due dates and
+hiding](dates.md) in the task editor.
+
 Active tasks starred by the current user sort first. Within starred and unstarred
 groups, tasks sort by resolved lifecycle completion percentage, highest first,
 then by type display name A–Z. Equal ties retain newest-created-first order.
@@ -17,7 +31,7 @@ survive completion and reopening; past tasks have no star control.
 Status edits immediately re-sort the local list. Unknown types/states count as
 0%; unknown types sort by their stored type key. Past tasks remain ordered by
 completion date, newest first.
-The type filter uses a wider selector and a viewport-constrained dropdown.
+The type selector fits the space beside All and Mine. Its dropdown stays within the viewport.
 Type labels stay on one line, with ellipsis for names that exceed the available
 width; filter controls wrap onto another row on narrow screens.
 
@@ -137,17 +151,15 @@ two eyes, and a subtle smile; the visible type name provides the interview conte
 The custom shapes live in [CallingIcon](../../../app/tasks/calling-icon.tsx),
 [TempleRecommendIcon](../../../app/tasks/temple-recommend-icon.tsx), and
 [YouthInterviewIcon](../../../app/tasks/youth-interview-icon.tsx).
-Task keeps its clipboard, priesthood types keep books with adjacent AP/MP
-markers, and check-in keeps two speech bubbles. Living temple ordinances use a
+Task keeps its clipboard, priesthood types use a [key](../../../app/tasks/priesthood-key-icon.tsx) with an A for both Aaronic types or an M for Melchizedek, and check-in keeps two speech bubbles. Living temple ordinances use a
 church building; patriarchal blessing recommends use a certificate, child
 baptisms use a water drop, child blessings use a baby carriage, and missionary
 recommendations use a globe. Custom/unknown keys fall back to a tag. Corner
 markers have gaps around them and need no background fill.
 
-Symbols appear in active/past type badges, task details, the creation picker,
-the type filter, and settings. Compact badges expose the full name to assistive
-technology, show a native title on hover, and expand the name on keyboard focus.
-Pickers, details, and settings keep visible names. Symbols use semantic theme
+Symbols appear before task names, in group headings, task details, the creation picker,
+the type filter, and settings. The task type name appears below compact row titles and in the group heading
+for rows grouped by type. Pickers, details, and settings show the type name. Symbols use semantic theme
 colors; task state/progress indicators remain separate. The mapping is defined
 in code, with no icon setting or database change.
 
@@ -157,13 +169,13 @@ in code, with no icon setting or database change.
   [types](../../../lib/tasks/loader.ts). Types combine code
   [defaults](../../../lib/tasks/defaults.ts) and database overrides/custom types.
 - [TasksView](../../../app/tasks/tasks-view.tsx) composes filters, quick entry,
-  active tasks, and past tasks. [AddTaskButton](../../../app/tasks/add-task-button.tsx)
+  layout preference, and task list. [AddTaskButton](../../../app/tasks/add-task-button.tsx)
   owns the page shortcut and dialog lifecycle; [NewTaskDialog](../../../app/tasks/new-task-dialog.tsx)
   handles draft/steps/saving; [TaskChoiceStep](../../../app/tasks/task-choice-step.tsx)
   provides searchable keyboard selection.
 - [TasksList](../../../app/tasks/tasks-list.tsx) groups visible and hidden tasks
-  using the ward date, and composes the extracted row cells,
-  state picker, actions, and [edit modal](../../../app/tasks/edit-task-modal.tsx).
+  using the ward date. [TaskRow](../../../app/tasks/task-row.tsx) provides the
+  row controls. The list owns optimistic edits and the [edit modal](../../../app/tasks/edit-task-modal.tsx).
 - [Star actions](../../../app/tasks/star-actions.ts) validate the authenticated
   user and task ward, then set a desired personal star state idempotently. The
   page returns only the current viewer's `is_starred` boolean.

@@ -31,9 +31,9 @@ export function StatePicker({
   value,
   ownerUserId = null,
   onSelect,
-  showLabel = false,
   align = "start",
   buttonClassName,
+  buttonVariant = "outline",
 }: {
   typeDef: TaskType;
   value: string;
@@ -43,9 +43,9 @@ export function StatePicker({
     isClosed: boolean,
     assignToUserId: string | null | undefined,
   ) => void;
-  showLabel?: boolean;
   align?: "start" | "center" | "end";
   buttonClassName?: string;
+  buttonVariant?: "outline" | "ghost";
 }) {
   const [open, setOpen] = useState(false);
   const current = findTaskState(typeDef, value);
@@ -63,31 +63,18 @@ export function StatePicker({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        {showLabel ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className={cn(
-              "w-full justify-start gap-2 font-normal",
-              buttonClassName,
-            )}
-            aria-label="Change status"
-          >
-            <TaskStateIcon stateDef={current} size={16} />
-            <span className="truncate">{current.label}</span>
-          </Button>
-        ) : (
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            className={cn(buttonClassName)}
-            aria-label="Change status"
-          >
-            <TaskStateIcon stateDef={current} size={20} />
-          </Button>
-        )}
+        <Button
+          type="button"
+          variant={buttonVariant}
+          size="sm"
+          className={cn("w-full justify-start gap-2 font-normal", buttonClassName)}
+          aria-label="Change status"
+          aria-description={current.label}
+          title={current.label}
+        >
+          <TaskStateIcon stateDef={current} size={16} />
+          <span className="truncate">{current.label}</span>
+        </Button>
       </PopoverTrigger>
       <PopoverContent className="w-56 p-0" align={align}>
         <Command>

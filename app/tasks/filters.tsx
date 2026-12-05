@@ -1,4 +1,5 @@
 "use client";
+import { Label } from "@/components/ui/label";
 import { Combobox } from "@/components/ui/combobox";
 import type { TaskType } from "@/lib/tasks/types";
 import { TaskTypeIcon } from "./task-type-icon";
@@ -25,21 +26,25 @@ export function Filters({
 
   return (
     <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-      <ToggleButton
-        active={filter === "all"}
-        onClick={() => onFilterChange("all")}
-      >
-        All
-      </ToggleButton>
-      <ToggleButton
-        active={filter === "mine"}
-        onClick={() => onFilterChange("mine")}
-      >
-        Mine
-      </ToggleButton>
+      <div role="group" aria-label="Task filters" className="flex items-center rounded-md bg-muted p-0.5">
+        <ToggleButton
+          active={filter === "all"}
+          onClick={() => onFilterChange("all")}
+        >
+          All
+        </ToggleButton>
+        <ToggleButton
+          active={filter === "mine"}
+          onClick={() => onFilterChange("mine")}
+        >
+          Mine
+        </ToggleButton>
+      </div>
       {typeItems.length > 0 && (
-        <div className="w-80 max-w-full">
+        <div className="min-w-28 max-w-80 flex-1">
+          <Label htmlFor="tasks-type-filter" className="sr-only">Filter by type</Label>
           <Combobox
+            id="tasks-type-filter"
             items={typeItems}
             value={selectedType}
             onChange={(v) => onFilterChange(v ?? "all")}
