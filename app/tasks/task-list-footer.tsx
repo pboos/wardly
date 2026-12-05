@@ -36,13 +36,13 @@ export function TaskListFooter({ hiddenCount, pastCount, hiddenContent, pastCont
       {hiddenCount > 0 && (
         <section id={hiddenId} hidden={!hiddenOpen} aria-label="Hidden tasks">
           <h2 className="mb-2 text-sm font-medium">Hidden</h2>
-          {hiddenOpen && hiddenContent}
+          {hiddenOpen && <div className="overflow-hidden rounded-lg border">{hiddenContent}</div>}
         </section>
       )}
       {pastCount > 0 && (
         <section id={pastId} hidden={!pastOpen} aria-label="Past tasks">
           <h2 className="mb-2 text-sm font-medium">Past tasks</h2>
-          {pastOpen && pastContent}
+          {pastOpen && <div className="overflow-hidden rounded-lg border">{pastContent}</div>}
         </section>
       )}
     </div>
