@@ -49,8 +49,9 @@ unfinished task at a 100% state can appear first. Empty families are omitted.
 
 Tasks show the current assignee name only when assigned to someone other than the
 recipient, or **Unassigned** when no assignee exists. Owned tasks assigned to
-someone else use muted gray headings, badge text and status markers; self-assigned and
-unassigned owned tasks retain normal emphasis. Recipient/assignee comparisons use
+someone else appear at 50% opacity. Muted headings, badges and status markers
+also identify delegated rows in clients that ignore opacity. Self-assigned and
+unassigned owned tasks appear at full opacity. Recipient/assignee comparisons use
 user IDs, including when names match.
 
 Compact rows emphasize member/title, with equally sized type and status badges

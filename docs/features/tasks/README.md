@@ -38,8 +38,9 @@ width; filter controls wrap onto another row on narrow screens.
 
 [Sunday reminders](reminders.md) email each user's unfinished assigned or owned
 tasks one hour before the ward's configured sacrament time. The email links to
-`/tasks` after normal login. Mine filters active and displayed past tasks to the
-current assignee.
+`/tasks` after normal login. Mine shows active, hidden and recent past tasks that you own or are assigned to.
+If someone else is assigned to a task you own, its row appears at 50% opacity
+in Mine. An owned task with no assignee appears at full opacity.
 
 ## Owner and assignee
 
@@ -49,7 +50,7 @@ Edit task offers separate **Assignee** and **Owner** selectors. Choose **No owne
 to clear ownership. Owner changes save independently, including alongside a status
 change. State-driven reassignment, direct reassignment, completion, and reopening
 preserve the owner. Deleting a user clears references to that user.
-Mine and the list's Assignee column use the current assignee. Sunday reminders
+The list's Assignee column shows the current assignee. Sunday reminders
 also include unfinished owned tasks, showing delegated work muted with its current
 assignee and identifying unassigned owned tasks. Meeting follow-up tasks use the same
 initial ownership rule.

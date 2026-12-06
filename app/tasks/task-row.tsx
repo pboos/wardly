@@ -18,6 +18,7 @@ type TaskRowProps = {
   memberName: string | null;
   userItems: { value: string; label: string }[];
   today: string;
+  dimmed: boolean;
   past: boolean;
   grouped: boolean;
   onEdit: () => void;
@@ -31,7 +32,7 @@ type TaskRowProps = {
 };
 
 export function TaskRow({
-  task, taskType, memberName, userItems, today, past, grouped,
+  task, taskType, memberName, userItems, today, dimmed, past, grouped,
   onEdit, onReopen, onAssign, onChangeState,
 }: TaskRowProps) {
   const taskName = memberName || task.title || taskType?.name || task.type;
@@ -48,7 +49,7 @@ export function TaskRow({
   ) : <span className="text-xs text-muted-foreground">{task.state}</span>;
 
   return (
-    <li className={cn(styles.row, !grouped && styles.compact, "min-w-0 hover:bg-muted/30")}>
+    <li className={cn(styles.row, !grouped && styles.compact, "min-w-0 hover:bg-muted/30", dimmed && "opacity-50")}>
       {!past && (
         <div className={styles.star}>
           <TaskStarButton
