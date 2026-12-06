@@ -1,4 +1,5 @@
 "use client";
+import { isDelegatedOwnedTask, isMyTask } from "@/lib/tasks/relationships";
 import { isTaskHidden } from "@/lib/tasks/dates";
 import { updateTaskDates as updateTaskDatesAction } from "./date-actions";
 import { resolveStateAssignee } from "@/lib/tasks/assignment";
@@ -33,6 +34,8 @@ export function TasksList({
   pastTasks,
   grouped,
   today,
+  currentUserId,
+  filter,
 }: {
   tasks: Task[];
   users: WardUser[];
@@ -41,6 +44,8 @@ export function TasksList({
   pastTasks: Task[];
   grouped: boolean;
   today: string;
+  currentUserId: string;
+  filter: string;
 }) {
   const { execute: changeTaskState } = useAppMutation(changeTaskStateAction);
   const { execute: reopenTask } = useAppMutation(reopenTaskAction);
@@ -68,11 +73,19 @@ export function TasksList({
     setLocalTasks([...tasks, ...pastTasks]);
   }
 
-  const sortedTasks = useMemo(
-    () => sortTasksByProgress(localTasks.filter((task) => !task.completed_at), taskTypes),
-    [localTasks, taskTypes],
+  const matchingTasks = useMemo(
+    () => localTasks.filter((task) => {
+      if (filter === "mine") return isMyTask(task, currentUserId);
+      return filter === "all" || task.completed_at !== null || task.type === filter;
+    }),
+    [localTasks, filter, currentUserId],
   );
-  const localPastTasks = localTasks.filter((task) => task.completed_at).sort(
+
+  const sortedTasks = useMemo(
+    () => sortTasksByProgress(matchingTasks.filter((task) => !task.completed_at), taskTypes),
+    [matchingTasks, taskTypes],
+  );
+  const localPastTasks = matchingTasks.filter((task) => task.completed_at).sort(
     (a, b) => (b.completed_at ?? "").localeCompare(a.completed_at ?? ""),
   );
 
@@ -134,6 +147,7 @@ export function TasksList({
             memberName={getMemberName(task)}
             userItems={userItems}
             today={today}
+            dimmed={filter === "mine" && isDelegatedOwnedTask(task, currentUserId)}
             past={task.completed_at !== null}
             grouped={grouped}
             onEdit={() => setEditTaskId(task.id)}
@@ -182,7 +196,7 @@ export function TasksList({
         </h2>
         {visibleTasks.length === 0 ? (
           <p className="py-6 text-center text-sm text-muted-foreground">
-            {localTasks.length ? "No visible tasks." : "No tasks yet."}
+            {matchingTasks.length ? "No visible tasks." : "No tasks yet."}
           </p>
         ) : grouped ? (
           <TaskGroups tasks={visibleTasks} taskTypes={taskTypes} renderRows={(rows) => renderTasks(rows, true)} />

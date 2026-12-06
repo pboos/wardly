@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { IconLayoutGrid, IconSettings } from "@tabler/icons-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -60,20 +60,6 @@ export function TasksView({
     }
   }
 
-  const filteredActive = useMemo(() => {
-    if (filter === "all") return activeTasks;
-    if (filter === "mine")
-      return activeTasks.filter((t) => t.assigned_user_id === currentUserId);
-    return activeTasks.filter((t) => t.type === filter);
-  }, [activeTasks, filter, currentUserId]);
-
-  const filteredPast = useMemo(
-    () => filter === "mine"
-      ? pastTasks.filter((task) => task.assigned_user_id === currentUserId)
-      : pastTasks,
-    [pastTasks, filter, currentUserId],
-  );
-
   return (
     <div className="-mt-4 flex flex-col gap-3 md:mt-0 md:gap-4">
       <header className="flex items-center justify-between gap-4">
@@ -120,13 +106,15 @@ export function TasksView({
       )}
 
       <TasksList
-        tasks={filteredActive}
+        tasks={activeTasks}
         users={users}
         members={members}
         taskTypes={taskTypes}
         grouped={grouped}
-        pastTasks={filteredPast}
+        pastTasks={pastTasks}
         today={today}
+        currentUserId={currentUserId}
+        filter={filter}
       />
     </div>
   );

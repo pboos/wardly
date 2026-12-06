@@ -105,7 +105,7 @@ function renderTask(task: DigestTask, index: number): string {
   const stateColor = delegated ? palette.muted : safeColor(task.stateColor);
   const typeColor = delegated ? palette.muted : safeColor(task.typeColor);
   const badgeStyle = `display:inline-block;padding:1px 8px;border-radius:5px;background:${palette.secondary};color:${foreground};font-size:12px;line-height:1.7;vertical-align:top;margin:2px 4px 2px 0`;
-  return `<tr><td style="padding:12px 16px;${index ? `border-top:1px solid ${palette.border};` : ""}">
+  return `<tr><td style="padding:12px 16px;${delegated ? "opacity:0.5;" : ""}${index ? `border-top:1px solid ${palette.border};` : ""}">
     <p style="margin:0 0 4px;font-size:15px;font-weight:600;color:${foreground}">${escapeHtml(taskHeading(task))}</p>
     <p style="margin:0;font-size:12px;line-height:1.7">
       <span style="${badgeStyle}"><span aria-hidden="true" style="color:${typeColor}">${taskTypeIcons.get(task.typeKey ?? "") ?? "🏷️"}</span> ${escapeHtml(task.type)}</span>
