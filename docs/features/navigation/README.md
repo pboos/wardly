@@ -29,3 +29,19 @@ with the shared Radix dropdown components.
 Browser checks cover narrow and desktop widths, keyboard opening and dismissal,
 link navigation, active states on dated Sunday pages, and vertical scrolling in
 short viewports. Header navigation must not cause horizontal page scrolling.
+
+## Home screen icons
+
+[The manifest](../../../app/manifest.webmanifest) supplies regular 192px and 512px
+Android icons and a separate 512px maskable icon. [The Apple icon](../../../app/apple-icon.png)
+is 180px. Next.js adds the manifest and Apple touch icon links automatically.
+The manifest is public through an exact-path exclusion in [the proxy](../../../proxy.ts).
+PNG icons use its existing public image exclusion. Opening the installed app still
+requires login. Offline use is not supported.
+
+Regenerate the PNGs from [the logo](../../../public/logo.svg) with
+`node scripts/export-app-icons.mjs` after installing project dependencies.
+[The exporter](../../../scripts/export-app-icons.mjs) uses the existing Sharp installation,
+puts the logo on white, and shifts it upward slightly to center its visual weight.
+Regular icons use 84% of the canvas width. The maskable icon uses 64% to keep
+the artwork inside the central safe circle. The favicon stays separate.
