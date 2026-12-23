@@ -1,8 +1,8 @@
 "use client";
 import { isDelegatedOwnedTask, isMyTask } from "@/lib/tasks/relationships";
 import { isTaskHidden } from "@/lib/tasks/dates";
-import { updateTaskDates as updateTaskDatesAction } from "./date-actions";
 import { resolveStateAssignee } from "@/lib/tasks/assignment";
+import { resolveTaskType } from "@/lib/tasks/details";
 import type { Task, TaskType, WardMember, WardUser } from "@/lib/tasks/types";
 import { findTaskState, findTaskType, getPreviousState } from "@/lib/tasks/utils";
 import { sortTasksByProgress } from "@/lib/tasks/sort";
@@ -12,11 +12,8 @@ import { toast } from "sonner";
 import {
   changeTaskState as changeTaskStateAction,
   reopenTask as reopenTaskAction,
+  saveTaskEdit as saveTaskEditAction,
   updateTaskAssignee as updateTaskAssigneeAction,
-  updateTaskDescription as updateTaskDescriptionAction,
-  updateTaskMember as updateTaskMemberAction,
-  updateTaskOwner as updateTaskOwnerAction,
-  updateTaskTitle as updateTaskTitleAction,
 } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
 import { EditTaskModal } from "./edit-task-modal";
@@ -52,14 +49,7 @@ export function TasksList({
   const { execute: updateTaskAssignee } = useAppMutation(
     updateTaskAssigneeAction,
   );
-  const { execute: updateTaskOwner } = useAppMutation(updateTaskOwnerAction);
-  const { execute: updateTaskDescription } = useAppMutation(
-    updateTaskDescriptionAction,
-  );
-  const { execute: updateTaskMember } = useAppMutation(updateTaskMemberAction);
-  const { execute: updateTaskTitle } = useAppMutation(updateTaskTitleAction);
-
-  const { execute: updateTaskDates } = useAppMutation(updateTaskDatesAction);
+  const { execute: saveTaskEdit } = useAppMutation(saveTaskEditAction);
 
   const router = useRouter();
   const [, start] = useTransition();
@@ -95,6 +85,7 @@ export function TasksList({
         value: m.id,
         label: `${m.first_name} ${m.last_name}`,
         exclusionTags: m.exclusionTags,
+        birthYear: m.birthYear,
       })),
     [members],
   );
@@ -136,6 +127,11 @@ export function TasksList({
     return memberItems.find((m) => m.value === task.member_id)?.label ?? null;
   }
 
+  function getTypeForTask(task: Task) {
+    const baseType = findTaskType(taskTypes, task.type);
+    return baseType ? resolveTaskType(baseType, task.details) : undefined;
+  }
+
   function renderTasks(rows: Task[], grouped = false) {
     return (
       <ul className="min-w-0 divide-y divide-border">
@@ -143,7 +139,7 @@ export function TasksList({
           <TaskRow
             key={task.id}
             task={task}
-            taskType={findTaskType(taskTypes, task.type)}
+            taskType={getTypeForTask(task)}
             memberName={getMemberName(task)}
             userItems={userItems}
             today={today}
@@ -152,7 +148,7 @@ export function TasksList({
             grouped={grouped}
             onEdit={() => setEditTaskId(task.id)}
             onReopen={() => {
-              const typeDef = findTaskType(taskTypes, task.type);
+              const typeDef = getTypeForTask(task);
               const current = typeDef && findTaskState(typeDef, task.state);
               const state = typeDef && current?.state_group === "closed"
                 ? getPreviousState(typeDef, task.state)?.state ?? task.state
@@ -225,81 +221,7 @@ export function TasksList({
           memberItems={memberItems}
           userItems={userItems}
           onClose={() => setEditTaskId(null)}
-          onSave={(draft) => {
-            const id = editTask.id;
-            const typeDef = findTaskType(taskTypes, editTask.type);
-            const targetStateDef = typeDef
-              ? findTaskState(typeDef, draft.state)
-              : null;
-            const isClosed = targetStateDef?.state_group === "closed";
-            const stateAssignTo = targetStateDef
-              ? resolveStateAssignee(targetStateDef, draft.ownerUserId) : undefined;
-
-            const localPatch: Partial<Task> = {};
-            const ops: Promise<void>[] = [];
-
-            if (draft.title !== editTask.title) {
-              localPatch.title = draft.title;
-              ops.push(updateTaskTitle(id, draft.title));
-            }
-            if (draft.memberId !== editTask.member_id) {
-              localPatch.member_id = draft.memberId;
-              ops.push(updateTaskMember(id, draft.memberId));
-            }
-            if (draft.state !== editTask.state) {
-              localPatch.state = draft.state;
-              localPatch.completed_at = isClosed
-                ? new Date().toISOString()
-                : null;
-              if (stateAssignTo !== undefined)
-                localPatch.assigned_user_id = stateAssignTo;
-              ops.push(changeTaskState(id, draft.state,
-                draft.ownerUserId !== editTask.owner_user_id
-                  ? { ownerUserId: draft.ownerUserId } : undefined));
-            } else if (draft.assignedUserId !== editTask.assigned_user_id) {
-              localPatch.assigned_user_id = draft.assignedUserId;
-              ops.push(updateTaskAssignee(id, draft.assignedUserId));
-            }
-            if (draft.ownerUserId !== editTask.owner_user_id) {
-              localPatch.owner_user_id = draft.ownerUserId;
-              if (draft.state === editTask.state)
-                ops.push(updateTaskOwner(id, draft.ownerUserId));
-            }
-            if (draft.dueDate !== editTask.due_date || draft.hideUntilDate !== editTask.hide_until_date) {
-              const datePatch = {
-                ...(draft.dueDate !== editTask.due_date ? { dueDate: draft.dueDate } : {}),
-                ...(draft.hideUntilDate !== editTask.hide_until_date ? { hideUntilDate: draft.hideUntilDate } : {}),
-              };
-              if ("dueDate" in datePatch) localPatch.due_date = draft.dueDate;
-              if ("hideUntilDate" in datePatch) localPatch.hide_until_date = draft.hideUntilDate;
-              ops.push(updateTaskDates(id, datePatch));
-            }
-            if (draft.description !== editTask.description) {
-              localPatch.description = draft.description;
-              ops.push(updateTaskDescription(id, draft.description));
-            }
-
-            if (Object.keys(localPatch).length > 0) updateLocal(id, localPatch);
-            setEditTaskId(null);
-
-            if (ops.length === 0) return;
-            start(async () => {
-              try {
-                await Promise.all(ops);
-              } catch (e) {
-                toast.error(
-                  e instanceof Error ? e.message : "Failed to save task.",
-                  {
-                    action: {
-                      label: "Reload",
-                      onClick: () => router.refresh(),
-                    },
-                  },
-                );
-                router.refresh();
-              }
-            });
-          }}
+          onSave={(draft) => saveTaskEdit(editTask.id, draft)}
         />
       )}
     </>

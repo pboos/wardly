@@ -80,7 +80,8 @@ transitions and optimistic status updates. Apply the additive
   search. The shortcut ignores typing controls, editable content, modifiers,
   composition, repeated key presses, and other open dialogs/menus/pickers.
 - Entry progresses through **Task type → Member → Title → Assignee**, focusing
-  each field automatically. Types with `showTaskTitle: false` skip Title and
+  each field automatically. [Callings, Aaronic Priesthood and welcomes](workflows.md)
+  use a Details step in place of Title. For other tasks, types with `showTaskTitle: false` skip Title and
   require a member. Other types allow skipping Member, but then require a title.
 - Type to search and use arrows/Enter or click a result. Each selection advances;
   selecting the final assignee (or “Leave unassigned”) creates the task.
@@ -105,7 +106,7 @@ same color and dashed status icon as before. Priesthood workflows have a single
 initial Interview step, followed by a sustaining step for Aaronic Priesthood
 or Stake interview for Melchizedek Priesthood. Active progress is spaced evenly
 across the remaining steps.
-Other types still start with **To do**.
+Welcome member starts with a preparation step based on the welcome reason.
 
 These are code defaults. Stored ward lifecycle overrides retain their own labels
 and steps. Older databases with priesthood tasks or state assignments using the
@@ -114,15 +115,10 @@ lifecycle (or a development database reset).
 
 ## Automatic ordinance and recommendation workflows
 
-Calling, Aaronic Priesthood (adult and quorum), and Melchizedek Priesthood all
-use the `sustain` state key. Each task type labels where the vote takes place.
-Only the calling and adult Aaronic states offer a sustaining in Sunday Ward business.
-
-**Aaronic Priesthood (Adult)** follows Interview → Sustain in front of ward →
-Confer & Ordain → Record in LCR → Done. The sustaining step is available in
-[Sunday Ward business](../sunday-meetings/agenda.md) as a sustaining item. The
-existing **Aaronic Priesthood** type sustains in front of the quorum and has a
-separate ward announcement after recording.
+See [Callings, ordinations and welcomes](workflows.md) for the task fields,
+sustaining audiences, grouped scripts and Sunday announcements. Aaronic
+Priesthood uses one workflow for youth and adults. Melchizedek Priesthood
+sustainings remain outside Sunday Ward business.
 
 The automatic task catalog also includes these member-oriented workflows:
 
@@ -153,7 +149,7 @@ two eyes, and a subtle smile.
 The custom shapes live in [CallingIcon](../../../app/tasks/calling-icon.tsx),
 [TempleRecommendIcon](../../../app/tasks/temple-recommend-icon.tsx), and
 [YouthInterviewIcon](../../../app/tasks/youth-interview-icon.tsx).
-Task keeps its clipboard, priesthood types use a [key](../../../app/tasks/priesthood-key-icon.tsx) with an A for both Aaronic types or an M for Melchizedek, and check-in keeps two speech bubbles. Living temple ordinances use a
+Task keeps its clipboard, priesthood types use a [key](../../../app/tasks/priesthood-key-icon.tsx) with an A for Aaronic Priesthood or an M for Melchizedek, and check-in keeps two speech bubbles. Living temple ordinances use a
 church building; patriarchal blessing recommends use a certificate, child
 baptisms use a water drop, child blessings use a baby carriage, and missionary
 recommendations use a globe. Custom/unknown keys fall back to a tag. Corner
@@ -182,7 +178,8 @@ in code, with no icon setting or database change.
   page returns only the current viewer's `is_starred` boolean.
 - [Actions](../../../app/tasks/actions.ts) validate current-user ward ownership,
   enabled type and initial state, member/assignee membership, and title-or-member
-  requirements. Creation copies the type's duration and initial lifecycle state.
+  requirements. [Edits and status changes](../../../lib/tasks/transition.ts) validate
+  the resolved workflow and save related changes in one transaction. Creation copies the type's duration and initial lifecycle state.
 - [Settings](../../../app/tasks/settings/tasks-settings-view.tsx) exposes existing
   type metadata and per-state assignment configuration.
 

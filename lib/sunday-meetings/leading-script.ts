@@ -1,5 +1,6 @@
 import type { Hymn } from "../hymns/index.ts";
 import { AGENDA_SECTIONS, buildAgendaRows, type SundayAgendaRow } from "./agenda.ts";
+import { callingSustainParagraphs } from "./calling-script.ts";
 import { expandCopy, leadingCopy, type ScriptCopyKey, type ScriptParagraph, type ScriptSpan } from "./leading-copy.ts";
 import { isLocalMeetingType, type SundayMeeting, type SundayMeetingItem } from "./types.ts";
 
@@ -132,13 +133,20 @@ export function buildLeadingScript({ meeting, contentLocale, hymns, mode = "note
         return [spoken(item.type), ...saved, spoken("presentationThanks")];
       case "priesthood_aaronic_inform": {
         const detail = item.content || item.task?.title;
+        const calling = item.task?.details?.kind === "calling" ? item.task.details : null;
+        const key = calling?.organisation === "young_women" ? "youngWomenCallingAnnouncement" : item.type;
         return [
-          spoken(item.type, { ...values, detail: detail ? text(detail) : missing(copy.missingDetail) }),
-          ...saved.filter(paragraph => paragraph.kind !== "spoken" || paragraph.spans.map(span => span.text).join("") !== detail),
+          spoken(key, { ...values, detail: detail ? text(detail) : missing(copy.missingDetail) }),
+          ...(calling ? [] : saved.filter(paragraph => paragraph.kind !== "spoken" || paragraph.spans.map(span => span.text).join("") !== detail)),
         ];
       }
-      case "member_welcome":
-        return [spoken(item.task?.type === "child_baptism" ? "childBaptism" : "member_welcome", values), ...saved];
+      case "member_welcome": {
+        const welcome = item.task?.details?.kind === "member_welcome" ? item.task.details : null;
+        const reason = item.metadata?.welcomed ? item.metadata.welcomeReason : welcome?.reason;
+        const key = reason === "moved_in" ? "welcomeMovedIn" : reason === "recent_convert" ? "welcomeRecentConvert"
+          : item.task?.type === "child_baptism" ? "childBaptism" : "member_welcome";
+        return [spoken(key, values), ...(item.content ? [literal(item.content)] : [])];
+      }
       case "convert_confirmation":
       case "child_naming_blessing":
         return [spoken(item.type, values), ...saved];
@@ -152,6 +160,12 @@ export function buildLeadingScript({ meeting, contentLocale, hymns, mode = "note
       case "talk":
         return [spoken("talk", values)];
       case "sustain": {
+        const ordination = item.task?.details;
+        if (ordination?.kind === "priesthood_aaronic") {
+          return [spoken(ordination.firstConferral ? "aaronicFirstConferral" : "aaronicOrdination", {
+            ...values, office: text(copy[ordination.office]),
+          })];
+        }
         if (item.task?.type === "priesthood_aaronic_adult") {
           return [spoken("adultPriesthoodSustain", values)];
         }
@@ -204,14 +218,15 @@ export function buildLeadingScript({ meeting, contentLocale, hymns, mode = "note
         for (const type of ["calling_release", "sustain"] as const) {
           const callings = run.filter(entry => entry.item.type === type);
           if (!callings.length) continue;
-          paragraphs.push(heading(type === "calling_release" ? "releaseHeading" : "sustainHeading"), spoken(type === "sustain" ? "callingSustainIntro" : type), {
-            kind: "list",
-            rows: callings.flatMap(entry => entry.people.map(person => [
-              ...people([person]), ...text(": "),
-              ...(person.content || person.task?.title ? text(person.content || person.task?.title || "") : missing(copy.missingDetail)),
-            ])),
-          }, spoken(type === "calling_release" ? "releaseVote" : "sustainVote"));
-          if (type === "sustain") paragraphs.push(spoken("opposed"), spoken("voteThanks"));
+          const rows = callings.flatMap(entry => entry.people.map(person => [
+            ...people([person]), ...text(": "),
+            ...(person.content || person.task?.title ? text(person.content || person.task?.title || "") : missing(copy.missingDetail)),
+          ]));
+          if (type === "sustain") {
+            paragraphs.push(heading("sustainHeading"), ...callingSustainParagraphs(copy, rows));
+          } else {
+            paragraphs.push(heading("releaseHeading"), spoken(type), { kind: "list", rows }, spoken("releaseVote"));
+          }
         }
         blocks.push({ id: row.item.id, paragraphs });
       } else if (row.item.type === "talk") {

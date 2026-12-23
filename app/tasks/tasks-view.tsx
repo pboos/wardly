@@ -8,8 +8,11 @@ import { Button } from "@/components/ui/button";
 import type { Task, TaskType, WardMember, WardUser } from "@/lib/tasks/types";
 import { AddTaskButton } from "./add-task-button";
 import { Filters } from "./filters";
+import { QuorumScripts } from "./quorum-scripts";
+import { TaskLanguage } from "./task-language";
 import { TasksList } from "./tasks-list";
 import { useWardToday } from "./use-ward-today";
+import { isTaskHidden } from "@/lib/tasks/dates";
 
 const GROUP_BY_TYPE_KEY = "wardly.tasks.groupByType";
 
@@ -22,6 +25,7 @@ export function TasksView({
   currentUserId,
   timeZone,
   initialToday,
+  language,
   initialFilter = "all",
 }: {
   activeTasks: Task[];
@@ -32,6 +36,7 @@ export function TasksView({
   currentUserId: string;
   timeZone: string;
   initialToday: string;
+  language: "en" | "de";
   initialFilter?: "all" | "mine";
 }) {
   const today = useWardToday(timeZone, initialToday);
@@ -61,61 +66,66 @@ export function TasksView({
   }
 
   return (
-    <div className="-mt-4 flex flex-col gap-3 md:mt-0 md:gap-4">
-      <header className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Tasks</h1>
-        <div className="flex items-center gap-1">
-          <Button
-            type="button"
-            size="icon"
-            variant={grouped ? "secondary" : "ghost"}
-            aria-label="Group by task type"
-            aria-pressed={grouped}
-            title={grouped ? "Switch to compact rows" : "Group by task type"}
-            onClick={toggleGrouping}
-          >
-            <IconLayoutGrid />
-          </Button>
-          <Button variant="ghost" size="sm" asChild>
-            <Link href="/tasks/settings" aria-label="Task settings">
-              <IconSettings />
-              <span className="hidden sm:inline">Settings</span>
-            </Link>
-          </Button>
+    <TaskLanguage value={language}>
+      <div className="-mt-4 flex flex-col gap-3 md:mt-0 md:gap-4">
+        <header className="flex items-center justify-between gap-4">
+          <h1 className="text-2xl font-semibold tracking-tight">Tasks</h1>
+          <div className="flex items-center gap-1">
+            <Button
+              type="button"
+              size="icon"
+              variant={grouped ? "secondary" : "ghost"}
+              aria-label="Group by task type"
+              aria-pressed={grouped}
+              title={grouped ? "Switch to compact rows" : "Group by task type"}
+              onClick={toggleGrouping}
+            >
+              <IconLayoutGrid />
+            </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/tasks/settings" aria-label="Task settings">
+                <IconSettings />
+                <span className="hidden sm:inline">Settings</span>
+              </Link>
+            </Button>
+          </div>
+        </header>
+        <div className="flex items-start justify-between gap-3">
+          <Filters
+            filter={filter}
+            onFilterChange={setFilter}
+            taskTypes={enabledTaskTypes}
+          />
+          <AddTaskButton
+            taskTypes={enabledTaskTypes}
+            members={members}
+            users={users}
+            currentYear={Number(today.slice(0, 4))}
+          />
         </div>
-      </header>
-      <div className="flex items-start justify-between gap-3">
-        <Filters
-          filter={filter}
-          onFilterChange={setFilter}
-          taskTypes={enabledTaskTypes}
-        />
-        <AddTaskButton
-          taskTypes={enabledTaskTypes}
-          members={members}
+        {enabledTaskTypes.length === 0 && (
+          <Alert>
+            <AlertTitle>No task types are enabled</AlertTitle>
+            <AlertDescription>
+              Enable a task type before adding tasks.
+            </AlertDescription>
+          </Alert>
+        )}
+
+        <QuorumScripts tasks={activeTasks.filter((task) => !isTaskHidden(task, today))} />
+
+        <TasksList
+          tasks={activeTasks}
           users={users}
+          members={members}
+          taskTypes={taskTypes}
+          grouped={grouped}
+          pastTasks={pastTasks}
+          today={today}
+          currentUserId={currentUserId}
+          filter={filter}
         />
       </div>
-      {enabledTaskTypes.length === 0 && (
-        <Alert>
-          <AlertTitle>No task types are enabled</AlertTitle>
-          <AlertDescription>
-            Enable a task type before adding tasks.
-          </AlertDescription>
-        </Alert>
-      )}
-
-      <TasksList
-        tasks={activeTasks}
-        users={users}
-        members={members}
-        taskTypes={taskTypes}
-        grouped={grouped}
-        pastTasks={pastTasks}
-        today={today}
-        currentUserId={currentUserId}
-        filter={filter}
-      />
-    </div>
+    </TaskLanguage>
   );
 }

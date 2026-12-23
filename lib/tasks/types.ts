@@ -1,3 +1,6 @@
+import type { SundayMeetingTaskItemType } from "@/lib/sunday-meetings/types";
+import type { TaskDetails } from "./details";
+
 /** Max number of past tasks loaded on the /tasks page. */
 export const PAST_LIMIT = 50;
 
@@ -49,6 +52,7 @@ export type Task = {
   ward_id: string;
   type: string;
   state: string;
+  details: TaskDetails | null;
   title: string | null;
   description: string | null;
   assigned_user_id: string | null;
@@ -78,5 +82,5 @@ export type WardMember = {
   id: string;
   first_name: string;
   last_name: string;
+  birthYear: number | null;
 };
-import type { SundayMeetingTaskItemType } from "@/lib/sunday-meetings/types";

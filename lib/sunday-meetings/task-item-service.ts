@@ -1,4 +1,6 @@
 import { prisma } from "@/lib/prisma";
+import { parseTaskDetails } from "@/lib/tasks/details";
+import { transitionTask } from "@/lib/tasks/transition";
 import { nextPosition } from "./order.ts";
 import {
   meetingSortableItems,
@@ -7,11 +9,13 @@ import {
 import {
   isLocalMeetingType,
   isSundayMeetingTaskItemType,
+  parseItemMetadata,
   type SundayMeetingTaskItemType,
 } from "./types.ts";
 import {
   asMeetingType,
   fail,
+  requireItem,
   requireMeeting,
   type Transaction,
 } from "./rules.ts";
@@ -40,6 +44,9 @@ export async function addTaskItemInTransaction(
   const duplicate = await tx.sunday_meeting_item.findFirst({
     where: { task_id: taskId },
   });
+  if (parseItemMetadata(duplicate?.metadata ?? null)?.welcomed) {
+    fail("This welcome is already recorded.");
+  }
   if (duplicate?.sunday_meeting_id === meetingId) {
     fail("This task is already on the meeting agenda.");
   }
@@ -75,4 +82,19 @@ export async function addTaskItem(
   return prisma.$transaction((tx) =>
     addTaskItemInTransaction(tx, wardId, meetingId, taskId, itemType),
   );
+}
+
+export async function markTaskWelcomed(wardId: string, itemId: string): Promise<void> {
+  await prisma.$transaction(async (tx) => {
+    const item = await requireItem(tx, wardId, itemId);
+    if (item.type !== "member_welcome" || !item.task_id) fail("Select a linked welcome task.");
+    if (parseItemMetadata(item.metadata)?.welcomed) return;
+    const task = await tx.task.findFirst({
+      where: { id: item.task_id, ward_id: wardId, type: "member_welcome", state: "welcome", completed_at: null },
+      select: { id: true, type: true, details: true },
+    });
+    if (!task) fail("This task is no longer ready for a welcome.");
+    if (!parseTaskDetails(task.type, task.details)) fail("Set the welcome reason in Tasks first.");
+    await transitionTask(tx, wardId, task.id, "done");
+  });
 }

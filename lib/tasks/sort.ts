@@ -1,23 +1,21 @@
+import { resolveTaskType } from "./details";
 import type { Task, TaskType } from "./types";
 
 /** Stable sorting preserves the incoming newest-first order for equal ties. */
 export function sortTasksByProgress<
-  T extends Pick<Task, "type" | "state" | "is_starred">,
+  T extends Pick<Task, "type" | "state" | "is_starred"> & Partial<Pick<Task, "details">>,
 >(
   tasks: T[],
   taskTypes: TaskType[],
 ): T[] {
   const types = new Map(taskTypes.map((type) => [type.type, type]));
-  const progress = (task: T) =>
-    types.get(task.type)?.states.find((state) => state.state === task.state)
-      ?.progress_percentage ?? 0;
-
-  return [...tasks].sort(
-    (a, b) =>
-      Number(b.is_starred) - Number(a.is_starred) ||
-      progress(b) - progress(a) ||
-      (types.get(a.type)?.name ?? a.type).localeCompare(
-        types.get(b.type)?.name ?? b.type,
-      ),
-  );
+  return tasks.map((task) => {
+    const base = types.get(task.type);
+    const type = base && resolveTaskType(base, task.details ?? null);
+    const state = type?.states.find((state) => state.state === task.state);
+    return { task, name: type?.name ?? task.type, progress: state?.progress_percentage ?? 0 };
+  }).sort(
+    (a, b) => Number(b.task.is_starred) - Number(a.task.is_starred) ||
+      b.progress - a.progress || a.name.localeCompare(b.name),
+  ).map(({ task }) => task);
 }

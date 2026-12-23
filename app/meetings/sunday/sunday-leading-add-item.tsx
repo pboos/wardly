@@ -94,7 +94,6 @@ export function AddAgendaItemDialog({
     "sacrament_passing",
     "transition",
     "convert_confirmation",
-    "member_welcome",
     "child_naming_blessing",
   ].includes(type);
 

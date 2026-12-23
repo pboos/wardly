@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import {
   type SundayMeetingItem,
@@ -66,6 +67,20 @@ export function SundayLeadingItemRow({
       >
         <Separator className="flex-1" />
         {actions}
+      </li>
+    );
+  }
+  if (item.metadata?.welcomed) {
+    return (
+      <li className="flex min-w-0 flex-wrap items-center gap-2 rounded-md border px-3 py-1.5 text-sm">
+        <span className="font-medium">{ITEM_LABELS.member_welcome}</span>
+        <Badge variant="secondary">Welcomed</Badge>
+        <span className="[overflow-wrap:anywhere]">{item.personNameResolved}</span>
+        {item.metadata.welcomeReason && (
+          <span className="text-muted-foreground">
+            {item.metadata.welcomeReason === "moved_in" ? "Moved in" : "Recent convert"}
+          </span>
+        )}
       </li>
     );
   }

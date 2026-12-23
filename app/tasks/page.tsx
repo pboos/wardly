@@ -1,6 +1,9 @@
 import { getCurrentUser } from "@/lib/auth/dal";
 import { prisma } from "@/lib/prisma";
 import { PAST_LIMIT } from "@/lib/tasks/types";
+import { parseTaskDetails } from "@/lib/tasks/details";
+import { memberBirthYear } from "@/lib/tasks/transition";
+import { resolveHymnLocale } from "@/lib/hymns/locales";
 import { loadTaskTypes } from "@/lib/tasks/loader";
 import type { Task, WardMember, WardUser } from "@/lib/tasks/types";
 import { localToday } from "@/lib/sunday-meetings/calendar";
@@ -15,7 +18,7 @@ export default async function TasksPage({
   const user = await getCurrentUser();
   const wardId = user.ward_id;
   const ward = await prisma.ward.findUniqueOrThrow({
-    where: { id: wardId }, select: { time_zone: true },
+    where: { id: wardId }, select: { time_zone: true, content_locale: true },
   });
 
   const [activeTasks, pastTasks, users, members, taskTypes] = await Promise.all(
@@ -49,6 +52,7 @@ export default async function TasksPage({
           id: true,
           first_name: true,
           last_name: true,
+          birth_date: true,
           tag_assignments: {
             where: { tag: { is_default_excluded: true } },
             select: { tag: { select: { id: true, name: true, color: true } } },
@@ -64,8 +68,9 @@ export default async function TasksPage({
   const mappedPast: Task[] = pastTasks.map(mapTask);
   const mappedUsers: WardUser[] = users;
   const mappedMembers: WardMember[] = members.map(
-    ({ tag_assignments, ...member }) => ({
+    ({ tag_assignments, birth_date, ...member }) => ({
       ...member,
+      birthYear: memberBirthYear(birth_date),
       exclusionTags: tag_assignments.map(({ tag }) => tag),
     }),
   );
@@ -81,6 +86,7 @@ export default async function TasksPage({
       taskTypes={taskTypes}
       currentUserId={user.id}
       timeZone={ward.time_zone}
+      language={resolveHymnLocale(ward.content_locale) ?? "en"}
       initialToday={localToday(ward.time_zone)}
     />
   );
@@ -92,6 +98,7 @@ function mapTask(t: {
   type: string;
   state: string;
   title: string | null;
+  details: string | null;
   description: string | null;
   assigned_user_id: string | null;
   owner_user_id: string | null;
@@ -113,6 +120,7 @@ function mapTask(t: {
     type: t.type,
     state: t.state,
     title: t.title,
+    details: parseTaskDetails(t.type, t.details),
     description: t.description,
     assigned_user_id: t.assigned_user_id,
     owner_user_id: t.owner_user_id,

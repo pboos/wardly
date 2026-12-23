@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { isLocalMeetingType, isSundayMeetingSection } from "./types.ts";
+import { isLocalMeetingType, isSundayMeetingSection, parseItemMetadata } from "./types.ts";
 import {
   moveAgendaItems,
   renumberItems,
@@ -64,6 +64,7 @@ export async function moveSundayItem(
     const item = await requireItem(tx, wardId, itemId);
     if (!isLocalMeetingType(asMeetingType(item.sunday_meeting.type)))
       fail("Conference meetings do not have a local agenda.");
+    if (parseItemMetadata(item.metadata)?.welcomed) fail("This welcome is already recorded.");
     const items = await meetingSortableItems(tx, item.sunday_meeting_id);
     const moved = moveAgendaItems(items, itemId, input);
     if (!moved) fail("This entry cannot move to that position.");

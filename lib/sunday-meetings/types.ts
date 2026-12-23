@@ -1,4 +1,5 @@
 import type { SundayStandardSlot } from "./templates.ts";
+import type { TaskDetails, WelcomeDetails } from "@/lib/tasks/details";
 
 export const SUNDAY_MEETING_TYPES = [
   "sacrament",
@@ -76,6 +77,7 @@ const TASK_EXCLUSIVE_SUNDAY_MEETING_ITEM_TYPES = [
   "sustain",
   "calling_release",
   "priesthood_aaronic_inform",
+  "member_welcome",
 ] as const satisfies readonly SundayMeetingTaskItemType[];
 
 export const SUNDAY_MEETING_SECTIONS = [
@@ -90,7 +92,11 @@ export const SUNDAY_MEETING_SECTIONS = [
 export type SundayMeetingSection = (typeof SUNDAY_MEETING_SECTIONS)[number];
 
 /** Structured extras on an item row, stored as JSON in `metadata`. */
-export type SundayItemMetadata = { hymnNumber?: number };
+export type SundayItemMetadata = {
+  hymnNumber?: number;
+  welcomed?: true;
+  welcomeReason?: WelcomeDetails["reason"];
+};
 
 /** One person on an item row: either a ward member or free text, or neither. */
 export type SundayPersonInput = {
@@ -107,6 +113,7 @@ export type SundayMeetingTaskSummary = {
   title: string | null;
   description: string | null;
   memberName: string | null;
+  details: TaskDetails | null;
 };
 
 export type SundayMeetingItem = {
@@ -149,6 +156,7 @@ export type SundayMeetingTaskCandidate = {
   title: string | null;
   description: string | null;
   memberName: string | null;
+  details: TaskDetails | null;
 };
 
 export type SundayMeetingTaskCandidateGroup = {
@@ -269,7 +277,12 @@ export function parseItemMetadata(
     ) {
       return null;
     }
-    const hymnNumber = (parsed as Record<string, unknown>).hymnNumber;
+    const { hymnNumber, welcomed, welcomeReason } = parsed as Record<string, unknown>;
+    if (welcomed === true) {
+      return welcomeReason === "moved_in" || welcomeReason === "recent_convert"
+        ? { welcomed, welcomeReason }
+        : { welcomed };
+    }
     return typeof hymnNumber === "number" ? { hymnNumber } : null;
   } catch {
     return null;

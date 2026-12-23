@@ -1,0 +1,69 @@
+# Callings, ordinations and welcomes
+
+Choose the task type and member, complete **Details**, then select an assignee.
+The [edit dialog](../../../app/tasks/edit-task-modal.tsx) uses the same fields.
+[Task details](../../../lib/tasks/details.ts) determine the available statuses
+and which steps appear under [Ward business](../sunday-meetings/agenda.md).
+[Task actions](../../../lib/tasks/transition.ts) validate the details, member
+and resulting status together before saving.
+
+## Calling
+
+Select an organisation and role. For **Aaronic Priesthood Quorums**, also select
+the deacons, teachers or priests quorum. Wardly suggests a [calling title](../../../lib/tasks/calling-title.ts)
+in the ward content language. You can edit the title that will be read aloud.
+The [role](../../../lib/tasks/calling-details.ts) determines where to sustain.
+
+| Calling | Vote | Later sacrament meeting announcement |
+| --- | --- | --- |
+| Deacons and teachers quorum presidencies, priests quorum assistants, Aaronic quorum secretaries | Their quorum | Yes |
+| Aaronic quorum advisers and specialists | Ward | No |
+| Young Women class presidencies and secretaries | Age group | Yes |
+| Elders quorum presidency | Ward | No |
+| Other elders quorum roles | Elders quorum | No |
+| Remaining listed roles and legacy callings without details | Ward | No |
+
+The same rules apply in branches. At **Sustain**, [quorum scripts](../../../app/tasks/quorum-scripts.tsx)
+combine active, visible callings for each quorum using the same words and single
+vote as the Sunday script. Reading the script leaves statuses unchanged.
+After **Set apart** and **Record in LCR**, youth leadership callings have
+**Announce in sacrament meeting**. Remove an incompatible scheduled item before
+changing a calling's audience.
+
+## Aaronic Priesthood
+
+Youth and adults share **Interview → Sustain in sacrament meeting → Ordain →
+Record in LCR → Done**. Use **Ordination year** for the planned ordinance.
+The current and next year shortcuts support January plans made in December.
+Changing the task due date has no effect on the planned year.
+
+With a birth date on file, Wardly suggests the highest office based on the age
+the member turns that year. The minimum ages are 12 for deacon, 14 for teacher
+and 16 for priest. Without a birth date, select an office manually. Deacon
+includes first conferral. For teacher or priest, choose whether to confer the
+priesthood. This changes the proposal and the **Confer & Ordain** step.
+
+The [migration](../../../prisma/migrations/20261223120000_task_details/migration.sql)
+preserves task IDs. Former adult tasks use priest with first conferral. The year
+comes from the scheduled Sunday, due date or creation date, in that order.
+Older youth tasks need details before they can appear as new ward votes.
+Review pending legacy announcements individually. Where settings conflict,
+the unified task type takes precedence. The retired adult key retains the
+conflicting values in the database. A custom type using the new welcome key
+gets a separate key so its existing tasks keep their original workflow.
+
+## Welcome member
+
+Create the task in Tasks. Enter a name manually if the member record is pending.
+
+| Reason | First step |
+| --- | --- |
+| Moved into the ward | Obtain membership record |
+| Recent convert | Verify baptism and confirmation |
+
+Both continue to **Welcome in sacrament meeting → Done**. Add the ready task
+to Ward business and move it to another Sunday as needed. **Mark welcomed**
+or completing the linked task saves the name and reason on the agenda.
+Reopening the task leaves that meeting's welcome intact and unavailable for
+rescheduling. Deleting a completed welcome task keeps the saved agenda entry.
+Child baptism recognition remains a separate task workflow.

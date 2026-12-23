@@ -54,6 +54,7 @@ export async function updateSundayItemInTransaction(
   }
 
   const currentType = asItemType(item.type);
+  if (parseItemMetadata(item.metadata)?.welcomed) fail("This welcome is already recorded.");
   const currentSection = asSection(item.section);
   const targetType = input.type ?? currentType;
   const targetSection = currentSection;
@@ -69,7 +70,7 @@ export async function updateSundayItemInTransaction(
   ) {
     fail("Invalid agenda item.");
   }
-  if (isTaskExclusiveSundayMeetingItemType(targetType) && !item.task_id) {
+  if (isTaskExclusiveSundayMeetingItemType(targetType) && !item.task_id && targetType !== currentType) {
     fail("Task presentation items must be added from a suggested task.");
   }
   if (item.task_id && targetType !== currentType) {
@@ -177,6 +178,7 @@ export async function deleteSundayItem(
       fail("Conference meetings do not have a local agenda.");
     }
     if (item.slot) fail("Clear the standard entry instead of deleting it.");
+    if (parseItemMetadata(item.metadata)?.welcomed) fail("This welcome is already recorded.");
     await tx.sunday_meeting_item.delete({ where: { id: itemId } });
     await normalizeMeetingOrder(tx, item.sunday_meeting_id);
     const remaining = await meetingSortableItems(tx, item.sunday_meeting_id);

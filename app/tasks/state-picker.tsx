@@ -27,6 +27,7 @@ const STATE_GROUP_LABELS: Record<StateGroup, string> = {
 };
 const STATE_GROUP_ORDER: StateGroup[] = ["not_started", "active", "closed"];
 export function StatePicker({
+  id,
   typeDef,
   value,
   ownerUserId = null,
@@ -35,6 +36,7 @@ export function StatePicker({
   buttonClassName,
   buttonVariant = "outline",
 }: {
+  id?: string;
   typeDef: TaskType;
   value: string;
   ownerUserId?: string | null;
@@ -49,7 +51,7 @@ export function StatePicker({
 }) {
   const [open, setOpen] = useState(false);
   const current = findTaskState(typeDef, value);
-  if (!current) return null;
+  const currentLabel = current?.label ?? value;
 
   const grouped: Record<StateGroup, TaskState[]> = {
     not_started: [],
@@ -64,16 +66,17 @@ export function StatePicker({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
+          id={id}
           type="button"
           variant={buttonVariant}
           size="sm"
           className={cn("w-full justify-start gap-2 font-normal", buttonClassName)}
           aria-label="Change status"
-          aria-description={current.label}
-          title={current.label}
+          aria-description={currentLabel}
+          title={currentLabel}
         >
-          <TaskStateIcon stateDef={current} size={16} />
-          <span className="truncate">{current.label}</span>
+          {current && <TaskStateIcon stateDef={current} size={16} />}
+          <span className="truncate">{currentLabel}</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-56 p-0" align={align}>

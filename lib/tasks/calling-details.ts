@@ -1,0 +1,117 @@
+export type CallingDetails = {
+  kind: "calling";
+  organisation: string;
+  role: string;
+  quorum?: string;
+};
+
+type Audience = "ward" | "quorum" | "age_group";
+type Choice = { value: string; label: string };
+type Role = Choice & { audience: Audience; announce?: boolean };
+
+export const organisations = [
+  { value: "aaronic_priesthood_quorums", label: "Aaronic Priesthood Quorums" },
+  { value: "elders_quorum", label: "Elders Quorum" },
+  { value: "young_women", label: "Young Women" },
+  { value: "relief_society", label: "Relief Society" },
+  { value: "primary", label: "Primary" },
+  { value: "sunday_school", label: "Sunday School" },
+  { value: "bishopric", label: "Bishopric" },
+  { value: "other", label: "Other" },
+] satisfies Choice[];
+
+export const quorums = [
+  { value: "deacons", label: "Deacons quorum" },
+  { value: "teachers", label: "Teachers quorum" },
+  { value: "priests", label: "Priests quorum" },
+] satisfies Choice[];
+
+const presidency = [
+  ["president", "president"],
+  ["first_counselor", "first counselor"],
+  ["second_counselor", "second counselor"],
+];
+const secretary = ["secretary", "secretary"];
+const adviser = ["adviser", "adviser"];
+const specialist = ["specialist", "specialist"];
+const teacher = ["teacher", "teacher"];
+const other = ["other", "calling"];
+
+function roles(
+  name: string,
+  choices: string[][],
+  audience: Audience = "ward",
+  announce?: true,
+): Role[] {
+  return choices.map(([value, title]) => ({
+    value,
+    label: `${name} ${title}`,
+    audience,
+    announce,
+  }));
+}
+
+const rolesByOrganisation = new Map<string, Role[]>([
+  ["elders_quorum", [
+    ...roles("Elders quorum", presidency),
+    ...roles("Elders quorum", [secretary, teacher, ["ministering_secretary", "ministering secretary"], other], "quorum"),
+  ]],
+  ["young_women", [
+    ...roles("Young Women class", [...presidency, secretary], "age_group", true),
+    ...roles("Young Women", [
+      ["adult_president", "president"],
+      ["adult_first_counselor", "first counselor"],
+      ["adult_second_counselor", "second counselor"],
+      ["adult_secretary", "secretary"],
+      adviser,
+      specialist,
+      other,
+    ]),
+  ]],
+  ["relief_society", roles("Relief Society", [...presidency, secretary, teacher, other])],
+  ["primary", roles("Primary", [
+    ...presidency, secretary, teacher, ["music_leader", "music leader"],
+    ["pianist", "pianist"], ["nursery_leader", "nursery leader"],
+    ["activity_leader", "activity leader"], other,
+  ])],
+  ["sunday_school", roles("Sunday School", [...presidency, secretary, teacher, other])],
+  ["bishopric", [
+    { value: "bishop", label: "Bishop", audience: "ward" },
+    ...roles("Bishopric", [...presidency.slice(1), other]),
+    { value: "ward_clerk", label: "Ward clerk", audience: "ward" },
+    { value: "executive_secretary", label: "Ward executive secretary", audience: "ward" },
+  ]],
+  ["other", [{ value: "other", label: "Other calling", audience: "ward" }]],
+]);
+
+function rolesFor(organisation: string, quorum?: string): Role[] {
+  if (organisation !== "aaronic_priesthood_quorums") {
+    return rolesByOrganisation.get(organisation) ?? [];
+  }
+
+  const choice = quorums.find(({ value }) => value === quorum);
+  if (!choice) return [];
+
+  const youthLeadership = quorum === "priests"
+    ? [["first_assistant", "first assistant"], ["second_assistant", "second assistant"], secretary]
+    : [...presidency, secretary];
+
+  return [
+    ...roles(choice.label, youthLeadership, "quorum", true),
+    ...roles(choice.label, [adviser, specialist, other]),
+  ];
+}
+
+export function callingRoles(organisation: string, quorum?: string): Choice[] {
+  return rolesFor(organisation, quorum).map(({ value, label }) => ({ value, label }));
+}
+
+export function callingRole(details: CallingDetails): Role | undefined {
+  return rolesFor(details.organisation, details.quorum).find(({ value }) =>
+    value === details.role,
+  );
+}
+
+export function callingAudience(details: CallingDetails): Audience {
+  return callingRole(details)?.audience ?? "ward";
+}

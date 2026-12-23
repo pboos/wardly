@@ -28,6 +28,7 @@ import {
 import {
   carrySundayAgendaItemForward as carrySundayAgendaItemForwardAction,
   deleteSundayAgendaItem as deleteSundayAgendaItemAction,
+  markSundayTaskWelcomed as markSundayTaskWelcomedAction,
   moveSundayAgendaItem as moveSundayAgendaItemAction,
 } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
@@ -59,6 +60,8 @@ export function SundayItemActions({
   const { execute: carrySundayAgendaItemForward } = useAppMutation(
     carrySundayAgendaItemForwardAction,
   );
+  const { execute: markSundayTaskWelcomed } = useAppMutation(markSundayTaskWelcomedAction);
+  if (item.metadata?.welcomed) return null;
 
   function move(input: SundayAgendaMove) {
     run(
@@ -67,9 +70,20 @@ export function SundayItemActions({
     );
   }
   return (
-    <div className="flex shrink-0 items-center gap-0.5">
+    <div className="flex min-w-0 flex-wrap items-center gap-0.5">
       {item.task && (
         <>
+          {item.type === "member_welcome" && item.task.type === "member_welcome" && item.task.state === "welcome" && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={pending}
+              onClick={() => run(() => markSundayTaskWelcomed(item.id), "Could not record welcome.")}
+            >
+              Mark welcomed
+            </Button>
+          )}
           <Button
             type="button"
             variant="ghost"

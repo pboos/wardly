@@ -216,10 +216,10 @@ CREATE UNIQUE INDEX idx_sunday_meeting_item_one_presiding
 | `order_index` | Explicit integer position within the section. |
 | `slot` | Stable standard slot key, or NULL for extra items. Clearing a standard slot retains its position. |
 | `content` | Free text: talk topic, visitor role text, announcement text, … |
-| `metadata` | JSON object. First key: `hymnNumber` (number, > 0). |
+| `metadata` | JSON object with `hymnNumber` for hymns or `welcomed: true` and `welcomeReason` for completed member welcomes. |
 | `person_member_id` | Ward member reference. At most one person per row. |
 | `person_name` | Free-text person (visitor, missionary, …). Never both person columns. |
-| `task_id` | Optional task link for calling/release/priesthood items. A task can later leave its suggested state without removing the agenda item. |
+| `task_id` | Optional unique link for task presentations, including welcomes and child ordinances. A task can leave its suggested state without removing the entry. |
 
 One item row holds at most one person. Groups with several people (multiple
 sacrament passers, organists, visitors) are simply several item rows of the
@@ -295,6 +295,7 @@ CREATE TABLE task (
   type              TEXT NOT NULL,
   state             TEXT NOT NULL DEFAULT 'todo',
   title             TEXT,
+  details           TEXT,
   description       TEXT,
   assigned_user_id  TEXT REFERENCES user (id) ON DELETE SET NULL,
   owner_user_id     TEXT REFERENCES user (id) ON DELETE SET NULL,
@@ -319,6 +320,11 @@ CREATE INDEX idx_task_ward_completed ON task (ward_id, completed_at);
 ```
 
 ---
+
+`details` is nullable JSON text. Its `kind` matches the task type. Calling
+details store organisation, role and applicable quorum. Aaronic ordinations
+store office, firstConferral and ordinationYear. Member welcomes store reason.
+Existing tasks without details remain readable. See [task workflows](features/tasks/workflows.md).
 
 Task `due_date` and `hide_until_date` are nullable calendar dates stored as
 `YYYY-MM-DD`. Writes through the task editor validate real calendar dates.

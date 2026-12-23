@@ -24,6 +24,7 @@ import type {
   UpdateSundayItemInput,
   UpsertSundayItemInput,
 } from "@/lib/sunday-meetings/service";
+import { markTaskWelcomed } from "@/lib/sunday-meetings/task-item-service";
 import {
   addSuggestedTaskToMeeting,
   addSuggestedTasksToMeeting,
@@ -207,6 +208,14 @@ export async function carrySundayAgendaItemForward(
     const result = await carryForwardItem(user.ward_id, itemId);
     revalidateSundayMeetingRoutes();
     return result;
+  });
+}
+
+export async function markSundayTaskWelcomed(identity: SessionIdentity | null, itemId: string) {
+  return authenticatedAction(identity, async (user) => {
+    await markTaskWelcomed(user.ward_id, itemId);
+    revalidatePath("/tasks");
+    revalidateSundayMeetingRoutes();
   });
 }
 

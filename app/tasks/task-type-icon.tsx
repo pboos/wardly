@@ -6,6 +6,7 @@ import {
   IconFileCertificate,
   IconMessages,
   IconTag,
+  IconUserPlus,
   IconWorld,
 } from "@tabler/icons-react";
 import { CallingIcon } from "./calling-icon";
@@ -24,6 +25,7 @@ const icons = new Map(Object.entries({
   patriarchal_blessing_recommend: <IconFileCertificate />,
   child_baptism: <IconDroplet />,
   child_naming_blessing: <IconBabyCarriage />,
+  member_welcome: <IconUserPlus />,
   missionary_recommendation: <IconWorld />,
   calling: <CallingIcon />,
   calling_release: <CallingIcon release />,

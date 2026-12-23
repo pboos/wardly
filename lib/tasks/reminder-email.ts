@@ -69,6 +69,7 @@ const taskTypeIcons = new Map([
   ["patriarchal_blessing_recommend", "📜"],
   ["child_baptism", "💧"],
   ["child_naming_blessing", "👶"],
+  ["member_welcome", "👋"],
   ["missionary_recommendation", "🌐"],
 ]);
 
