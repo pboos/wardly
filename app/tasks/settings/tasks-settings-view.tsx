@@ -1,4 +1,7 @@
 "use client";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { FieldGroup } from "@/components/ui/field";
+import { canConfigureSustain } from "@/lib/tasks/sustain";
 import type { TaskType, WardUser } from "@/lib/tasks/types";
 import { useRouter } from "next/navigation";
 import { useMemo, useTransition } from "react";
@@ -7,9 +10,11 @@ import { TaskTypeIcon } from "../task-type-icon";
 import {
   updateStateAssignee as updateStateAssigneeAction,
   updateTaskType as updateTaskTypeAction,
+  updateTaskTypeSustainBy as updateTaskTypeSustainByAction,
 } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
 import { StatesCard } from "./states-card";
+import { SustainSettingRow } from "./sustain-setting-row";
 import { TaskTypeEditorRow } from "./task-type-editor-row";
 
 export function TasksSettingsView({
@@ -23,6 +28,8 @@ export function TasksSettingsView({
     updateStateAssigneeAction,
   );
   const { execute: updateTaskType } = useAppMutation(updateTaskTypeAction);
+  const { execute: updateTaskTypeSustainBy, isPending: sustainPending } =
+    useAppMutation(updateTaskTypeSustainByAction);
 
   const router = useRouter();
   const [, start] = useTransition();
@@ -36,6 +43,7 @@ export function TasksSettingsView({
   const defaultTypes = taskTypes.filter(
     (taskType) => taskType.source === "default",
   );
+  const sustainTypes = taskTypes.filter(canConfigureSustain);
 
   function run(fn: () => Promise<void>, okMsg: string) {
     start(async () => {
@@ -98,6 +106,33 @@ export function TasksSettingsView({
           )}
         </div>
       </section>
+
+      {sustainTypes.length > 0 && (
+        <Card size="sm">
+          <CardHeader>
+            <CardTitle><h2>Sustained by</h2></CardTitle>
+            <CardDescription>
+              Ward votes appear in Sunday Ward business. After a quorum vote on a
+              calling, use Inform ward to announce it without another vote.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <FieldGroup className="max-w-md gap-4">
+              {sustainTypes.map((typeDef) => (
+                <SustainSettingRow
+                  key={typeDef.type}
+                  typeDef={typeDef}
+                  disabled={sustainPending}
+                  onSave={(sustainBy) => run(
+                    () => updateTaskTypeSustainBy(typeDef.type, sustainBy),
+                    "Sustaining updated.",
+                  )}
+                />
+              ))}
+            </FieldGroup>
+          </CardContent>
+        </Card>
+      )}
 
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-medium">States</h2>

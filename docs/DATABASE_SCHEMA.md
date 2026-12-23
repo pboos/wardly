@@ -337,6 +337,11 @@ owners from their current assignees without changing task IDs or links.
 Optional ward overrides and custom task types. The composite key is
 `(ward_id, type)`.
 
+For the automatic `calling_aaronic` and `priesthood_aaronic` workflows,
+`configuration.sustainBy` stores the ward's choice of `ward` or `quorum`.
+The [task defaults](features/tasks/README.md#sustaining) apply when absent.
+Stored lifecycle rows take precedence.
+
 ```sql
 CREATE TABLE task_type (
   ward_id       TEXT NOT NULL REFERENCES ward (id) ON DELETE CASCADE,

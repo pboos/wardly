@@ -55,13 +55,16 @@ includes two visible bracketed pause instructions.
   Neither mode shows blessing/passing names, missing-name prompts or details.
 - Every local meeting ends with a Sunday and week well-wish after all closing
   items, even when there are no closing slots. Conferences have no well-wish.
-- Contiguous calling-only runs become release and sustaining blocks, releases
+- Ward votes on Aaronic Priesthood callings join other calling votes.
+  Contiguous calling-only runs become release and sustaining blocks, releases
   first. Each has a heading, introduction, one bold name plus office per list row,
   and vote wording. Offices use content, falling back to task title; task
   descriptions are omitted. Sustainings include opposition and thanks. Custom,
   unrelated and Aaronic-information rows end the run. Aaronic information adds no
-  ward vote, ordination claim, or setting-apart location/time. Adult Aaronic
-  Priesthood sustaining items instead read a separate localized proposal to
+  ward vote, ordination claim, or setting-apart location/time. Youth Aaronic
+  ordinations have their own proposal and vote. Saved agenda text or the task
+  title supplies the office. If both are blank, the script flags the missing office. Adult Aaronic
+  Priesthood sustaining items read a separate localized proposal to
   receive the priesthood and be ordained a priest, with a bold name, votes for
   and against, and two pauses. They end calling runs and use the linked task
   type in both modes, including for previously linked items. A custom task mapped

@@ -112,17 +112,32 @@ and steps. Older databases with priesthood tasks or state assignments using the
 removed `interview` key need those mapped to `todo` before using the new default
 lifecycle (or a development database reset).
 
+## Sustaining
+
+In **Tasks → Settings → Sustained by**, choose **Ward** or **Quorum** separately for
+**Calling (Aaronic Priesthood)** and **Aaronic Priesthood**. The choice applies
+to the whole ward or branch, including open tasks. Quick entry stays the same.
+
+| Task type | Default audience | After Sustain |
+| --- | --- | --- |
+| Calling (Aaronic Priesthood) | Quorum | Inform ward after a quorum vote only, then Set apart → Record → Done |
+| Aaronic Priesthood | Ward | (Confer &) Ordain → Record in LCR → Done |
+| Calling | Ward, fixed | Set apart → Record → Done |
+| Aaronic Priesthood (Adult) | Ward, fixed | Confer & Ordain → Record in LCR → Done |
+| Melchizedek Priesthood | Stake, fixed | Confer & Ordain → Report ordination to stake → Done |
+
+Both calling types start with **To do → Talk to person**. The
+[workflows](../../../lib/tasks/lifecycle.ts) use one `sustain` key.
+The audience determines the status label, such as **Sustain · Quorum**, and
+whether [Sunday Ward business](../sunday-meetings/agenda.md) offers a vote.
+Wards with stored lifecycle steps keep those steps and their agenda mappings.
+
+Changing the audience leaves assignments and saved agenda items in place.
+Review any scheduled vote when you switch to Quorum. An open task at a removed
+announcement step shows **Inform ward (retired)**. Choose its next status
+manually. Existing Calling tasks keep their original type.
+
 ## Automatic ordinance and recommendation workflows
-
-Calling, Aaronic Priesthood (adult and quorum), and Melchizedek Priesthood all
-use the `sustain` state key. Each task type labels where the vote takes place.
-Only the calling and adult Aaronic states offer a sustaining in Sunday Ward business.
-
-**Aaronic Priesthood (Adult)** follows Interview → Sustain in front of ward →
-Confer & Ordain → Record in LCR → Done. The sustaining step is available in
-[Sunday Ward business](../sunday-meetings/agenda.md) as a sustaining item. The
-existing **Aaronic Priesthood** type sustains in front of the quorum and has a
-separate ward announcement after recording.
 
 The automatic task catalog also includes these member-oriented workflows:
 
@@ -183,8 +198,8 @@ in code, with no icon setting or database change.
 - [Actions](../../../app/tasks/actions.ts) validate current-user ward ownership,
   enabled type and initial state, member/assignee membership, and title-or-member
   requirements. Creation copies the type's duration and initial lifecycle state.
-- [Settings](../../../app/tasks/settings/tasks-settings-view.tsx) exposes existing
-  type metadata and per-state assignment configuration.
+- [Settings](../../../app/tasks/settings/tasks-settings-view.tsx) exposes type
+  metadata, sustaining audiences, and per-state assignment configuration.
 
 See [database documentation](../../DATABASE.md) and [design guidelines](../../DESIGN.md).
 

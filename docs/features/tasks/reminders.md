@@ -36,7 +36,7 @@ family, in this fixed order:
 | ---------------------------- | -------------------------------------------------------------------------------- |
 | Temple                       | Full/limited recommends, living endowment and living sealing                     |
 | Priesthood                   | Aaronic Priesthood, Aaronic Priesthood (Adult), and Melchizedek Priesthood        |
-| Callings                     | Callings and releases                                                            |
+| Callings                     | Callings, Aaronic Priesthood callings, and releases                              |
 | Interviews & recommendations | Youth interviews, check-ins, patriarchal blessing and missionary recommendations |
 | Children & ordinances        | Child baptism, naming and blessing                                               |
 | Other tasks                  | General, custom and unknown types                                                |

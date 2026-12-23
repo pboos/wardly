@@ -143,10 +143,12 @@ controls, task suggestions, and standard-slot movement rules are unchanged.
   types are `sustain`, `calling_release`, `priesthood_aaronic_inform`,
   `child_naming_blessing`, and `member_welcome`. The automatic child-blessing
   workflow maps its Blessing state to `child_naming_blessing`; the child-baptism
-  workflow maps its In front of ward state to `member_welcome`. Calling and adult Aaronic
-  Priesthood tasks map their ward sustaining to `sustain`. In leading mode, the linked
-  task type selects the calling vote or the adult priesthood proposal. Quorum and
-  stake sustainings take place outside Sunday Ward business.
+  workflow maps its In front of ward state to `member_welcome`.
+- Only ward votes appear as `sustain`. The [task settings](../tasks/README.md#sustaining)
+  determine who votes on Aaronic Priesthood callings and youth ordinations.
+  After a quorum vote on a calling, **Inform ward** offers an announcement
+  (`priesthood_aaronic_inform`) without another vote. Ordinations have no
+  announcement step. Changing the audience preserves saved agenda entries.
 - Unselected candidates have no agenda row. Tasks already in this meeting are
   excluded; tasks on other Sundays show “Moves from [date]”. Each added task saves
   atomically as a separate business entry with the mapped type, task member/title,
