@@ -35,7 +35,7 @@ family, in this fixed order:
 | Group                        | Types                                                                            |
 | ---------------------------- | -------------------------------------------------------------------------------- |
 | Temple                       | Full/limited recommends, living endowment and living sealing                     |
-| Priesthood                   | Aaronic Priesthood, Aaronic Priesthood (Adult), and Melchizedek Priesthood        |
+| Priesthood                   | Aaronic Priesthood and Melchizedek Priesthood        |
 | Callings                     | Callings and releases                                                            |
 | Interviews & recommendations | Youth interviews, check-ins, patriarchal blessing and missionary recommendations |
 | Children & ordinances        | Child baptism, naming and blessing                                               |
@@ -53,6 +53,9 @@ someone else appear at 50% opacity. Muted headings, badges and status markers
 also identify delegated rows in clients that ignore opacity. Self-assigned and
 unassigned owned tasks appear at full opacity. Recipient/assignee comparisons use
 user IDs, including when names match.
+
+Welcome reminders use the manual name until a member is linked. Once linked,
+they show only the member's current name.
 
 Compact rows emphasize member/title, with equally sized type and status badges
 together beneath the heading. Status includes a colored marker, label and

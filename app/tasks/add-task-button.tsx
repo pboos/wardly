@@ -11,10 +11,12 @@ export function AddTaskButton({
   taskTypes,
   members,
   users,
+  currentYear,
 }: {
   taskTypes: TaskType[];
   members: WardMember[];
   users: WardUser[];
+  currentYear: number;
 }) {
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
@@ -80,6 +82,7 @@ export function AddTaskButton({
           taskTypes={taskTypes}
           members={members}
           users={users}
+          currentYear={currentYear}
           onCreated={() => setOpen(false)}
           onPendingChange={setPending}
         />

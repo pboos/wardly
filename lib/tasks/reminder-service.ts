@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { parseTaskDetails, resolveTaskType } from "./details";
 import { loadTaskTypes } from "./loader";
 import { dueSunday } from "./reminder-schedule";
 import {
@@ -91,7 +92,8 @@ export async function sendDueTaskDigests(options: {
           timeZone: ward.time_zone,
           tasksUrl: url.href,
           tasks: tasks.map((task): DigestTask => {
-            const type = taskTypes.find((type) => type.type === task.type);
+            const base = taskTypes.find((type) => type.type === task.type);
+            const type = base && resolveTaskType(base, parseTaskDetails(task.type, task.details));
             const state = type?.states.find(
               (state) => state.state === task.state,
             );

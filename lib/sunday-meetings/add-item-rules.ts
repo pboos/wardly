@@ -16,7 +16,6 @@ const ADD_ITEM_SECTIONS: Partial<
   talk: ["program"],
   primary_presentation: ["program"],
   child_naming_blessing: ["business"],
-  member_welcome: ["business"],
   convert_confirmation: ["business"],
   announcement: ["opening"],
   ward_business: ["business"],

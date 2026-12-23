@@ -1,16 +1,14 @@
 import { prisma } from "@/lib/prisma";
 import { loadTaskTypes } from "@/lib/tasks/loader";
+import { memberBirthYear, ordinationIneligible, parseTaskDetails, resolveTaskType } from "@/lib/tasks/details";
 import { addTaskItemInTransaction } from "./task-item-service.ts";
 import type { Transaction } from "./rules.ts";
 import {
   isSundayMeetingTaskItemType,
+  parseItemMetadata,
   type SundayMeetingTaskCandidateGroup,
   type SundayMeetingTaskItemType,
 } from "./types.ts";
-
-function stateKey(taskType: string, state: string): string {
-  return `${taskType}\u0000${state}`;
-}
 
 export async function loadSundayMeetingTaskCandidates(
   wardId: string,
@@ -19,56 +17,47 @@ export async function loadSundayMeetingTaskCandidates(
   const [taskTypes, tasks] = await Promise.all([
     loadTaskTypes(wardId, db),
     db.task.findMany({
-      where: { ward_id: wardId },
+      where: { ward_id: wardId, completed_at: null },
       include: {
-        member: { select: { first_name: true, last_name: true } },
+        member: { select: { first_name: true, last_name: true, birth_date: true } },
         sunday_meeting_item: {
-          select: { sunday_meeting: { select: { id: true, date: true } } },
+          select: { metadata: true, sunday_meeting: { select: { id: true, date: true } } },
         },
       },
       orderBy: [{ type: "asc" }, { created_at: "asc" }],
     }),
   ]);
 
-  const itemTypeByState = new Map<string, SundayMeetingTaskItemType>();
-  for (const taskType of taskTypes) {
-    for (const state of taskType.states) {
-      if (state.sunday_meeting_item_type) {
-        itemTypeByState.set(
-          stateKey(taskType.type, state.state),
-          state.sunday_meeting_item_type,
-        );
-      }
-    }
-  }
-
+  const typesByName = new Map(taskTypes.map(type => [type.type, type]));
   const groups = new Map<
     SundayMeetingTaskItemType,
     SundayMeetingTaskCandidateGroup
   >();
   for (const task of tasks) {
-    const itemType = itemTypeByState.get(stateKey(task.type, task.state));
-    if (!itemType) {
-      continue;
-    }
+    const scheduledItem = task.sunday_meeting_item[0];
+    if (parseItemMetadata(scheduledItem?.metadata ?? null)?.welcomed) continue;
+    const base = typesByName.get(task.type);
+    if (!base) continue;
+    const details = parseTaskDetails(task.type, task.details);
+    const type = resolveTaskType(base, details);
+    const state = type.states.find(entry => entry.state === task.state);
+    if (!state || state.state_group === "closed" || !isSundayMeetingTaskItemType(state.sunday_meeting_item_type)) continue;
+    const itemType = state.sunday_meeting_item_type;
+    if (itemType === "sustain" && ordinationIneligible(details, memberBirthYear(task.member?.birth_date ?? null))) continue;
     const memberName = task.member
       ? `${task.member.first_name} ${task.member.last_name}`.trim()
       : null;
     const group = groups.get(itemType) ?? { itemType, items: [] };
     group.items.push({
-      typeLabel:
-        taskTypes.find((type) => type.type === task.type)?.name ?? task.type,
-      stateLabel:
-        taskTypes
-          .find((type) => type.type === task.type)
-          ?.states.find((state) => state.state === task.state)?.label ??
-        task.state,
+      typeLabel: type.name,
+      stateLabel: state.label,
       id: task.id,
       itemType,
       title: task.title,
       description: task.description,
       memberName,
-      scheduledMeeting: task.sunday_meeting_item[0]?.sunday_meeting ?? null,
+      details,
+      scheduledMeeting: scheduledItem?.sunday_meeting ?? null,
     });
     groups.set(itemType, group);
   }

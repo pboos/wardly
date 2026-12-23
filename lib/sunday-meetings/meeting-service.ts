@@ -234,6 +234,7 @@ export async function carryForwardItem(
   return prisma.$transaction(async (tx) => {
     const item = await requireItem(tx, wardId, itemId);
     const itemType = asItemType(item.type);
+    if (parseItemMetadata(item.metadata)?.welcomed) fail("This welcome is already recorded.");
     if (!isCarryForwardEligible(itemType)) {
       fail("This agenda item cannot be carried forward.");
     }

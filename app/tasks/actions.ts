@@ -4,13 +4,20 @@ import { revalidatePath } from "next/cache";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
-import { resolveStateAssignee } from "@/lib/tasks/assignment";
+import { parseItemMetadata } from "@/lib/sunday-meetings/types";
+import type { TaskPatch } from "@/lib/tasks/edit";
+import type { TaskDetails } from "@/lib/tasks/details";
 import { loadTaskTypes } from "@/lib/tasks/loader";
+import { findTaskType } from "@/lib/tasks/utils";
 import {
-  findTaskState,
-  findTaskType,
-  getPreviousState,
-} from "@/lib/tasks/utils";
+  checkUser, taskContent, transitionTask, updateTask,
+} from "@/lib/tasks/transition";
+
+function refreshTasks() {
+  revalidatePath("/tasks");
+  revalidatePath("/meetings/sunday/[date]", "page");
+  revalidatePath("/meetings/sunday/[date]/leading", "page");
+}
 
 export async function createTask(
   identity: SessionIdentity | null,
@@ -20,68 +27,48 @@ export async function createTask(
     memberId?: string | null;
     assignedUserId?: string | null;
     description?: string | null;
+    details?: TaskDetails | null;
   },
 ) {
   return authenticatedAction(identity, async (user) => {
-    const taskTypes = await loadTaskTypes(user.ward_id);
-    const typeDef = findTaskType(taskTypes, input.type);
-    if (!typeDef) throw new Error(`Unknown task type "${input.type}".`);
-    if (!typeDef.enabled)
-      throw new Error(`Task type "${input.type}" is disabled.`);
-    const initialState = typeDef.states[0];
-    if (!initialState)
-      throw new Error(`Task type "${input.type}" has no states.`);
-
-    const title = input.title?.trim() || null;
-    const memberId = input.memberId || null;
-    const assignedUserId = input.assignedUserId || null;
-    const description = input.description?.trim() || null;
-
-    if (!title && !memberId) {
-      throw new Error("A task requires either a title or a member.");
-    }
-
-    // Validate member + assignee belong to the ward when provided.
-    if (memberId) {
-      const member = await prisma.member.findUnique({
-        where: { id: memberId },
-        select: { ward_id: true },
+    const wardId = user.ward_id;
+    await prisma.$transaction(async tx => {
+      const type = findTaskType(await loadTaskTypes(wardId, tx), input.type);
+      if (!type) throw new Error(`Unknown task type "${input.type}".`);
+      if (!type.enabled) throw new Error(`Task type "${input.type}" is disabled.`);
+      const initial = type.states[0];
+      if (!initial) throw new Error(`Task type "${input.type}" has no states.`);
+      const content = await taskContent(tx, wardId, type, {
+        memberId: input.memberId ?? null,
+        title: input.title ?? null,
+        details: input.details ?? null,
       });
-      if (!member || member.ward_id !== user.ward_id) {
-        throw new Error("Invalid member.");
-      }
-    }
-    if (assignedUserId) {
-      const assignee = await prisma.user.findUnique({
-        where: { id: assignedUserId },
-        select: { ward_id: true },
+      const assignedUserId = input.assignedUserId || null;
+      await checkUser(tx, wardId, assignedUserId, "assignee");
+      await tx.task.create({
+        data: {
+          ward_id: wardId,
+          type: input.type,
+          state: initial.state,
+          ...content,
+          description: input.description?.trim() || null,
+          assigned_user_id: assignedUserId,
+          owner_user_id: assignedUserId,
+          duration_minutes: type.configuration.durationMinutes ?? null,
+          completed_at: initial.state_group === "closed" ? new Date().toISOString() : null,
+        },
       });
-      if (!assignee || assignee.ward_id !== user.ward_id) {
-        throw new Error("Invalid assignee.");
-      }
-    }
-
-    const durationMinutes = typeDef.configuration.durationMinutes ?? null;
-
-    await prisma.task.create({
-      data: {
-        ward_id: user.ward_id,
-        type: input.type,
-        state: initialState.state,
-        title,
-        description,
-        assigned_user_id: assignedUserId,
-        owner_user_id: assignedUserId,
-        member_id: memberId,
-        duration_minutes: durationMinutes,
-        completed_at:
-          initialState.state_group === "closed"
-            ? new Date().toISOString()
-            : null,
-      },
     });
+    refreshTasks();
+  });
+}
 
-    revalidatePath("/tasks");
+export async function saveTaskEdit(
+  identity: SessionIdentity | null, taskId: string, patch: TaskPatch,
+) {
+  return authenticatedAction(identity, async user => {
+    await prisma.$transaction(tx => updateTask(tx, user.ward_id, taskId, { kind: "edit", patch }));
+    refreshTasks();
   });
 }
 
@@ -91,51 +78,9 @@ export async function changeTaskState(
   toState: string,
   ownerUpdate?: { ownerUserId: string | null },
 ) {
-  return authenticatedAction(identity, async (user) => {
-    await prisma.$transaction(async (tx) => {
-      const task = await tx.task.findFirst({
-        where: { id: taskId, ward_id: user.ward_id },
-        select: { id: true, type: true, state: true, owner_user_id: true },
-      });
-      if (!task) throw new Error("Task not found.");
-
-      const taskTypes = await loadTaskTypes(user.ward_id, tx);
-      const typeDef = findTaskType(taskTypes, task.type);
-      if (!typeDef) throw new Error("Task type not found.");
-
-      const targetState = findTaskState(typeDef, toState);
-      if (!targetState) throw new Error(`Unknown state "${toState}".`);
-
-      if (ownerUpdate?.ownerUserId) {
-        const owner = await tx.user.findFirst({
-          where: { id: ownerUpdate.ownerUserId, ward_id: user.ward_id },
-          select: { id: true },
-        });
-        if (!owner) throw new Error("Invalid owner.");
-      }
-      const ownerUserId = ownerUpdate
-        ? ownerUpdate.ownerUserId : task.owner_user_id;
-      const assignToUserId = targetState.assign_to_owner && task.state === toState
-        ? undefined : resolveStateAssignee(targetState, ownerUserId);
-
-      await tx.task.update({
-        where: { id: task.id },
-        data: {
-          state: toState,
-          ...(ownerUpdate ? { owner_user_id: ownerUserId } : {}),
-          completed_at:
-            targetState.state_group === "closed"
-              ? new Date().toISOString()
-              : null,
-          ...(assignToUserId !== undefined
-            ? { assigned_user_id: assignToUserId }
-            : {}),
-          updated_at: new Date(),
-        },
-      });
-    });
-
-    revalidatePath("/tasks");
+  return authenticatedAction(identity, async user => {
+    await prisma.$transaction(tx => transitionTask(tx, user.ward_id, taskId, toState, ownerUpdate));
+    refreshTasks();
   });
 }
 
@@ -144,22 +89,12 @@ export async function updateTaskAssignee(
   taskId: string,
   assignedUserId: string | null,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    if (assignedUserId) {
-      const assignee = await prisma.user.findUnique({
-        where: { id: assignedUserId },
-        select: { ward_id: true },
-      });
-      if (!assignee || assignee.ward_id !== user.ward_id) {
-        throw new Error("Invalid assignee.");
-      }
-    }
-
+  return authenticatedAction(identity, async user => {
+    await checkUser(prisma, user.ward_id, assignedUserId, "assignee");
     await prisma.task.updateMany({
       where: { id: taskId, ward_id: user.ward_id },
       data: { assigned_user_id: assignedUserId, updated_at: new Date() },
     });
-
     revalidatePath("/tasks");
   });
 }
@@ -169,131 +104,43 @@ export async function updateTaskOwner(
   taskId: string,
   ownerUserId: string | null,
 ) {
-  return authenticatedAction(identity, async (user) => {
+  return authenticatedAction(identity, async user => {
     const ownerId = ownerUserId || null;
-    if (ownerId) {
-      const owner = await prisma.user.findFirst({
-        where: { id: ownerId, ward_id: user.ward_id },
-        select: { id: true },
-      });
-      if (!owner) throw new Error("Invalid owner.");
-    }
-
+    await checkUser(prisma, user.ward_id, ownerId, "owner");
     const result = await prisma.task.updateMany({
       where: { id: taskId, ward_id: user.ward_id },
       data: { owner_user_id: ownerId, updated_at: new Date() },
     });
     if (result.count === 0) throw new Error("Task not found.");
-
     revalidatePath("/tasks");
   });
 }
 
-export async function updateTaskMember(
-  identity: SessionIdentity | null,
-  taskId: string,
-  memberId: string | null,
-) {
-  return authenticatedAction(identity, async (user) => {
-    if (memberId) {
-      const member = await prisma.member.findUnique({
-        where: { id: memberId },
-        select: { ward_id: true },
-      });
-      if (!member || member.ward_id !== user.ward_id) {
-        throw new Error("Invalid member.");
-      }
-    }
-
-    await prisma.task.updateMany({
-      where: { id: taskId, ward_id: user.ward_id },
-      data: { member_id: memberId, updated_at: new Date() },
-    });
-
-    revalidatePath("/tasks");
-  });
-}
-
-export async function updateTaskTitle(
-  identity: SessionIdentity | null,
-  taskId: string,
-  title: string | null,
-) {
-  return authenticatedAction(identity, async (user) => {
-    await prisma.task.updateMany({
-      where: { id: taskId, ward_id: user.ward_id },
-      data: { title: title?.trim() || null, updated_at: new Date() },
-    });
-    revalidatePath("/tasks");
-  });
-}
-
-export async function updateTaskDescription(
-  identity: SessionIdentity | null,
-  taskId: string,
-  description: string | null,
-) {
-  return authenticatedAction(identity, async (user) => {
-    await prisma.task.updateMany({
-      where: { id: taskId, ward_id: user.ward_id },
-      data: {
-        description: description?.trim() || null,
-        updated_at: new Date(),
-      },
-    });
-    revalidatePath("/tasks");
-  });
-}
-
-export async function deleteTask(
-  identity: SessionIdentity | null,
-  taskId: string,
-) {
-  return authenticatedAction(identity, async (user) => {
-    await prisma.task.deleteMany({
-      where: { id: taskId, ward_id: user.ward_id },
-    });
-    revalidatePath("/tasks");
-  });
-}
-
-export async function reopenTask(
-  identity: SessionIdentity | null,
-  taskId: string,
-) {
-  return authenticatedAction(identity, async (user) => {
-    await prisma.$transaction(async (tx) => {
-      const task = await tx.task.findFirst({
-        where: { id: taskId, ward_id: user.ward_id },
-        select: { id: true, type: true, state: true, owner_user_id: true },
-      });
-      if (!task) throw new Error("Task not found.");
-
-      const taskTypes = await loadTaskTypes(user.ward_id, tx);
-      const typeDef = findTaskType(taskTypes, task.type);
-      if (!typeDef) throw new Error("Task type not found.");
-
-      const current = findTaskState(typeDef, task.state);
-      const newState =
-        current?.state_group === "closed"
-          ? (getPreviousState(typeDef, task.state)?.state ?? task.state)
-          : task.state;
-
-      const targetState = findTaskState(typeDef, newState);
-      const assignToUserId = targetState?.assign_to_owner && newState !== task.state
-        ? resolveStateAssignee(targetState, task.owner_user_id) : undefined;
-
-      await tx.task.update({
-        where: { id: task.id },
-        data: {
-          ...(assignToUserId !== undefined ? { assigned_user_id: assignToUserId } : {}),
-          completed_at: null,
-          state: newState,
-          updated_at: new Date(),
+export async function deleteTask(identity: SessionIdentity | null, taskId: string) {
+  return authenticatedAction(identity, async user => {
+    await prisma.$transaction(async tx => {
+      const item = await tx.sunday_meeting_item.findFirst({
+        where: {
+          task_id: taskId, type: "member_welcome",
+          task: { ward_id: user.ward_id, type: "member_welcome" },
+          sunday_meeting: { ward_id: user.ward_id },
         },
+        select: { id: true, metadata: true },
       });
+      if (item && parseItemMetadata(item.metadata)?.welcomed) {
+        await tx.sunday_meeting_item.update({
+          where: { id: item.id }, data: { task_id: null, updated_at: new Date() },
+        });
+      }
+      await tx.task.deleteMany({ where: { id: taskId, ward_id: user.ward_id } });
     });
+    refreshTasks();
+  });
+}
 
-    revalidatePath("/tasks");
+export async function reopenTask(identity: SessionIdentity | null, taskId: string) {
+  return authenticatedAction(identity, async user => {
+    await prisma.$transaction(tx => updateTask(tx, user.ward_id, taskId, { kind: "reopen" }));
+    refreshTasks();
   });
 }

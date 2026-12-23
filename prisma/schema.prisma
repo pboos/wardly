@@ -104,6 +104,7 @@ model task {
   type             String
   state            String   @default("todo")
   title            String?
+  details          String?
   description      String?
   assigned_user_id String?
   owner_user_id    String?

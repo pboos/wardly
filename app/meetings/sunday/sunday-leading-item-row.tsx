@@ -8,6 +8,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import {
   type SundayMeetingItem,
@@ -69,9 +71,31 @@ export function SundayLeadingItemRow({
       </li>
     );
   }
+  if (item.metadata?.welcomed) {
+    return (
+      <li className="flex min-w-0 flex-wrap items-center gap-2 rounded-md border px-3 py-1.5 text-sm">
+        <span className="font-medium">{ITEM_LABELS.member_welcome}</span>
+        <Badge variant="secondary">Welcomed</Badge>
+        <span className="[overflow-wrap:anywhere]">{item.personNameResolved}</span>
+        {item.metadata.welcomeReason && (
+          <span className="text-muted-foreground">
+            {item.metadata.welcomeReason === "moved_in" ? "Moved in" : "Recent convert"}
+          </span>
+        )}
+      </li>
+    );
+  }
   if (item.task) {
     return (
       <li className="flex flex-col gap-1">
+        {item.type === "sustain" && item.task.ordinationIneligible && (
+          <Alert variant="destructive">
+            <AlertDescription>
+              This member is too young for the selected office in the planned year.
+              Check the office and ordination year in Tasks before the vote.
+            </AlertDescription>
+          </Alert>
+        )}
         {showSupportText &&
           supportText.map((block) => (
             <p

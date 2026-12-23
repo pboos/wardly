@@ -1,6 +1,7 @@
 import { isStandardSlot } from "./templates.ts";
 import type { Prisma } from "@/generated/prisma/client";
 import { loadTaskTypes } from "@/lib/tasks/loader";
+import { memberBirthYear, ordinationIneligible, parseTaskDetails, resolveTaskType } from "@/lib/tasks/details";
 import { prisma } from "@/lib/prisma";
 import {
   assertSunday,
@@ -40,7 +41,8 @@ const itemInclude = {
       state: true,
       title: true,
       description: true,
-      member: { select: { first_name: true, last_name: true } },
+      details: true,
+      member: { select: { first_name: true, last_name: true, birth_date: true } },
     },
   },
 } satisfies Prisma.sunday_meeting_itemInclude;
@@ -72,6 +74,7 @@ function mapTask(task: ItemRecord["task"]): SundayMeetingTaskSummary | null {
   if (!task) {
     return null;
   }
+  const details = parseTaskDetails(task.type, task.details);
   return {
     type: task.type,
     state: task.state,
@@ -79,6 +82,8 @@ function mapTask(task: ItemRecord["task"]): SundayMeetingTaskSummary | null {
     title: task.title,
     description: task.description,
     memberName: memberDisplayName(task.member),
+    details,
+    ordinationIneligible: ordinationIneligible(details, memberBirthYear(task.member?.birth_date ?? null)),
   };
 }
 
@@ -89,6 +94,8 @@ function mapItem(item: ItemRecord): SundayMeetingItem {
   ) {
     throw new Error("Sunday meeting contains an invalid agenda item.");
   }
+  const metadata = parseItemMetadata(item.metadata);
+  const task = mapTask(item.task);
   return {
     id: item.id,
     sundayMeetingId: item.sunday_meeting_id,
@@ -97,15 +104,15 @@ function mapItem(item: ItemRecord): SundayMeetingItem {
     orderIndex: item.order_index,
     slot: isStandardSlot(item.slot) ? item.slot : null,
     content: item.content,
-    metadata: parseItemMetadata(item.metadata),
+    metadata,
     personMemberId: item.person_member_id,
     personName: item.person_name,
-    personNameResolved:
-      memberDisplayName(item.member) ??
-      item.person_name ??
-      memberDisplayName(item.task?.member ?? null),
+    personNameResolved: metadata?.welcomed
+      ? item.person_name
+      : memberDisplayName(item.member) ?? item.person_name ?? task?.memberName ??
+        (item.type === "member_welcome" && task && task.type !== "child_baptism" ? task.title : null),
     taskId: item.task_id,
-    task: mapTask(item.task),
+    task,
     createdAt: item.created_at.toISOString(),
   };
 }
@@ -406,7 +413,8 @@ export async function loadLeadingSundayMeeting(
   for (const item of meeting.items) {
     const task = item.task;
     if (!task) continue;
-    const type = taskTypes.find((type) => type.type === task.type);
+    const base = taskTypes.find((type) => type.type === task.type);
+    const type = base && resolveTaskType(base, task.details);
     task.typeLabel = type?.name ?? task.type;
     task.stateLabel =
       type?.states.find((state) => state.state === task.state)?.label ??

@@ -15,7 +15,7 @@ content language. Their labels live in the reader component, outside the script 
 
 The reading view uses large responsive text, bold participant names, simple lists,
 subheadings and horizontal separators. It has no editing controls and does not
-advance tasks or record completion. Adult Aaronic Priesthood sustaining text
+advance tasks or record completion. Aaronic Priesthood sustaining text
 includes two visible bracketed pause instructions.
 
 ## Script rules
@@ -59,17 +59,22 @@ includes two visible bracketed pause instructions.
   first. Each has a heading, introduction, one bold name plus office per list row,
   and vote wording. Offices use content, falling back to task title; task
   descriptions are omitted. Sustainings include opposition and thanks. Custom,
-  unrelated and Aaronic-information rows end the run. Aaronic information adds no
-  ward vote, ordination claim, or setting-apart location/time. Adult Aaronic
-  Priesthood sustaining items instead read a separate localized proposal to
-  receive the priesthood and be ordained a priest, with a bold name, votes for
-  and against, and two pauses. They end calling runs and use the linked task
-  type in both modes, including for previously linked items. A custom task mapped
-  to `sustain` receives a neutral proposal and vote. Its saved agenda text or
+  unrelated and announcement rows end the run. [Quorum scripts](../tasks/workflows.md)
+  in Tasks use the [same grouped wording](../../../lib/sunday-meetings/calling-script.ts).
+  Youth leadership announcements report the earlier vote without a second vote.
+- Aaronic Priesthood proposals use the saved office and mention conferral only
+  for the first ordination. Each includes the name, votes for and against, and
+  two pauses. These proposals end calling runs in both reading modes.
+  When the member is too young for the saved office in the planned year,
+  a warning replaces the proposal. A custom task mapped to `sustain` receives
+  a neutral proposal and vote. Its saved agenda text or
   task title supplies the detail. Task descriptions stay out of sustaining votes.
 - Contiguous announcements receive one localized heading. A different item starts
-  a new announcement group. Ordinary member welcomes invite support; child-baptism
-  welcomes instead recognize baptism and confirmation. Confirmations, child
+  a new announcement group. Welcome text distinguishes a move-in from a recent
+  convert. Recorded welcomes use the name and reason saved at completion.
+  For custom welcome tasks without a linked name, the task title supplies the
+  name. The script omits private descriptions. Child baptism recognition and
+  existing standalone welcomes keep their own wording. Confirmations, child
   blessings and children's presentations retain their introductions.
 - Fast/testimony meetings place the testimony invitation and thanks after saved
   program rows and before closing. Put introductions in program and text to read

@@ -1,25 +1,35 @@
 "use client";
+
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Combobox } from "@/components/ui/combobox";
+import { Combobox, type ComboboxItem } from "@/components/ui/combobox";
 import {
   Dialog,
-  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
+import { parseTaskDate, resolveHideUntil, taskDateLabel } from "@/lib/tasks/dates";
+import { resolveTaskType } from "@/lib/tasks/details";
+import { withAaronicSustaining } from "@/lib/tasks/calling-details";
+import { changedTaskFields, taskEditValues, type TaskPatch } from "@/lib/tasks/edit";
 import type { Task, TaskType } from "@/lib/tasks/types";
-import { findTaskType } from "@/lib/tasks/utils";
-import { useState } from "react";
+import { findTaskState, findTaskType } from "@/lib/tasks/utils";
 import { StatePicker } from "./state-picker";
 import { TaskDateFields } from "./task-date-fields";
-import { parseTaskDate, resolveHideUntil, taskDateLabel } from "@/lib/tasks/dates";
+import {
+  changeOrdinationYear,
+  hasTaskDetails,
+  makeTaskDetailsDraft,
+  taskDetailsFromDraft,
+} from "./task-details-draft";
+import { TaskDialogContent } from "./task-dialog-content";
+import { TaskDetailsFields } from "./task-details-fields";
 import { TypeBadge } from "./type-badge";
-type Item = import("@/lib/members/choices").MemberChoice;
+
 export function EditTaskModal({
   task,
   taskTypes,
@@ -31,33 +41,50 @@ export function EditTaskModal({
 }: {
   task: Task;
   taskTypes: TaskType[];
-  memberItems: Item[];
-  userItems: Item[];
+  memberItems: (ComboboxItem & { birthYear: number | null })[];
+  userItems: ComboboxItem[];
   today: string;
   onClose: () => void;
-  onSave: (draft: {
-    title: string | null;
-    memberId: string | null;
-    assignedUserId: string | null;
-    ownerUserId: string | null;
-    state: string;
-    description: string | null;
-    dueDate: string | null;
-    hideUntilDate: string | null;
-  }) => void;
+  onSave: (patch: TaskPatch) => Promise<void>;
 }) {
-  const typeDef = findTaskType(taskTypes, task.type);
-  const showTitle = typeDef?.configuration.showTaskTitle ?? true;
-
+  const [initial] = useState(() => taskEditValues(task));
+  const baseType = findTaskType(taskTypes, task.type);
+  const kind = hasTaskDetails(task.type) ? task.type : null;
   const [title, setTitle] = useState(task.title ?? "");
   const [memberId, setMemberId] = useState(task.member_id);
   const [assignedUserId, setAssignedUserId] = useState(task.assigned_user_id);
   const [ownerUserId, setOwnerUserId] = useState(task.owner_user_id);
   const [state, setState] = useState(task.state);
   const [description, setDescription] = useState(task.description ?? "");
-
   const [dueDate, setDueDate] = useState(task.due_date ?? "");
   const [hideUntil, setHideUntil] = useState(task.hide_until_date ?? "");
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const saving = useRef(false);
+
+  const currentYear = Number(today.slice(0, 4));
+  const birthYear = memberItems.find((member) => member.value === memberId)?.birthYear ?? null;
+  const [detailsDraft, setDetailsDraft] = useState(() =>
+    kind && task.details ? makeTaskDetailsDraft(kind, currentYear, birthYear, task.details) : null,
+  );
+  const details = detailsDraft ? taskDetailsFromDraft(detailsDraft, birthYear) : null;
+  const typeDef = baseType && resolveTaskType(baseType, details ?? task.details);
+
+  let selectedState = state;
+  if (baseType && typeDef && !findTaskState(typeDef, state)) {
+    const originalTypeDef = resolveTaskType(baseType, task.details);
+    const oldIndex = originalTypeDef.states.findIndex((item) => item.state === state);
+    if (oldIndex !== -1) {
+      selectedState =
+        originalTypeDef.states.slice(0, oldIndex).reverse().find((item) => findTaskState(typeDef, item.state))?.state
+        ?? typeDef.states[0]?.state ?? state;
+    }
+  }
+
+  const titleOnlyOrdination = initial.details?.kind === "priesthood_aaronic" && !initial.memberId && !!initial.title;
+  const memberRequired = !!detailsDraft && !titleOnlyOrdination && (kind === "calling" || kind === "priesthood_aaronic");
+  const showTitle = titleOnlyOrdination || (!detailsDraft && (baseType?.configuration.showTaskTitle ?? true));
+
   let dueError: string | null = null;
   let hideError: string | null = null;
   let parsedDueDate: string | null = null;
@@ -67,92 +94,141 @@ export function EditTaskModal({
   try { parsedHideUntil = resolveHideUntil(hideUntil, today); }
   catch (error) { hideError = error instanceof Error ? error.message : "Invalid hide until date."; }
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (dueError || hideError) return;
-    onSave({
-      title: title.trim() || null,
-      memberId,
-      assignedUserId,
-      ownerUserId,
-      state,
-      description: description.trim() || null,
-      dueDate: parsedDueDate,
-      hideUntilDate: parsedHideUntil,
-    });
+  async function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    if (saving.current || dueError || hideError) return;
+    const titleValue = title.trim() || null;
+    if ((memberRequired || (titleOnlyOrdination && !titleValue)) && !memberId) {
+      setError("Choose a member.");
+      return;
+    }
+    if (detailsDraft && !details) {
+      setError("Complete the task details before saving.");
+      return;
+    }
+    if (details?.kind === "member_welcome" && !memberId && !titleValue) {
+      setError("Enter the member’s name.");
+      return;
+    }
+
+    saving.current = true;
+    setPending(true);
+    setError(null);
+    try {
+      const patch = changedTaskFields(initial, {
+        title: titleValue,
+        memberId,
+        assignedUserId,
+        ownerUserId,
+        state: selectedState,
+        description: description.trim() || null,
+        dueDate: parsedDueDate,
+        hideUntilDate: parsedHideUntil,
+        details,
+      });
+      if (Object.keys(patch).length) await onSave(patch);
+      onClose();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Failed to save task.");
+    } finally {
+      saving.current = false;
+      setPending(false);
+    }
   }
 
   return (
     <Dialog
       open
       onOpenChange={(open) => {
-        if (!open) onClose();
+        if (!open && !saving.current) onClose();
       }}
     >
-      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg">
+      <TaskDialogContent
+        className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg"
+        showCloseButton={!pending}
+        aria-describedby={undefined}
+      >
         <DialogHeader>
           <DialogTitle>Edit task</DialogTitle>
+          {baseType && <TypeBadge taskType={baseType} size="big" />}
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          {showTitle && (
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="edit-title">Title</Label>
-              <Input
-                id="edit-title"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="Task title"
-              />
-            </div>
-          )}
+        <form onSubmit={handleSubmit} className="flex min-w-0 flex-col gap-4">
+          <fieldset disabled={pending} className="min-w-0">
+            <FieldGroup className="gap-4">
+              <Field className="gap-1.5">
+                <FieldLabel htmlFor="edit-member">Member</FieldLabel>
+                <Combobox
+                  id="edit-member"
+                  items={memberItems}
+                  value={memberId}
+                  onChange={(id) => {
+                    if (memberId !== id && detailsDraft?.kind === "priesthood_aaronic") {
+                      const selectedBirthYear = memberItems.find((member) => member.value === id)?.birthYear ?? null;
+                      setDetailsDraft(changeOrdinationYear(
+                        { ...detailsDraft, office: "", firstConferral: null },
+                        detailsDraft.ordinationYear,
+                        selectedBirthYear,
+                      ));
+                    }
+                    setMemberId(id);
+                  }}
+                  placeholder="Select member"
+                  searchPlaceholder="Search members…"
+                  emptyText="No members found."
+                  clearable={!memberRequired}
+                  clearLabel="No member"
+                  className="min-h-11"
+                />
+              </Field>
 
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="edit-member">Member</Label>
-            <Combobox
-              id="edit-member"
-              items={memberItems}
-              value={memberId}
-              onChange={setMemberId}
-              placeholder="Select member"
-              searchPlaceholder="Search members…"
-              emptyText="No members found."
-              clearable
-              clearLabel="No member"
-            />
-          </div>
+              {showTitle && (
+                <Field className="gap-1.5">
+                  <FieldLabel htmlFor="edit-title">{kind === "member_welcome" ? "Name" : "Title"}</FieldLabel>
+                  <Input id="edit-title" value={title} onChange={(event) => setTitle(event.target.value)} className="min-h-11" />
+                </Field>
+              )}
 
-          <Table>
-            <TableBody>
-              <TableRow>
-                <TableCell className="w-28 font-medium">Type</TableCell>
-                <TableCell>
-                  {typeDef ? (
-                    <TypeBadge taskType={typeDef} size="big" />
-                  ) : (
-                    <span className="text-sm text-muted-foreground">—</span>
-                  )}
-                </TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell className="w-28 font-medium">Status</TableCell>
-                <TableCell>
-                  {typeDef ? (
-                    <StatePicker
-                      typeDef={typeDef}
-                      value={state}
-                      align="start"
-                      onSelect={(toState) => setState(toState)}
-                    />
-                  ) : (
-                    <span className="text-sm text-muted-foreground">—</span>
-                  )}
-                </TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell className="font-medium">
-                  <Label htmlFor="edit-assignee">Assignee</Label>
-                </TableCell>
-                <TableCell>
+              {detailsDraft ? (
+                <TaskDetailsFields
+                  draft={detailsDraft}
+                  title={title}
+                  memberId={memberId}
+                  birthYear={birthYear}
+                  currentYear={currentYear}
+                  onChange={draft => setDetailsDraft(draft.kind === "calling"
+                    ? withAaronicSustaining(draft, baseType?.configuration.aaronicSustaining,
+                        task.details?.kind === "calling" ? task.details : undefined)
+                    : draft)}
+                  onTitleChange={setTitle}
+                />
+              ) : kind && (
+                <Field className="gap-1.5">
+                  <FieldDescription>This task was saved without {kind === "priesthood_aaronic" ? "ordination" : baseType?.name.toLowerCase() ?? "task"} details.</FieldDescription>
+                  <Button type="button" variant="outline" className="w-fit" onClick={() =>
+                    setDetailsDraft(makeTaskDetailsDraft(kind, currentYear, birthYear))
+                  }>
+                    Add details
+                  </Button>
+                </Field>
+              )}
+
+              {typeDef && (
+                <Field className="gap-1.5">
+                  <FieldLabel htmlFor="edit-status">Status</FieldLabel>
+                  <StatePicker
+                    id="edit-status"
+                    typeDef={typeDef}
+                    value={selectedState}
+                    ownerUserId={ownerUserId}
+                    buttonClassName="min-h-11"
+                    onSelect={setState}
+                  />
+                </Field>
+              )}
+
+              <FieldGroup className="grid gap-4 sm:grid-cols-2">
+                <Field className="min-w-0 gap-1.5">
+                  <FieldLabel htmlFor="edit-assignee">Assignee</FieldLabel>
                   <Combobox
                     items={userItems}
                     id="edit-assignee"
@@ -163,14 +239,11 @@ export function EditTaskModal({
                     emptyText="No users found."
                     clearable
                     clearLabel="No assignee"
+                    className="min-h-11"
                   />
-                </TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell className="font-medium">
-                  <Label htmlFor="edit-owner">Owner</Label>
-                </TableCell>
-                <TableCell>
+                </Field>
+                <Field className="min-w-0 gap-1.5">
+                  <FieldLabel htmlFor="edit-owner">Owner</FieldLabel>
                   <Combobox
                     id="edit-owner"
                     items={userItems}
@@ -181,38 +254,44 @@ export function EditTaskModal({
                     emptyText="No users found."
                     clearable
                     clearLabel="No owner"
+                    className="min-h-11"
                   />
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
+                </Field>
+              </FieldGroup>
 
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="edit-description">Description</Label>
-            <Textarea
-              id="edit-description"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              rows={4}
-              placeholder="Add details…"
-            />
-          </div>
+              <Field className="gap-1.5">
+                <FieldLabel htmlFor="edit-description">Description</FieldLabel>
+                <Textarea
+                  id="edit-description"
+                  value={description}
+                  onChange={(event) => setDescription(event.target.value)}
+                  rows={3}
+                />
+              </Field>
 
-          <TaskDateFields dueDate={dueDate} hideUntil={hideUntil}
-            onDueDateChange={setDueDate} onHideUntilChange={setHideUntil}
-            dueError={dueError} hideError={hideError}
-            hidePreview={parsedHideUntil
-              ? parsedHideUntil > today ? `Visible on ${taskDateLabel(parsedHideUntil)}.` : "Visible now."
-              : null} />
+              <TaskDateFields
+                dueDate={dueDate}
+                hideUntil={hideUntil}
+                onDueDateChange={setDueDate}
+                onHideUntilChange={setHideUntil}
+                dueError={dueError}
+                hideError={hideError}
+                hidePreview={parsedHideUntil
+                  ? parsedHideUntil > today ? `Visible on ${taskDateLabel(parsedHideUntil)}.` : "Visible now."
+                  : null}
+              />
+            </FieldGroup>
+          </fieldset>
 
+          {error && <FieldError>{error}</FieldError>}
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>
-              Cancel
+            <Button type="button" variant="outline" disabled={pending} onClick={onClose}>Cancel</Button>
+            <Button type="submit" disabled={pending || !!dueError || !!hideError}>
+              {pending ? "Saving…" : "Save"}
             </Button>
-            <Button type="submit" disabled={!!dueError || !!hideError}>Save</Button>
           </DialogFooter>
         </form>
-      </DialogContent>
+      </TaskDialogContent>
     </Dialog>
   );
 }

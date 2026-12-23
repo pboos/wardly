@@ -4,9 +4,10 @@ import { revalidatePath } from "next/cache";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
-import { DEFAULT_TASK_TYPES, parseConfiguration } from "@/lib/tasks/defaults";
+import { setAaronicSustaining } from "@/lib/tasks/aaronic-sustaining";
+import type { AaronicSustaining } from "@/lib/tasks/calling-details";
+import { patchTaskConfiguration } from "@/lib/tasks/task-configuration";
 import { loadTaskTypes } from "@/lib/tasks/loader";
-import type { TaskTypeConfiguration } from "@/lib/tasks/types";
 import type { StateAssignment } from "@/lib/tasks/assignment";
 import { findTaskState, findTaskType } from "@/lib/tasks/utils";
 
@@ -18,36 +19,42 @@ export async function updateTaskType(
   return authenticatedAction(identity, async (user) => {
     const wardId = user.ward_id;
 
-    const existing = await prisma.task_type.findUnique({
-      where: { ward_id_type: { ward_id: wardId, type } },
-    });
-    if (!existing) {
-      throw new Error("Task types cannot be created from settings.");
-    }
+    await prisma.$transaction(async tx => {
+      const existing = await tx.task_type.findUnique({
+        where: { ward_id_type: { ward_id: wardId, type } },
+      });
+      if (!existing) {
+        throw new Error("Task types cannot be created from settings.");
+      }
 
-    const name = input.name?.trim();
-    const defaultConfiguration = DEFAULT_TASK_TYPES.find(
-      (defaultType) => defaultType.type === type,
-    )?.configuration;
-    const config: TaskTypeConfiguration = parseConfiguration(
-      existing.configuration,
-      defaultConfiguration,
-    );
-    if (input.durationMinutes !== undefined) {
-      config.durationMinutes = input.durationMinutes;
-    }
-
-    await prisma.task_type.update({
-      where: { ward_id_type: { ward_id: wardId, type } },
-      data: {
-        ...(name ? { name } : {}),
-        configuration: JSON.stringify(config),
-        updated_at: new Date(),
-      },
+      const name = input.name?.trim();
+      await tx.task_type.update({
+        where: { ward_id_type: { ward_id: wardId, type } },
+        data: {
+          ...(name ? { name } : {}),
+          ...(input.durationMinutes === undefined ? {} : {
+            configuration: patchTaskConfiguration(existing.configuration, { durationMinutes: input.durationMinutes }),
+          }),
+          updated_at: new Date(),
+        },
+      });
     });
 
     revalidatePath("/tasks");
     revalidatePath("/tasks/settings");
+  });
+}
+
+export async function updateAaronicSustaining(
+  identity: SessionIdentity | null,
+  setting: AaronicSustaining,
+) {
+  return authenticatedAction(identity, async user => {
+    await prisma.$transaction(tx => setAaronicSustaining(tx, user.ward_id, setting));
+    revalidatePath("/tasks/settings");
+    revalidatePath("/tasks");
+    revalidatePath("/meetings/sunday/[date]", "page");
+    revalidatePath("/meetings/sunday/[date]/leading", "page");
   });
 }
 

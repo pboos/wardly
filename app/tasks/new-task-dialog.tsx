@@ -2,7 +2,6 @@
 
 import { Button } from "@/components/ui/button";
 import {
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -11,25 +10,36 @@ import {
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { TaskType, WardMember, WardUser } from "@/lib/tasks/types";
+import { withAaronicSustaining } from "@/lib/tasks/calling-details";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { createTask as createTaskAction } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
 import { TaskChoiceStep } from "./task-choice-step";
+import {
+  hasTaskDetails,
+  makeTaskDetailsDraft,
+  taskDetailsFromDraft,
+  type TaskDetailsDraft,
+} from "./task-details-draft";
+import { TaskDialogContent } from "./task-dialog-content";
+import { TaskDetailsFields } from "./task-details-fields";
 import { TaskTypeIcon } from "./task-type-icon";
 
-type Step = "type" | "member" | "title" | "assignee";
+type Step = "type" | "member" | "details" | "title" | "assignee";
 
 export function NewTaskDialog({
   taskTypes,
   members,
   users,
+  currentYear,
   onCreated,
   onPendingChange,
 }: {
   taskTypes: TaskType[];
   members: WardMember[];
   users: WardUser[];
+  currentYear: number;
   onCreated: () => void;
   onPendingChange: (pending: boolean) => void;
 }) {
@@ -39,18 +49,31 @@ export function NewTaskDialog({
   const [type, setType] = useState<TaskType | null>(null);
   const [memberId, setMemberId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
+  const [detailsDraft, setDetailsDraft] = useState<TaskDetailsDraft | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const saving = useRef(false);
   const showTitle = type?.configuration.showTaskTitle ?? true;
   const member = members.find((m) => m.id === memberId);
+  const birthYear = member?.birthYear ?? null;
+  const kind = type && hasTaskDetails(type.type) ? type.type : null;
+  const titleValue = kind === "priesthood_aaronic" || (kind === "member_welcome" && memberId)
+    ? ""
+    : showTitle || kind ? title.trim() : "";
+  const optionalMember = kind ? kind === "member_welcome" : showTitle;
+  const afterMember = kind ? "details" : showTitle ? "title" : "assignee";
 
   async function submit(assignedUserId: string | null) {
     if (saving.current || !type) return;
-    const trimmedTitle = showTitle ? title.trim() : "";
-    if (!memberId && !trimmedTitle) {
+    const details = detailsDraft ? taskDetailsFromDraft(detailsDraft, birthYear) : null;
+    if (kind && !details) {
+      setError("Complete the task details before saving.");
+      setStep("details");
+      return;
+    }
+    if (!memberId && !titleValue) {
       setError("Enter a title or choose a member.");
-      setStep(showTitle ? "title" : "member");
+      setStep(optionalMember ? afterMember : "member");
       return;
     }
     saving.current = true;
@@ -61,8 +84,9 @@ export function NewTaskDialog({
       await createTask({
         type: type.type,
         memberId,
-        title: trimmedTitle || null,
+        title: titleValue || null,
         assignedUserId,
+        details,
       });
       toast.success("Task added.");
       onCreated();
@@ -88,16 +112,28 @@ export function NewTaskDialog({
     setStep("assignee");
   }
 
+  function nextDetails() {
+    if (!detailsDraft || !taskDetailsFromDraft(detailsDraft, birthYear)) {
+      setError("Complete the task details to continue.");
+      return;
+    }
+    if (kind === "member_welcome" && !memberId && !titleValue) {
+      setError("Enter the member’s name.");
+      return;
+    }
+    setError(null);
+    setStep("assignee");
+  }
+
   return (
-    <DialogContent
+    <TaskDialogContent
       className="max-h-[90dvh] overflow-y-auto"
       showCloseButton={!pending}
     >
       <DialogHeader>
         <DialogTitle>Add task</DialogTitle>
         <DialogDescription>
-          Choose a type, then fill in each field. Enter confirms your choice;
-          the last field adds the task.
+          Select an assignee in the last step to add the task.
         </DialogDescription>
       </DialogHeader>
       {type && step !== "type" && (
@@ -109,7 +145,7 @@ export function NewTaskDialog({
               · {member.first_name} {member.last_name}
             </span>
           )}
-          {showTitle && title.trim() && <span>· {title.trim()}</span>}
+          {step === "assignee" && titleValue && <span>· {titleValue}</span>}
         </div>
       )}
       <FieldGroup>
@@ -126,8 +162,11 @@ export function NewTaskDialog({
             onChoose={(value) => {
               const selected = taskTypes.find((t) => t.type === value);
               if (!selected) return;
+              if (type?.type !== value) {
+                setDetailsDraft(null);
+                setTitle("");
+              }
               setType(selected);
-              if (!selected.configuration.showTaskTitle) setTitle("");
               setError(null);
               setStep("member");
             }}
@@ -138,7 +177,7 @@ export function NewTaskDialog({
             key="member"
             label="Member"
             disabled={pending}
-            optionalLabel={showTitle ? "Skip member" : undefined}
+            optionalLabel={kind === "member_welcome" ? "Enter name manually" : optionalMember ? "Skip member" : undefined}
             items={members.map((m) => ({
               value: m.id,
               label: `${m.first_name} ${m.last_name}`,
@@ -146,10 +185,48 @@ export function NewTaskDialog({
             }))}
             onChoose={(value) => {
               setMemberId(value);
+              if (kind && (!detailsDraft || (kind === "priesthood_aaronic" && value !== memberId))) {
+                const selectedBirthYear = members.find((m) => m.id === value)?.birthYear ?? null;
+                setDetailsDraft(makeTaskDetailsDraft(kind, currentYear, selectedBirthYear));
+              }
               setError(null);
-              setStep(showTitle ? "title" : "assignee");
+              setStep(afterMember);
             }}
           />
+        )}
+        {step === "details" && detailsDraft && (
+          <form
+            id="new-task-details-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              nextDetails();
+            }}
+            onKeyDownCapture={(event) => {
+              if (event.key === "Enter" && (event.nativeEvent.isComposing || event.repeat)) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+            }}
+          >
+            <TaskDetailsFields
+              draft={detailsDraft}
+              title={title}
+              memberId={memberId}
+              birthYear={birthYear}
+              currentYear={currentYear}
+              onChange={(draft) => {
+                setDetailsDraft(draft.kind === "calling"
+                  ? withAaronicSustaining(draft, type?.configuration.aaronicSustaining)
+                  : draft);
+                setError(null);
+              }}
+              onTitleChange={(value) => {
+                setTitle(value);
+                setError(null);
+              }}
+              autoFocus
+            />
+          </form>
         )}
         {step === "title" && (
           <Field data-invalid={!!error}>
@@ -200,22 +277,19 @@ export function NewTaskDialog({
             disabled={pending}
             onClick={() => {
               setError(null);
-              setStep(
-                step === "member"
-                  ? "type"
-                  : step === "title"
-                    ? "member"
-                    : showTitle
-                      ? "title"
-                      : "member",
-              );
+              if (step === "member") setStep("type");
+              else if (step === "assignee" && afterMember !== "assignee") setStep(afterMember);
+              else setStep("member");
             }}
           >
             Back
           </Button>
         )}
         {step === "title" && <Button onClick={nextTitle}>Next</Button>}
+        {step === "details" && (
+          <Button type="submit" form="new-task-details-form">Next</Button>
+        )}
       </DialogFooter>
-    </DialogContent>
+    </TaskDialogContent>
   );
 }

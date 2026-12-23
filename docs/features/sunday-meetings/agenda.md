@@ -34,7 +34,7 @@ Read the [overview](README.md) first; schedule-specific editing is in [schedule]
   narrow screens and each has its own removal control. Removing a person clears
   a standard record or deletes an empty extra; the + returns when capacity allows.
   Reorder arrows move all records in the group together.
-- Convert confirmations, member welcomes, and child blessings also use compact
+- Convert confirmations, existing standalone welcomes, and child blessings also use compact
   title-and-name rows, with the same member/free-text picker as talks and prayers.
   They no longer offer details fields when adding or editing; previously saved
   details remain stored. Clicking an assigned single-person name opens the picker
@@ -71,7 +71,7 @@ The dialog and server share creation rules in
 
 | Item type                                                                        | Allowed sections when adding         |
 | -------------------------------------------------------------------------------- | ------------------------------------ |
-| Member welcome, naming and blessing a child, convert confirmation, ward business | Ward business                        |
+| Naming and blessing a child, convert confirmation, ward business                 | Ward business                        |
 | Prayer                                                                           | Opening, Closing                     |
 | Musical number                                                                   | Opening, Program, Closing            |
 | Hymn                                                                             | Opening, Sacrament, Program, Closing |
@@ -143,10 +143,20 @@ controls, task suggestions, and standard-slot movement rules are unchanged.
   types are `sustain`, `calling_release`, `priesthood_aaronic_inform`,
   `child_naming_blessing`, and `member_welcome`. The automatic child-blessing
   workflow maps its Blessing state to `child_naming_blessing`; the child-baptism
-  workflow maps its In front of ward state to `member_welcome`. Calling and adult Aaronic
-  Priesthood tasks map their ward sustaining to `sustain`. In leading mode, the linked
-  task type selects the calling vote or the adult priesthood proposal. Quorum and
-  stake sustainings take place outside Sunday Ward business.
+  workflow maps its In front of ward state to `member_welcome`.
+  Calling and Aaronic Priesthood tasks offer ward votes through `sustain`.
+  Quorum, age-group and stake votes take place outside Ward business.
+  Youth leaders sustained in a quorum or age group appear here only at
+  **Announce in sacrament meeting**, using `priesthood_aaronic_inform`.
+  The [Calling setting](../tasks/workflows.md#calling) can instead route Aaronic
+  quorum leadership to one ward vote with no later announcement.
+- Create [Welcome member](../tasks/workflows.md) in Tasks. The Sunday Add item
+  menu omits welcomes. At **Welcome in sacrament meeting**, add or move the
+  task like other available tasks. **Mark welcomed** checks that the task is
+  still on the Sunday shown in the editor. It then closes the task and
+  preserves the name and welcome reason on the agenda. Recorded welcomes
+  can no longer be moved, edited, or removed. Child baptism recognition
+  has its own workflow and does not offer this action.
 - Unselected candidates have no agenda row. Tasks already in this meeting are
   excluded; tasks on other Sundays show “Moves from [date]”. Each added task saves
   atomically as a separate business entry with the mapped type, task member/title,

@@ -1,4 +1,5 @@
-import { AARONIC_TASK_TYPES } from "./aaronic-defaults";
+import { BUSINESS_TASK_TYPES } from "./business-defaults";
+import { PRIESTHOOD_TASK_TYPES } from "./priesthood-defaults";
 import type { TaskType, TaskTypeConfiguration } from "./types";
 import { withDefaultStateValues } from "./utils";
 
@@ -413,161 +414,8 @@ export const DEFAULT_TASK_TYPES: TaskType[] = withDefaultStateValues([
       },
     ],
   },
-  {
-    type: "calling",
-    name: "Calling",
-    name_short: "C",
-    color: "#f59e0b",
-    configuration: { durationMinutes: 10, showTaskTitle: true },
-    enabled: true,
-    source: "default",
-    states: [
-      {
-        state: "todo",
-        label: "To do",
-        color: "#3b82f6",
-        state_group: "not_started",
-        assign_to_user_id: null,
-      },
-      {
-        state: "talk_to_person",
-        label: "Talk to person",
-        color: "#0ea5e9",
-        state_group: "active",
-        assign_to_user_id: null,
-      },
-      {
-        state: "sustain",
-        label: "Sustain in front of ward",
-        color: "#06b6d4",
-        state_group: "active",
-        assign_to_user_id: null,
-        sunday_meeting_item_type: "sustain",
-      },
-      {
-        state: "set_apart",
-        label: "Set apart",
-        color: "#14b8a6",
-        state_group: "active",
-        assign_to_user_id: null,
-      },
-      {
-        state: "record",
-        label: "Record in LCR",
-        color: "#64748b",
-        state_group: "active",
-        assign_to_user_id: null,
-      },
-      {
-        state: "done",
-        label: "Done",
-        color: "#22c55e",
-        state_group: "closed",
-        assign_to_user_id: null,
-      },
-    ],
-  },
-  ...AARONIC_TASK_TYPES,
-  {
-    type: "priesthood_melchizedek",
-    name: "Melchizedek Priesthood",
-    name_short: "MP",
-    color: "#6d28d9",
-    configuration: { durationMinutes: 30, showTaskTitle: true },
-    enabled: true,
-    source: "default",
-    states: [
-      {
-        state: "todo",
-        label: "Interview",
-        color: "#475569",
-        state_group: "not_started",
-        assign_to_user_id: null,
-      },
-      {
-        state: "stake_interview",
-        label: "Stake interview",
-        color: "#2563eb",
-        state_group: "active",
-        assign_to_user_id: null,
-      },
-      {
-        state: "sustain",
-        label: "Sustain at stake conference",
-        color: "#7e22ce",
-        state_group: "active",
-        assign_to_user_id: null,
-      },
-      {
-        state: "confer_ordain",
-        label: "Confer & Ordain",
-        color: "#b45309",
-        state_group: "active",
-        assign_to_user_id: null,
-      },
-      {
-        state: "report",
-        label: "Report ordination to stake",
-        color: "#0f766e",
-        state_group: "active",
-        assign_to_user_id: null,
-      },
-      {
-        state: "done",
-        label: "Done",
-        color: "#15803d",
-        state_group: "closed",
-        assign_to_user_id: null,
-      },
-    ],
-  },
-  {
-    type: "calling_release",
-    name: "Calling Release",
-    name_short: "CR",
-    color: "#f59e0b",
-    configuration: { durationMinutes: 10, showTaskTitle: true },
-    enabled: true,
-    source: "default",
-    states: [
-      {
-        state: "todo",
-        label: "To do",
-        color: "#3b82f6",
-        state_group: "not_started",
-        assign_to_user_id: null,
-      },
-      {
-        state: "talk_to_person",
-        label: "Talk to person",
-        color: "#0ea5e9",
-        state_group: "active",
-        assign_to_user_id: null,
-      },
-      {
-        state: "in_front_of_ward",
-        label: "In front of ward",
-        color: "#06b6d4",
-        state_group: "active",
-        assign_to_user_id: null,
-        sunday_meeting_item_type: "calling_release",
-      },
-      {
-        state: "record",
-        label: "Record in LCR",
-        color: "#64748b",
-        state_group: "active",
-        assign_to_user_id: null,
-      },
-      {
-        state: "done",
-        label: "Done",
-        color: "#22c55e",
-        state_group: "closed",
-        assign_to_user_id: null,
-      },
-    ],
-  },
+  ...BUSINESS_TASK_TYPES,
+  ...PRIESTHOOD_TASK_TYPES,
   {
     type: "check_in",
     name: "Check-in",
@@ -606,6 +454,8 @@ export function parseConfiguration(
 
     const configuration = parsed as Record<string, unknown>;
     return {
+      ...(configuration.aaronicSustaining === "ward" || configuration.aaronicSustaining === "quorum"
+        ? { aaronicSustaining: configuration.aaronicSustaining } : {}),
       durationMinutes:
         typeof configuration.durationMinutes === "number"
           ? configuration.durationMinutes
