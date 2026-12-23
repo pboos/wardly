@@ -20,6 +20,10 @@ const quorumTitles: Record<string, string> = {
 };
 
 const titles: Record<string, Record<string, string>> = {
+  aaronic_priesthood_quorums: {
+    adviser: "Berater der Kollegien des Aaronischen Priestertums",
+    specialist: "Spezialist für die Kollegien des Aaronischen Priestertums",
+  },
   relief_society: {
     president: "FHV-Präsidentin", first_counselor: "Erste Ratgeberin in der FHV-Präsidentschaft",
     second_counselor: "Zweite Ratgeberin in der FHV-Präsidentschaft", secretary: "FHV-Sekretärin",

@@ -1,5 +1,7 @@
 import {
+  callingAudience,
   callingRole,
+  organisations,
   quorums,
   type CallingDetails,
 } from "./calling-details";
@@ -66,15 +68,20 @@ function readTaskDetails(type: string, value: unknown): TaskDetails | null {
   switch (details.kind) {
     case "calling": {
       const { organisation, role, quorum } = details;
-      if (typeof organisation !== "string" || typeof role !== "string") return null;
-      if (organisation === "aaronic_priesthood_quorums") {
-        if (typeof quorum !== "string") return null;
-        const calling = { kind: details.kind, organisation, role, quorum } satisfies CallingDetails;
-        return callingRole(calling) ? calling : null;
+      if (typeof organisation !== "string" || !organisations.some(o => o.value === organisation)) return null;
+      const calling: CallingDetails = { kind: details.kind, organisation };
+      if (quorum !== undefined && quorum !== "") {
+        if (organisation !== "aaronic_priesthood_quorums" ||
+            typeof quorum !== "string" || !quorums.some(q => q.value === quorum)) return null;
+        calling.quorum = quorum;
       }
-      if (quorum !== undefined) return null;
-      const calling = { kind: details.kind, organisation, role } satisfies CallingDetails;
-      return callingRole(calling) ? calling : null;
+      // Older tasks used an explicit "other" role for manual titles.
+      if (role !== undefined && role !== "" && role !== "other") {
+        if (typeof role !== "string") return null;
+        calling.role = role;
+        if (!callingRole(calling)) return null;
+      }
+      return calling;
     }
     case "priesthood_aaronic": {
       const office = offices.find(({ value }) => value === details.office)?.value;
@@ -116,7 +123,7 @@ export function validateTaskDetails(
 
   const details = readTaskDetails(type, value);
   if (!details) {
-    if (type === "calling") throw new Error("Choose an organisation and calling role.");
+    if (type === "calling") throw new Error("Choose a valid organisation and check any selected quorum or role.");
     if (type === "member_welcome") throw new Error("Choose why the member is being welcomed.");
     throw new Error("Choose the office and ordination year, and confirm whether to confer the Aaronic Priesthood.");
   }
@@ -130,7 +137,7 @@ export function validateTaskDetails(
 
 function resolveCalling(base: TaskType, details: CallingDetails | null): TaskState[] {
   const role = details && callingRole(details);
-  const audience = role ? role.audience : "ward";
+  const audience = details ? callingAudience(details) : "ward";
   const quorumLabel = quorums.find(({ value }) => value === details?.quorum)?.label.toLowerCase();
 
   return base.states

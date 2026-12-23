@@ -64,7 +64,7 @@ export function makeTaskDetailsDraft(
     };
   }
   if (kind === "calling") {
-    return details?.kind === kind ? details : { kind, organisation: "", role: "" };
+    return details?.kind === kind ? details : { kind, organisation: "" };
   }
   return details?.kind === kind ? details : { kind, reason: "" };
 }

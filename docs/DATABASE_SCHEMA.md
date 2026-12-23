@@ -322,7 +322,7 @@ CREATE INDEX idx_task_ward_completed ON task (ward_id, completed_at);
 ---
 
 `details` is nullable JSON text. Its `kind` matches the task type. Calling
-details store organisation, role and applicable quorum. Aaronic ordinations
+details store the organisation and optional role and quorum. Aaronic ordinations
 store office, firstConferral and ordinationYear. Member welcomes store reason.
 Existing tasks without details remain readable. See [task workflows](features/tasks/workflows.md).
 

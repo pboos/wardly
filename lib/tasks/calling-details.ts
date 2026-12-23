@@ -1,7 +1,7 @@
 export type CallingDetails = {
   kind: "calling";
   organisation: string;
-  role: string;
+  role?: string;
   quorum?: string;
 };
 
@@ -38,7 +38,6 @@ const secretary = ["secretary", "secretary"];
 const adviser = ["adviser", "adviser"];
 const specialist = ["specialist", "specialist"];
 const teacher = ["teacher", "teacher"];
-const other = ["other", "calling"];
 
 function roles(
   name: string,
@@ -57,7 +56,7 @@ function roles(
 const rolesByOrganisation = new Map<string, Role[]>([
   ["elders_quorum", [
     ...roles("Elders quorum", presidency),
-    ...roles("Elders quorum", [secretary, teacher, ["ministering_secretary", "ministering secretary"], other], "quorum"),
+    ...roles("Elders quorum", [secretary, teacher, ["ministering_secretary", "ministering secretary"]], "quorum"),
   ]],
   ["young_women", [
     ...roles("Young Women class", [...presidency, secretary], "age_group", true),
@@ -68,32 +67,29 @@ const rolesByOrganisation = new Map<string, Role[]>([
       ["adult_secretary", "secretary"],
       adviser,
       specialist,
-      other,
     ]),
   ]],
-  ["relief_society", roles("Relief Society", [...presidency, secretary, teacher, other])],
+  ["relief_society", roles("Relief Society", [...presidency, secretary, teacher])],
   ["primary", roles("Primary", [
     ...presidency, secretary, teacher, ["music_leader", "music leader"],
     ["pianist", "pianist"], ["nursery_leader", "nursery leader"],
-    ["activity_leader", "activity leader"], other,
+    ["activity_leader", "activity leader"],
   ])],
-  ["sunday_school", roles("Sunday School", [...presidency, secretary, teacher, other])],
+  ["sunday_school", roles("Sunday School", [...presidency, secretary, teacher])],
   ["bishopric", [
     { value: "bishop", label: "Bishop", audience: "ward" },
-    ...roles("Bishopric", [...presidency.slice(1), other]),
+    ...roles("Bishopric", presidency.slice(1)),
     { value: "ward_clerk", label: "Ward clerk", audience: "ward" },
     { value: "executive_secretary", label: "Ward executive secretary", audience: "ward" },
   ]],
   ["ward_missionaries", [
     { value: "mission_leader", label: "Ward mission leader", audience: "ward" },
     { value: "missionary", label: "Ward missionary", audience: "ward" },
-    { value: "other", label: "Other missionary calling", audience: "ward" },
   ]],
   ["temple_and_family_history", roles("Ward temple and family history", [
-    ["leader", "leader"], ["consultant", "consultant"], other,
+    ["leader", "leader"], ["consultant", "consultant"],
   ])],
-  ["young_single_adult", roles("Young single adult", [["leader", "leader"], other])],
-  ["other", [{ value: "other", label: "Other calling", audience: "ward" }]],
+  ["young_single_adult", roles("Young single adult", [["leader", "leader"]])],
 ]);
 
 function rolesFor(organisation: string, quorum?: string): Role[] {
@@ -101,6 +97,7 @@ function rolesFor(organisation: string, quorum?: string): Role[] {
     return rolesByOrganisation.get(organisation) ?? [];
   }
 
+  if (!quorum) return roles("Aaronic Priesthood quorum", [adviser, specialist]);
   const choice = quorums.find(({ value }) => value === quorum);
   if (!choice) return [];
 
@@ -110,7 +107,7 @@ function rolesFor(organisation: string, quorum?: string): Role[] {
 
   return [
     ...roles(choice.label, youthLeadership, "quorum", true),
-    ...roles(choice.label, [adviser, specialist, other]),
+    ...roles(choice.label, [adviser, specialist]),
   ];
 }
 
@@ -125,5 +122,5 @@ export function callingRole(details: CallingDetails): Role | undefined {
 }
 
 export function callingAudience(details: CallingDetails): Audience {
-  return callingRole(details)?.audience ?? "ward";
+  return callingRole(details)?.audience ?? (details.organisation === "elders_quorum" ? "quorum" : "ward");
 }

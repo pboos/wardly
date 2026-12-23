@@ -9,15 +9,19 @@ and resulting status together before saving.
 
 ## Calling
 
-Select an organisation and role. For **Aaronic Priesthood Quorums**, also select
-the deacons, teachers or priests quorum. Wardly suggests a [calling title](../../../lib/tasks/calling-title.ts)
-in the ward content language. You can edit the title that will be read aloud.
-The [role](../../../lib/tasks/calling-details.ts) determines where to sustain.
+Choose a member and an organisation. Quorum, role and **Calling title** are
+optional. Type a title directly or choose a role to suggest a [title](../../../lib/tasks/calling-title.ts)
+in the ward content language. Changing or clearing a selection keeps a custom
+title. **Other Callings** goes straight to the title field. If there is no
+title or role, the sustaining script flags the missing title.
 
-The picker follows the organisation directory order. Ward Missionaries,
-Temple and Family History, and Young Single Adult each offer suggested roles
-and a custom title option. Use **Other Callings** for roles outside the listed
-organisations.
+For **Aaronic Priesthood Quorums**, leave **No specific quorum** for an
+adviser or specialist serving all quorums. Choose a quorum to see its youth
+leadership roles. The form shows the [sustaining audience](../../../lib/tasks/calling-details.ts).
+Wardly uses the selections, never the title text, to determine the audience.
+With **No preset role**, the ward votes except for Elders Quorum callings,
+which go to the elders quorum. Select the relevant role for an elders quorum
+presidency member or a youth leader.
 
 | Calling | Vote | Later sacrament meeting announcement |
 | --- | --- | --- |

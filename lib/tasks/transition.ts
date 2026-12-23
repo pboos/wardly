@@ -1,9 +1,10 @@
 import type { Prisma } from "@/generated/prisma/client";
+import { resolveHymnLocale } from "@/lib/hymns/locales";
 import { parseItemMetadata } from "@/lib/sunday-meetings/types";
 import { resolveStateAssignee } from "./assignment";
+import { suggestedCallingTitle } from "./calling-title";
 import { parseTaskDate } from "./dates";
 import {
-  callingRoles,
   memberBirthYear,
   parseTaskDetails,
   resolveTaskType,
@@ -44,9 +45,9 @@ export async function taskContent(
     throw new Error("Select a member.");
   }
   if (details?.kind === "member_welcome" && member) title = null;
-  if (details?.kind === "calling" && !title) {
-    title = callingRoles(details.organisation, details.quorum)
-      .find(role => role.value === details.role)?.label ?? null;
+  if (details?.kind === "calling" && details.role && !title) {
+    const ward = await tx.ward.findUniqueOrThrow({ where: { id: wardId }, select: { content_locale: true } });
+    title = suggestedCallingTitle(details, resolveHymnLocale(ward.content_locale) ?? "en") || null;
   }
   if (!memberId && !title) throw new Error("A task requires either a title or a member.");
   return { member_id: memberId, title, details: details ? JSON.stringify(details) : null };

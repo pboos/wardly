@@ -116,10 +116,6 @@ export function NewTaskDialog({
       setError("Complete the task details to continue.");
       return;
     }
-    if (kind === "calling" && !titleValue) {
-      setError("Enter the calling title.");
-      return;
-    }
     if (kind === "member_welcome" && !memberId && !titleValue) {
       setError("Enter the member’s name.");
       return;

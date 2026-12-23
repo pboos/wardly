@@ -105,10 +105,6 @@ export function EditTaskModal({
       setError("Complete the task details before saving.");
       return;
     }
-    if (details?.kind === "calling" && !titleValue) {
-      setError("Enter the calling title.");
-      return;
-    }
     if (details?.kind === "member_welcome" && !memberId && !titleValue) {
       setError("Enter the member’s name.");
       return;

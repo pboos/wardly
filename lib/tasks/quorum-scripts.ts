@@ -5,6 +5,7 @@ import { callingAudience, quorums } from "./details";
 import type { Task } from "./types";
 
 export function buildQuorumScripts(tasks: readonly Task[], today: string, language: "en" | "de") {
+  const { copy } = leadingCopy(language);
   const groups = new Map<string, ScriptSpan[][]>();
   for (const task of tasks) {
     const { details } = task;
@@ -12,12 +13,14 @@ export function buildQuorumScripts(tasks: readonly Task[], today: string, langua
         callingAudience(details) !== "quorum") continue;
     const label = quorums.find(q => q.value === details.quorum)?.label ?? "Elders quorum";
     const name = [task.member_first_name, task.member_last_name].filter(Boolean).join(" ");
-    if (!name || !task.title) continue;
+    if (!name) continue;
     const rows = groups.get(label) ?? [];
-    rows.push([{ kind: "name", text: name }, { kind: "text", text: `: ${task.title}` }]);
+    rows.push([
+      { kind: "name", text: name }, { kind: "text", text: ": " },
+      task.title ? { kind: "text", text: task.title } : { kind: "missing", text: copy.missingDetail },
+    ]);
     groups.set(label, rows);
   }
-  const { copy } = leadingCopy(language);
   return Array.from(groups, ([label, rows]) => ({
     label,
     count: rows.length,

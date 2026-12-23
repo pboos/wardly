@@ -1,11 +1,11 @@
 import { useContext, useId } from "react";
-import { suggestedCallingTitle } from "@/lib/tasks/calling-title";
-import { TaskLanguage } from "./task-language";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { callingRoles, organisations, quorums, type CallingDetails } from "@/lib/tasks/details";
+import { suggestedCallingTitle } from "@/lib/tasks/calling-title";
+import { callingAudience, callingRoles, organisations, quorums, type CallingDetails } from "@/lib/tasks/details";
 import { AARONIC_QUORUMS } from "./task-details-draft";
 import { TaskDetailSelect } from "./task-detail-select";
+import { TaskLanguage } from "./task-language";
 
 export function CallingDetailsFields({
   draft,
@@ -24,16 +24,14 @@ export function CallingDetailsFields({
   const language = useContext(TaskLanguage);
   const showQuorum = draft.organisation === AARONIC_QUORUMS;
   const roles = callingRoles(draft.organisation, draft.quorum);
+  const audience = callingAudience(draft);
+  const quorumLabel = quorums.find(q => q.value === draft.quorum)?.label;
 
-  function changeRole(role: string) {
+  function changeDetails(next: CallingDetails) {
     if (!title.trim() || title === suggestedCallingTitle(draft, language)) {
-      onTitleChange(suggestedCallingTitle({ ...draft, role }, language));
+      onTitleChange(suggestedCallingTitle(next, language));
     }
-    onChange({ ...draft, role });
-  }
-
-  function resetRole() {
-    if (title === suggestedCallingTitle(draft, language)) onTitleChange("");
+    onChange(next);
   }
 
   return (
@@ -42,27 +40,30 @@ export function CallingDetailsFields({
         label="Organisation"
         options={organisations}
         value={draft.organisation}
-        onChange={(organisation) => {
-          resetRole();
-          onChange({ kind: "calling", organisation, role: "" });
-        }}
+        onChange={(organisation) => changeDetails({ kind: "calling", organisation })}
         autoFocus={autoFocus}
       />
       {showQuorum && (
         <TaskDetailSelect
           label="Quorum"
-          options={quorums}
-          value={draft.quorum ?? ""}
-          onChange={(quorum) => {
-            resetRole();
-            onChange({ ...draft, quorum, role: "" });
+          options={[{ value: "none", label: "No specific quorum" }, ...quorums]}
+          value={draft.quorum ?? "none"}
+          onChange={(value) => {
+            const quorum = value === "none" ? undefined : value;
+            const role = callingRoles(draft.organisation, quorum).find(r => r.value === draft.role)?.value;
+            changeDetails({ ...draft, quorum, role });
           }}
         />
       )}
-      {draft.organisation && (!showQuorum || draft.quorum) && (
-        <TaskDetailSelect label="Role" options={roles} value={draft.role} onChange={changeRole} />
+      {roles.length > 0 && (
+        <TaskDetailSelect
+          label="Role"
+          options={[{ value: "none", label: "No preset role" }, ...roles]}
+          value={draft.role ?? "none"}
+          onChange={(value) => changeDetails({ ...draft, role: value === "none" ? undefined : value })}
+        />
       )}
-      {(draft.role || title) && (
+      {draft.organisation && (
         <Field className="gap-1.5">
           <FieldLabel htmlFor={titleId}>Calling title</FieldLabel>
           <Input
@@ -70,8 +71,13 @@ export function CallingDetailsFields({
             className="min-h-11"
             value={title}
             onChange={(event) => onTitleChange(event.target.value)}
-            placeholder="Title to read when sustaining"
+            placeholder={suggestedCallingTitle(draft, language) || "Enter a title (optional)"}
           />
+          <FieldDescription>
+            {audience === "ward" ? "Sustain in sacrament meeting."
+              : audience === "age_group" ? "Sustain in the age group."
+              : `Sustain in the ${quorumLabel ?? "Elders quorum"}.`}
+          </FieldDescription>
         </Field>
       )}
     </FieldGroup>
