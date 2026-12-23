@@ -10,6 +10,7 @@ import {
 } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
 import { StatesCard } from "./states-card";
+import { CallingSettings } from "./calling-settings";
 import { TaskTypeEditorRow } from "./task-type-editor-row";
 
 export function TasksSettingsView({
@@ -52,9 +53,11 @@ export function TasksSettingsView({
 
   // Show an assignment editor for every resolved lifecycle.
   const typesWithStates = taskTypes.filter((t) => t.states.length > 0);
+  const calling = taskTypes.find(t => t.type === "calling");
 
   return (
     <div className="flex flex-col gap-8">
+      {calling && <CallingSettings setting={calling.configuration.aaronicSustaining ?? "quorum"} />}
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-medium">Task types</h2>
         <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">

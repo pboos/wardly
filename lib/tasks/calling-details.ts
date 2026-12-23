@@ -3,8 +3,11 @@ export type CallingDetails = {
   organisation: string;
   role?: string;
   quorum?: string;
+  /** Set by the server for youth leadership tasks using the sacrament meeting workflow. */
+  wardSustaining?: true;
 };
 
+export type AaronicSustaining = "quorum" | "ward";
 type Audience = "ward" | "quorum" | "age_group";
 type Choice = { value: string; label: string };
 type Role = Choice & { audience: Audience; announce?: boolean };
@@ -121,6 +124,25 @@ export function callingRole(details: CallingDetails): Role | undefined {
   );
 }
 
+export function isAaronicLeader(details: CallingDetails): boolean {
+  return details.organisation === "aaronic_priesthood_quorums" && callingRole(details)?.audience === "quorum";
+}
+
+// An existing leadership task keeps its saved workflow even if a stale editor
+// submits a different value. The settings action updates pending tasks directly.
+export function withAaronicSustaining(
+  details: CallingDetails,
+  setting: AaronicSustaining = "quorum",
+  previous?: CallingDetails,
+): CallingDetails {
+  const next = { ...details };
+  delete next.wardSustaining;
+  const ward = previous && isAaronicLeader(previous) ? previous.wardSustaining : setting === "ward";
+  if (ward && isAaronicLeader(next)) next.wardSustaining = true;
+  return next;
+}
+
 export function callingAudience(details: CallingDetails): Audience {
+  if (details.wardSustaining && isAaronicLeader(details)) return "ward";
   return callingRole(details)?.audience ?? (details.organisation === "elders_quorum" ? "quorum" : "ward");
 }

@@ -38,7 +38,7 @@ export async function createTask(
       if (!type.enabled) throw new Error(`Task type "${input.type}" is disabled.`);
       const initial = type.states[0];
       if (!initial) throw new Error(`Task type "${input.type}" has no states.`);
-      const content = await taskContent(tx, wardId, input.type, {
+      const content = await taskContent(tx, wardId, type, {
         memberId: input.memberId ?? null,
         title: input.title ?? null,
         details: input.details ?? null,

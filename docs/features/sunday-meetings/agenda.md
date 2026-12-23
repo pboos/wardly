@@ -146,8 +146,10 @@ controls, task suggestions, and standard-slot movement rules are unchanged.
   workflow maps its In front of ward state to `member_welcome`.
   Calling and Aaronic Priesthood tasks offer ward votes through `sustain`.
   Quorum, age-group and stake votes take place outside Ward business.
-  Aaronic quorum leaders and Young Women class leaders appear here only at
+  Youth leaders sustained in a quorum or age group appear here only at
   **Announce in sacrament meeting**, using `priesthood_aaronic_inform`.
+  The [Calling setting](../tasks/workflows.md#calling) can instead route Aaronic
+  quorum leadership to one ward vote with no later announcement.
 - Create [Welcome member](../tasks/workflows.md) in Tasks. The Sunday Add item
   menu omits welcomes. At **Welcome in sacrament meeting**, add or move the
   task like other available tasks. **Mark welcomed** checks that the task is

@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { parseTaskDate, resolveHideUntil, taskDateLabel } from "@/lib/tasks/dates";
 import { resolveTaskType } from "@/lib/tasks/details";
+import { withAaronicSustaining } from "@/lib/tasks/calling-details";
 import { changedTaskFields, taskEditValues, type TaskPatch } from "@/lib/tasks/edit";
 import type { Task, TaskType } from "@/lib/tasks/types";
 import { findTaskState, findTaskType } from "@/lib/tasks/utils";
@@ -194,7 +195,10 @@ export function EditTaskModal({
                   memberId={memberId}
                   birthYear={birthYear}
                   currentYear={currentYear}
-                  onChange={setDetailsDraft}
+                  onChange={draft => setDetailsDraft(draft.kind === "calling"
+                    ? withAaronicSustaining(draft, baseType?.configuration.aaronicSustaining,
+                        task.details?.kind === "calling" ? task.details : undefined)
+                    : draft)}
                   onTitleChange={setTitle}
                 />
               ) : kind && (

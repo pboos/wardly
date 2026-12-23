@@ -60,6 +60,13 @@ also include unfinished owned tasks, showing delegated work muted with its curre
 assignee and identifying unassigned owned tasks. Meeting follow-up tasks use the same
 initial ownership rule.
 
+## Calling settings
+
+Under **Tasks → Settings → Calling**, choose where to sustain Aaronic
+Priesthood quorum leaders. This saves immediately for the whole ward or
+branch. See [calling workflows](workflows.md#calling) for the default,
+the sacrament meeting option and how pending tasks change.
+
 ## State assignment settings
 
 Each state offers **Keep current**, **Owner**, then ward users. Keep current

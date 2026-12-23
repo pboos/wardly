@@ -9,7 +9,7 @@ import type { TaskType } from "@/lib/tasks/types";
 import { TaskTypeIcon } from "../task-type-icon";
 
 const workflowNotes: Record<string, string> = {
-  calling: "The role determines where it is sustained. The announcement step applies to youth leadership callings.",
+  calling: "The announcement step applies to youth leaders sustained in their quorum or age group.",
   priesthood_aaronic: "The ordination step includes conferral when the task records a first conferral.",
   member_welcome: "Preparation depends on whether the member moved in or recently joined the Church.",
 };

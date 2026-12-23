@@ -454,6 +454,8 @@ export function parseConfiguration(
 
     const configuration = parsed as Record<string, unknown>;
     return {
+      ...(configuration.aaronicSustaining === "ward" || configuration.aaronicSustaining === "quorum"
+        ? { aaronicSustaining: configuration.aaronicSustaining } : {}),
       durationMinutes:
         typeof configuration.durationMinutes === "number"
           ? configuration.durationMinutes

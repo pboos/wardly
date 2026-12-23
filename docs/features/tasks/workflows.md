@@ -25,12 +25,24 @@ presidency member or a youth leader.
 
 | Calling | Vote | Later sacrament meeting announcement |
 | --- | --- | --- |
-| Deacons and teachers quorum presidencies, priests quorum assistants, Aaronic quorum secretaries | Their quorum | Yes |
+| Deacons and teachers quorum presidencies, priests quorum assistants, Aaronic quorum secretaries | Their quorum by default | Only after a quorum vote |
 | Aaronic quorum advisers and specialists | Ward | No |
 | Young Women class presidencies and secretaries | Age group | Yes |
 | Elders quorum presidency | Ward | No |
 | Other elders quorum roles | Elders quorum | No |
 | Remaining listed roles and legacy callings without details | Ward | No |
+
+**Tasks → Settings → Calling** applies to all three Aaronic Priesthood quorums
+in the ward or branch. **In the respective quorum** follows the default in
+[General Handbook 10.4.1](https://www.churchofjesuschrist.org/study/manual/general-handbook/10-aaronic-priesthood?lang=eng).
+**In sacrament meeting** offers one vote under Ward business and skips the
+quorum script and later announcement. This local option leaves other roles
+and ordinations unchanged.
+
+The [setting](../../../app/tasks/settings/calling-settings.tsx) saves immediately.
+The [server](../../../lib/tasks/aaronic-sustaining.ts) applies it to new callings
+and unscheduled tasks through **Sustain**. Scheduled tasks and those past
+**Sustain** keep the workflow they had when the setting changed.
 
 Stored ward steps keep their own status keys and assignments. If a ward already
 uses `announce`, Wardly gives the automatic youth announcement a separate key.
@@ -38,7 +50,7 @@ uses `announce`, Wardly gives the automatic youth announcement a separate key.
 The same rules apply in branches. At **Sustain**, [quorum scripts](../../../app/tasks/quorum-scripts.tsx)
 combine active, visible callings for each quorum using the same words and single
 vote as the Sunday script. Reading the script leaves statuses unchanged.
-After **Set apart** and **Record in LCR**, youth leadership callings have
+After **Set apart** and **Record in LCR**, youth leaders sustained in a quorum or age group have
 **Announce in sacrament meeting**. Remove an incompatible scheduled item before
 changing a calling's audience.
 

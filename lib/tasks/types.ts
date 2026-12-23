@@ -1,10 +1,12 @@
 import type { SundayMeetingTaskItemType } from "@/lib/sunday-meetings/types";
 import type { TaskDetails } from "./details";
+import type { AaronicSustaining } from "./calling-details";
 
 /** Max number of past tasks loaded on the /tasks page. */
 export const PAST_LIMIT = 50;
 
 export type TaskTypeConfiguration = {
+  aaronicSustaining?: AaronicSustaining;
   /** Default duration in minutes copied onto a new task. `todo` has none. */
   durationMinutes?: number;
   /** Whether the title field is shown for tasks of this type. */

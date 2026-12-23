@@ -10,6 +10,7 @@ import {
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { TaskType, WardMember, WardUser } from "@/lib/tasks/types";
+import { withAaronicSustaining } from "@/lib/tasks/calling-details";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { createTask as createTaskAction } from "./actions";
@@ -214,7 +215,9 @@ export function NewTaskDialog({
               birthYear={birthYear}
               currentYear={currentYear}
               onChange={(draft) => {
-                setDetailsDraft(draft);
+                setDetailsDraft(draft.kind === "calling"
+                  ? withAaronicSustaining(draft, type?.configuration.aaronicSustaining)
+                  : draft);
                 setError(null);
               }}
               onTitleChange={(value) => {

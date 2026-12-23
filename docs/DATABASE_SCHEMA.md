@@ -322,7 +322,9 @@ CREATE INDEX idx_task_ward_completed ON task (ward_id, completed_at);
 ---
 
 `details` is nullable JSON text. Its `kind` matches the task type. Calling
-details store the organisation and optional role and quorum. Aaronic ordinations
+details store the organisation and optional role and quorum. For Aaronic youth
+leaders, `wardSustaining: true` records the sacrament meeting workflow.
+Its absence keeps the quorum workflow for these leaders. Aaronic ordinations
 store office, firstConferral and ordinationYear. Member welcomes store reason.
 Existing tasks without details remain readable. See [task workflows](features/tasks/workflows.md).
 
@@ -341,7 +343,9 @@ owners from their current assignees without changing task IDs or links.
 ## 8. `task_type`
 
 Optional ward overrides and custom task types. The composite key is
-`(ward_id, type)`.
+`(ward_id, type)`. The calling type stores the unit's `aaronicSustaining`
+preference in `configuration` as `quorum` (default) or `ward`. Changing
+it creates a calling override if none existed, using the default metadata.
 
 ```sql
 CREATE TABLE task_type (

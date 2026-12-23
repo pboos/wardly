@@ -2,6 +2,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { resolveHymnLocale } from "@/lib/hymns/locales";
 import { parseItemMetadata } from "@/lib/sunday-meetings/types";
 import { resolveStateAssignee } from "./assignment";
+import { withAaronicSustaining } from "./calling-details";
 import { suggestedCallingTitle } from "./calling-title";
 import { parseTaskDate } from "./dates";
 import {
@@ -12,6 +13,7 @@ import {
 } from "./details";
 import { taskEditValues, type TaskEdit, type TaskPatch } from "./edit";
 import { loadTaskTypes } from "./loader";
+import type { TaskType } from "./types";
 import { findTaskState, findTaskType, getPreviousState } from "./utils";
 
 type Transaction = Prisma.TransactionClient;
@@ -27,7 +29,7 @@ export async function checkUser(
 }
 
 export async function taskContent(
-  tx: Transaction, wardId: string, type: string,
+  tx: Transaction, wardId: string, base: TaskType,
   input: Pick<TaskEdit, "memberId" | "title" | "details">,
   existing?: { member_id: string | null; title: string | null; details: string | null },
 ) {
@@ -37,8 +39,13 @@ export async function taskContent(
     where: { id: memberId, ward_id: wardId }, select: { birth_date: true },
   }) : null;
   if (memberId && !member) throw new Error("Invalid member.");
-  const details = existing?.details === null && !input.details ? null :
-    validateTaskDetails(type, input.details, memberBirthYear(member?.birth_date ?? null));
+  let details = existing?.details === null && !input.details ? null :
+    validateTaskDetails(base.type, input.details, memberBirthYear(member?.birth_date ?? null));
+  if (details?.kind === "calling") {
+    const previous = parseTaskDetails(base.type, existing?.details ?? null);
+    details = withAaronicSustaining(details, base.configuration.aaronicSustaining,
+      previous?.kind === "calling" ? previous : undefined);
+  }
   const titleOnlyOrdination = details?.kind === "priesthood_aaronic" &&
     existing?.details && !existing.member_id && existing.title;
   if (!member && !titleOnlyOrdination && (details?.kind === "calling" || details?.kind === "priesthood_aaronic")) {
@@ -92,7 +99,7 @@ export async function updateTask(
     ...change.patch,
   } : null;
   const content = draft
-    ? await taskContent(tx, wardId, task.type, draft, task)
+    ? await taskContent(tx, wardId, base, draft, task)
     : task;
   const details = parseTaskDetails(task.type, content.details);
   const type = resolveTaskType(base, details);

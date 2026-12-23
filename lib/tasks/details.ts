@@ -1,6 +1,7 @@
 import {
   callingAudience,
   callingRole,
+  isAaronicLeader,
   organisations,
   quorums,
   type CallingDetails,
@@ -81,6 +82,7 @@ function readTaskDetails(type: string, value: unknown): TaskDetails | null {
         calling.role = role;
         if (!callingRole(calling)) return null;
       }
+      if (details.wardSustaining === true && isAaronicLeader(calling)) calling.wardSustaining = true;
       return calling;
     }
     case "priesthood_aaronic": {
@@ -143,7 +145,7 @@ function resolveCalling(base: TaskType, details: CallingDetails | null): TaskSta
   return base.states
     .filter((state) => {
       const youthAnnouncement = !state.id && state.sunday_meeting_item_type === "priesthood_aaronic_inform";
-      return !youthAnnouncement || role?.announce;
+      return !youthAnnouncement || (role?.announce && audience !== "ward");
     })
     .map((state) => {
       if (!details) return state;
