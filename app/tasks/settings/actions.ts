@@ -4,10 +4,13 @@ import { revalidatePath } from "next/cache";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
-import { DEFAULT_TASK_TYPES, parseConfiguration } from "@/lib/tasks/defaults";
+import { storedConfiguration } from "@/lib/tasks/defaults";
 import { loadTaskTypes } from "@/lib/tasks/loader";
-import type { TaskTypeConfiguration } from "@/lib/tasks/types";
 import type { StateAssignment } from "@/lib/tasks/assignment";
+import {
+  canConfigureSustain,
+  isConfigurableSustainAudience,
+} from "@/lib/tasks/sustain";
 import { findTaskState, findTaskType } from "@/lib/tasks/utils";
 
 export async function updateTaskType(
@@ -16,38 +19,79 @@ export async function updateTaskType(
   input: { name?: string; durationMinutes?: number },
 ) {
   return authenticatedAction(identity, async (user) => {
-    const wardId = user.ward_id;
-
-    const existing = await prisma.task_type.findUnique({
-      where: { ward_id_type: { ward_id: wardId, type } },
-    });
-    if (!existing) {
-      throw new Error("Task types cannot be created from settings.");
-    }
-
+    const where = { ward_id_type: { ward_id: user.ward_id, type } };
     const name = input.name?.trim();
-    const defaultConfiguration = DEFAULT_TASK_TYPES.find(
-      (defaultType) => defaultType.type === type,
-    )?.configuration;
-    const config: TaskTypeConfiguration = parseConfiguration(
-      existing.configuration,
-      defaultConfiguration,
-    );
-    if (input.durationMinutes !== undefined) {
-      config.durationMinutes = input.durationMinutes;
-    }
+    await prisma.$transaction(async (tx) => {
+      const existing = await tx.task_type.findUnique({ where });
+      if (!existing) {
+        throw new Error("Task types cannot be created from settings.");
+      }
 
-    await prisma.task_type.update({
-      where: { ward_id_type: { ward_id: wardId, type } },
-      data: {
-        ...(name ? { name } : {}),
-        configuration: JSON.stringify(config),
-        updated_at: new Date(),
-      },
+      await tx.task_type.update({
+        where,
+        data: {
+          ...(name ? { name } : {}),
+          ...(input.durationMinutes === undefined ? {} : {
+            configuration: JSON.stringify({
+              ...storedConfiguration(existing.configuration),
+              durationMinutes: input.durationMinutes,
+            }),
+          }),
+          updated_at: new Date(),
+        },
+      });
     });
 
     revalidatePath("/tasks");
     revalidatePath("/tasks/settings");
+  });
+}
+
+export async function updateTaskTypeSustainBy(
+  identity: SessionIdentity | null,
+  type: string,
+  sustainBy: string,
+) {
+  return authenticatedAction(identity, async (user) => {
+    if (!isConfigurableSustainAudience(sustainBy)) {
+      throw new Error("Choose Quorum or Ward.");
+    }
+
+    const wardId = user.ward_id;
+    const where = { ward_id_type: { ward_id: wardId, type } };
+    await prisma.$transaction(async (tx) => {
+      const typeDef = findTaskType(await loadTaskTypes(wardId, tx), type);
+      if (!typeDef || !canConfigureSustain(typeDef)) {
+        throw new Error("Sustaining cannot be configured for this task type.");
+      }
+
+      const existing = await tx.task_type.findUnique({ where });
+      const configuration = JSON.stringify({
+        ...storedConfiguration(existing?.configuration),
+        sustainBy,
+      });
+
+      await tx.task_type.upsert({
+        where,
+        create: {
+          ward_id: wardId,
+          type,
+          name: typeDef.name,
+          name_short: typeDef.name_short,
+          color: typeDef.color,
+          enabled: typeDef.enabled,
+          configuration,
+        },
+        update: { configuration, updated_at: new Date() },
+      });
+    });
+
+    revalidatePath("/tasks");
+    revalidatePath("/tasks/settings");
+    revalidatePath("/meetings/sunday");
+    revalidatePath("/meetings/sunday/[date]", "page");
+    revalidatePath("/meetings/sunday/[date]/leading", "page");
+    revalidatePath("/meetings/sunday/upcoming");
   });
 }
 

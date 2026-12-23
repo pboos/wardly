@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/popover";
 import type { StateGroup, TaskState, TaskType } from "@/lib/tasks/types";
 import { resolveStateAssignee } from "@/lib/tasks/assignment";
-import { findTaskState } from "@/lib/tasks/utils";
+import { findTaskState, missingStateLabel } from "@/lib/tasks/utils";
 import { cn } from "@/lib/utils";
 import { IconCheck } from "@tabler/icons-react";
 import { useState } from "react";
@@ -49,7 +49,7 @@ export function StatePicker({
 }) {
   const [open, setOpen] = useState(false);
   const current = findTaskState(typeDef, value);
-  if (!current) return null;
+  const label = current?.label ?? missingStateLabel(typeDef.type, value);
 
   const grouped: Record<StateGroup, TaskState[]> = {
     not_started: [],
@@ -69,11 +69,11 @@ export function StatePicker({
           size="sm"
           className={cn("w-full justify-start gap-2 font-normal", buttonClassName)}
           aria-label="Change status"
-          aria-description={current.label}
-          title={current.label}
+          aria-description={label}
+          title={label}
         >
-          <TaskStateIcon stateDef={current} size={16} />
-          <span className="truncate">{current.label}</span>
+          {current && <TaskStateIcon stateDef={current} size={16} />}
+          <span className="truncate">{label}</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-56 p-0" align={align}>

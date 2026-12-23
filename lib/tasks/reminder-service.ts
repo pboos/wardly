@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { loadTaskTypes } from "./loader";
+import { missingStateLabel } from "./utils";
 import { dueSunday } from "./reminder-schedule";
 import {
   claimDelivery,
@@ -108,7 +109,7 @@ export async function sendDueTaskDigests(options: {
               stateColor: state?.color ?? "#71717a",
               progress: state?.progress_percentage ?? 0,
               type: type?.name ?? task.type,
-              state: state?.label ?? task.state,
+              state: state?.label ?? missingStateLabel(task.type, task.state),
             };
           }),
         });

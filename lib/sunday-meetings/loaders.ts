@@ -1,6 +1,7 @@
 import { isStandardSlot } from "./templates.ts";
 import type { Prisma } from "@/generated/prisma/client";
 import { loadTaskTypes } from "@/lib/tasks/loader";
+import { missingStateLabel } from "@/lib/tasks/utils";
 import { prisma } from "@/lib/prisma";
 import {
   assertSunday,
@@ -410,7 +411,7 @@ export async function loadLeadingSundayMeeting(
     task.typeLabel = type?.name ?? task.type;
     task.stateLabel =
       type?.states.find((state) => state.state === task.state)?.label ??
-      task.state;
+      missingStateLabel(task.type, task.state);
   }
   const leader = meeting.items.find((item) => item.type === "leader");
 

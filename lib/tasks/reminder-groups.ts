@@ -14,7 +14,7 @@ const GROUPS = [
     name: "Priesthood",
     types: ["priesthood_aaronic", "priesthood_aaronic_adult", "priesthood_melchizedek"],
   },
-  { name: "Callings", types: ["calling", "calling_release"] },
+  { name: "Callings", types: ["calling", "calling_aaronic", "calling_release"] },
   {
     name: "Interviews & recommendations",
     types: [

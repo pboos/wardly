@@ -156,6 +156,12 @@ export function buildLeadingScript({ meeting, contentLocale, hymns, mode = "note
           return [spoken("adultPriesthoodSustain", values)];
         }
         const detail = item.content || item.task?.title;
+        if (item.task?.type === "priesthood_aaronic") {
+          return [
+            spoken("youthPriesthoodSustain", { ...values, detail: detail ? text(detail) : missing(copy.missingOffice) }),
+            spoken("ordinationVote"), spoken("opposed"), spoken("voteThanks"),
+          ];
+        }
         return [
           spoken("sustain", values),
           ...(detail ? [literal(detail)] : []),
@@ -176,7 +182,9 @@ export function buildLeadingScript({ meeting, contentLocale, hymns, mode = "note
   };
   const isCalling = (row: SundayAgendaRow | undefined) =>
     row?.item.type === "calling_release" ||
-    (row?.item.type === "sustain" && (!row.item.task || row.item.task.type === "calling"));
+    (row?.item.type === "sustain" && (
+      !row.item.task || row.item.task.type === "calling" || row.item.task.type === "calling_aaronic"
+    ));
   let thankedMusicians = false;
   const sections = AGENDA_SECTIONS.map(section => {
     const sectionRows = rows.filter(row => row.item.section === section);

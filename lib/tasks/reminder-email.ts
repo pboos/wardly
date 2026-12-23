@@ -57,6 +57,7 @@ const palette = {
 const taskTypeIcons = new Map([
   ["todo", "📋"],
   ["calling", "💼 +"],
+  ["calling_aaronic", "💼 +"],
   ["calling_release", "💼 −"],
   ["temple_recommend", "🪪"],
   ["temple_recommend_limited", "🪪 L"],

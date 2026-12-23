@@ -26,6 +26,7 @@ const icons = new Map(Object.entries({
   child_naming_blessing: <IconBabyCarriage />,
   missionary_recommendation: <IconWorld />,
   calling: <CallingIcon />,
+  calling_aaronic: <CallingIcon />,
   calling_release: <CallingIcon release />,
   temple_recommend: <TempleRecommendIcon />,
   temple_recommend_limited: <TempleRecommendIcon limited />,

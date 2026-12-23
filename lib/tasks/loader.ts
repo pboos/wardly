@@ -1,6 +1,7 @@
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { DEFAULT_TASK_TYPES, parseConfiguration } from "./defaults";
+import { buildSustainStates } from "./lifecycle";
 import type { TaskType, TaskState, StateGroup } from "./types";
 import type { SundayMeetingTaskItemType } from "@/lib/sunday-meetings/types";
 import { withProgress } from "./utils";
@@ -90,20 +91,27 @@ export async function loadTaskTypes(wardId: string, db: Prisma.TransactionClient
   const defaultTypes = DEFAULT_TASK_TYPES.map((defaultType) => {
     const row = typeRowsByType.get(defaultType.type);
     const states = statesByType.get(defaultType.type) ?? defaultType.states;
+    const configuration = row
+      ? parseConfiguration(row.configuration, { ...defaultType, states })
+      : defaultType.configuration;
+    const audience = configuration.sustainBy;
+    const configuredStates = audience && audience !== defaultType.configuration.sustainBy
+      ? buildSustainStates(defaultType.type, audience)
+      : undefined;
 
     return {
       ...defaultType,
+      configuration,
       ...(row
         ? {
             name: row.name,
             name_short: row.name_short,
             color: row.color,
-            configuration: parseConfiguration(row.configuration, defaultType.configuration),
             enabled: row.enabled,
             source: "override" as const,
           }
         : {}),
-      states: withAssignments(defaultType.type, states),
+      states: withAssignments(defaultType.type, configuredStates ?? states),
     };
   });
 

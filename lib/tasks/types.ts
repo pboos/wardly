@@ -1,11 +1,16 @@
+import type { SundayMeetingTaskItemType } from "@/lib/sunday-meetings/types";
+
 /** Max number of past tasks loaded on the /tasks page. */
 export const PAST_LIMIT = 50;
+
+export type SustainAudience = "ward" | "quorum" | "stake";
 
 export type TaskTypeConfiguration = {
   /** Default duration in minutes copied onto a new task. `todo` has none. */
   durationMinutes?: number;
   /** Whether the title field is shown for tasks of this type. */
   showTaskTitle: boolean;
+  sustainBy?: SustainAudience;
 };
 
 /** State group classification for lifecycle grouping. */
@@ -79,4 +84,3 @@ export type WardMember = {
   first_name: string;
   last_name: string;
 };
-import type { SundayMeetingTaskItemType } from "@/lib/sunday-meetings/types";
