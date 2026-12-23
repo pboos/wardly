@@ -1,8 +1,7 @@
 import { getCurrentUser } from "@/lib/auth/dal";
 import { prisma } from "@/lib/prisma";
 import { PAST_LIMIT } from "@/lib/tasks/types";
-import { parseTaskDetails } from "@/lib/tasks/details";
-import { memberBirthYear } from "@/lib/tasks/transition";
+import { memberBirthYear, parseTaskDetails } from "@/lib/tasks/details";
 import { resolveHymnLocale } from "@/lib/hymns/locales";
 import { loadTaskTypes } from "@/lib/tasks/loader";
 import type { Task, WardMember, WardUser } from "@/lib/tasks/types";

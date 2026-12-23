@@ -1,7 +1,7 @@
 import { isStandardSlot } from "./templates.ts";
 import type { Prisma } from "@/generated/prisma/client";
 import { loadTaskTypes } from "@/lib/tasks/loader";
-import { parseTaskDetails, resolveTaskType } from "@/lib/tasks/details";
+import { memberBirthYear, ordinationIneligible, parseTaskDetails, resolveTaskType } from "@/lib/tasks/details";
 import { prisma } from "@/lib/prisma";
 import {
   assertSunday,
@@ -42,7 +42,7 @@ const itemInclude = {
       title: true,
       description: true,
       details: true,
-      member: { select: { first_name: true, last_name: true } },
+      member: { select: { first_name: true, last_name: true, birth_date: true } },
     },
   },
 } satisfies Prisma.sunday_meeting_itemInclude;
@@ -74,6 +74,7 @@ function mapTask(task: ItemRecord["task"]): SundayMeetingTaskSummary | null {
   if (!task) {
     return null;
   }
+  const details = parseTaskDetails(task.type, task.details);
   return {
     type: task.type,
     state: task.state,
@@ -81,7 +82,8 @@ function mapTask(task: ItemRecord["task"]): SundayMeetingTaskSummary | null {
     title: task.title,
     description: task.description,
     memberName: memberDisplayName(task.member),
-    details: parseTaskDetails(task.type, task.details),
+    details,
+    ordinationIneligible: ordinationIneligible(details, memberBirthYear(task.member?.birth_date ?? null)),
   };
 }
 
@@ -108,7 +110,7 @@ function mapItem(item: ItemRecord): SundayMeetingItem {
     personNameResolved: metadata?.welcomed
       ? item.person_name
       : memberDisplayName(item.member) ?? item.person_name ?? task?.memberName ??
-        (task?.type === "member_welcome" ? task.title : null),
+        (item.type === "member_welcome" && task && task.type !== "child_baptism" ? task.title : null),
     taskId: item.task_id,
     task,
     createdAt: item.created_at.toISOString(),

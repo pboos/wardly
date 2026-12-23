@@ -84,10 +84,17 @@ export async function addTaskItem(
   );
 }
 
-export async function markTaskWelcomed(wardId: string, itemId: string): Promise<void> {
+export async function markTaskWelcomed(
+  wardId: string,
+  itemId: string,
+  meetingId: string,
+): Promise<void> {
   await prisma.$transaction(async (tx) => {
     const item = await requireItem(tx, wardId, itemId);
     if (item.type !== "member_welcome" || !item.task_id) fail("Select a linked welcome task.");
+    if (item.sunday_meeting_id !== meetingId) {
+      fail("This welcome moved to another Sunday. Reload the agenda.");
+    }
     if (parseItemMetadata(item.metadata)?.welcomed) return;
     const task = await tx.task.findFirst({
       where: { id: item.task_id, ward_id: wardId, type: "member_welcome", state: "welcome", completed_at: null },

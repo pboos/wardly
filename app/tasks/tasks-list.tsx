@@ -221,7 +221,7 @@ export function TasksList({
           memberItems={memberItems}
           userItems={userItems}
           onClose={() => setEditTaskId(null)}
-          onSave={(draft) => saveTaskEdit(editTask.id, draft)}
+          onSave={(patch) => saveTaskEdit(editTask.id, patch)}
         />
       )}
     </>

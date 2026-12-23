@@ -65,13 +65,16 @@ includes two visible bracketed pause instructions.
 - Aaronic Priesthood proposals use the saved office and mention conferral only
   for the first ordination. Each includes the name, votes for and against, and
   two pauses. These proposals end calling runs in both reading modes.
-  A custom task mapped
-  to `sustain` receives a neutral proposal and vote. Its saved agenda text or
+  When the member is too young for the saved office in the planned year,
+  a warning replaces the proposal. A custom task mapped to `sustain` receives
+  a neutral proposal and vote. Its saved agenda text or
   task title supplies the detail. Task descriptions stay out of sustaining votes.
 - Contiguous announcements receive one localized heading. A different item starts
   a new announcement group. Welcome text distinguishes a move-in from a recent
   convert. Recorded welcomes use the name and reason saved at completion.
-  Child baptism recognition and existing standalone welcomes keep their own wording. Confirmations, child
+  For custom welcome tasks without a linked name, the task title supplies the
+  name. The script omits private descriptions. Child baptism recognition and
+  existing standalone welcomes keep their own wording. Confirmations, child
   blessings and children's presentations retain their introductions.
 - Fast/testimony meetings place the testimony invitation and thanks after saved
   program rows and before closing. Put introductions in program and text to read

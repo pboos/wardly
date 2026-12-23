@@ -41,6 +41,7 @@
   "testimonyThanks": "Vielen Dank für eure Zeugnisse.",
   "sustain": "Wir schlagen vor, {people} zu bestätigen.",
   "adultPriesthoodSustain": "Wir schlagen vor, dass {people} das Aaronische Priestertum empfängt und zum Priester ordiniert wird. Wer dafür ist, kann es durch Heben der Hand zeigen. [Halten Sie kurz inne.] Falls jemand dagegen ist, zeige er es. [Halten Sie kurz inne.]",
+  "checkOrdination": "[Keine Abstimmung. Bitte Amt und Ordinierungsjahr in der Aufgabe prüfen.]",
   "aaronicFirstConferral": "Wir schlagen vor, dass {people} das Aaronische Priestertum empfängt und zum {office} ordiniert wird. Wer dafür ist, kann es durch Heben der Hand zeigen. [Halten Sie kurz inne.] Falls jemand dagegen ist, zeige er es. [Halten Sie kurz inne.]",
   "aaronicOrdination": "Wir schlagen vor, dass {people} zum {office} ordiniert wird. Wer dafür ist, kann es durch Heben der Hand zeigen. [Halten Sie kurz inne.] Falls jemand dagegen ist, zeige er es. [Halten Sie kurz inne.]",
   "deacon": "Diakon",

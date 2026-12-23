@@ -78,14 +78,9 @@ function safeColor(value: string | undefined): string {
 }
 
 function taskHeading(task: DigestTask): string {
-  return (
-    [
-      task.member && `${task.member.first_name} ${task.member.last_name}`,
-      task.title,
-    ]
-      .filter(Boolean)
-      .join(" — ") || task.type
-  );
+  const name = task.member && `${task.member.first_name} ${task.member.last_name}`;
+  if (name && task.typeKey === "member_welcome") return name;
+  return [name, task.title].filter(Boolean).join(" — ") || task.type;
 }
 
 function taskDetails(task: DigestTask): string {

@@ -211,9 +211,13 @@ export async function carrySundayAgendaItemForward(
   });
 }
 
-export async function markSundayTaskWelcomed(identity: SessionIdentity | null, itemId: string) {
+export async function markSundayTaskWelcomed(
+  identity: SessionIdentity | null,
+  itemId: string,
+  meetingId: string,
+) {
   return authenticatedAction(identity, async (user) => {
-    await markTaskWelcomed(user.ward_id, itemId);
+    await markTaskWelcomed(user.ward_id, itemId, meetingId);
     revalidatePath("/tasks");
     revalidateSundayMeetingRoutes();
   });

@@ -79,7 +79,10 @@ export function SundayItemActions({
               variant="outline"
               size="sm"
               disabled={pending}
-              onClick={() => run(() => markSundayTaskWelcomed(item.id), "Could not record welcome.")}
+              onClick={() => run(
+                () => markSundayTaskWelcomed(item.id, item.sundayMeetingId),
+                "Could not record welcome.",
+              )}
             >
               Mark welcomed
             </Button>

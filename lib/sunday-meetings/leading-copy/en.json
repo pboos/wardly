@@ -41,6 +41,7 @@
   "testimonyThanks": "Thank you for sharing your testimonies.",
   "sustain": "We propose that {people} be sustained.",
   "adultPriesthoodSustain": "We propose that {people} receive the Aaronic Priesthood and be ordained to the office of priest. Those in favor may show it by raising their hand. [Pause briefly.] If anyone is opposed, please indicate. [Pause briefly.]",
+  "checkOrdination": "[Do not present for a vote. Check the office and ordination year in Tasks.]",
   "aaronicFirstConferral": "We propose that {people} receive the Aaronic Priesthood and be ordained to the office of {office}. Those in favor may show it by raising their hand. [Pause briefly.] If anyone is opposed, please indicate. [Pause briefly.]",
   "aaronicOrdination": "We propose that {people} be ordained to the office of {office}. Those in favor may show it by raising their hand. [Pause briefly.] If anyone is opposed, please indicate. [Pause briefly.]",
   "deacon": "deacon",

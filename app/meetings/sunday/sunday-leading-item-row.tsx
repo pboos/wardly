@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import {
@@ -87,6 +88,14 @@ export function SundayLeadingItemRow({
   if (item.task) {
     return (
       <li className="flex flex-col gap-1">
+        {item.type === "sustain" && item.task.ordinationIneligible && (
+          <Alert variant="destructive">
+            <AlertDescription>
+              This member is too young for the selected office in the planned year.
+              Check the office and ordination year in Tasks before the vote.
+            </AlertDescription>
+          </Alert>
+        )}
         {showSupportText &&
           supportText.map((block) => (
             <p

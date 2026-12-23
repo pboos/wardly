@@ -18,6 +18,7 @@ function wordingForItem(item: SundayMeetingItem): string | null {
 
   switch (item.type) {
     case "sustain":
+      if (item.task?.ordinationIneligible) return null;
       return `Placeholder: present ${subject ?? "the member"}${detail ? ` for ${detail}` : " for sustaining"}.`;
     case "calling_release":
       return `Placeholder: present ${subject ?? "the member"}${detail ? ` for release from ${detail}` : " for release"}.`;

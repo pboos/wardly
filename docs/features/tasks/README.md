@@ -46,6 +46,11 @@ in Mine. An owned task with no assignee appears at full opacity.
 
 The owner stays responsible for the task as its workflow assignee changes.
 Creation sets the owner to the initial assignee, or no owner for an unassigned task.
+The editor sends only fields changed since it opened. The server merges them
+with the latest task in one transaction, so editing a description preserves a
+status change saved by another leader. If both leaders edit the same field,
+the later save wins. The fields in **Details** save together.
+
 Edit task offers separate **Assignee** and **Owner** selectors. Choose **No owner**
 to clear ownership. Owner changes save independently, including alongside a status
 change. State-driven reassignment, direct reassignment, completion, and reopening

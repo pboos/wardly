@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { parseTaskDate, resolveHideUntil, taskDateLabel } from "@/lib/tasks/dates";
 import { resolveTaskType } from "@/lib/tasks/details";
-import type { TaskEdit } from "@/lib/tasks/transition";
+import { changedTaskFields, taskEditValues, type TaskPatch } from "@/lib/tasks/edit";
 import type { Task, TaskType } from "@/lib/tasks/types";
 import { findTaskState, findTaskType } from "@/lib/tasks/utils";
 import { StatePicker } from "./state-picker";
@@ -44,8 +44,9 @@ export function EditTaskModal({
   userItems: ComboboxItem[];
   today: string;
   onClose: () => void;
-  onSave: (draft: TaskEdit) => Promise<void>;
+  onSave: (patch: TaskPatch) => Promise<void>;
 }) {
+  const [initial] = useState(() => taskEditValues(task));
   const baseType = findTaskType(taskTypes, task.type);
   const kind = hasTaskDetails(task.type) ? task.type : null;
   const [title, setTitle] = useState(task.title ?? "");
@@ -79,8 +80,9 @@ export function EditTaskModal({
     }
   }
 
-  const memberRequired = !!detailsDraft && (kind === "calling" || kind === "priesthood_aaronic");
-  const showTitle = !detailsDraft && (baseType?.configuration.showTaskTitle ?? true);
+  const titleOnlyOrdination = initial.details?.kind === "priesthood_aaronic" && !initial.memberId && !!initial.title;
+  const memberRequired = !!detailsDraft && !titleOnlyOrdination && (kind === "calling" || kind === "priesthood_aaronic");
+  const showTitle = titleOnlyOrdination || (!detailsDraft && (baseType?.configuration.showTaskTitle ?? true));
 
   let dueError: string | null = null;
   let hideError: string | null = null;
@@ -95,7 +97,7 @@ export function EditTaskModal({
     event.preventDefault();
     if (saving.current || dueError || hideError) return;
     const titleValue = title.trim() || null;
-    if (memberRequired && !memberId) {
+    if ((memberRequired || (titleOnlyOrdination && !titleValue)) && !memberId) {
       setError("Choose a member.");
       return;
     }
@@ -116,7 +118,7 @@ export function EditTaskModal({
     setPending(true);
     setError(null);
     try {
-      await onSave({
+      const patch = changedTaskFields(initial, {
         title: titleValue,
         memberId,
         assignedUserId,
@@ -127,6 +129,7 @@ export function EditTaskModal({
         hideUntilDate: parsedHideUntil,
         details,
       });
+      if (Object.keys(patch).length) await onSave(patch);
       onClose();
     } catch (error) {
       setError(error instanceof Error ? error.message : "Failed to save task.");

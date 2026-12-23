@@ -5,11 +5,12 @@ import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
 import { parseItemMetadata } from "@/lib/sunday-meetings/types";
+import type { TaskPatch } from "@/lib/tasks/edit";
 import type { TaskDetails } from "@/lib/tasks/details";
 import { loadTaskTypes } from "@/lib/tasks/loader";
 import { findTaskType } from "@/lib/tasks/utils";
 import {
-  checkUser, taskContent, transitionTask, updateTask, type TaskEdit,
+  checkUser, taskContent, transitionTask, updateTask,
 } from "@/lib/tasks/transition";
 
 function refreshTasks() {
@@ -63,10 +64,10 @@ export async function createTask(
 }
 
 export async function saveTaskEdit(
-  identity: SessionIdentity | null, taskId: string, draft: TaskEdit,
+  identity: SessionIdentity | null, taskId: string, patch: TaskPatch,
 ) {
   return authenticatedAction(identity, async user => {
-    await prisma.$transaction(tx => updateTask(tx, user.ward_id, taskId, { kind: "edit", draft }));
+    await prisma.$transaction(tx => updateTask(tx, user.ward_id, taskId, { kind: "edit", patch }));
     refreshTasks();
   });
 }

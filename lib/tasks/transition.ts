@@ -4,30 +4,17 @@ import { resolveStateAssignee } from "./assignment";
 import { parseTaskDate } from "./dates";
 import {
   callingRoles,
+  memberBirthYear,
   parseTaskDetails,
   resolveTaskType,
   validateTaskDetails,
-  type TaskDetails,
 } from "./details";
+import { taskEditValues, type TaskEdit, type TaskPatch } from "./edit";
 import { loadTaskTypes } from "./loader";
 import { findTaskState, findTaskType, getPreviousState } from "./utils";
 
 type Transaction = Prisma.TransactionClient;
 type OwnerUpdate = { ownerUserId: string | null };
-export type TaskEdit = OwnerUpdate & {
-  memberId: string | null;
-  assignedUserId: string | null;
-  title: string | null;
-  description: string | null;
-  state: string;
-  dueDate: string | null;
-  hideUntilDate: string | null;
-  details: TaskDetails | null;
-};
-
-export function memberBirthYear(date: string | null) {
-  return date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? Number(date.slice(0, 4)) : null;
-}
 
 export async function checkUser(
   tx: Transaction, wardId: string, id: string | null, role: "owner" | "assignee",
@@ -41,7 +28,7 @@ export async function checkUser(
 export async function taskContent(
   tx: Transaction, wardId: string, type: string,
   input: Pick<TaskEdit, "memberId" | "title" | "details">,
-  legacy = false,
+  existing?: { member_id: string | null; title: string | null; details: string | null },
 ) {
   const memberId = input.memberId || null;
   let title = input.title?.trim() || null;
@@ -49,11 +36,14 @@ export async function taskContent(
     where: { id: memberId, ward_id: wardId }, select: { birth_date: true },
   }) : null;
   if (memberId && !member) throw new Error("Invalid member.");
-  const details = legacy && !input.details ? null :
+  const details = existing?.details === null && !input.details ? null :
     validateTaskDetails(type, input.details, memberBirthYear(member?.birth_date ?? null));
-  if (details?.kind === "calling" || details?.kind === "priesthood_aaronic") {
-    if (!member) throw new Error("Select a member.");
+  const titleOnlyOrdination = details?.kind === "priesthood_aaronic" &&
+    existing?.details && !existing.member_id && existing.title;
+  if (!member && !titleOnlyOrdination && (details?.kind === "calling" || details?.kind === "priesthood_aaronic")) {
+    throw new Error("Select a member.");
   }
+  if (details?.kind === "member_welcome" && member) title = null;
   if (details?.kind === "calling" && !title) {
     title = callingRoles(details.organisation, details.quorum)
       .find(role => role.value === details.role)?.label ?? null;
@@ -85,7 +75,7 @@ async function recordWelcome(tx: Transaction, wardId: string, taskId: string) {
 }
 
 type Change =
-  | { kind: "edit"; draft: TaskEdit }
+  | { kind: "edit"; patch: TaskPatch }
   | { kind: "state"; state: string; owner?: OwnerUpdate }
   | { kind: "reopen" };
 
@@ -96,18 +86,28 @@ export async function updateTask(
   if (!task) throw new Error("Task not found.");
   const base = findTaskType(await loadTaskTypes(wardId, tx), task.type);
   if (!base) throw new Error("Task type not found.");
-  const draft = change.kind === "edit" ? change.draft : null;
+  const draft = change.kind === "edit" ? {
+    ...taskEditValues({ ...task, details: parseTaskDetails(task.type, task.details) }),
+    ...change.patch,
+  } : null;
   const content = draft
-    ? await taskContent(tx, wardId, task.type, draft, task.details === null)
+    ? await taskContent(tx, wardId, task.type, draft, task)
     : task;
   const details = parseTaskDetails(task.type, content.details);
   const type = resolveTaskType(base, details);
   const current = findTaskState(type, task.state);
   const state = change.kind === "reopen"
     ? (current?.state_group === "closed" ? getPreviousState(type, task.state)?.state : null) ?? task.state
-    : change.kind === "edit" ? change.draft.state : change.state;
+    : change.kind === "edit" ? change.patch.state ?? task.state : change.state;
   const target = findTaskState(type, state);
   if (!target) throw new Error(`Unknown state "${state}".`);
+
+  if (!draft && details?.kind === "priesthood_aaronic" && target.sunday_meeting_item_type === "sustain" && task.member_id) {
+    const member = await tx.member.findFirstOrThrow({
+      where: { id: task.member_id, ward_id: wardId }, select: { birth_date: true },
+    });
+    validateTaskDetails(task.type, details, memberBirthYear(member.birth_date));
+  }
 
   if (draft && task.type === "calling" && task.details !== content.details) {
     const scheduled = await tx.sunday_meeting_item.findUnique({

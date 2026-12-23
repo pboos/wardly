@@ -160,6 +160,9 @@ export function buildLeadingScript({ meeting, contentLocale, hymns, mode = "note
       case "talk":
         return [spoken("talk", values)];
       case "sustain": {
+        if (item.task?.ordinationIneligible) {
+          return [{ kind: "spoken", spans: [...values.people, ...missing(` ${copy.checkOrdination}`)] }];
+        }
         const ordination = item.task?.details;
         if (ordination?.kind === "priesthood_aaronic") {
           return [spoken(ordination.firstConferral ? "aaronicFirstConferral" : "aaronicOrdination", {

@@ -23,6 +23,9 @@ The [role](../../../lib/tasks/calling-details.ts) determines where to sustain.
 | Other elders quorum roles | Elders quorum | No |
 | Remaining listed roles and legacy callings without details | Ward | No |
 
+Stored ward steps keep their own status keys and assignments. If a ward already
+uses `announce`, Wardly gives the automatic youth announcement a separate key.
+
 The same rules apply in branches. At **Sustain**, [quorum scripts](../../../app/tasks/quorum-scripts.tsx)
 combine active, visible callings for each quorum using the same words and single
 vote as the Sunday script. Reading the script leaves statuses unchanged.
@@ -43,9 +46,17 @@ and 16 for priest. Without a birth date, select an office manually. Deacon
 includes first conferral. For teacher or priest, choose whether to confer the
 priesthood. This changes the proposal and the **Confer & Ordain** step.
 
+Wardly checks the latest birth year when a task enters a sustaining step and
+when a leader adds it to a meeting. A corrected birth date can make the saved
+office ineligible. The agenda keeps an existing entry with a warning, and the
+conducting script replaces the proposal with a reminder to check the task.
+Correct the office or planned year in Tasks to restore the proposal.
+
 The [migration](../../../prisma/migrations/20261223120000_task_details/migration.sql)
 preserves task IDs. Former adult tasks use priest with first conferral. The year
 comes from the scheduled Sunday, due date or creation date, in that order.
+Existing title-only adult tasks remain editable until a member is linked.
+Custom steps mapped to a ward vote keep that mapping.
 Older youth tasks need details before they can appear as new ward votes.
 Review pending legacy announcements individually. Where settings conflict,
 the unified task type takes precedence. The retired adult key retains the
@@ -62,7 +73,8 @@ Create the task in Tasks. Enter a name manually if the member record is pending.
 | Recent convert | Verify baptism and confirmation |
 
 Both continue to **Welcome in sacrament meeting → Done**. Add the ready task
-to Ward business and move it to another Sunday as needed. **Mark welcomed**
+to Ward business and move it to another Sunday as needed. A leader viewing
+the old Sunday must reload after a move. **Mark welcomed**
 or completing the linked task saves the name and reason on the agenda.
 Reopening the task leaves that meeting's welcome intact and unavailable for
 rescheduling. Deleting a completed welcome task keeps the saved agenda entry.

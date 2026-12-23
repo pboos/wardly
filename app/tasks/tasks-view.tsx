@@ -12,7 +12,6 @@ import { QuorumScripts } from "./quorum-scripts";
 import { TaskLanguage } from "./task-language";
 import { TasksList } from "./tasks-list";
 import { useWardToday } from "./use-ward-today";
-import { isTaskHidden } from "@/lib/tasks/dates";
 
 const GROUP_BY_TYPE_KEY = "wardly.tasks.groupByType";
 
@@ -112,7 +111,7 @@ export function TasksView({
           </Alert>
         )}
 
-        <QuorumScripts tasks={activeTasks.filter((task) => !isTaskHidden(task, today))} />
+        <QuorumScripts tasks={activeTasks} today={today} />
 
         <TasksList
           tasks={activeTasks}

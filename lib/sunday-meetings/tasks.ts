@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { loadTaskTypes } from "@/lib/tasks/loader";
-import { parseTaskDetails, resolveTaskType } from "@/lib/tasks/details";
+import { memberBirthYear, ordinationIneligible, parseTaskDetails, resolveTaskType } from "@/lib/tasks/details";
 import { addTaskItemInTransaction } from "./task-item-service.ts";
 import type { Transaction } from "./rules.ts";
 import {
@@ -19,7 +19,7 @@ export async function loadSundayMeetingTaskCandidates(
     db.task.findMany({
       where: { ward_id: wardId, completed_at: null },
       include: {
-        member: { select: { first_name: true, last_name: true } },
+        member: { select: { first_name: true, last_name: true, birth_date: true } },
         sunday_meeting_item: {
           select: { metadata: true, sunday_meeting: { select: { id: true, date: true } } },
         },
@@ -43,6 +43,7 @@ export async function loadSundayMeetingTaskCandidates(
     const state = type.states.find(entry => entry.state === task.state);
     if (!state || state.state_group === "closed" || !isSundayMeetingTaskItemType(state.sunday_meeting_item_type)) continue;
     const itemType = state.sunday_meeting_item_type;
+    if (itemType === "sustain" && ordinationIneligible(details, memberBirthYear(task.member?.birth_date ?? null))) continue;
     const memberName = task.member
       ? `${task.member.first_name} ${task.member.last_name}`.trim()
       : null;

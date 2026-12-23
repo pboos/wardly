@@ -54,6 +54,9 @@ also identify delegated rows in clients that ignore opacity. Self-assigned and
 unassigned owned tasks appear at full opacity. Recipient/assignee comparisons use
 user IDs, including when names match.
 
+Welcome reminders use the manual name until a member is linked. Once linked,
+they show only the member's current name.
+
 Compact rows emphasize member/title, with equally sized type and status badges
 together beneath the heading. Status includes a colored marker, label and
 percentage; there is no progress bar. Descriptions and due dates appear only

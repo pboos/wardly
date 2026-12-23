@@ -35,6 +35,15 @@ export const offices = [
   { value: "priest", label: "Priest" },
 ] satisfies { value: AaronicDetails["office"]; label: string }[];
 
+export function memberBirthYear(date: string | null) {
+  return date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? Number(date.slice(0, 4)) : null;
+}
+
+export function ordinationIneligible(details: TaskDetails | null, birthYear: number | null) {
+  return details?.kind === "priesthood_aaronic" && birthYear !== null &&
+    details.ordinationYear - birthYear < minimumAge[details.office];
+}
+
 export function eligibleOffices(birthYear: number | null, year: number) {
   return offices.filter(({ value }) => birthYear === null || year - birthYear >= minimumAge[value]);
 }
@@ -112,11 +121,8 @@ export function validateTaskDetails(
     throw new Error("Choose the office and ordination year, and confirm whether to confer the Aaronic Priesthood.");
   }
 
-  if (details.kind === "priesthood_aaronic" && birthYear !== null) {
-    const age = minimumAge[details.office];
-    if (details.ordinationYear - birthYear < age) {
-      throw new Error(`The member must turn ${age} by the end of the ordination year for this office.`);
-    }
+  if (details.kind === "priesthood_aaronic" && ordinationIneligible(details, birthYear)) {
+    throw new Error(`The member must turn ${minimumAge[details.office]} by the end of the ordination year for this office.`);
   }
 
   return details;
@@ -128,11 +134,11 @@ function resolveCalling(base: TaskType, details: CallingDetails | null): TaskSta
   const quorumLabel = quorums.find(({ value }) => value === details?.quorum)?.label.toLowerCase();
 
   return base.states
-    .filter((state) => state.state !== "announce" || Boolean(role && role.announce))
+    .filter((state) => {
+      const youthAnnouncement = !state.id && state.sunday_meeting_item_type === "priesthood_aaronic_inform";
+      return !youthAnnouncement || role?.announce;
+    })
     .map((state) => {
-      if (state.state === "announce") {
-        return { ...state, sunday_meeting_item_type: "priesthood_aaronic_inform" };
-      }
       if (!details) return state;
       if (state.state === "sustain") {
         if (audience === "ward") {
@@ -152,8 +158,9 @@ function resolveCalling(base: TaskType, details: CallingDetails | null): TaskSta
 
 function resolveAaronic(base: TaskType, details: AaronicDetails | null): TaskState[] {
   const states = base.states
-    .filter((state) => !details || state.state !== "in_front_of_ward")
+    .filter((state) => !details || state.state !== "in_front_of_ward" || state.sunday_meeting_item_type === "sustain")
     .map((state): TaskState => {
+      if (details && state.sunday_meeting_item_type === "sustain") return state;
       if (state.state === "sustain" && details) {
         return { ...state, label: "Sustain in sacrament meeting", sunday_meeting_item_type: "sustain" };
       }

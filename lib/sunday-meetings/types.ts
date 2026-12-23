@@ -105,6 +105,7 @@ export type SundayPersonInput = {
 };
 
 export type SundayMeetingTaskSummary = {
+  ordinationIneligible?: boolean;
   type: string;
   state: string;
   typeLabel?: string;

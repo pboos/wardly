@@ -150,7 +150,8 @@ controls, task suggestions, and standard-slot movement rules are unchanged.
   **Announce in sacrament meeting**, using `priesthood_aaronic_inform`.
 - Create [Welcome member](../tasks/workflows.md) in Tasks. The Sunday Add item
   menu omits welcomes. At **Welcome in sacrament meeting**, add or move the
-  task like other available tasks. **Mark welcomed** closes the task and
+  task like other available tasks. **Mark welcomed** checks that the task is
+  still on the Sunday shown in the editor. It then closes the task and
   preserves the name and welcome reason on the agenda. Recorded welcomes
   can no longer be moved, edited, or removed. Child baptism recognition
   has its own workflow and does not offer this action.
