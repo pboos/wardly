@@ -10,14 +10,17 @@ type Choice = { value: string; label: string };
 type Role = Choice & { audience: Audience; announce?: boolean };
 
 export const organisations = [
-  { value: "aaronic_priesthood_quorums", label: "Aaronic Priesthood Quorums" },
-  { value: "elders_quorum", label: "Elders Quorum" },
-  { value: "young_women", label: "Young Women" },
-  { value: "relief_society", label: "Relief Society" },
-  { value: "primary", label: "Primary" },
-  { value: "sunday_school", label: "Sunday School" },
   { value: "bishopric", label: "Bishopric" },
-  { value: "other", label: "Other" },
+  { value: "elders_quorum", label: "Elders Quorum" },
+  { value: "relief_society", label: "Relief Society" },
+  { value: "aaronic_priesthood_quorums", label: "Aaronic Priesthood Quorums" },
+  { value: "young_women", label: "Young Women" },
+  { value: "sunday_school", label: "Sunday School" },
+  { value: "primary", label: "Primary" },
+  { value: "ward_missionaries", label: "Ward Missionaries" },
+  { value: "temple_and_family_history", label: "Temple and Family History" },
+  { value: "young_single_adult", label: "Young Single Adult" },
+  { value: "other", label: "Other Callings" },
 ] satisfies Choice[];
 
 export const quorums = [
@@ -81,6 +84,15 @@ const rolesByOrganisation = new Map<string, Role[]>([
     { value: "ward_clerk", label: "Ward clerk", audience: "ward" },
     { value: "executive_secretary", label: "Ward executive secretary", audience: "ward" },
   ]],
+  ["ward_missionaries", [
+    { value: "mission_leader", label: "Ward mission leader", audience: "ward" },
+    { value: "missionary", label: "Ward missionary", audience: "ward" },
+    { value: "other", label: "Other missionary calling", audience: "ward" },
+  ]],
+  ["temple_and_family_history", roles("Ward temple and family history", [
+    ["leader", "leader"], ["consultant", "consultant"], other,
+  ])],
+  ["young_single_adult", roles("Young single adult", [["leader", "leader"], other])],
   ["other", [{ value: "other", label: "Other calling", audience: "ward" }]],
 ]);
 

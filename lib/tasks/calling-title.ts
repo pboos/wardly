@@ -44,6 +44,15 @@ const titles: Record<string, Record<string, string>> = {
     second_counselor: "Zweiter Ratgeber in der Sonntagsschulpräsidentschaft", secretary: "Sonntagsschulsekretär",
     teacher: "Lehrkraft in der Sonntagsschule",
   },
+  ward_missionaries: {
+    mission_leader: "Gemeindemissionsleiter",
+    missionary: "Gemeindemissionar",
+  },
+  temple_and_family_history: {
+    leader: "Leiter für Tempel und Familiengeschichte in der Gemeinde",
+    consultant: "Berater für Tempel und Familiengeschichte in der Gemeinde",
+  },
+  young_single_adult: { leader: "JAE-Gruppenleiter" },
   bishopric: {
     bishop: "Bischof", first_counselor: "Erster Ratgeber in der Bischofschaft",
     second_counselor: "Zweiter Ratgeber in der Bischofschaft", ward_clerk: "Gemeindeschreiber",

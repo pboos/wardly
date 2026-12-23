@@ -90,7 +90,9 @@ transitions and optimistic status updates. Apply the additive
   require a member. Other types allow skipping Member, but then require a title.
 - Type to search and use arrows/Enter or click a result. Each selection advances;
   selecting the final assignee (or “Leave unassigned”) creates the task.
-  Title uses Enter or Next. Back revisits earlier fields; Escape dismisses.
+  Title uses Enter or Next. Back revisits earlier fields. With a dropdown open,
+  Escape or a click elsewhere inside the dialog dismisses the dropdown and
+  keeps the draft. Escape with no dropdown open closes the dialog.
 - Choosing a type with no title clears any earlier title. Search matches names;
   member/user IDs identify options, including people with identical names.
 - Member choices in creation and editing group matches with default-excluded tags
@@ -197,7 +199,8 @@ Run `bunx tsc --noEmit`, `bunx eslint app/tasks components/ui/combobox.tsx`, and
 step, hidden-title types, skipped optional fields, empty/no-match lists, Back,
 Escape/focus restoration, failed-save retry, duplicate submission, IME/repeat
 keys, disabled types, and shortcut isolation. Check dialog scrolling and filter
-wrapping at narrow viewport sizes.
+wrapping at narrow viewport sizes. Run the [task dialog check](../../../scripts/check-task-dialog.mjs)
+with the Check UI runner against the local demo to test mouse and touch dismissal.
 
 Authenticated client actions use the shared [session recovery flow](../login/README.md#session-recovery).
 Components bind guarded `actions.ts` functions through `useAppMutation`;

@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Combobox, type ComboboxItem } from "@/components/ui/combobox";
 import {
   Dialog,
-  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -26,6 +25,7 @@ import {
   makeTaskDetailsDraft,
   taskDetailsFromDraft,
 } from "./task-details-draft";
+import { TaskDialogContent } from "./task-dialog-content";
 import { TaskDetailsFields } from "./task-details-fields";
 import { TypeBadge } from "./type-badge";
 
@@ -146,7 +146,7 @@ export function EditTaskModal({
         if (!open && !saving.current) onClose();
       }}
     >
-      <DialogContent
+      <TaskDialogContent
         className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg"
         showCloseButton={!pending}
         aria-describedby={undefined}
@@ -291,7 +291,7 @@ export function EditTaskModal({
             </Button>
           </DialogFooter>
         </form>
-      </DialogContent>
+      </TaskDialogContent>
     </Dialog>
   );
 }

@@ -14,6 +14,11 @@ the deacons, teachers or priests quorum. Wardly suggests a [calling title](../..
 in the ward content language. You can edit the title that will be read aloud.
 The [role](../../../lib/tasks/calling-details.ts) determines where to sustain.
 
+The picker follows the organisation directory order. Ward Missionaries,
+Temple and Family History, and Young Single Adult each offer suggested roles
+and a custom title option. Use **Other Callings** for roles outside the listed
+organisations.
+
 | Calling | Vote | Later sacrament meeting announcement |
 | --- | --- | --- |
 | Deacons and teachers quorum presidencies, priests quorum assistants, Aaronic quorum secretaries | Their quorum | Yes |

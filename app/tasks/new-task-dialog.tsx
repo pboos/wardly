@@ -2,7 +2,6 @@
 
 import { Button } from "@/components/ui/button";
 import {
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -22,6 +21,7 @@ import {
   taskDetailsFromDraft,
   type TaskDetailsDraft,
 } from "./task-details-draft";
+import { TaskDialogContent } from "./task-dialog-content";
 import { TaskDetailsFields } from "./task-details-fields";
 import { TaskTypeIcon } from "./task-type-icon";
 
@@ -129,7 +129,7 @@ export function NewTaskDialog({
   }
 
   return (
-    <DialogContent
+    <TaskDialogContent
       className="max-h-[90dvh] overflow-y-auto"
       showCloseButton={!pending}
     >
@@ -291,6 +291,6 @@ export function NewTaskDialog({
           <Button type="submit" form="new-task-details-form">Next</Button>
         )}
       </DialogFooter>
-    </DialogContent>
+    </TaskDialogContent>
   );
 }
