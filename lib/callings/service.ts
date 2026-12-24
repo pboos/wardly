@@ -2,10 +2,23 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { createWardTask } from "@/lib/tasks/create";
-import { callingRole, organisations, youthGroups, type CallingDetails } from "@/lib/tasks/calling-details";
+import {
+  callingRole,
+  organisations,
+  quorums,
+  youthGroups,
+  type CallingDetails,
+} from "@/lib/tasks/calling-details";
 import { suggestedCallingTitle } from "@/lib/tasks/calling-title";
 import { parseTaskDate } from "@/lib/tasks/dates";
-import { eligible, presets, positionKey, positionLabel, singleton } from "./catalog";
+import {
+  derivedAaronicPosition,
+  eligible,
+  planningPositions,
+  positionKey,
+  positionLabel,
+  singleton,
+} from "./catalog";
 import { loadBoard } from "./load";
 import { effective, status, withRoster, schoolPresidentGender } from "./projection";
 import type { Assignment, Board, Command, PlanCommand, Position } from "./types";
@@ -27,7 +40,7 @@ function positionFrom(p: Position): Position {
   const result: Position = { organisation: p.organisation };
   if (p.quorum !== undefined) {
     check(
-      p.organisation === "aaronic_priesthood_quorums" && ["deacons", "teachers", "priests"].includes(p.quorum),
+      p.organisation === "aaronic_priesthood_quorums" && quorums.some((q) => q.value === p.quorum),
       "Invalid quorum.",
     );
     result.quorum = p.quorum;
@@ -39,7 +52,15 @@ function positionFrom(p: Position): Position {
     check(p.title && text(p.title, 240), "Enter a calling title.");
     result.title = p.title.trim();
   }
-  if (p.group) result.group = text(p.group, 300);
+  if (p.group) {
+    check(!result.quorum, "Choose a quorum or a group.");
+    check(
+      !singleton(result) || (p.organisation === "young_women" && !p.role?.startsWith("adult_")),
+      "This position belongs to the organisation.",
+    );
+    result.group = text(p.group, 300);
+  }
+  check(!derivedAaronicPosition(result), "Change the bishop in the Bishopric instead.");
   return result;
 }
 
@@ -151,11 +172,12 @@ async function plan(tx: Tx, wardId: string, board: Board, input: Extract<PlanCom
   };
   if (input.kind === "release") return release(input.memberId);
   check(input.kind === "call", "Invalid change.");
+  const options = planningPositions(assignments);
+  const knownGroup =
+    !position.group || options.some((p) => p.organisation === position.organisation && p.group === position.group);
   check(
-    current.length ||
-      presets().some((p) => positionKey(p) === key) ||
-      (position.organisation === "other" && !position.group && position.title && position.title.length <= 140),
-    "Choose a listed calling or enter a custom title under Other Callings.",
+    options.some((p) => positionKey(p) === key) || (position.title && position.title.length <= 140 && knownGroup),
+    "Choose a listed calling or enter a custom title in this organisation or one of its groups.",
   );
   const member = board.members.find((m) => m.id === input.memberId);
   check(
@@ -219,14 +241,14 @@ async function editChange(
     quorum: p.quorum,
   };
   if (p.organisation === "young_women" && youthGroups.some((g) => g.name === p.group)) details.ageGroup = p.group;
-  const label =
-    suggestedCallingTitle(details, content_locale === "de" ? "de" : "en") || p.title || positionLabel(p);
+  const label = suggestedCallingTitle(details, content_locale === "de" ? "de" : "en");
+  const title = label && p.group && !details.ageGroup ? `${label} (${p.group})` : label || positionLabel(p);
   const task = await createWardTask(tx, wardId, {
     type: change.kind === "call" ? "calling" : "calling_release",
     memberId,
     assignedUserId: input.assigneeId,
     description: memo,
-    title: p.group && !details.ageGroup ? label + " (" + p.group + ")" : label,
+    title,
     details,
   });
   await tx.calling_change.update({ where, data: { task_id: task.id, pray: false } });

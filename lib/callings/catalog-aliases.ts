@@ -30,6 +30,10 @@ export const classRoles = [
 ] as const;
 
 export const groupNames = [
+  ["Teachers", "Lehrer", "Lehrkräfte"],
+  ["Ministering", "Betreuung"],
+  ["Activities", "Aktivitäten"],
+  ["Service", "Dienst am Nächsten"],
   ["Adult Sunday School", "Sonntagsschule für Erwachsene"],
   ["Gospel Foundations", "Grundlagen des Evangeliums"],
   ["Unassigned Teachers", "Nicht eingeteilte Lehrer"],
@@ -45,7 +49,11 @@ export const groupNames = [
   ["Music", "Musik"],
   ["Technology", "Technik"],
   ["Welfare and Self-Reliance", "Wohlfahrt und Eigenständigkeit"],
-  ["Additional Callings", "Zusätzliche Berufungen"],
+  [
+    "Additional Callings", "Zusätzliche Berufungen",
+    "Additional Young Women Callings", "Zusätzliche Berufungen bei den Jungen Damen",
+    "Additional Aaronic Priesthood Quorums Callings", "Zusätzliche Berufungen in Kollegien des Aaronischen Priestertums",
+  ],
 ] as const;
 
 export const roleAliases: [Position, ...string[]][] = [

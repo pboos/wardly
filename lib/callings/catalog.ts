@@ -8,7 +8,7 @@ import {
   roleAliases,
   titleAliases,
 } from "./catalog-aliases";
-import type { Member, PdfRow, Position } from "./types";
+import type { Assignment, Member, PdfRow, Position } from "./types";
 
 const aaronic = "aaronic_priesthood_quorums";
 const youngWomen = "young_women";
@@ -35,15 +35,9 @@ for (const [label, value] of organisationNames) {
 }
 
 const groupByName = new Map<string, string>();
-for (const [en, de] of groupNames) {
-  groupByName.set(normalized(en), en);
-  groupByName.set(normalized(de), en);
+for (const names of [...groupNames, ...classNames]) {
+  for (const label of names) groupByName.set(normalized(label), names[0]);
 }
-
-const sharedTitles = new Map([
-  ["primary", new Set(["teacher", "activity_leader"])],
-  ["sunday_school", new Set(["teacher"])],
-]);
 
 function rolePositions(organisation: string, quorum?: string): Position[] {
   return callingRoles(organisation, quorum).map(({ value: role }) =>
@@ -69,6 +63,27 @@ export function presets(): Position[] {
   return positions
     .sort((a, b) => Number(presidents.has(b.role ?? "")) - Number(presidents.has(a.role ?? "")))
     .map((position) => ({ ...position }));
+}
+
+export function planningPositions(assigned: Assignment[]): Position[] {
+  const listed = presets();
+  const options = new Map(listed.map((p) => [positionKey(p), p]));
+  const repeatable = listed.filter((p) => !p.group && !p.quorum && !singleton(p));
+  const groups = new Set<string>();
+  for (const { position } of assigned) {
+    options.set(positionKey(position), position);
+    const { organisation, group } = position;
+    if (!group) continue;
+    const key = positionKey({ organisation, group });
+    if (groups.has(key)) continue;
+    groups.add(key);
+    for (const role of repeatable) {
+      if (role.organisation !== organisation) continue;
+      const grouped = { ...role, group };
+      options.set(positionKey(grouped), grouped);
+    }
+  }
+  return [...options.values()];
 }
 
 function aliasKey(organisation: string, title: string) {
@@ -106,23 +121,32 @@ for (const [group, de, deInflected] of classNames) {
   }
 }
 
-function namedClass(group: string, title: string): Position | undefined {
-  const enGroup = group.match(/^(.+) (?:presidency|adult leaders)$/i)?.[1];
-  const deGroup = group.match(
+function classHeading(heading: string) {
+  const en = heading.match(/^(.+) (?:presidency|adult leaders)$/i)?.[1];
+  const de = heading.match(
     /^(?:Klassenpräsidentschaft (?:der |von )?|Erwachsene Führungsverantwortliche der Klasse )(.+)$/i,
   )?.[1];
-  const name = enGroup ?? deGroup?.replace(/^[„"]|[“"]$/g, "");
-  if (!name || normalized(name) === "young women" || normalized(name) === "jd") return;
+  const name = en ?? de?.replace(/^[„"]|[“"]$/g, "");
+  if (!name || ["young women", "jd", "class"].includes(normalized(name))) return;
   const numbered = /^(?:(?:young women|jd|jungen? damen)[ -])?(?:class |klasse )?(\d+)$/i.exec(name);
-  const classGroup = numbered ? `Young Women Class ${numbered[1]}` : name;
-  for (const [role, english, german] of classRoles) {
-    if (
-      (enGroup && normalized(title) === normalized(`${name} ${english}`)) ||
-      (deGroup && normalized(title).startsWith(normalized(german) + " "))
-    ) {
-      return { organisation: youngWomen, role, group: classGroup };
-    }
+  const group = numbered ? `Young Women Class ${numbered[1]}` : (groupByName.get(normalized(name)) ?? name);
+  return { group, name };
+}
+
+const quorumHeadings = [
+  ["priests", /priests quorum|priesterkollegium/i],
+  ["teachers", /teachers quorum|lehrerkollegium/i],
+  ["deacons", /deacons quorum|diakonskollegium/i],
+] as const;
+
+function reportGroup(organisation: string, heading: string): Pick<Position, "group" | "quorum"> {
+  if (!heading || organisationByName.has(normalized(heading))) return {};
+  if (organisation === aaronic) {
+    const match = quorumHeadings.find(([, pattern]) => pattern.test(heading));
+    if (match) return { quorum: match[0] };
   }
+  if (/presidency|präsidentschaft/i.test(heading)) return {};
+  return { group: groupByName.get(normalized(heading)) ?? heading };
 }
 
 const derivedAaronicTitles = new Set(
@@ -138,26 +162,40 @@ const derivedAaronicTitles = new Set(
   ].map(normalized),
 );
 
+export function derivedAaronicPosition({ organisation, quorum, title }: Position): boolean {
+  if (organisation !== aaronic || !title) return false;
+  return (
+    derivedAaronicTitles.has(normalized(title)) ||
+    (quorum === "priests" && /^(?:president|präsident)(?: \((?:bishop|bischof)\))?$/i.test(clean(title)))
+  );
+}
+
 export function positionFor(row: PdfRow): Position | null {
-  const title = row.title.trim();
-  if (title.startsWith("*")) return { organisation: "other", title: title.slice(1).trim() };
-
   const organisation = organisationByName.get(normalized(row.organisation)) ?? "other";
-  if (organisation === aaronic && derivedAaronicTitles.has(normalized(title))) return null;
-
-  const matched =
-    byTitle.get(aliasKey(organisation, title)) ??
-    (organisation === youngWomen ? namedClass(clean(row.group), title) : undefined);
-  const position = matched ? { ...matched } : { organisation, title };
-  const groupHeading = clean(row.group)
+  const heading = clean(row.group)
     .replace(/\s+(?:Room|Raum):.*$/i, "")
     .trim();
-  const group = groupByName.get(normalized(groupHeading)) ?? groupHeading;
-  const meaningfulGroup =
-    (position.role && sharedTitles.get(organisation)?.has(position.role)) ||
-    (organisation === "other" && groupByName.has(normalized(groupHeading)));
-  if (meaningfulGroup && group && !organisationByName.has(normalized(group))) position.group = group;
-  return position;
+  const youthClass = organisation === youngWomen ? classHeading(heading) : undefined;
+  const section = youthClass ? { group: youthClass.group } : reportGroup(organisation, heading);
+  const raw = row.title.trim();
+  const title = raw.replace(/^\*\s*/, "");
+  const fallback = { organisation, title, ...section };
+  if (derivedAaronicPosition(fallback)) return null;
+  if (raw.startsWith("*")) return fallback;
+  const matched = byTitle.get(aliasKey(organisation, title));
+  if (matched) {
+    if (matched.group || matched.quorum || singleton(matched)) return { ...matched };
+    return { ...matched, ...section };
+  }
+  if (youthClass) {
+    const role = classRoles.find(
+      ([, english, german]) =>
+        normalized(title) === normalized(`${youthClass.name} ${english}`) ||
+        normalized(title).startsWith(normalized(german) + " "),
+    );
+    if (role) return { organisation, role: role[0], ...section };
+  }
+  return fallback;
 }
 
 export function positionKey({ organisation, role, quorum, group, title }: Position): string {
@@ -175,7 +213,8 @@ export function positionLabel(position: Position): string {
     callingRole({ kind: "calling", ...position })?.label ||
     organisations.find(({ value }) => value === organisation)?.label ||
     organisation;
-  return group && organisation !== "other" ? `${label} (${group})` : label;
+  const section = group ?? (title && quorums.find((q) => q.value === position.quorum)?.label);
+  return section ? `${label} (${section})` : label;
 }
 
 type Eligibility = [gender: "m" | "f" | "any", minAge: number, maxAge?: number];
