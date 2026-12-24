@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { positionLabel } from "@/lib/callings/catalog";
 import { cn } from "@/lib/utils";
-import { fullName, tenure, type BoardView, type Panel, type Row } from "./board-view";
+import { fullName, shortTitle, tenure, type BoardView, type Panel, type Row } from "./board-view";
 
 export function CallingRow({
   row,
@@ -27,7 +27,7 @@ export function CallingRow({
     <>
       <span className="min-w-0 flex-1 wrap-anywhere">
         <span className={cn("block text-xs font-normal", !change && "text-muted-foreground")}>
-          {mirrored ? "President (bishop)" : positionLabel(position)}
+          {mirrored ? "President" : shortTitle(position)}
         </span>
         <span className={cn(!memberId && "text-muted-foreground italic", release && "line-through")}>{name}</span>
         {assignments && assignments.length > 1 && !release && (
@@ -49,7 +49,7 @@ export function CallingRow({
         <Badge
           variant="memberTag"
           data-color={age.color}
-          className="tabular-nums"
+          className="self-end tabular-nums"
           title={`Sustained ${sustained}`}
         >
           {age.text}
@@ -60,10 +60,13 @@ export function CallingRow({
 
   const props = {
     className: cn(
-      "flex h-auto min-h-11 w-full items-center gap-2 rounded-md px-2 py-1.5 text-left font-medium whitespace-normal",
+      "flex h-auto min-h-[53px] scroll-mt-16 w-full min-w-0 items-center gap-1.5 rounded-md border px-2 py-1.5 text-left font-medium whitespace-normal",
+      !change && "border-foreground/8 bg-card",
+      !memberId && "border-dashed border-foreground/25 bg-card/65",
       selected && "bg-accent ring-1 ring-inset ring-primary",
-      change && "member-tag",
+      change && "member-tag border-current/15",
     ),
+    title: mirrored ? "President (bishop)" : positionLabel(position),
     "data-color": release ? "rose" : "blue",
   };
   return open && !mirrored ? (

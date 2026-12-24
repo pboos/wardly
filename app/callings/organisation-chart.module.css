@@ -1,0 +1,87 @@
+.viewport {
+  container-type: inline-size;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--org-sky) 13%, var(--background));
+}
+
+.tree {
+  --line: color-mix(in srgb, var(--muted-foreground) 45%, var(--org-sky));
+  --gap: 0.875rem;
+  --columns: 1;
+  --width: min(23rem, (100cqw - var(--gap)) / var(--columns) - var(--gap));
+  width: max-content;
+  min-width: 100%;
+  padding: 1rem var(--gap);
+}
+
+@container (width >= 32rem) { .tree { --columns: 2; } }
+@container (width >= 48rem) { .tree { --columns: 3; } }
+@container (width >= 64rem) { .tree { --columns: 4; } }
+@container (width >= 80rem) { .tree { --columns: 5; } }
+@container (width >= 96rem) { .tree { --columns: 6; } }
+@container (width >= 112rem) { .tree { --columns: 7; } }
+@container (width >= 128rem) { .tree { --columns: 8; } }
+@container (width >= 144rem) { .tree { --columns: 9; } }
+@container (width >= 160rem) { .tree { --columns: 10; } }
+
+.root {
+  --root-width: min(42rem, 100cqw - 2 * var(--gap));
+  width: var(--root-width);
+  position: sticky;
+  left: calc((100cqw - var(--root-width)) / 2);
+}
+
+.branches {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.root:not(:last-child)::after,
+.root + .branches > .branch::before {
+  content: "";
+  display: block;
+  height: 1.125rem;
+  width: 1.5px;
+  margin-inline: auto;
+  background: var(--line);
+}
+
+.branch {
+  position: relative;
+  width: var(--width);
+}
+
+.root + .branches > .branch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 1.5px;
+  inset-inline: calc(-0.5 * var(--gap));
+  background: var(--line);
+}
+.root + .branches > .branch:first-child::after {
+  left: 50%;
+}
+.root + .branches > .branch:last-child::after {
+  right: 50%;
+}
+
+.card {
+  --header: var(--org);
+  background: color-mix(in srgb, var(--org) 24%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--header) 75%, var(--muted-foreground));
+}
+
+:global(.dark) .card {
+  --header: color-mix(in srgb, var(--org) 27%, var(--card));
+  background: color-mix(in srgb, var(--org) 9%, var(--card));
+}
+
+.divider {
+  background: color-mix(in srgb, var(--org) 75%, var(--muted-foreground));
+}

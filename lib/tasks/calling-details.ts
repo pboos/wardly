@@ -11,21 +11,21 @@ export type CallingDetails = {
 export type AaronicSustaining = "quorum" | "ward";
 type Audience = "ward" | "quorum" | "age_group";
 type Choice = { value: string; label: string };
-type Role = Choice & { audience: Audience; announce?: boolean };
+type Role = Choice & { shortLabel?: string; audience: Audience; announce?: boolean };
 
 export const organisations = [
-  { value: "bishopric", label: "Bishopric" },
-  { value: "elders_quorum", label: "Elders Quorum" },
-  { value: "relief_society", label: "Relief Society" },
-  { value: "aaronic_priesthood_quorums", label: "Aaronic Priesthood Quorums" },
-  { value: "young_women", label: "Young Women" },
-  { value: "sunday_school", label: "Sunday School" },
-  { value: "primary", label: "Primary" },
-  { value: "ward_missionaries", label: "Ward Missionaries" },
-  { value: "temple_and_family_history", label: "Temple and Family History" },
-  { value: "young_single_adult", label: "Young Single Adult" },
-  { value: "other", label: "Other Callings" },
-] satisfies Choice[];
+  { value: "bishopric", label: "Bishopric", color: "var(--org-blue)" },
+  { value: "elders_quorum", label: "Elders Quorum", color: "var(--org-green)" },
+  { value: "relief_society", label: "Relief Society", color: "var(--org-rose)" },
+  { value: "aaronic_priesthood_quorums", label: "Aaronic Priesthood Quorums", color: "var(--org-cyan)" },
+  { value: "young_women", label: "Young Women", color: "var(--org-orchid)" },
+  { value: "sunday_school", label: "Sunday School", color: "var(--org-violet)" },
+  { value: "primary", label: "Primary", color: "var(--org-yellow)" },
+  { value: "ward_missionaries", label: "Ward Missionaries", color: "var(--org-orange)" },
+  { value: "temple_and_family_history", label: "Temple and Family History", color: "var(--org-teal)" },
+  { value: "young_single_adult", label: "Young Single Adult", color: "var(--org-sky)" },
+  { value: "other", label: "Other Callings", color: "var(--org-gray)" },
+] satisfies (Choice & { color: string })[];
 
 export const youthGroups = [
   { quorum: "deacons", name: "Builders of Faith", min: 12, max: 13 },
@@ -58,6 +58,7 @@ function roles(
   return choices.map(([value, title]) => ({
     value,
     label: `${name} ${title}`,
+    shortLabel: title[0].toUpperCase() + title.slice(1),
     audience,
     announce,
   }));

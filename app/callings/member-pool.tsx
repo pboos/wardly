@@ -114,8 +114,8 @@ export function MemberPool({
           ({ label, members }) =>
             members.length > 0 && (
               <section key={label}>
-                <h3 className="sticky top-0 bg-muted px-2 py-1.5 text-xs font-medium">
-                  {label} · {members.length}
+                <h3 className="sticky top-0 z-10 flex justify-between rounded-md bg-muted px-2 py-1.5 text-xs font-semibold">
+                  {label} <span>{members.length}</span>
                 </h3>
                 {members.map((member) => {
                   const roles = data.serving.get(member.id);
@@ -124,7 +124,7 @@ export function MemberPool({
                   const content = (
                     <span className="block min-w-0 flex-1 wrap-anywhere">
                       {fullName(member)}
-                      {age !== null && age <= 18 && <span className="text-muted-foreground"> · {age}</span>}
+                      {age !== null && age <= 18 && <span className="text-muted-foreground"> · {age}y</span>}
                       {member.excluded.map((tag) => (
                         <Badge key={tag} variant="outline" className="ml-1 max-w-full">
                           {tag}

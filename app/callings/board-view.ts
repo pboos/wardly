@@ -1,7 +1,7 @@
 import { positionKey, positionLabel, presets } from "@/lib/callings/catalog";
 import { effective, status, schoolPresidentGender } from "@/lib/callings/projection";
 import type { Assignment, Board, Change, Member, Position, Variant } from "@/lib/callings/types";
-import { organisations, quorums } from "@/lib/tasks/calling-details";
+import { callingRole, organisations, quorums, youthGroups } from "@/lib/tasks/calling-details";
 
 export type Row = Assignment & { change?: Change; mirrored?: boolean };
 export type Panel =
@@ -24,13 +24,32 @@ export function tenure(start: string, today: string) {
   };
 }
 
-export function organisationLabel(key: string) {
-  return organisations.find(({ value }) => value === key)?.label ?? key;
+export function shortTitle(position: Position) {
+  const role = callingRole({ kind: "calling", ...position });
+  return position.title || role?.shortLabel || role?.label || positionLabel(position);
 }
 
-function groupLabel(position: Position) {
-  const quorum = quorums.find(({ value }) => value === position.quorum);
-  return position.group ?? quorum?.label ?? "";
+export function sectionKey({ quorum, group }: Position) {
+  if (quorum) return "quorum:" + quorum;
+  if (group) return "group:" + group;
+  return "main";
+}
+
+export function sections(positions: Position[]) {
+  const distinct = new Map(positions.map((p) => [sectionKey(p), p]));
+  return Array.from(distinct, ([value, { group, quorum, organisation }]) => {
+    const label = quorums.find((q) => q.value === quorum)?.label ?? group ?? "";
+    const ages = youthGroups.find(
+      (g) => g.quorum === quorum || (organisation === "young_women" && g.name === group),
+    );
+    return {
+      value,
+      label,
+      placement: quorum ? { quorum } : group ? { group } : {},
+      age: ages && `${ages.min}–${ages.max}y`,
+      order: !label ? Infinity : ages?.min ?? 0,
+    };
+  }).sort((a, b) => b.order - a.order);
 }
 
 export function boardView(board: Board, variant: Variant | null) {
@@ -94,19 +113,14 @@ export function boardView(board: Board, variant: Variant | null) {
       positionLabel(a.position).localeCompare(positionLabel(b.position), "en") ||
       Number(b.change?.kind === "release") - Number(a.change?.kind === "release"),
   );
-  const cards = organisations.flatMap(({ value, label }) => {
+  const cards = organisations.flatMap(({ value, label, color }) => {
     const org = rows.filter(({ position }) => position.organisation === value);
-    const groups = Array.from(new Set(org.map((row) => groupLabel(row.position))));
-    if (value === "aaronic_priesthood_quorums") {
-      groups.sort((a, b) => Number(!a) - Number(!b));
-    } else {
-      groups.sort((a, b) => Number(!!a) - Number(!!b));
-    }
-    return groups.map((group) => ({
-      label: group ? `${label} · ${group}` : label,
-      organisation: value,
-      rows: org.filter((row) => groupLabel(row.position) === group),
+    if (!org.length) return [];
+    const groups = sections(org.map((row) => row.position)).map((section) => ({
+      ...section,
+      rows: org.filter((row) => sectionKey(row.position) === section.value),
     }));
+    return [{ label, color, organisation: value, groups }];
   });
   return {
     members,

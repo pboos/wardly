@@ -16,7 +16,10 @@ becomes the initial owner and assignee. A linked release keeps the position
 details and follows the release workflow. Open a linked task directly with
 `/tasks?task=<id>`, including older tasks outside the normal history window.
 
-Choose a member and an organisation. Quorum, role and **Calling title** are
+Choose a member and an organisation. The colour beside each organisation
+matches the [planner chart](../callings/README.md). Tasks created from a plan
+keep the organisation even for custom titles. A class or subgroup can appear
+in the task title. Quorum, role and **Calling title** are
 optional. Type a title directly or choose a role to suggest a [title](../../../lib/tasks/calling-title.ts)
 in the ward content language. Changing or clearing a selection keeps a custom
 title. **Other Callings** goes straight to the title field. If there is no

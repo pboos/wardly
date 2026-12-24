@@ -51,7 +51,7 @@ export function CallingsView({ board }: { board: Board }) {
   }
 
   return (
-    <div data-callings className="flex min-w-0 flex-col gap-3 lg:h-full">
+    <div data-callings className="flex min-w-0 flex-col gap-3 h-full">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Callings</h1>
@@ -78,20 +78,6 @@ export function CallingsView({ board }: { board: Board }) {
           </Button>
         </div>
       </header>
-      {board.variants.length > 0 && (
-        <Tabs value={variant?.id ?? "current"} onValueChange={selectVariant}>
-          <TabsList aria-label="Calling plans" className="h-auto max-w-full justify-start overflow-x-auto">
-            <TabsTrigger value="current" disabled={isPending} className="min-h-10 flex-none">
-              Current
-            </TabsTrigger>
-            {board.variants.map((v) => (
-              <TabsTrigger key={v.id} value={v.id} disabled={isPending} className="min-h-10 max-w-full flex-none">
-                <span className="truncate">{v.name}</span> · {v.year}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-      )}
       {!board.current.length && (
         <Alert>
           <AlertTitle>Start with the ward’s current callings</AlertTitle>
@@ -107,6 +93,22 @@ export function CallingsView({ board }: { board: Board }) {
         variant={variant}
         run={run}
         pending={isPending}
+        tabs={
+          board.variants.length > 0 && (
+            <Tabs className="min-w-0 max-w-full" value={variant?.id ?? "current"} onValueChange={selectVariant}>
+              <TabsList aria-label="Calling plans" className="h-auto max-w-full justify-start overflow-x-auto">
+                <TabsTrigger value="current" disabled={isPending} className="flex-none px-3">
+                  Current
+                </TabsTrigger>
+                {board.variants.map((v) => (
+                  <TabsTrigger key={v.id} value={v.id} disabled={isPending} className="max-w-full flex-none px-3">
+                    <span className="truncate">{v.name}</span> · {v.year}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          )
+        }
       />
       {dialog === "variant" && (
         <VariantDialog board={board} pending={isPending} run={run} close={() => setDialog(null)} />

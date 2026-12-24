@@ -1,7 +1,13 @@
 # Callings
 
 All signed-in users in a ward can open **Callings** at `/callings` and edit its shared
-plans. On desktop the candidate list and organisation chart scroll independently.
+plans. On desktop the page and toolbar stay in place. Scroll horizontally or
+vertically inside the [chart](../../../app/callings/organisation-chart.tsx), or
+use the arrows and **Jump to organisation**. The member list scrolls separately.
+The Bishopric sits above the organisation cards. Each card shows the presidency
+first, then its classes, quorums or other subgroups under separate headings.
+The card headers and the Tasks picker share the same organisation colours.
+
 **Current** shows the latest confirmed import. The badge at the right shows time
 since sustaining. A multiplier counts a person's assignments in the selected view.
 Backgrounds and labels distinguish proposals from current assignments.
@@ -9,7 +15,7 @@ Backgrounds and labels distinguish proposals from current assignments.
 ## Replace the current roster
 
 1. In [LCR Organizations](https://lcr.churchofjesuschrist.org/mlt/orgs?lang=eng),
-   choose **Print**, select the whole unit and include **Callings**. **Members** is
+   choose **Print**, select your unit and check **Callings**. **Members** is
    optional. Save all pages as one English or German PDF with selectable text.
 2. Choose **Import PDF**. Check the printed unit against the destination ward.
    Wardly checks headings, pages and row counts but cannot verify the unit against
@@ -25,7 +31,10 @@ The browser [reads the PDF](../../../lib/callings/pdf.ts) and
 [matches rows](../../../lib/callings/import.ts). Only mapped positions, ward member
 IDs and sustained dates go to the server. Empty positions remain vacant. Imports
 never create members. The [catalogue](../../../lib/callings/catalog.ts) maps report
-labels to [Tasks roles](../../../lib/tasks/calling-details.ts). Repeated bishopric
+labels to [Tasks roles](../../../lib/tasks/calling-details.ts). Starred custom
+titles keep the organisation and subgroup from the report. Previously imported
+positions stay as saved until a confirmed reimport. A change of group appears
+as a removal and addition in the comparison. Repeated bishopric
 listings are omitted. Only the priests quorum president mirrors the bishop. That
 row has no separate assignment, count or task.
 
@@ -35,7 +44,12 @@ row has no separate assignment, count or task.
   variant's changes, memos and prayer flags. Task links stay with the original.
 - Select a position to filter candidates. People without a calling appear first.
   Moved-out members are unavailable. **Include excluded members** reveals people
-  hidden by default directory tags. Add custom titles under **Other Callings**.
+  hidden by default directory tags. Youth ages include a `y` suffix.
+- Use **+** on an organisation to preselect it, or use **Add calling** to choose
+  any organisation. Keep **Organisation level** or select an available class,
+  quorum or subgroup. Pick a listed role or enter a **Custom title** at either
+  level, then choose a member. Use **Other Callings** for ward-wide roles that
+  have no other organisation.
 - The planning year determines the age each person turns that year. For January
   planning choose next year, even in November or December. Youth presidencies use
   the 12–13, 14–15 and 16–18 groups. Advisers use adult rules. See

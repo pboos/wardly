@@ -1,17 +1,12 @@
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useMemo, useState, useSyncExternalStore } from "react";
 import { IconListCheck, IconPlus, IconUsers } from "@tabler/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { positionLabel } from "@/lib/callings/catalog";
 import type { Board, Run, Variant } from "@/lib/callings/types";
 import { AddCalling } from "./add-calling";
 import { boardView, fullName, type Panel } from "./board-view";
-import { CallingRow } from "./calling-row";
+import { OrganisationChart } from "./organisation-chart";
 import { EditChange } from "./edit-change";
 import { MemberPool } from "./member-pool";
 import { ReviewChanges } from "./review-changes";
@@ -25,11 +20,13 @@ function subscribe(resize: () => void) {
 
 export function OrganisationBoard({
   board,
+  tabs,
   variant,
   run,
   pending,
 }: {
   board: Board;
+  tabs: ReactNode;
   variant: Variant | null;
   run: Run;
   pending: boolean;
@@ -41,8 +38,6 @@ export function OrganisationBoard({
     () => wide().matches,
     () => false,
   );
-  const [search, setSearch] = useState("");
-  const [hideVacancies, setHideVacancies] = useState(false);
   const selected = panel?.view === "members" ? panel.assignment : undefined;
   const entry = panel?.view === "edit" ? data.changes.find(({ change }) => change.id === panel.id) : undefined;
   const conflicts = data.changes.filter(({ state }) => state === "conflict").length;
@@ -68,33 +63,10 @@ export function OrganisationBoard({
       submit={submit}
     />
   );
-  const query = search.trim().toLowerCase();
-  const cards = data.cards
-    .map((card) => ({
-      ...card,
-      rows: card.rows.filter((row) => {
-        if (!row.memberId && hideVacancies) return false;
-        const person = row.memberId ? fullName(data.members.get(row.memberId)) : "Vacant";
-        return [card.label, positionLabel(row.position), person].join(" ").toLowerCase().includes(query);
-      }),
-    }))
-    .filter((card) => card.rows.length);
-
   return (
     <section aria-label="Organisation chart" className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <Input
-          className="w-full sm:w-64"
-          aria-label="Search chart"
-          type="search"
-          placeholder="Find a calling or member"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-        <Label className="mr-2 font-normal">
-          <Checkbox checked={hideVacancies} onCheckedChange={(v) => setHideVacancies(v === true)} />
-          Hide vacancies
-        </Label>
+        {tabs}
         <Button
           className="lg:hidden"
           variant="outline"
@@ -127,62 +99,23 @@ export function OrganisationBoard({
           </Badge>
         </div>
       </div>
-      <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-1 gap-3.5 lg:grid-cols-[16.75rem_minmax(0,1fr)]">
         {desktop && (
           <aside
             aria-label="Member list"
-            className="flex min-h-0 flex-col gap-3 overflow-y-auto rounded-xl border p-3 text-sm wrap-anywhere"
+            className="flex min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain rounded-xl border p-3.5 text-sm wrap-anywhere"
           >
             {members}
           </aside>
         )}
-        <div className="min-w-0 lg:overflow-auto lg:overscroll-contain">
-          {cards.length === 0 && (
-            <p className="p-3 text-sm text-muted-foreground">
-              {data.cards.length
-                ? "No matching callings."
-                : variant
-                  ? "Use Add calling to start this plan."
-                  : "Import a report to see the organisation chart."}
-            </p>
-          )}
-          <div className="columns-1 gap-3 p-0.5 sm:columns-2 xl:columns-3 2xl:columns-4 min-[1900px]:columns-5">
-            {cards.map(({ label, organisation, rows }) => (
-              <Card key={label} size="sm" className="mb-3 break-inside-avoid gap-1 pt-0 pb-1">
-                <CardHeader className="min-h-11 items-center bg-muted px-3 py-1">
-                  <CardTitle>
-                    <h2 className="wrap-anywhere">{label}</h2>
-                  </CardTitle>
-                  {variant && (
-                    <CardAction>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={`Add calling in ${label}`}
-                        disabled={pending}
-                        onClick={() => open({ view: "add", organisation })}
-                      >
-                        <IconPlus />
-                      </Button>
-                    </CardAction>
-                  )}
-                </CardHeader>
-                <CardContent className="flex flex-col gap-0.5 px-1">
-                  {rows.map((row, index) => (
-                    <CallingRow
-                      key={row.change?.id ?? index}
-                      selected={row === selected}
-                      row={row}
-                      today={board.today}
-                      data={data}
-                      open={open}
-                    />
-                  ))}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
+        <OrganisationChart
+          data={data}
+          variant={!!variant}
+          pending={pending}
+          today={board.today}
+          open={open}
+          selected={selected}
+        />
       </div>
       <Dialog
         open={panel !== null && !(desktop && panel.view === "members") && (panel.view !== "edit" || !!entry)}
@@ -204,6 +137,7 @@ export function OrganisationBoard({
           {panel?.view === "add" && (
             <AddCalling
               assigned={data.assigned}
+              cancel={() => open(null)}
               organisation={panel.organisation}
               choose={(position) =>
                 open({ view: "members", assignment: { position, memberId: null, sustained: null } })

@@ -95,7 +95,7 @@ export function ImportDialog({
                 and select <strong>Print</strong>.
               </li>
               <li>
-                Select your entire unit and check <strong>Callings</strong>. Members is optional. Wardly uses your
+                Select your unit and check <strong>Callings</strong>. Members is optional. Wardly uses your
                 existing member directory.
               </li>
               <li>Save all pages as a PDF and choose the file below.</li>
