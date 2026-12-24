@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
 import { TaskGroups } from "./task-groups";
 import { TaskListFooter } from "./task-list-footer";
 export function TasksList({
+  initialTaskId,
   tasks,
   users,
   members,
@@ -34,6 +35,7 @@ export function TasksList({
   currentUserId,
   filter,
 }: {
+  initialTaskId?: string;
   tasks: Task[];
   users: WardUser[];
   members: WardMember[];
@@ -94,7 +96,7 @@ export function TasksList({
     [users],
   );
 
-  const [editTaskId, setEditTaskId] = useState<string | null>(null);
+  const [editTaskId, setEditTaskId] = useState<string | null>(initialTaskId ?? null);
   const editTask = editTaskId
     ? (localTasks.find((t) => t.id === editTaskId) ?? null)
     : null;

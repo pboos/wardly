@@ -49,7 +49,8 @@ export function EditTaskModal({
 }) {
   const [initial] = useState(() => taskEditValues(task));
   const baseType = findTaskType(taskTypes, task.type);
-  const kind = hasTaskDetails(task.type) ? task.type : null;
+  const release = task.type === "calling_release" && task.details?.kind === "calling";
+  const kind = release ? "calling" : hasTaskDetails(task.type) ? task.type : null;
   const [title, setTitle] = useState(task.title ?? "");
   const [memberId, setMemberId] = useState(task.member_id);
   const [assignedUserId, setAssignedUserId] = useState(task.assigned_user_id);
@@ -190,12 +191,13 @@ export function EditTaskModal({
 
               {detailsDraft ? (
                 <TaskDetailsFields
+                  release={release}
                   draft={detailsDraft}
                   title={title}
                   memberId={memberId}
                   birthYear={birthYear}
                   currentYear={currentYear}
-                  onChange={draft => setDetailsDraft(draft.kind === "calling"
+                  onChange={draft => setDetailsDraft(!release && draft.kind === "calling"
                     ? withAaronicSustaining(draft, baseType?.configuration.aaronicSustaining,
                         task.details?.kind === "calling" ? task.details : undefined)
                     : draft)}

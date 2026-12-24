@@ -3,6 +3,7 @@ export type CallingDetails = {
   organisation: string;
   role?: string;
   quorum?: string;
+  ageGroup?: string;
   /** Set by the server for youth leadership tasks using the sacrament meeting workflow. */
   wardSustaining?: true;
 };
@@ -25,6 +26,12 @@ export const organisations = [
   { value: "young_single_adult", label: "Young Single Adult" },
   { value: "other", label: "Other Callings" },
 ] satisfies Choice[];
+
+export const youthGroups = [
+  { quorum: "deacons", name: "Builders of Faith", min: 12, max: 13 },
+  { quorum: "teachers", name: "Messengers of Hope", min: 14, max: 15 },
+  { quorum: "priests", name: "Gatherers of Light", min: 16, max: 18 },
+];
 
 export const quorums = [
   { value: "deacons", label: "Deacons quorum" },
