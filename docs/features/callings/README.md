@@ -4,6 +4,8 @@ All signed-in users in a ward can open **Callings** at `/callings` and edit its 
 plans. On desktop the page and toolbar stay in place. Scroll horizontally or
 vertically inside the [chart](../../../app/callings/organisation-chart.tsx), or
 use the arrows and **Jump to organisation**. The member list scrolls separately.
+The plan tabs stay in one row at a fixed height. If they exceed the available
+width, scroll sideways or use the arrow keys to move between plans.
 The Bishopric sits above the organisation cards. Each card shows the presidency
 first, then its classes, quorums or other subgroups under separate headings.
 The card headers and the Tasks picker share the same organisation colours.

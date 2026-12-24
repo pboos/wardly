@@ -37,7 +37,10 @@ export function OrganisationCard({
       style={{ "--org": color } as CSSProperties}
     >
       <CardHeader
-        className={cn("min-h-[42px] items-center bg-(--header) px-3 py-1", !bishopric && "sticky top-0 z-10")}
+        className={cn(
+          "min-h-[42px] content-center items-center bg-(--header) px-3 py-1",
+          !bishopric && "sticky top-0 z-10",
+        )}
       >
         <CardTitle className="text-[15px] font-semibold tracking-tight wrap-anywhere">
           <h2>{organisation === "aaronic_priesthood_quorums" ? "Aaronic Priesthood" : label}</h2>

@@ -14,6 +14,10 @@ import { ImportDialog } from "./import-dialog";
 import { OrganisationBoard } from "./organisation-board";
 import { VariantDialog } from "./variant-dialog";
 
+function revealActiveTab(tab: HTMLButtonElement | null) {
+  tab?.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+
 function selectVariant(id: string) {
   window.history.replaceState(
     null,
@@ -96,12 +100,21 @@ export function CallingsView({ board }: { board: Board }) {
         tabs={
           board.variants.length > 0 && (
             <Tabs className="min-w-0 max-w-full" value={variant?.id ?? "current"} onValueChange={selectVariant}>
-              <TabsList aria-label="Calling plans" className="h-auto max-w-full justify-start overflow-x-auto">
+              <TabsList
+                aria-label="Calling plans"
+                className="max-w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none] *:h-full *:after:hidden"
+              >
                 <TabsTrigger value="current" disabled={isPending} className="flex-none px-3">
                   Current
                 </TabsTrigger>
                 {board.variants.map((v) => (
-                  <TabsTrigger key={v.id} value={v.id} disabled={isPending} className="max-w-full flex-none px-3">
+                  <TabsTrigger
+                    key={v.id}
+                    value={v.id}
+                    ref={variant?.id === v.id ? revealActiveTab : undefined}
+                    disabled={isPending}
+                    className="max-w-full flex-none px-3"
+                  >
                     <span className="truncate">{v.name}</span> · {v.year}
                   </TabsTrigger>
                 ))}
