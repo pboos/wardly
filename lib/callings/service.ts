@@ -203,7 +203,7 @@ async function editChange(
   tx: Tx,
   wardId: string,
   board: Board,
-  input: Exclude<PlanCommand, { action: "variant" | "plan" }>,
+  input: Extract<PlanCommand, { changeId: string }>,
 ) {
   const variant = board.variants.find((v) => v.changes.some((c) => c.id === input.changeId));
   const change = variant?.changes.find((c) => c.id === input.changeId);
@@ -268,6 +268,11 @@ export async function savePlan(wardId: string, revision: number, input: Command)
         return replaceRoster(tx, wardId, board, input.rows);
       case "variant":
         return createVariant(tx, wardId, board, input);
+      case "deleteVariant":
+        await tx.calling_variant.delete({
+          where: { ward_id: wardId, id: variantFor(board, input.variantId).id },
+        });
+        return;
       case "plan":
         return plan(tx, wardId, board, input);
       case "reset":

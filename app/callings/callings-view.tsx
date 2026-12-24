@@ -41,6 +41,10 @@ export function CallingsView({ board }: { board: Board }) {
         return false;
       }
       if (result.variantId) selectVariant(result.variantId);
+      if (command.action === "deleteVariant") {
+        selectVariant("current");
+        toast.success("Variant deleted.");
+      }
       if (command.action === "import") {
         selectVariant("current");
         toast.success("Current callings updated for all variants.");

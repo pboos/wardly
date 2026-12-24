@@ -8,6 +8,7 @@ export type Panel =
   | { view: "members"; assignment?: Assignment }
   | { view: "add"; organisation?: string }
   | { view: "review" }
+  | { view: "delete" }
   | { view: "edit"; id: string; fromReview?: boolean };
 
 export function fullName(member?: Member) {

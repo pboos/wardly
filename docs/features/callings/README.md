@@ -44,6 +44,9 @@ row has no separate assignment, count or task.
 
 - Start a named variant for this year or next year, optionally copying another
   variant's changes, memos and prayer flags. Task links stay with the original.
+- To delete a variant, select its tab, choose the trash icon and confirm **Delete variant**.
+  This permanently removes that plan and its notes for the whole ward and returns
+  you to **Current**. Current callings, other variants and linked tasks stay intact.
 - Select a position to filter candidates. People without a calling appear first.
   Moved-out members are unavailable. **Include excluded members** reveals people
   hidden by default directory tags. Youth ages include a `y` suffix.

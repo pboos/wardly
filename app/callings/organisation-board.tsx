@@ -1,8 +1,15 @@
 import { type ReactNode, useMemo, useState, useSyncExternalStore } from "react";
-import { IconListCheck, IconPlus, IconUsers } from "@tabler/icons-react";
+import { IconListCheck, IconPlus, IconTrash, IconUsers } from "@tabler/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import type { Board, Run, Variant } from "@/lib/callings/types";
 import { AddCalling } from "./add-calling";
 import { boardView, fullName, type Panel } from "./board-view";
@@ -67,6 +74,19 @@ export function OrganisationBoard({
     <section aria-label="Organisation chart" className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         {tabs}
+        {variant && (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-muted-foreground hover:text-destructive"
+            aria-label="Delete variant"
+            title={`Delete “${variant.name}”`}
+            disabled={pending}
+            onClick={() => open({ view: "delete" })}
+          >
+            <IconTrash />
+          </Button>
+        )}
         <Button
           className="lg:hidden"
           variant="outline"
@@ -143,6 +163,29 @@ export function OrganisationBoard({
                 open({ view: "members", assignment: { position, memberId: null, sustained: null } })
               }
             />
+          )}
+          {panel?.view === "delete" && variant && (
+            <>
+              <DialogHeader>
+                <DialogTitle>Delete “{variant.name}”?</DialogTitle>
+                <DialogDescription>
+                  This permanently removes the variant, its planned changes and its notes for everyone in
+                  the ward. Current callings, other variants and linked tasks will stay unchanged.
+                </DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <Button variant="outline" disabled={pending} onClick={() => open(null)}>
+                  Cancel
+                </Button>
+                <Button
+                  variant="destructive"
+                  disabled={pending}
+                  onClick={() => submit({ action: "deleteVariant", variantId: variant.id })}
+                >
+                  Delete variant
+                </Button>
+              </DialogFooter>
+            </>
           )}
           {panel?.view === "review" && (
             <ReviewChanges data={data} edit={(id) => open({ view: "edit", id, fromReview: true })} />

@@ -52,6 +52,7 @@ export type Board = {
 
 export type PlanCommand =
   | { action: "variant"; year: number; name: string; copyId?: string }
+  | { action: "deleteVariant"; variantId: string }
   | {
       action: "plan";
       variantId: string;
