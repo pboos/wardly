@@ -14,9 +14,12 @@ model ward {
   content_locale       String   @default("en")
   time_zone            String   @default("UTC")
   sacrament_start_time String?
+  callings_revision    Int      @default(0)
   created_at           DateTime @default(now())
   updated_at           DateTime @default(now())
 
+  current_callings           current_calling[]
+  calling_variants           calling_variant[]
   user                       user[]
   member_tag                 member_tag[]
   member                     member[]
@@ -85,6 +88,8 @@ model member {
   is_baptized             Boolean
   is_moved_out            Boolean                 @default(false)
   tag_assignments         member_tag_assignment[]
+  current_callings        current_calling[]
+  calling_changes         calling_change[]
   created_at              DateTime                @default(now())
   updated_at              DateTime                @default(now())
 
@@ -93,6 +98,7 @@ model member {
   // Sunday agenda items that name this member (leader, presider, speaker, …)
   sunday_meeting_item sunday_meeting_item[]
 
+  @@unique([ward_id, id])
   @@unique([ward_id, external_uuid])
   @@index([ward_id])
   @@index([ward_id, is_moved_out])
@@ -124,6 +130,7 @@ model task {
   sunday_meeting_item      sunday_meeting_item[]
   meeting_agenda_item_task meeting_agenda_item_task[]
   stars                    task_star[]
+  calling_changes          calling_change[]
 
   @@index([ward_id])
   @@index([ward_id, type, state])
@@ -437,5 +444,58 @@ model task_star {
   task task @relation(fields: [task_id], references: [id], onDelete: Cascade)
 
   @@id([user_id, task_id])
+  @@index([task_id])
+}
+
+model current_calling {
+  id         String   @id @default(uuid())
+  ward_id    String
+  position   String
+  member_id  String?
+  sustained  String?
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
+
+  ward   ward    @relation(fields: [ward_id], references: [id], onDelete: Cascade)
+  member member? @relation(fields: [ward_id, member_id], references: [ward_id, id], onDelete: Cascade)
+
+  @@index([ward_id, member_id])
+}
+
+model calling_variant {
+  id         String   @id @default(uuid())
+  ward_id    String
+  name       String
+  year       Int
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
+
+  ward    ward             @relation(fields: [ward_id], references: [id], onDelete: Cascade)
+  changes calling_change[]
+
+  @@unique([ward_id, id])
+  @@unique([ward_id, name])
+}
+
+model calling_change {
+  id         String   @id @default(uuid())
+  ward_id    String
+  variant_id String
+  position   String
+  member_id  String
+  kind       String
+  memo       String   @default("")
+  pray       Boolean  @default(false)
+  replaced   Boolean  @default(false)
+  task_id    String?
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
+
+  variant calling_variant @relation(fields: [ward_id, variant_id], references: [ward_id, id], onDelete: Cascade)
+  member  member          @relation(fields: [ward_id, member_id], references: [ward_id, id], onDelete: Cascade)
+  task    task?           @relation(fields: [task_id], references: [id], onDelete: SetNull)
+
+  @@unique([variant_id, position, member_id])
+  @@index([ward_id, member_id])
   @@index([task_id])
 }
