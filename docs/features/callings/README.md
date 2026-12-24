@@ -1,0 +1,63 @@
+# Callings
+
+All signed-in users in a ward can open **Callings** at `/callings` and edit its shared
+plans. On desktop the candidate list and organisation chart scroll independently.
+**Current** shows the latest confirmed import. The badge at the right shows time
+since sustaining. A multiplier counts a person's assignments in the selected view.
+Backgrounds and labels distinguish proposals from current assignments.
+
+## Replace the current roster
+
+1. In [LCR Organizations](https://lcr.churchofjesuschrist.org/mlt/orgs?lang=eng),
+   choose **Print**, select the whole unit and include **Callings**. **Members** is
+   optional. Save all pages as one English or German PDF with selectable text.
+2. Choose **Import PDF**. Check the printed unit against the destination ward.
+   Wardly checks headings, pages and row counts but cannot verify the unit against
+   an LCR identifier or detect every omitted section.
+3. Check the matches. Only a unique full name in the current ward directory matches
+   automatically, ignoring case and whitespace. Match each unresolved row by hand
+   or skip it individually. Check the position mapping, especially custom titles.
+4. Review additions, removals and effects on variants, then confirm. Skipped rows
+   are omitted from the replacement, so an old assignment can disappear. At least
+   one person must match. A stale preview requires a fresh comparison.
+
+The browser [reads the PDF](../../../lib/callings/pdf.ts) and
+[matches rows](../../../lib/callings/import.ts). Only mapped positions, ward member
+IDs and sustained dates go to the server. Empty positions remain vacant. Imports
+never create members. The [catalogue](../../../lib/callings/catalog.ts) maps report
+labels to [Tasks roles](../../../lib/tasks/calling-details.ts). Repeated bishopric
+listings are omitted. Only the priests quorum president mirrors the bishop. That
+row has no separate assignment, count or task.
+
+## Plan a change
+
+- Start a named variant for this year or next year, optionally copying another
+  variant's changes, memos and prayer flags. Task links stay with the original.
+- Select a position to filter candidates. People without a calling appear first.
+  Moved-out members are unavailable. **Include excluded members** reveals people
+  hidden by default directory tags. Add custom titles under **Other Callings**.
+- The planning year determines the age each person turns that year. For January
+  planning choose next year, even in November or December. Youth presidencies use
+  the 12–13, 14–15 and 16–18 groups. Advisers use adult rules. See
+  [Aaronic Priesthood](https://www.churchofjesuschrist.org/study/manual/general-handbook/10-aaronic-priesthood?lang=eng)
+  and [Young Women](https://www.churchofjesuschrist.org/study/manual/general-handbook/11-young-women?lang=eng).
+  These filters use directory birth dates and gender. Age 18 overlaps with adult
+  roles. Leaders must verify ordination and individual transitions.
+- A replacement records a release and a call separately. Reset either change to
+  remove it from the plan. Identical vacancies are interchangeable. A release
+  always targets one member. The [projection](../../../lib/callings/projection.ts)
+  applies pending changes over the latest roster. Fulfilled changes and conflicts
+  stay visible for review. An unexpected replacement never inherits a release.
+- Add a memo, mark a change for prayer, or assign a [task](../tasks/workflows.md#calling)
+  to a ward user. Follow the link to manage it in Tasks. Resetting a change leaves
+  the task intact. Completing a task does not change the imported roster.
+
+## Implementation and verification
+
+The [page](../../../app/callings/page.tsx) loads ward data for the
+[board](../../../app/callings/organisation-board.tsx). The
+[service](../../../lib/callings/service.ts) checks ward membership, eligibility and
+the shared revision inside each write transaction. See the [schema](../../DATABASE_SCHEMA.md#calling-plans)
+and [database setup](../../DATABASE.md). Run `npm test` for parser, eligibility,
+reconciliation, task and ward isolation checks. Use [demo mode](../local-development/README.md)
+with fictional members to exercise imports and changes safely.

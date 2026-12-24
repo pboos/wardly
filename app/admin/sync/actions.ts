@@ -134,6 +134,7 @@ export async function commitSync(
         };
       });
       revalidatePath("/members");
+      revalidatePath("/callings");
       return summary;
     },
   );
