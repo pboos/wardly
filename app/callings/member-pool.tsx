@@ -107,7 +107,7 @@ export function MemberPool({
                           </Badge>
                         ))}
                       </span>
-                      <span className="flex items-center gap-1 self-start text-muted-foreground tabular-nums">
+                      <span className="flex items-center gap-1 self-start text-xs leading-5 font-normal text-muted-foreground tabular-nums">
                         {chosen && <IconCheck className="size-4 text-foreground" />}
                         {age === null ? "Age unknown" : `${age}y`}
                       </span>
