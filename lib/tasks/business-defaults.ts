@@ -12,7 +12,7 @@ export const BUSINESS_TASK_TYPES: Parameters<typeof withDefaultStateValues>[0] =
     states: [
       {
         state: "todo",
-        label: "To do",
+        label: "Check with organisation",
         color: "#3b82f6",
         state_group: "not_started",
         assign_to_user_id: null,
@@ -74,7 +74,7 @@ export const BUSINESS_TASK_TYPES: Parameters<typeof withDefaultStateValues>[0] =
     states: [
       {
         state: "todo",
-        label: "To do",
+        label: "Check with organisation",
         color: "#3b82f6",
         state_group: "not_started",
         assign_to_user_id: null,

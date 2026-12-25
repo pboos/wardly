@@ -1,12 +1,12 @@
 # Site navigation
 
-The signed-in header links to Members, Tasks, Meetings, and Admin.
+The signed-in header links to Members, Callings, Tasks, Meetings, and Admin.
 Meetings contains Sunday, Bishopric, and Ward council. Admin contains Users,
 Ward settings, and Sync.
 
-- At `md` and above, Members and Tasks are direct links. Meetings and Admin
+- At `md` and above, Members, Callings, and Tasks are direct links. Meetings and Admin
   each open a dropdown.
-- Below `md`, the labeled Menu button opens one flat dropdown. Members and Tasks
+- Below `md`, the labeled Menu button opens one flat dropdown. Members, Callings, and Tasks
   come first, followed by labeled Meetings and Admin groups. Rows have a minimum
   height of 44 pixels. The menu fits the viewport and scrolls vertically when needed.
 - Active links and desktop section buttons have a visible background. Matching

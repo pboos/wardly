@@ -56,17 +56,18 @@ export function NewTaskDialog({
   const showTitle = type?.configuration.showTaskTitle ?? true;
   const member = members.find((m) => m.id === memberId);
   const birthYear = member?.birthYear ?? null;
+  const release = type?.type === "calling_release";
   const kind = type && hasTaskDetails(type.type) ? type.type : null;
   const titleValue = kind === "priesthood_aaronic" || (kind === "member_welcome" && memberId)
     ? ""
-    : showTitle || kind ? title.trim() : "";
+    : showTitle || kind || detailsDraft ? title.trim() : "";
   const optionalMember = kind ? kind === "member_welcome" : showTitle;
-  const afterMember = kind ? "details" : showTitle ? "title" : "assignee";
+  const afterMember = kind || detailsDraft ? "details" : showTitle ? "title" : "assignee";
 
   async function submit(assignedUserId: string | null) {
     if (saving.current || !type) return;
     const details = detailsDraft ? taskDetailsFromDraft(detailsDraft, birthYear) : null;
-    if (kind && !details) {
+    if ((kind || detailsDraft) && !details) {
       setError("Complete the task details before saving.");
       setStep("details");
       return;
@@ -185,6 +186,12 @@ export function NewTaskDialog({
             }))}
             onChoose={(value) => {
               setMemberId(value);
+              if (release) {
+                setDetailsDraft(value ? detailsDraft ?? makeTaskDetailsDraft("calling", currentYear, null) : null);
+                setError(null);
+                setStep(value ? "details" : "title");
+                return;
+              }
               if (kind && (!detailsDraft || (kind === "priesthood_aaronic" && value !== memberId))) {
                 const selectedBirthYear = members.find((m) => m.id === value)?.birthYear ?? null;
                 setDetailsDraft(makeTaskDetailsDraft(kind, currentYear, selectedBirthYear));
@@ -209,13 +216,14 @@ export function NewTaskDialog({
             }}
           >
             <TaskDetailsFields
+              release={release}
               draft={detailsDraft}
               title={title}
               memberId={memberId}
               birthYear={birthYear}
               currentYear={currentYear}
               onChange={(draft) => {
-                setDetailsDraft(draft.kind === "calling"
+                setDetailsDraft(!release && draft.kind === "calling"
                   ? withAaronicSustaining(draft, type?.configuration.aaronicSustaining)
                   : draft);
                 setError(null);
@@ -286,6 +294,15 @@ export function NewTaskDialog({
           </Button>
         )}
         {step === "title" && <Button onClick={nextTitle}>Next</Button>}
+        {step === "details" && release && showTitle && (
+          <Button variant="ghost" onClick={() => {
+            setDetailsDraft(null);
+            setError(null);
+            setStep("title");
+          }}>
+            Use title only
+          </Button>
+        )}
         {step === "details" && (
           <Button type="submit" form="new-task-details-form">Next</Button>
         )}

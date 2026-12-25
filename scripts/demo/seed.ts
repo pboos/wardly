@@ -1,3 +1,4 @@
+import { fixtureUuid, seedCallings } from "./callings.ts";
 import type { PrismaClient } from "../../generated/prisma/client.ts";
 import {
   addDays,
@@ -24,11 +25,6 @@ const people = [
   [12, 7, "HEAD", "Ruth", "Schmid", "f", "1954-10-11"],
 ] as const;
 
-function fixtureUuid(kind: "member" | "household", key: number): string {
-  return `00000000-0000-4000-${kind === "member" ? "8000" : "9000"}-${String(key).padStart(12, "0")}`;
-}
-
-/** One atomic fixture, seeded only into an empty database. Restarts preserve edits. */
 export async function seedDemo(
   prisma: PrismaClient,
   now = new Date(),
@@ -37,7 +33,22 @@ export async function seedDemo(
     throw new Error("Demo seeding is only allowed in development.");
   }
   return prisma.$transaction(async (tx) => {
-    if (await tx.ward.count()) return false;
+    if (await tx.ward.count()) {
+      const demo = await tx.ward.findFirst({
+        where: {
+          user: { some: { email: "demo@example.test" } },
+          callings_revision: 0,
+          current_callings: { none: {} },
+          calling_variants: { none: {} },
+        },
+        select: { id: true, time_zone: true, member: { select: { external_uuid: true } } },
+      });
+      if (!demo || demo.member.length !== people.length) return false;
+      const ids = new Set(demo.member.map(m => m.external_uuid));
+      if (!people.every(([key]) => ids.has(fixtureUuid("member", key)))) return false;
+      await seedCallings(tx, demo.id, localToday(demo.time_zone, now));
+      return true;
+    }
     const ward = await tx.ward.create({
       data: {
         name: "Gemeinde Sonnenberg (Demo)",
@@ -106,6 +117,7 @@ export async function seedDemo(
       });
     }
     const today = localToday(ward.time_zone, now);
+    await seedCallings(tx, ward.id, today);
     const sunday = upcomingSunday(today);
     const tasks = [];
     const taskSpecs = [

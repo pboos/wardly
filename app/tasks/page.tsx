@@ -11,9 +11,11 @@ import { TasksView } from "./tasks-view";
 export default async function TasksPage({
   searchParams,
 }: {
-  searchParams: Promise<{ filter?: string | string[] }>;
+  searchParams: Promise<{ filter?: string | string[]; task?: string }>;
 }) {
-  const initialFilter = (await searchParams).filter === "mine" ? "mine" : "all";
+  const params = await searchParams;
+  const linkedId = typeof params.task === "string" ? params.task : undefined;
+  const initialFilter = params.filter === "mine" ? "mine" : "all";
   const user = await getCurrentUser();
   const wardId = user.ward_id;
   const ward = await prisma.ward.findUniqueOrThrow({
@@ -63,6 +65,17 @@ export default async function TasksPage({
     ],
   );
 
+  if (linkedId && ![...activeTasks, ...pastTasks].some(t => t.id === linkedId)) {
+    const older = await prisma.task.findFirst({
+      where: { id: linkedId, ward_id: wardId, NOT: { completed_at: null } },
+      include: {
+        assigned_user: { select: { name: true } },
+        member: { select: { first_name: true, last_name: true } },
+      },
+    });
+    if (older) pastTasks.push(older);
+  }
+
   const mappedActive: Task[] = activeTasks.map(mapTask);
   const mappedPast: Task[] = pastTasks.map(mapTask);
   const mappedUsers: WardUser[] = users;
@@ -76,7 +89,8 @@ export default async function TasksPage({
 
   return (
     <TasksView
-      key={initialFilter}
+      key={JSON.stringify([initialFilter, linkedId])}
+      initialTaskId={linkedId}
       initialFilter={initialFilter}
       activeTasks={mappedActive}
       pastTasks={mappedPast}

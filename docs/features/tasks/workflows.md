@@ -9,11 +9,34 @@ and resulting status together before saving.
 
 ## Calling
 
-Choose a member and an organisation. Quorum, role and **Calling title** are
+Calling and release tasks start with **Check with organisation** by default.
+The [planner](../callings/README.md) fills in the member, organisation, position
+and note for either type. Choose a responsible user in the ward. That person
+becomes the initial owner and assignee. A linked release keeps the position
+details and follows the release workflow. Open a linked task directly with
+`/tasks?task=<id>`, including older tasks outside the normal history window.
+
+Marking a [call or release Done](../callings/README.md#complete-a-calling-or-release)
+updates Current. A linked task also clears its proposal. For single-holder
+roles, complete the release first. A conflict keeps the task open.
+
+For a standalone release, choose a member and their organisation and role.
+**Use title only** also works when the title identifies one current assignment
+for that member. Include the class or quorum when needed. If a standalone
+task lacks a clear match, Wardly completes it and shows a notice. You can
+reopen it and add details. Reopening an applied task leaves the roster intact.
+
+Choose a member and an organisation. The colour beside each organisation
+matches the [planner chart](../callings/README.md). Tasks created from a plan
+keep the organisation even for custom titles. A class or subgroup can appear
+in the task title. Quorum, role and **Calling title** are
 optional. Type a title directly or choose a role to suggest a [title](../../../lib/tasks/calling-title.ts)
 in the ward content language. Changing or clearing a selection keeps a custom
 title. **Other Callings** goes straight to the title field. If there is no
 title or role, the sustaining script flags the missing title.
+
+For **Young Women**, youth roles can specify the age group. Selecting an adult
+presidency role clears the age group.
 
 For **Aaronic Priesthood Quorums**, leave **No specific quorum** for an
 adviser or specialist serving all quorums. Choose a quorum to see its youth

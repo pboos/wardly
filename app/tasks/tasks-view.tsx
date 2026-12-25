@@ -25,6 +25,7 @@ export function TasksView({
   timeZone,
   initialToday,
   language,
+  initialTaskId,
   initialFilter = "all",
 }: {
   activeTasks: Task[];
@@ -36,6 +37,7 @@ export function TasksView({
   timeZone: string;
   initialToday: string;
   language: "en" | "de";
+  initialTaskId?: string;
   initialFilter?: "all" | "mine";
 }) {
   const today = useWardToday(timeZone, initialToday);
@@ -114,6 +116,7 @@ export function TasksView({
         <QuorumScripts tasks={activeTasks} today={today} />
 
         <TasksList
+          initialTaskId={initialTaskId}
           tasks={activeTasks}
           users={users}
           members={members}

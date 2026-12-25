@@ -7,6 +7,8 @@ import Database from "better-sqlite3";
 import { PrismaClient } from "../../generated/prisma/client.ts";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import { seedDemo } from "./seed.ts";
+import { fixtureUuid } from "./callings.ts";
+import { organisations, quorums, youthGroups, callingRole } from "../../lib/tasks/calling-details.ts";
 import { standardAgendaForMeeting } from "../../lib/sunday-meetings/templates.ts";
 
 test("demo fixture is atomic, relationally valid, and preserves edits on restart", async () => {
@@ -37,7 +39,7 @@ test("demo fixture is atomic, relationally valid, and preserves edits on restart
     assert.equal(ward.time_zone, "Europe/Zurich");
     assert.equal(ward.sacrament_start_time, "09:00");
     assert.equal(await prisma.user.count(), 3);
-    assert.equal(await prisma.member.count(), 12);
+    assert.equal(await prisma.member.count(), 62);
     assert.deepEqual(
       (
         await prisma.member_tag.findMany({
@@ -52,7 +54,7 @@ test("demo fixture is atomic, relationally valid, and preserves edits on restart
       /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
     assert.equal(
       new Set(members.map((member) => member.external_uuid)).size,
-      12,
+      members.length,
     );
     const households = new Map();
     for (const member of members) {
@@ -65,8 +67,8 @@ test("demo fixture is atomic, relationally valid, and preserves edits on restart
       households.set(member.external_household_uuid, household);
     }
     assert.deepEqual(
-      [...households.values()].map((rows) => rows.length).sort(),
-      [1, 1, 1, 2, 2, 2, 3],
+      [...households.values()].filter(rows => rows.length > 1).map(rows => rows.length).sort(),
+      [...Array(11).fill(2), 3, 3],
     );
     for (const household of households.values()) {
       assert.equal(
@@ -75,7 +77,7 @@ test("demo fixture is atomic, relationally valid, and preserves edits on restart
         1,
       );
     }
-    const family = [...households.values()].find((rows) => rows.length === 3);
+    const family = households.get(fixtureUuid("household", 1));
     assert.deepEqual(
       family.map((member) => member.external_household_role).sort(),
       ["CHILD", "HEAD", "SPOUSE"],
@@ -88,6 +90,34 @@ test("demo fixture is atomic, relationally valid, and preserves edits on restart
           data: { gender },
         }),
       );
+    }
+    const roster = await prisma.current_calling.findMany({ include: { member: true } });
+    const positions = roster.map(row => JSON.parse(row.position));
+    assert.deepEqual(new Set(positions.map(p => p.organisation)), new Set(organisations.map(o => o.value)));
+    assert.deepEqual(new Set(positions.flatMap(p => p.quorum ?? [])), new Set(quorums.map(q => q.value)));
+    assert.deepEqual(
+      new Set(positions.filter(p => p.organisation === "young_women" && p.role === "president").map(p => p.group)),
+      new Set(youthGroups.map(g => g.name)),
+    );
+    assert.ok(positions.some(p => p.organisation === "relief_society" && p.group && p.title));
+    for (const position of positions) {
+      if (position.role) assert.ok(callingRole(position), JSON.stringify(position));
+    }
+    const assigned = roster.filter(row => row.member);
+    const active = members.filter(m => !m.is_moved_out);
+    const holders = new Set(assigned.map(row => row.member_id));
+    assert.ok(holders.size < assigned.length && holders.size < active.length);
+    assert.ok(assigned.length < roster.length);
+    for (const row of roster) {
+      assert.equal(row.ward_id, ward.id);
+      if (row.member) {
+        assert.equal(row.member.ward_id, ward.id);
+        assert.equal(row.member.is_moved_out, false);
+        assert.ok(row.sustained && row.sustained <= "2026-09-20");
+        assert.equal(new Date(row.sustained).getUTCDay(), 0);
+      } else {
+        assert.equal(row.sustained, null);
+      }
     }
     assert.equal(await prisma.task.count(), 10);
     const seededTasks = await prisma.task.findMany();
@@ -126,6 +156,7 @@ test("demo fixture is atomic, relationally valid, and preserves edits on restart
     assert.equal(await seedDemo(prisma, new Date("2027-01-01")), false);
     assert.equal((await prisma.ward.findFirstOrThrow()).name, "My edits");
     assert.equal(await prisma.task.count(), 7);
+    assert.deepEqual(await prisma.current_calling.findMany({ include: { member: true } }), roster);
     const check = new Database(path);
     assert.deepEqual(check.pragma("foreign_key_check"), []);
     check.close();
@@ -138,6 +169,29 @@ test("demo fixture is atomic, relationally valid, and preserves edits on restart
           member.external_household_role,
         ])
         .sort();
+    await prisma.current_calling.deleteMany();
+    await prisma.member.deleteMany({ where: { external_uuid: { gt: fixtureUuid("member", 12) } } });
+    assert.equal(await seedDemo(prisma), false);
+    await prisma.ward.update({ where: { id: ward.id }, data: { callings_revision: 0 } });
+    const plan = await prisma.calling_variant.create({ data: { ward_id: ward.id, name: "Edited", year: 2026 } });
+    assert.equal(await seedDemo(prisma), false);
+    await prisma.calling_variant.delete({ where: { id: plan.id } });
+    await prisma.member.update({ where: { id: members[0].id }, data: { external_uuid: null } });
+    assert.equal(await seedDemo(prisma), false);
+    await prisma.member.update({
+      where: { id: members[0].id },
+      data: { first_name: "Edited", external_uuid: members[0].external_uuid },
+    });
+    assert.equal(await seedDemo(prisma), true);
+    assert.equal(await seedDemo(prisma), false);
+    assert.equal(await prisma.current_calling.count(), roster.length);
+    assert.equal(await prisma.member.count({ where: { first_name: "Edited" } }), 1);
+    const upgradedBishop = await prisma.current_calling.findFirstOrThrow({
+      where: { position: JSON.stringify({ organisation: "bishopric", role: "bishop" }) },
+    });
+    assert.equal(upgradedBishop.member_id, members.find(m => m.first_name === "Martin").id);
+    assert.equal(await prisma.task.count(), 7);
+    assert.equal((await prisma.ward.findFirstOrThrow()).name, "My edits");
     await prisma.ward.deleteMany();
     assert.equal(await seedDemo(prisma), true);
     assert.deepEqual(

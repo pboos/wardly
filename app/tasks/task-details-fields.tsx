@@ -7,6 +7,7 @@ import { AaronicDetailsFields } from "./aaronic-details-fields";
 import { TaskDetailSelect } from "./task-detail-select";
 
 export function TaskDetailsFields({
+  release,
   draft,
   title,
   memberId,
@@ -16,6 +17,7 @@ export function TaskDetailsFields({
   onTitleChange,
   autoFocus,
 }: {
+  release?: boolean;
   draft: TaskDetailsDraft;
   title: string;
   memberId: string | null;
@@ -27,7 +29,7 @@ export function TaskDetailsFields({
 }) {
   const nameId = useId();
   if (draft.kind === "calling") {
-    return <CallingDetailsFields draft={draft} title={title} onChange={onChange} onTitleChange={onTitleChange} autoFocus={autoFocus} />;
+    return <CallingDetailsFields release={release} draft={draft} title={title} onChange={onChange} onTitleChange={onTitleChange} autoFocus={autoFocus} />;
   }
   if (draft.kind === "priesthood_aaronic") {
     return <AaronicDetailsFields draft={draft} birthYear={birthYear} currentYear={currentYear} onChange={onChange} autoFocus={autoFocus} />;

@@ -4,6 +4,7 @@ import {
   isAaronicLeader,
   organisations,
   quorums,
+  youthGroups,
   type CallingDetails,
 } from "./calling-details";
 import type { TaskState, TaskType } from "./types";
@@ -64,7 +65,7 @@ export function suggestOffice(
 function readTaskDetails(type: string, value: unknown): TaskDetails | null {
   if (!value || typeof value !== "object") return null;
   const details = value as Record<string, unknown>;
-  if (details.kind !== type) return null;
+  if (details.kind !== (type === "calling_release" ? "calling" : type)) return null;
 
   switch (details.kind) {
     case "calling": {
@@ -81,6 +82,11 @@ function readTaskDetails(type: string, value: unknown): TaskDetails | null {
         if (typeof role !== "string") return null;
         calling.role = role;
         if (!callingRole(calling)) return null;
+      }
+      if (details.ageGroup !== undefined) {
+        if (organisation !== "young_women" || typeof details.ageGroup !== "string" ||
+          !youthGroups.some(g => g.name === details.ageGroup) || calling.role?.startsWith("adult_")) return null;
+        calling.ageGroup = details.ageGroup;
       }
       if (details.wardSustaining === true && isAaronicLeader(calling)) calling.wardSustaining = true;
       return calling;
@@ -119,6 +125,11 @@ export function validateTaskDetails(
   value: unknown,
   birthYear: number | null,
 ): TaskDetails | null {
+  if (type === "calling_release" && value != null) {
+    const details = readTaskDetails(type, value);
+    if (details?.kind !== "calling") throw new Error("Choose a valid calling to release.");
+    return details;
+  }
   if (type !== "calling" && type !== "priesthood_aaronic" && type !== "member_welcome") {
     return null;
   }
