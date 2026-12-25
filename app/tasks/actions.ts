@@ -29,12 +29,13 @@ export async function createTask(
 
 async function saveChange(wardId: string, taskId: string, change: TaskChange) {
   try {
-    await prisma.$transaction(tx => updateTask(tx, wardId, taskId, change));
+    const result = await prisma.$transaction(tx => updateTask(tx, wardId, taskId, change));
+    refreshTasks();
+    return result;
   } catch (error) {
     if (error instanceof CallingConflict) return { error: error.message };
     throw error;
   }
-  refreshTasks();
 }
 
 export async function saveTaskEdit(

@@ -6,6 +6,7 @@ import { positionKey, positionLabel, singleton } from "./catalog";
 import { loadBoardSnapshot } from "./load";
 import { applyChange, status } from "./projection";
 import { reconcileReleases } from "./reconcile";
+import { standaloneChange, type CallingTask } from "./standalone";
 import type { Change, Position } from "./types";
 
 export class CallingConflict extends Error {}
@@ -23,16 +24,7 @@ export function taskFields(p: Position, language: "en" | "de") {
   return { details, title };
 }
 
-type CompletedTask = {
-  id: string;
-  ward_id: string;
-  type: string;
-  member_id: string | null;
-  title: string | null;
-  details: string | null;
-};
-
-function matchesPlan(task: CompletedTask, change: Change) {
+function matchesPlan(task: CallingTask, change: Change) {
   const { position } = change;
   const actual = parseTaskDetails(task.type, task.details);
   const expected = taskFields(position, "en");
@@ -51,28 +43,29 @@ function matchesPlan(task: CompletedTask, change: Change) {
   return true;
 }
 
-export async function completeCalling(tx: Prisma.TransactionClient, task: CompletedTask) {
+export async function completeCalling(tx: Prisma.TransactionClient, task: CallingTask) {
   const wardId = task.ward_id;
-  const link = await tx.calling_change.findFirst({
-    where: { ward_id: wardId, task_id: task.id },
-    select: { id: true, variant_id: true },
-  });
-  if (!link) return;
   const { board, current } = await loadBoardSnapshot(tx, wardId);
-  const variant = board.variants.find((v) => v.id === link.variant_id);
-  const change = variant?.changes.find((c) => c.id === link.id);
-  if (!variant || !change || !matchesPlan(task, change))
+  const variant = board.variants.find((v) => v.changes.some((c) => c.task?.id === task.id));
+  const linked = variant?.changes.find((c) => c.task?.id === task.id);
+  if (linked && !matchesPlan(task, linked))
     throw new CallingConflict("The task no longer matches the plan. Check the member and calling in Callings.");
 
-  const state = status(board, variant, change);
+  const change = linked ?? standaloneChange(board, task);
+  if (!change) {
+    return { notice: "Task completed. Current callings stayed unchanged because the member or position was unclear." };
+  }
+  const key = positionKey(change.position);
+  const holders = board.current.filter((row) => row.memberId && positionKey(row.position) === key);
+  const alreadyHeld = holders.some((row) => row.memberId === change.memberId);
+  const state = linked && variant ? status(board, variant, linked)
+    : change.kind === "call" && alreadyHeld ? "fulfilled" : "pending";
   if (state === "conflict")
     throw new CallingConflict("The roster has changed. Review the conflict in Callings before completing this task.");
 
   if (state === "pending") {
     const { position, kind } = change;
-    const key = positionKey(position);
-    const same = (row: { position: Position }) => positionKey(row.position) === key;
-    if (kind === "call" && singleton(position) && board.current.some((row) => same(row) && row.memberId))
+    if (kind === "call" && singleton(position) && holders.length)
       throw new CallingConflict("Complete the current holder’s release before completing this calling.");
 
     const meeting = kind === "call" && await tx.sunday_meeting_item.findFirst({
@@ -96,6 +89,8 @@ export async function completeCalling(tx: Prisma.TransactionClient, task: Comple
     }
     await reconcileReleases(tx, wardId, board, rows);
   }
-  await tx.calling_change.delete({ where: { id: change.id, ward_id: wardId } });
+  if (linked) await tx.calling_change.delete({ where: { id: linked.id, ward_id: wardId } });
+  await tx.task.update({ where: { id: task.id, ward_id: wardId }, data: { calling_roster_handled: true } });
+  if (!linked && state === "fulfilled") return;
   await tx.ward.update({ where: { id: wardId }, data: { callings_revision: { increment: 1 } } });
 }

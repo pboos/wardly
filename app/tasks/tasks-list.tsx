@@ -24,9 +24,11 @@ import { cn } from "@/lib/utils";
 import { TaskGroups } from "./task-groups";
 import { TaskListFooter } from "./task-list-footer";
 
-async function checkSave(save: Promise<{ error: string } | undefined>) {
+async function checkSave(save: Promise<{ error: string } | { notice: string } | undefined>) {
   const result = await save;
-  if (result) throw new Error(result.error);
+  if (!result) return;
+  if ("error" in result) throw new Error(result.error);
+  toast.info(result.notice);
 }
 
 export function TasksList({

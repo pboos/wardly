@@ -10,8 +10,8 @@ The Bishopric sits above the organisation cards. Each card shows the presidency
 first, then its classes, quorums or other subgroups under separate headings.
 The card headers and the Tasks picker share the same organisation colours.
 
-**Current** shows the latest confirmed import plus completed calls and releases
-from linked tasks. The badge at the right shows time
+**Current** shows the latest confirmed import plus calls and releases recorded
+through Tasks. The badge at the right shows time
 since sustaining. A multiplier counts a person's assignments in the selected view.
 Backgrounds and labels distinguish proposals from current assignments.
 
@@ -75,7 +75,7 @@ row has no separate assignment, count or task.
   to a ward user. Follow the link to manage it in Tasks. Resetting a change leaves
   the task intact and disconnects it from the roster.
 
-## Complete a linked task
+## Complete a calling or release
 
 Marking a linked task **Done** [updates Current](../../../lib/callings/calling-task.ts)
 for every variant and removes just that change from its original variant.
@@ -85,10 +85,16 @@ If the task no longer matches the plan or the roster conflicts, the task stays
 open for review. When an import already reflects the change, completing the task
 keeps the imported assignment and date.
 
+Tasks created directly in Tasks also update Current when the ward member and
+[position](../../../lib/callings/standalone.ts) are unambiguous. A release must
+match one of that member's current assignments. Standalone tasks leave proposals
+in place for review. If Wardly cannot identify the position, it completes the
+task and shows a notice without changing Current. Reopen it to add details.
+
 For a new assignment, the sustaining date comes from a linked sustaining agenda
-item dated today or earlier. Otherwise it stays blank until import. Reopening
-a completed task leaves Current unchanged. Standalone tasks and tasks whose
-variant was deleted have no plan link and leave Current unchanged.
+item dated today or earlier. Otherwise it stays blank until import. Reopening a
+task does not undo or repeat a recorded change. Tasks disconnected by resetting
+a proposal or deleting a variant leave Current unchanged.
 
 ## Implementation and verification
 

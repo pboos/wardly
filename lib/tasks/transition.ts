@@ -152,8 +152,9 @@ export async function updateTask(
       updated_at: new Date(),
     },
   });
-  if (closing && !task.completed_at && (task.type === "calling" || task.type === "calling_release")) {
-    await completeCalling(tx, saved);
+  if (closing && !task.completed_at && !task.calling_roster_handled &&
+      (task.type === "calling" || task.type === "calling_release")) {
+    return completeCalling(tx, saved);
   }
   if (closing && task.type === "member_welcome") await recordWelcome(tx, wardId, taskId);
 }

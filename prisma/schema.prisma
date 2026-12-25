@@ -120,6 +120,7 @@ model task {
   priority         String   @default("normal") // 'urgent' | 'normal' | 'whenever'
   duration_minutes Int?
   completed_at     String?
+  calling_roster_handled Boolean @default(false)
   created_at       DateTime @default(now())
   updated_at       DateTime @default(now())
 

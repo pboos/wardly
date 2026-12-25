@@ -194,6 +194,12 @@ async function editChange(
   check(variant && change, "Change not found. Refresh and try again.");
   const where = { id: change.id, ward_id: wardId };
   if (input.action === "reset") {
+    if (change.task) {
+      await tx.task.update({
+        where: { id: change.task.id, ward_id: wardId },
+        data: { calling_roster_handled: true },
+      });
+    }
     await tx.calling_change.delete({ where });
     return;
   }
@@ -242,11 +248,15 @@ export async function savePlan(wardId: string, revision: number, input: Command)
         return replaceRoster(tx, wardId, board, input.rows);
       case "variant":
         return createVariant(tx, wardId, board, input);
-      case "deleteVariant":
-        await tx.calling_variant.delete({
-          where: { ward_id: wardId, id: variantFor(board, input.variantId).id },
+      case "deleteVariant": {
+        const variant = variantFor(board, input.variantId);
+        await tx.task.updateMany({
+          where: { ward_id: wardId, calling_changes: { some: { variant_id: variant.id } } },
+          data: { calling_roster_handled: true },
         });
+        await tx.calling_variant.delete({ where: { ward_id: wardId, id: variant.id } });
         return;
+      }
       case "plan":
         return plan(tx, wardId, board, input);
       case "reset":

@@ -16,10 +16,15 @@ becomes the initial owner and assignee. A linked release keeps the position
 details and follows the release workflow. Open a linked task directly with
 `/tasks?task=<id>`, including older tasks outside the normal history window.
 
-Marking a [linked call or release Done](../callings/README.md#complete-a-linked-task)
-updates Current and clears that proposal. For single-holder roles, complete
-the release first. A conflict keeps the task open. Reopening a task does
-not reverse the roster update.
+Marking a [call or release Done](../callings/README.md#complete-a-calling-or-release)
+updates Current. A linked task also clears its proposal. For single-holder
+roles, complete the release first. A conflict keeps the task open.
+
+For a standalone release, choose a member and their organisation and role.
+**Use title only** also works when the title identifies one current assignment
+for that member. Include the class or quorum when needed. If a standalone
+task lacks a clear match, Wardly completes it and shows a notice. You can
+reopen it and add details. Reopening an applied task leaves the roster intact.
 
 Choose a member and an organisation. The colour beside each organisation
 matches the [planner chart](../callings/README.md). Tasks created from a plan

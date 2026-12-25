@@ -305,6 +305,7 @@ CREATE TABLE task (
   priority          TEXT NOT NULL DEFAULT 'normal',
   duration_minutes  INTEGER,
   completed_at      TEXT,
+  calling_roster_handled BOOLEAN NOT NULL DEFAULT false,
   created_at        TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at        TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -321,7 +322,11 @@ CREATE INDEX idx_task_ward_completed ON task (ward_id, completed_at);
 
 ---
 
-`details` is nullable JSON text. Calling and planned release tasks
+`calling_roster_handled` prevents a reopened calling or release from applying
+twice. Removing its linked change also sets this flag so the task cannot later
+be mistaken for a standalone instruction.
+
+`details` is nullable JSON text. Calling and release tasks
 share `kind: "calling"` details. These store the organisation and optional
 role, quorum and Young Women age group. For Aaronic youth
 leaders, `wardSustaining: true` records the sacrament meeting workflow.
@@ -683,7 +688,9 @@ and class, or a custom title as JSON. A vacancy has no member. A release
 always names the person to release. A revision check protects previews and
 edits from concurrent changes. Removing a plan change leaves its task intact.
 Completing a linked task applies its change, removes that proposal and advances
-the ward revision in the same transaction.
+the ward revision in the same transaction. A standalone task with an unambiguous
+member and position can change the roster and advance the revision without
+removing any proposal.
 
 ```sql
 ALTER TABLE ward ADD COLUMN callings_revision INTEGER NOT NULL DEFAULT 0;

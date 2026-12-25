@@ -49,7 +49,7 @@ export function EditTaskModal({
 }) {
   const [initial] = useState(() => taskEditValues(task));
   const baseType = findTaskType(taskTypes, task.type);
-  const release = task.type === "calling_release" && task.details?.kind === "calling";
+  const release = task.type === "calling_release";
   const kind = release ? "calling" : hasTaskDetails(task.type) ? task.type : null;
   const [title, setTitle] = useState(task.title ?? "");
   const [memberId, setMemberId] = useState(task.member_id);

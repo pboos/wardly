@@ -21,7 +21,7 @@ function clean(value: string) {
     .replace(/[‐‑‒–—]/g, "-");
 }
 
-function normalized(value = "") {
+export function normalized(value = "") {
   return clean(value).toLowerCase();
 }
 

@@ -85,7 +85,7 @@ export function status(board: Board, variant: Variant, change: Change): Status {
   return !gender || board.members.find((m) => m.id === change.memberId)?.gender === gender ? state : "conflict";
 }
 
-export function applyChange(rows: Assignment[], change: Change, sustained: string | null = null) {
+export function applyChange(rows: Assignment[], change: Pick<Change, "position" | "kind" | "memberId">, sustained: string | null = null) {
   const { position, kind, memberId } = change;
   const key = positionKey(position);
   const index = rows.findIndex(
