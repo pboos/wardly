@@ -98,19 +98,21 @@ export function MemberPool({
                   const roles = data.serving.get(member.id);
                   const chosen = selected?.id === member.id;
                   const content = (
-                    <span className="block min-w-0 flex-1 wrap-anywhere">
-                      {fullName(member)}
-                      <span className="whitespace-nowrap text-muted-foreground">
-                        {" · "}
+                    <span className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-2 wrap-anywhere">
+                      <span>
+                        {fullName(member)}
+                        {member.excluded.map((tag) => (
+                          <Badge key={tag} variant="outline" className="ml-1 max-w-full">
+                            {tag}
+                          </Badge>
+                        ))}
+                      </span>
+                      <span className="flex items-center gap-1 self-start text-muted-foreground tabular-nums">
+                        {chosen && <IconCheck className="size-4 text-foreground" />}
                         {age === null ? "Age unknown" : `${age}y`}
                       </span>
-                      {member.excluded.map((tag) => (
-                        <Badge key={tag} variant="outline" className="ml-1 max-w-full">
-                          {tag}
-                        </Badge>
-                      ))}
                       {roles && (
-                        <span className="block text-xs font-normal text-muted-foreground">
+                        <span className="col-span-full text-xs font-normal text-muted-foreground">
                           {roles.map(positionLabel).join(" · ")}
                         </span>
                       )}
@@ -126,7 +128,6 @@ export function MemberPool({
                       onClick={() => setSelected(chosen ? undefined : member)}
                     >
                       {content}
-                      {chosen && <IconCheck data-icon="inline-end" />}
                     </Button>
                   ) : (
                     <div key={member.id} className="px-2 py-2">

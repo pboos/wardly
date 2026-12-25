@@ -55,7 +55,7 @@ row has no separate assignment, count or task.
   and **Hidden** collapse independently. People with default exclusion tags appear
   only in **Hidden**, which starts collapsed. Search and eligibility apply to all
   three groups.
-- The list shows each member's age with a `y` suffix or **Age unknown** when
+- The list shows each member's age on the right with a `y` suffix or **Age unknown** when
   their birth date is missing. It omits moved-out members and children turning
   under 12 in the displayed year. **Current** uses the ward's calendar year.
   Next-year variants include youth turning 12 next year.
