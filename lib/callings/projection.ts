@@ -85,21 +85,25 @@ export function status(board: Board, variant: Variant, change: Change): Status {
   return !gender || board.members.find((m) => m.id === change.memberId)?.gender === gender ? state : "conflict";
 }
 
+export function applyChange(rows: Assignment[], change: Change, sustained: string | null = null) {
+  const { position, kind, memberId } = change;
+  const key = positionKey(position);
+  const index = rows.findIndex(
+    (row) => row.memberId === (kind === "release" ? memberId : null) && positionKey(row.position) === key,
+  );
+  const row = { position, memberId: kind === "release" ? null : memberId, sustained };
+  if (index < 0) return rows.push(row) - 1;
+  rows[index] = row;
+  return index;
+}
+
 export function effective(board: Board, variant: Variant | null): Assignment[] {
   if (!variant) return board.current;
   const result = [...board.current];
   const pending = variant.changes.filter((change) => status(board, variant, change) === "pending");
   for (const kind of ["release", "call"] as const) {
     for (const change of pending) {
-      if (change.kind !== kind) continue;
-      const { position, memberId } = change;
-      const key = positionKey(position);
-      const index = result.findIndex(
-        (row) => row.memberId === (kind === "release" ? memberId : null) && positionKey(row.position) === key,
-      );
-      const row = { position, memberId: kind === "release" ? null : memberId, sustained: null };
-      if (index >= 0) result[index] = row;
-      else result.push(row);
+      if (change.kind === kind) applyChange(result, change);
     }
   }
   return result;

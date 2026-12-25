@@ -3,11 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
+import { CallingConflict } from "@/lib/callings/calling-task";
 import { prisma } from "@/lib/prisma";
 import { parseItemMetadata } from "@/lib/sunday-meetings/types";
 import type { TaskPatch } from "@/lib/tasks/edit";
 import { createWardTask, type NewTask } from "@/lib/tasks/create";
-import { checkUser, transitionTask, updateTask } from "@/lib/tasks/transition";
+import { checkUser, updateTask, type TaskChange } from "@/lib/tasks/transition";
 
 function refreshTasks() {
   revalidatePath("/tasks");
@@ -26,13 +27,20 @@ export async function createTask(
   });
 }
 
+async function saveChange(wardId: string, taskId: string, change: TaskChange) {
+  try {
+    await prisma.$transaction(tx => updateTask(tx, wardId, taskId, change));
+  } catch (error) {
+    if (error instanceof CallingConflict) return { error: error.message };
+    throw error;
+  }
+  refreshTasks();
+}
+
 export async function saveTaskEdit(
   identity: SessionIdentity | null, taskId: string, patch: TaskPatch,
 ) {
-  return authenticatedAction(identity, async user => {
-    await prisma.$transaction(tx => updateTask(tx, user.ward_id, taskId, { kind: "edit", patch }));
-    refreshTasks();
-  });
+  return authenticatedAction(identity, user => saveChange(user.ward_id, taskId, { kind: "edit", patch }));
 }
 
 export async function changeTaskState(
@@ -41,10 +49,9 @@ export async function changeTaskState(
   toState: string,
   ownerUpdate?: { ownerUserId: string | null },
 ) {
-  return authenticatedAction(identity, async user => {
-    await prisma.$transaction(tx => transitionTask(tx, user.ward_id, taskId, toState, ownerUpdate));
-    refreshTasks();
-  });
+  return authenticatedAction(identity, user =>
+    saveChange(user.ward_id, taskId, { kind: "state", state: toState, owner: ownerUpdate }),
+  );
 }
 
 export async function updateTaskAssignee(

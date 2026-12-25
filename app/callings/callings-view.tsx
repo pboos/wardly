@@ -91,7 +91,7 @@ export function CallingsView({ board }: { board: Board }) {
           <AlertTitle>Start with the ward’s current callings</AlertTitle>
           <AlertDescription>
             Import the Organizations and Callings PDF from LCR. You can also start a variant now and add callings
-            to it. Every variant uses the latest import.
+            to it. Every variant uses the same current callings.
           </AlertDescription>
         </Alert>
       )}

@@ -23,6 +23,12 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { TaskGroups } from "./task-groups";
 import { TaskListFooter } from "./task-list-footer";
+
+async function checkSave(save: Promise<{ error: string } | undefined>) {
+  const result = await save;
+  if (result) throw new Error(result.error);
+}
+
 export function TasksList({
   initialTaskId,
   tasks,
@@ -175,7 +181,7 @@ export function TasksList({
                 completed_at: isClosed ? new Date().toISOString() : null,
                 ...(assignToUserId !== undefined ? { assigned_user_id: assignToUserId } : {}),
               });
-              runAction(() => changeTaskState(task.id, toState));
+              runAction(() => checkSave(changeTaskState(task.id, toState)));
             }}
           />
         ))}
@@ -223,7 +229,7 @@ export function TasksList({
           memberItems={memberItems}
           userItems={userItems}
           onClose={() => setEditTaskId(null)}
-          onSave={(patch) => saveTaskEdit(editTask.id, patch)}
+          onSave={(patch) => checkSave(saveTaskEdit(editTask.id, patch))}
         />
       )}
     </>

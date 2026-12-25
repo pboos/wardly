@@ -10,7 +10,8 @@ The Bishopric sits above the organisation cards. Each card shows the presidency
 first, then its classes, quorums or other subgroups under separate headings.
 The card headers and the Tasks picker share the same organisation colours.
 
-**Current** shows the latest confirmed import. The badge at the right shows time
+**Current** shows the latest confirmed import plus completed calls and releases
+from linked tasks. The badge at the right shows time
 since sustaining. A multiplier counts a person's assignments in the selected view.
 Backgrounds and labels distinguish proposals from current assignments.
 
@@ -44,6 +45,9 @@ row has no separate assignment, count or task.
 
 - Start a named variant for this year or next year, optionally copying another
   variant's changes, memos and prayer flags. Task links stay with the original.
+- Select **Changes only** beside **Hide vacancies** to see each proposed call
+  or release once, grouped by organisation. Search still works. The chart labels
+  conflicts and fulfilled proposals that remain in the variant for review.
 - To delete a variant, select its tab, choose the trash icon and confirm **Delete variant**.
   This permanently removes that plan and its notes for the whole ward and returns
   you to **Current**. Current callings, other variants and linked tasks stay intact.
@@ -69,7 +73,22 @@ row has no separate assignment, count or task.
   stay visible for review. An unexpected replacement never inherits a release.
 - Add a memo, mark a change for prayer, or assign a [task](../tasks/workflows.md#calling)
   to a ward user. Follow the link to manage it in Tasks. Resetting a change leaves
-  the task intact. Completing a task does not change the imported roster.
+  the task intact and disconnects it from the roster.
+
+## Complete a linked task
+
+Marking a linked task **Done** [updates Current](../../../lib/callings/calling-task.ts)
+for every variant and removes just that change from its original variant.
+A release vacates the named member's seat. A call fills a matching vacancy or
+adds a seat. Complete the release first for a position with only one holder.
+If the task no longer matches the plan or the roster conflicts, the task stays
+open for review. When an import already reflects the change, completing the task
+keeps the imported assignment and date.
+
+For a new assignment, the sustaining date comes from a linked sustaining agenda
+item dated today or earlier. Otherwise it stays blank until import. Reopening
+a completed task leaves Current unchanged. Standalone tasks and tasks whose
+variant was deleted have no plan link and leave Current unchanged.
 
 ## Implementation and verification
 

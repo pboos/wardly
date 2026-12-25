@@ -1,3 +1,4 @@
+import { completeCalling } from "@/lib/callings/calling-task";
 import type { Prisma } from "@/generated/prisma/client";
 import { resolveHymnLocale } from "@/lib/hymns/locales";
 import { parseItemMetadata } from "@/lib/sunday-meetings/types";
@@ -82,13 +83,13 @@ async function recordWelcome(tx: Transaction, wardId: string, taskId: string) {
   });
 }
 
-type Change =
+export type TaskChange =
   | { kind: "edit"; patch: TaskPatch }
   | { kind: "state"; state: string; owner?: OwnerUpdate }
   | { kind: "reopen" };
 
 export async function updateTask(
-  tx: Transaction, wardId: string, taskId: string, change: Change,
+  tx: Transaction, wardId: string, taskId: string, change: TaskChange,
 ) {
   const task = await tx.task.findFirst({ where: { id: taskId, ward_id: wardId } });
   if (!task) throw new Error("Task not found.");
@@ -135,7 +136,7 @@ export async function updateTask(
     : changed || (change.kind === "state" && !target.assign_to_owner);
   const assignee = applyPolicy ? resolveStateAssignee(target, ownerId) : undefined;
   const closing = target.state_group === "closed" && change.kind !== "reopen";
-  await tx.task.update({
+  const saved = await tx.task.update({
     where: { id: taskId },
     data: {
       ...(draft ? {
@@ -151,6 +152,9 @@ export async function updateTask(
       updated_at: new Date(),
     },
   });
+  if (closing && !task.completed_at && (task.type === "calling" || task.type === "calling_release")) {
+    await completeCalling(tx, saved);
+  }
   if (closing && task.type === "member_welcome") await recordWelcome(tx, wardId, taskId);
 }
 

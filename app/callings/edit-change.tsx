@@ -64,6 +64,9 @@ export function EditChange({
         </>
       ) : mode === "task" ? (
         <>
+          <p className="text-sm text-muted-foreground">
+            Marking this task Done updates Current for the ward and removes this change from the variant.
+          </p>
           <FieldGroup className="gap-4">
             <Field>
               <FieldLabel htmlFor="responsible">Responsible</FieldLabel>
@@ -113,7 +116,7 @@ export function EditChange({
               resetting it.
             </p>
           )}
-          {state === "fulfilled" && <p>The current report already reflects this change.</p>}
+          {state === "fulfilled" && <p>Current callings already reflect this change.</p>}
           <FieldGroup className="gap-3">
             <Field>
               <FieldLabel htmlFor="change-memo">Memo</FieldLabel>

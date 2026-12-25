@@ -682,6 +682,8 @@ Each position stores the shared organisation and role keys, optional quorum
 and class, or a custom title as JSON. A vacancy has no member. A release
 always names the person to release. A revision check protects previews and
 edits from concurrent changes. Removing a plan change leaves its task intact.
+Completing a linked task applies its change, removes that proposal and advances
+the ward revision in the same transaction.
 
 ```sql
 ALTER TABLE ward ADD COLUMN callings_revision INTEGER NOT NULL DEFAULT 0;

@@ -5,6 +5,10 @@ import { loadTaskTypes } from "@/lib/tasks/loader";
 import type { Board, Change, Position } from "./types";
 
 export async function loadBoard(db: Prisma.TransactionClient, wardId: string): Promise<Board> {
+  return (await loadBoardSnapshot(db, wardId)).board;
+}
+
+export async function loadBoardSnapshot(db: Prisma.TransactionClient, wardId: string) {
   const where = { ward_id: wardId };
   const ward = await db.ward.findUniqueOrThrow({
     where: { id: wardId },
@@ -52,7 +56,7 @@ export async function loadBoard(db: Prisma.TransactionClient, wardId: string): P
     db.user.findMany({ where, select: { id: true, name: true }, orderBy: { name: "asc" } }),
     loadTaskTypes(wardId, db),
   ]);
-  return {
+  const board: Board = {
     revision: ward.callings_revision,
     ward: ward.name,
     today: localToday(ward.time_zone),
@@ -99,4 +103,5 @@ export async function loadBoard(db: Prisma.TransactionClient, wardId: string): P
       }),
     })),
   };
+  return { board, current };
 }

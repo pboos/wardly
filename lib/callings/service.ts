@@ -2,25 +2,19 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { createWardTask } from "@/lib/tasks/create";
-import {
-  callingRole,
-  organisations,
-  quorums,
-  youthGroups,
-  type CallingDetails,
-} from "@/lib/tasks/calling-details";
-import { suggestedCallingTitle } from "@/lib/tasks/calling-title";
+import { callingRole, organisations, quorums } from "@/lib/tasks/calling-details";
 import { parseTaskDate } from "@/lib/tasks/dates";
 import {
   derivedAaronicPosition,
   eligible,
   planningPositions,
   positionKey,
-  positionLabel,
   singleton,
 } from "./catalog";
+import { taskFields } from "./calling-task";
+import { reconcileReleases } from "./reconcile";
 import { loadBoard } from "./load";
-import { effective, status, withRoster, schoolPresidentGender } from "./projection";
+import { effective, status, schoolPresidentGender } from "./projection";
 import type { Assignment, Board, Command, PlanCommand, Position } from "./types";
 
 type Tx = Prisma.TransactionClient;
@@ -92,17 +86,7 @@ async function replaceRoster(tx: Tx, wardId: string, board: Board, rows: Assignm
     data.some((row) => row.member_id),
     "Match at least one current member before replacing callings.",
   );
-  const next = withRoster(board, rows);
-  for (const replaced of [true, false]) {
-    const ids = next.variants.flatMap((v) =>
-      v.changes.filter((c) => c.kind === "release" && c.replaced === replaced).map((c) => c.id),
-    );
-    if (ids.length)
-      await tx.calling_change.updateMany({
-        where: { ward_id: wardId, id: { in: ids }, replaced: !replaced },
-        data: { replaced, updated_at: new Date() },
-      });
-  }
+  await reconcileReleases(tx, wardId, board, rows);
   await tx.current_calling.deleteMany({ where: { ward_id: wardId } });
   await tx.current_calling.createMany({ data });
 }
@@ -234,22 +218,12 @@ async function editChange(
     where: { id: wardId },
     select: { content_locale: true },
   });
-  const details: CallingDetails = {
-    kind: "calling",
-    organisation: p.organisation,
-    role: p.role,
-    quorum: p.quorum,
-  };
-  if (p.organisation === "young_women" && youthGroups.some((g) => g.name === p.group)) details.ageGroup = p.group;
-  const label = suggestedCallingTitle(details, content_locale === "de" ? "de" : "en");
-  const title = label && p.group && !details.ageGroup ? `${label} (${p.group})` : label || positionLabel(p);
   const task = await createWardTask(tx, wardId, {
     type: change.kind === "call" ? "calling" : "calling_release",
     memberId,
     assignedUserId: input.assigneeId,
     description: memo,
-    title,
-    details,
+    ...taskFields(p, content_locale === "de" ? "de" : "en"),
   });
   await tx.calling_change.update({ where, data: { task_id: task.id, pray: false } });
 }

@@ -16,6 +16,11 @@ becomes the initial owner and assignee. A linked release keeps the position
 details and follows the release workflow. Open a linked task directly with
 `/tasks?task=<id>`, including older tasks outside the normal history window.
 
+Marking a [linked call or release Done](../callings/README.md#complete-a-linked-task)
+updates Current and clears that proposal. For single-holder roles, complete
+the release first. A conflict keeps the task open. Reopening a task does
+not reverse the roster update.
+
 Choose a member and an organisation. The colour beside each organisation
 matches the [planner chart](../callings/README.md). Tasks created from a plan
 keep the organisation even for custom titles. A class or subgroup can appear
