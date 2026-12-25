@@ -1,9 +1,9 @@
 import { positionKey, positionLabel, presets } from "@/lib/callings/catalog";
 import { effective, status, schoolPresidentGender } from "@/lib/callings/projection";
-import type { Assignment, Board, Change, Member, Position, Variant } from "@/lib/callings/types";
+import type { Assignment, Board, Change, Member, Position, Status, Variant } from "@/lib/callings/types";
 import { callingRole, organisations, quorums, youthGroups } from "@/lib/tasks/calling-details";
 
-export type Row = Assignment & { change?: Change; mirrored?: boolean };
+export type Row = Assignment & { change?: Change; state?: Status; mirrored?: boolean };
 export type Panel =
   | { view: "members"; assignment?: Assignment }
   | { view: "add"; organisation?: string }
@@ -97,6 +97,30 @@ export function boardView(board: Board, variant: Variant | null) {
     });
   }
 
+  return {
+    members,
+    serving,
+    changes,
+    assigned,
+    cards: organisationCards(rows),
+    schoolPresident: schoolPresidentGender(board.members, assigned),
+  };
+}
+export type BoardView = ReturnType<typeof boardView>;
+
+export function changeCards(changes: BoardView["changes"]) {
+  return organisationCards(
+    changes.map(({ change, state }) => ({
+      position: change.position,
+      memberId: change.memberId,
+      sustained: null,
+      change,
+      state,
+    })),
+  );
+}
+
+function organisationCards(rows: Row[]) {
   const order = presets();
   const rank = (row: Row) => {
     if (row.mirrored) return -1;
@@ -114,7 +138,7 @@ export function boardView(board: Board, variant: Variant | null) {
       positionLabel(a.position).localeCompare(positionLabel(b.position), "en") ||
       Number(b.change?.kind === "release") - Number(a.change?.kind === "release"),
   );
-  const cards = organisations.flatMap(({ value, label, color }) => {
+  return organisations.flatMap(({ value, label, color }) => {
     const org = rows.filter(({ position }) => position.organisation === value);
     if (!org.length) return [];
     const groups = sections(org.map((row) => row.position)).map((section) => ({
@@ -123,13 +147,4 @@ export function boardView(board: Board, variant: Variant | null) {
     }));
     return [{ label, color, organisation: value, groups }];
   });
-  return {
-    members,
-    serving,
-    changes,
-    assigned,
-    cards,
-    schoolPresident: schoolPresidentGender(board.members, assigned),
-  };
 }
-export type BoardView = ReturnType<typeof boardView>;

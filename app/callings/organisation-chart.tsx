@@ -11,7 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { positionLabel } from "@/lib/callings/catalog";
-import { fullName } from "./board-view";
+import { changeCards, fullName } from "./board-view";
 import { OrganisationCard, type ChartProps } from "./organisation-card";
 import styles from "./organisation-chart.module.css";
 
@@ -20,8 +20,9 @@ export function OrganisationChart(props: ChartProps) {
   const viewport = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
   const [hideVacancies, setHideVacancies] = useState(false);
+  const [changesOnly, setChangesOnly] = useState(false);
   const query = search.trim().toLowerCase();
-  const cards = data.cards
+  const cards = (changesOnly ? changeCards(data.changes) : data.cards)
     .map((card) => ({
       ...card,
       groups: card.groups
@@ -101,6 +102,7 @@ export function OrganisationChart(props: ChartProps) {
         <Label className="mx-2 text-[13px] font-medium">
           <Checkbox
             checked={hideVacancies}
+            disabled={changesOnly}
             onCheckedChange={(v) => {
               setHideVacancies(v === true);
               viewport.current?.scrollTo(0, 0);
@@ -108,6 +110,18 @@ export function OrganisationChart(props: ChartProps) {
           />
           Hide vacancies
         </Label>
+        {variant && (
+          <Label className="mx-2 text-[13px] font-medium">
+            <Checkbox
+              checked={changesOnly}
+              onCheckedChange={(v) => {
+                setChangesOnly(v === true);
+                viewport.current?.scrollTo(0, 0);
+              }}
+            />
+            Changes only
+          </Label>
+        )}
         <div className="ml-auto flex gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -149,11 +163,13 @@ export function OrganisationChart(props: ChartProps) {
       <div ref={viewport} className={styles.viewport} role="region" aria-label="Callings chart" tabIndex={0}>
         {!cards.length ? (
           <p className="p-3 text-sm text-muted-foreground">
-            {data.cards.length
-              ? "No matching callings."
-              : variant
-                ? "Use Add calling to start this plan."
-                : "Import a report to see the organisation chart."}
+            {changesOnly && !data.changes.length
+              ? "No changes in this variant yet."
+              : data.cards.length || changesOnly
+                ? "No matching callings."
+                : variant
+                  ? "Use Add calling to start this plan."
+                  : "Import a report to see the organisation chart."}
           </p>
         ) : (
           <div className={styles.tree}>

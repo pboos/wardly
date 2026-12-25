@@ -42,6 +42,8 @@ export function CallingRow({
           {change.memo && <IconNotes aria-label="Memo" className="size-4" />}
           {change.pray && <IconPray aria-label="Pray" className="size-4" />}
           {release ? "Release" : "Call"}
+          {row.state === "conflict" && <Badge variant="destructive">Conflict</Badge>}
+          {row.state === "fulfilled" && <Badge variant="secondary">Fulfilled</Badge>}
           {change.task && <span className="w-full text-right wrap-anywhere">{change.task.status}</span>}
         </span>
       )}
