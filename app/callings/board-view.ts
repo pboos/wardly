@@ -1,6 +1,7 @@
-import { positionKey, positionLabel, presets } from "@/lib/callings/catalog";
+import { eligible, positionKey, positionLabel, presets } from "@/lib/callings/catalog";
 import { effective, status, schoolPresidentGender } from "@/lib/callings/projection";
 import type { Assignment, Board, Change, Member, Position, Status, Variant } from "@/lib/callings/types";
+import { memberBirthYear } from "@/lib/tasks/details";
 import { callingRole, organisations, quorums, youthGroups } from "@/lib/tasks/calling-details";
 
 export type Row = Assignment & { change?: Change; state?: Status; mirrored?: boolean };
@@ -107,6 +108,54 @@ export function boardView(board: Board, variant: Variant | null) {
   };
 }
 export type BoardView = ReturnType<typeof boardView>;
+
+export function memberGroups(data: BoardView, today: string, search: string, position?: Position) {
+  const year = Number(today.slice(0, 4));
+  const query = search.trim().toLowerCase();
+  const key = position && positionKey(position);
+  const unavailable = new Set(
+    data.changes
+      .filter(({ change }) => key === positionKey(change.position))
+      .map(({ change }) => change.memberId),
+  );
+  type Candidate = { member: Member; age: number | null };
+  const available: Candidate[] = [];
+  const serving: Candidate[] = [];
+  const hidden: Candidate[] = [];
+
+  for (const member of data.members.values()) {
+    if (member.moved || unavailable.has(member.id)) continue;
+    const birthYear = memberBirthYear(member.birth);
+    const age = birthYear === null ? null : year - birthYear;
+    if (age !== null && age < 12) continue;
+    if (
+      query &&
+      !fullName(member).toLowerCase().includes(query) &&
+      !`${member.last} ${member.first}`.toLowerCase().includes(query)
+    )
+      continue;
+    const roles = data.serving.get(member.id);
+    if (
+      position &&
+      (!eligible(position, member, today, data.schoolPresident) ||
+        roles?.some((role) => positionKey(role) === key))
+    )
+      continue;
+    const group = member.excluded.length ? hidden : roles?.length ? serving : available;
+    group.push({ member, age });
+  }
+  const groups = [
+    { id: "available", label: "Without a calling", members: available },
+    { id: "serving", label: "Already serving", members: serving },
+    { id: "hidden", label: "Hidden", members: hidden },
+  ] as const;
+  for (const { members } of groups) {
+    members.sort(
+      ({ member: a }, { member: b }) => a.last.localeCompare(b.last) || a.first.localeCompare(b.first),
+    );
+  }
+  return groups.filter(({ members }) => members.length);
+}
 
 export function changeCards(changes: BoardView["changes"]) {
   return organisationCards(

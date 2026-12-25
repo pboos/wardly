@@ -51,9 +51,14 @@ row has no separate assignment, count or task.
 - To delete a variant, select its tab, choose the trash icon and confirm **Delete variant**.
   This permanently removes that plan and its notes for the whole ward and returns
   you to **Current**. Current callings, other variants and linked tasks stay intact.
-- Select a position to filter candidates. People without a calling appear first.
-  Moved-out members are unavailable. **Include excluded members** reveals people
-  hidden by default directory tags. Youth ages include a `y` suffix.
+- Select a position to filter candidates. **Without a calling**, **Already serving**
+  and **Hidden** collapse independently. People with default exclusion tags appear
+  only in **Hidden**, which starts collapsed. Search and eligibility apply to all
+  three groups.
+- The list shows each member's age with a `y` suffix or **Age unknown** when
+  their birth date is missing. It omits moved-out members and children turning
+  under 12 in the displayed year. **Current** uses the ward's calendar year.
+  Next-year variants include youth turning 12 next year.
 - Use **+** on an organisation to preselect it, or use **Add calling** to choose
   any organisation. Keep **Organisation level** or select an available class,
   quorum or subgroup. Pick a listed role or enter a **Custom title** at either
