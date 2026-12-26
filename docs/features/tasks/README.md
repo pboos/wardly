@@ -114,6 +114,9 @@ transitions and optimistic status updates. Apply the additive
 
 ## Initial statuses
 
+Calling and release tasks start with **Check with organisation** (`todo`).
+They can also be created from the [Callings planner](../callings/README.md).
+
 Both temple recommend types, youth interviews, and all priesthood types start with **Interview**. This is the display label for
 the internal `todo` state: it remains `not_started`, with 0% progress and the
 same color and dashed status icon as before. Priesthood workflows have a single

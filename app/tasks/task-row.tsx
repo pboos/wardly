@@ -38,7 +38,7 @@ function detailsSummary(details: TaskDetails | null) {
   if (details.kind === "calling") {
     const organisation = organisations.find((option) => option.value === details.organisation)?.label;
     const quorum = quorums.find((option) => option.value === details.quorum)?.label;
-    return [organisation, quorum].filter(Boolean).join(" · ");
+    return [organisation, quorum, details.ageGroup].filter(Boolean).join(" · ");
   }
   if (details.kind === "priesthood_aaronic") {
     const office = offices.find((option) => option.value === details.office)?.label;

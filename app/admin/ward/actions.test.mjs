@@ -1,8 +1,9 @@
+import { migrateTestDatabase } from "../../../lib/actions/migrate-test-db.mjs";
 import { bindActionsForTest } from "@/lib/actions/test-support.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { registerHooks } from "node:module";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import Database from "better-sqlite3";
@@ -27,15 +28,7 @@ test("ward settings validate input, require authentication, and preserve other w
   const directory = mkdtempSync(join(tmpdir(), "wardly-settings-test-"));
   process.env.DATABASE_URL = `file:${join(directory, "test.db")}`;
   const db = new Database(join(directory, "test.db"));
-  db.exec(
-    readFileSync(
-      new URL(
-        "../../../prisma/migrations/20260627162827_init/migration.sql",
-        import.meta.url,
-      ),
-      "utf8",
-    ),
-  );
+  migrateTestDatabase(db);
   db.close();
   const { prisma } = await import("../../../lib/prisma.ts");
   const { updateWardSettings } = bindActionsForTest(

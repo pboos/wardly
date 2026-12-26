@@ -15,6 +15,7 @@ export type NavigationItem = NavigationLink | NavigationGroup;
 
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { kind: "link", label: "Members", href: "/members" },
+  { kind: "link", label: "Callings", href: "/callings" },
   { kind: "link", label: "Tasks", href: "/tasks" },
   {
     kind: "group",

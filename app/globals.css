@@ -48,6 +48,18 @@
 }
 
 :root {
+  --org-blue: #b7d1f6;
+  --org-green: #b3dfc1;
+  --org-rose: #f5bfce;
+  --org-cyan: #a9dcea;
+  --org-orchid: #e7c2ef;
+  --org-violet: #cfc5f5;
+  --org-yellow: #fbe09a;
+  --org-orange: #f7c9aa;
+  --org-teal: #a9e3d8;
+  --org-sky: #badaf8;
+  --org-gray: #d5dce5;
+
   --current-sunday: oklch(0.97 0.045 96);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0.008 326);

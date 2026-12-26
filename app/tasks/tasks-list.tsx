@@ -23,7 +23,16 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { TaskGroups } from "./task-groups";
 import { TaskListFooter } from "./task-list-footer";
+
+async function checkSave(save: Promise<{ error: string } | { notice: string } | undefined>) {
+  const result = await save;
+  if (!result) return;
+  if ("error" in result) throw new Error(result.error);
+  toast.info(result.notice);
+}
+
 export function TasksList({
+  initialTaskId,
   tasks,
   users,
   members,
@@ -34,6 +43,7 @@ export function TasksList({
   currentUserId,
   filter,
 }: {
+  initialTaskId?: string;
   tasks: Task[];
   users: WardUser[];
   members: WardMember[];
@@ -94,7 +104,7 @@ export function TasksList({
     [users],
   );
 
-  const [editTaskId, setEditTaskId] = useState<string | null>(null);
+  const [editTaskId, setEditTaskId] = useState<string | null>(initialTaskId ?? null);
   const editTask = editTaskId
     ? (localTasks.find((t) => t.id === editTaskId) ?? null)
     : null;
@@ -173,7 +183,7 @@ export function TasksList({
                 completed_at: isClosed ? new Date().toISOString() : null,
                 ...(assignToUserId !== undefined ? { assigned_user_id: assignToUserId } : {}),
               });
-              runAction(() => changeTaskState(task.id, toState));
+              runAction(() => checkSave(changeTaskState(task.id, toState)));
             }}
           />
         ))}
@@ -221,7 +231,7 @@ export function TasksList({
           memberItems={memberItems}
           userItems={userItems}
           onClose={() => setEditTaskId(null)}
-          onSave={(patch) => saveTaskEdit(editTask.id, patch)}
+          onSave={(patch) => checkSave(saveTaskEdit(editTask.id, patch))}
         />
       )}
     </>

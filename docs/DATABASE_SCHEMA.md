@@ -305,6 +305,7 @@ CREATE TABLE task (
   priority          TEXT NOT NULL DEFAULT 'normal',
   duration_minutes  INTEGER,
   completed_at      TEXT,
+  calling_roster_handled BOOLEAN NOT NULL DEFAULT false,
   created_at        TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at        TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -321,8 +322,13 @@ CREATE INDEX idx_task_ward_completed ON task (ward_id, completed_at);
 
 ---
 
-`details` is nullable JSON text. Its `kind` matches the task type. Calling
-details store the organisation and optional role and quorum. For Aaronic youth
+`calling_roster_handled` prevents a reopened calling or release from applying
+twice. Removing its linked change also sets this flag so the task cannot later
+be mistaken for a standalone instruction.
+
+`details` is nullable JSON text. Calling and release tasks
+share `kind: "calling"` details. These store the organisation and optional
+role, quorum and Young Women age group. For Aaronic youth
 leaders, `wardSustaining: true` records the sacrament meeting workflow.
 Its absence keeps the quorum workflow for these leaders. Aaronic ordinations
 store office, firstConferral and ordinationYear. Member welcomes store reason.
@@ -669,4 +675,67 @@ CREATE TABLE task_star (
   PRIMARY KEY (user_id, task_id)
 );
 CREATE INDEX task_star_task_id_idx ON task_star(task_id);
+```
+
+## Calling plans
+
+The ward owns one current roster and any number of named variants.
+A variant stores a planning year and only the proposed changes. The
+`replaced` flag records an unexpected change of holder during import so a
+release that needs review stays distinguishable from a fulfilled one.
+Each position stores the shared organisation and role keys, optional quorum
+and class, or a custom title as JSON. A vacancy has no member. A release
+always names the person to release. A revision check protects previews and
+edits from concurrent changes. Removing a plan change leaves its task intact.
+Completing a linked task applies its change, removes that proposal and advances
+the ward revision in the same transaction. A standalone task with an unambiguous
+member and position can change the roster and advance the revision without
+removing any proposal.
+
+```sql
+ALTER TABLE ward ADD COLUMN callings_revision INTEGER NOT NULL DEFAULT 0;
+CREATE UNIQUE INDEX member_ward_id_id_key ON member(ward_id, id);
+
+CREATE TABLE current_calling (
+  id TEXT PRIMARY KEY NOT NULL,
+  ward_id TEXT NOT NULL REFERENCES ward(id) ON DELETE CASCADE,
+  position TEXT NOT NULL,
+  member_id TEXT,
+  sustained TEXT,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (ward_id, member_id) REFERENCES member(ward_id, id) ON DELETE CASCADE
+);
+CREATE INDEX current_calling_ward_id_member_id_idx ON current_calling(ward_id, member_id);
+
+CREATE TABLE calling_variant (
+  id TEXT PRIMARY KEY NOT NULL,
+  ward_id TEXT NOT NULL REFERENCES ward(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  year INTEGER NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (ward_id, id),
+  UNIQUE (ward_id, name)
+);
+
+CREATE TABLE calling_change (
+  id TEXT PRIMARY KEY NOT NULL,
+  ward_id TEXT NOT NULL,
+  variant_id TEXT NOT NULL,
+  position TEXT NOT NULL,
+  member_id TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  memo TEXT NOT NULL DEFAULT '',
+  pray BOOLEAN NOT NULL DEFAULT false,
+  replaced BOOLEAN NOT NULL DEFAULT false,
+  task_id TEXT REFERENCES task(id) ON DELETE SET NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (ward_id, variant_id) REFERENCES calling_variant(ward_id, id) ON DELETE CASCADE,
+  FOREIGN KEY (ward_id, member_id) REFERENCES member(ward_id, id) ON DELETE CASCADE,
+  UNIQUE (variant_id, position, member_id)
+);
+CREATE INDEX calling_change_ward_id_member_id_idx ON calling_change(ward_id, member_id);
+CREATE INDEX calling_change_task_id_idx ON calling_change(task_id);
 ```

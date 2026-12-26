@@ -1,7 +1,8 @@
+import { migrateTestDatabase } from "../../lib/actions/migrate-test-db.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { registerHooks } from "node:module";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import Database from "better-sqlite3";
@@ -39,15 +40,7 @@ test("local login uses real hashed codes and sessions, skips email, and enforces
   process.env.DATABASE_URL = `file:${join(directory, "test.db")}`;
   process.env.JWT_SECRET = "test-only-secret-with-at-least-32-characters";
   const db = new Database(join(directory, "test.db"));
-  db.exec(
-    readFileSync(
-      new URL(
-        "../../prisma/migrations/20260627162827_init/migration.sql",
-        import.meta.url,
-      ),
-      "utf8",
-    ),
-  );
+  migrateTestDatabase(db);
   db.close();
   const { prisma } = await import("../../lib/prisma.ts");
   const { requestLogin, verifyCode } = await import("./actions.ts");

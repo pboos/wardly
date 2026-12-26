@@ -67,6 +67,10 @@ const titles: Record<string, Record<string, string>> = {
 export function suggestedCallingTitle(details: CallingDetails, language: "en" | "de"): string {
   const { organisation, role, quorum } = details;
   if (!role || role === "other") return "";
+  if (details.ageGroup) {
+    const label = suggestedCallingTitle({ ...details, ageGroup: undefined }, language);
+    return label ? label + " (" + details.ageGroup + ")" : "";
+  }
   if (language === "en") return callingRole(details)?.label ?? "";
   const name = quorum ? quorumNames[quorum] : organisation === "elders_quorum" ? "Ältestenkollegiums" : null;
   if (name && quorumTitles[role]) return `${quorumTitles[role]} des ${name}`;

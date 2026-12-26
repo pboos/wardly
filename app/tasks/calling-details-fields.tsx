@@ -1,6 +1,7 @@
 import { useContext, useId } from "react";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { youthGroups } from "@/lib/tasks/calling-details";
 import { suggestedCallingTitle } from "@/lib/tasks/calling-title";
 import { callingAudience, callingRoles, organisations, quorums, type CallingDetails } from "@/lib/tasks/details";
 import { AARONIC_QUORUMS } from "./task-details-draft";
@@ -8,12 +9,14 @@ import { TaskDetailSelect } from "./task-detail-select";
 import { TaskLanguage } from "./task-language";
 
 export function CallingDetailsFields({
+  release,
   draft,
   title,
   onChange,
   onTitleChange,
   autoFocus,
 }: {
+  release?: boolean;
   draft: CallingDetails;
   title: string;
   onChange: (draft: CallingDetails) => void;
@@ -60,7 +63,19 @@ export function CallingDetailsFields({
           label="Role"
           options={[{ value: "none", label: "No preset role" }, ...roles]}
           value={draft.role ?? "none"}
-          onChange={(value) => changeDetails({ ...draft, role: value === "none" ? undefined : value })}
+          onChange={(value) => changeDetails({
+            ...draft, role: value === "none" ? undefined : value,
+            ageGroup: value.startsWith("adult_") ? undefined : draft.ageGroup,
+          })}
+        />
+      )}
+      {draft.organisation === "young_women" && !draft.role?.startsWith("adult_") && (
+        <TaskDetailSelect
+          label="Age group"
+          options={[{ value: "none", label: "No specific age group" },
+            ...youthGroups.map(g => ({ value: g.name, label: g.name }))]}
+          value={draft.ageGroup ?? "none"}
+          onChange={value => changeDetails({ ...draft, ageGroup: value === "none" ? undefined : value })}
         />
       )}
       {draft.organisation && (
@@ -73,11 +88,11 @@ export function CallingDetailsFields({
             onChange={(event) => onTitleChange(event.target.value)}
             placeholder={suggestedCallingTitle(draft, language) || "Enter a title (optional)"}
           />
-          <FieldDescription>
+          {!release && <FieldDescription>
             {audience === "ward" ? "Sustain in sacrament meeting."
               : audience === "age_group" ? "Sustain in the age group."
               : `Sustain in the ${quorumLabel ?? "Elders quorum"}.`}
-          </FieldDescription>
+          </FieldDescription>}
         </Field>
       )}
     </FieldGroup>

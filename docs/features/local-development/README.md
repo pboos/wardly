@@ -8,7 +8,7 @@ installed dependencies and Node 22.18+/24+. No `.env` setup is needed for demo m
 
 | Command                           | Behavior                                                                                                    |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `npm run dev:demo`                | Generate Prisma client, apply migrations, seed if empty, start Next development server on `127.0.0.1:3000`. |
+| `npm run dev:demo`                | Generate Prisma client, apply migrations, seed demo data, start Next development server on `127.0.0.1:3000`. |
 | `npm run demo:seed`               | Prepare the same demo database without starting a server.                                                   |
 | `npm run demo:reset`              | Recreate only the demo database and seed fresh data; stop the development server first.                     |
 | `npm run dev:demo -- --port 3001` | Start on another port, useful for browser automation.                                                       |
@@ -26,10 +26,12 @@ database can also use the fixed code; unknown email addresses cannot log in.
   The entire directory is gitignored; normal configured databases are untouched.
 - Normal `dev`, `build`, `start`, and Docker startup never run the demo seed.
   Demo commands reject a non-development `NODE_ENV`.
-- Seeding runs in one transaction only when no ward exists. Restarting does not
-  overwrite edits, restore deleted records, or shift dates. Reset refreshes dates
-  relative to the current day in `Europe/Zurich` and removes all demo edits.
-- The fixture contains one German-content ward, three users, twelve members,
+- Seeding runs in one transaction. An empty database gets the full fixture.
+  An older demo with `demo@example.test`, exactly the original twelve member
+  UUIDs and no roster, variants or prior planner edits gets the new demo members
+  and current callings once. Restarting preserves edits and dates. Reset removes
+  all demo edits and refreshes dates relative to today in `Europe/Zurich`.
+- The fixture contains one German-content ward, three users, 62 members,
   ten tasks, and eight Sunday meetings (three past, current/upcoming, four future).
   It includes completed/overdue/unassigned tasks, a linked calling, hymn history,
   participants, speakers, and partially empty future agendas. Names, emails,
@@ -37,11 +39,13 @@ database can also use the fixed code; unknown email addresses cannot log in.
 - Member fixtures include one moved-out member and shared Focus, Unknown, and
   No contact tags, including a member with multiple tags. Unknown and No contact
   have “Exclude by default” enabled; Focus does not.
-- All twelve members have stable fictional external UUIDs and canonical `m`/`f`
-  genders. Seven households include Martin/Elena/Noah (HEAD/SPOUSE/CHILD),
-  Anna/Mia, Sarah/Jonas, Daniel/Clara, and three single-person households for
-  Lukas, Peter, and Ruth (HEAD). Household UUIDs are stable across resets and
-  stored on each member. Shared households can include different surnames.
+- Members have stable fictional external and household UUIDs and canonical
+  `m`/`f` genders. The Martin/Elena/Noah household includes a head, a spouse
+  and a child with different surnames in the same family.
+- [Callings](../callings/README.md) starts with a [fictional roster](../../../scripts/demo/callings.ts)
+  across all organisations. Try the vacancies, members with multiple callings,
+  or custom titles in Activities. Start a variant for next year to see Liam Koch
+  enter the deacons quorum and Amelia Frei move to Messengers of Hope.
 - The demo ward uses `Europe/Zurich` and an example sacrament start time of
   `09:00`. Sunday task reminders remain disabled because demo mode enables
   `LOCAL_AUTH_BYPASS`; no reminder emails are sent, even with

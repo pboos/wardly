@@ -17,7 +17,7 @@ export function TaskDetailSelect<Value extends string>({
   autoFocus,
 }: {
   label: string;
-  options: readonly { value: Value; label: string }[];
+  options: readonly { value: Value; label: string; color?: string }[];
   value: Value | "";
   onChange: (value: Value) => void;
   autoFocus?: boolean;
@@ -43,7 +43,15 @@ export function TaskDetailSelect<Value extends string>({
         <SelectContent position="popper" className="w-(--radix-select-trigger-width)">
           <SelectGroup>
             {options.map((option) => (
-              <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+              <SelectItem key={option.value} value={option.value}>
+                {option.color ? (
+                  <span className="inline-flex items-center gap-2 align-middle">
+                    <span aria-hidden className="size-3 shrink-0 rounded-sm ring-1 ring-foreground/10"
+                      style={{ backgroundColor: option.color }} />
+                    {option.label}
+                  </span>
+                ) : option.label}
+              </SelectItem>
             ))}
           </SelectGroup>
         </SelectContent>

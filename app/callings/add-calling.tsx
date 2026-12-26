@@ -1,0 +1,141 @@
+import { useState } from "react";
+import { IconArrowRight } from "@tabler/icons-react";
+import { TaskDetailSelect } from "@/app/tasks/task-detail-select";
+import { Button } from "@/components/ui/button";
+import { Combobox } from "@/components/ui/combobox";
+import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { planningPositions, positionKey, singleton } from "@/lib/callings/catalog";
+import type { Assignment, Position } from "@/lib/callings/types";
+import { organisations } from "@/lib/tasks/calling-details";
+import { sectionKey, sections, shortTitle } from "./board-view";
+
+export function AddCalling({
+  assigned,
+  organisation: initial,
+  choose,
+  cancel,
+}: {
+  assigned: Assignment[];
+  organisation?: string;
+  choose: (position: Position) => void;
+  cancel: () => void;
+}) {
+  const [organisation, setOrganisation] = useState(initial ?? "");
+  const [section, setSection] = useState("main");
+  const [mode, setMode] = useState("preset");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [custom, setCustom] = useState("");
+  const positions = planningPositions(assigned).filter((p) => p.organisation === organisation);
+  const groups = sections(positions).filter((g) => g.label);
+  const group = groups.find((g) => g.value === section);
+  const filled = new Set(assigned.filter((row) => row.memberId).map((row) => positionKey(row.position)));
+  const options = positions.filter(
+    (p) => sectionKey(p) === section && (!singleton(p) || !filled.has(positionKey(p))),
+  );
+  const customMode = mode === "custom" || !options.length;
+  const title = custom.trim();
+  const position = customMode
+    ? title
+      ? { organisation, ...group?.placement, title }
+      : null
+    : options.find((p) => positionKey(p) === selected);
+  const label =
+    organisation === "aaronic_priesthood_quorums"
+      ? "Quorum"
+      : organisation === "young_women"
+        ? "Class"
+        : "Subgroup";
+
+  return (
+    <>
+      <DialogHeader className="pr-7">
+        <DialogTitle>Add calling</DialogTitle>
+        <DialogDescription>Choose where the calling belongs, then select a member.</DialogDescription>
+      </DialogHeader>
+      <form
+        className="flex flex-col gap-5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (position && organisation) choose(position);
+        }}
+      >
+        <TaskDetailSelect
+          label="Organisation"
+          options={organisations}
+          value={organisation}
+          onChange={(value) => {
+            setOrganisation(value);
+            setSection("main");
+            setSelected(null);
+          }}
+        />
+        {!!groups.length && (
+          <TaskDetailSelect
+            label={label + " (optional)"}
+            options={[
+              { value: "main", label: "Organisation level" },
+              ...groups.map((g) => ({ value: g.value, label: g.age ? g.label + " · " + g.age : g.label })),
+            ]}
+            value={section}
+            onChange={(value) => {
+              setSection(value);
+              setSelected(null);
+            }}
+          />
+        )}
+        {organisation && (
+          <Field className="gap-2">
+            {!!options.length && (
+              <Tabs value={mode} onValueChange={setMode}>
+                <FieldLabel>Calling</FieldLabel>
+                <TabsList aria-label="Calling type" className="w-full">
+                  <TabsTrigger value="preset">From list</TabsTrigger>
+                  <TabsTrigger value="custom">Custom title</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            )}
+            {customMode ? (
+              <>
+                <FieldLabel className={options.length ? "sr-only" : undefined} htmlFor="custom-calling">
+                  Custom title
+                </FieldLabel>
+                <Input
+                  id="custom-calling"
+                  placeholder="Enter a custom title"
+                  maxLength={140}
+                  value={custom}
+                  onChange={(e) => setCustom(e.target.value)}
+                />
+              </>
+            ) : (
+              <>
+                <FieldLabel htmlFor="select-calling" className="sr-only">
+                  Calling
+                </FieldLabel>
+                <Combobox
+                  id="select-calling"
+                  items={options.map((p) => ({ value: positionKey(p), label: shortTitle(p) }))}
+                  value={selected}
+                  placeholder="Choose a calling"
+                  searchPlaceholder="Search callings"
+                  onChange={setSelected}
+                />
+              </>
+            )}
+          </Field>
+        )}
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={cancel}>
+            Cancel
+          </Button>
+          <Button type="submit" disabled={!organisation || !position}>
+            Choose member <IconArrowRight data-icon="inline-end" />
+          </Button>
+        </DialogFooter>
+      </form>
+    </>
+  );
+}
