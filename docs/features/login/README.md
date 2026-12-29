@@ -21,6 +21,9 @@ or lets the user follow the existing email link.
 - Verification disables the code control and button; duplicate submissions are
   ignored while a request is running.
 - Verification errors currently return to the email step to request another code.
+- After a successful code or link verification, a valid `wardly_locale` cookie
+  (language picked before sign-in) is saved to the profile when the profile has
+  no language yet; an existing profile language is never overwritten.
 - See [local development](../local-development/README.md) for email-free demo login.
 
 ## Session recovery
@@ -48,6 +51,8 @@ redirects. The session endpoint is uncached and returns only user/ward IDs.
 - [Login form](../../../app/login/login-form.tsx): steps, focus, and submission.
 - [Code input](../../../app/login/login-code-input.tsx): slots and paste handling.
 - [Server actions](../../../app/login/actions.ts): request and verification.
+- [Sign-in locale adoption](../../../lib/i18n/sign-in-locale.ts): cookie → profile
+  language on sign-in, also used by the [link route](../../../app/login/verify/route.ts).
 - [Auth constants](../../../lib/auth/constants.ts): login/session lifetimes.
 
 Verify keyboard entry, single-character deletion, complete/partial paste,

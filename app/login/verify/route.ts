@@ -4,6 +4,7 @@ import { isExpired, sha256 } from "@/lib/auth/tokens";
 import { createSession } from "@/lib/auth/session";
 import { deleteExpiredLogins } from "@/lib/auth/cleanup";
 import { verifyRouteTarget, absoluteRedirectUrl } from "@/lib/auth/redirect";
+import { adoptLocaleCookieOnSignIn } from "@/lib/i18n/sign-in-locale";
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
@@ -40,6 +41,7 @@ export async function GET(req: Request) {
     name: user.name,
     ward_id: user.ward_id,
   });
+  await adoptLocaleCookieOnSignIn(user.id);
   return NextResponse.redirect(absoluteRedirectUrl(target, req.url));
 }
 

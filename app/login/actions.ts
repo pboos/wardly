@@ -16,6 +16,7 @@ import { createSession } from "@/lib/auth/session";
 import { deleteExpiredLogins } from "@/lib/auth/cleanup";
 import { LOCAL_LOGIN_CODE, MAX_LOGIN_ATTEMPTS } from "@/lib/auth/constants";
 import { localAuthBypassEnabled } from "@/lib/auth/local-development";
+import { adoptLocaleCookieOnSignIn } from "@/lib/i18n/sign-in-locale";
 
 export type LoginState =
   | { status: "idle" }
@@ -134,5 +135,6 @@ export async function verifyCode(
     name: user.name,
     ward_id: user.ward_id,
   });
+  await adoptLocaleCookieOnSignIn(user.id);
   redirect(target);
 }

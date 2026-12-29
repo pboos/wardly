@@ -14,7 +14,7 @@ import {
   SESSION_COOKIE_NAME,
 } from "../../lib/auth/constants.ts";
 
-globalThis.loginTest = { emails: [], cookies: [] };
+globalThis.loginTest = { emails: [], cookies: [], localeCookie: undefined };
 registerHooks({
   resolve(specifier, context, nextResolve) {
     const stubs = {
@@ -22,7 +22,7 @@ registerHooks({
       "next/navigation":
         "export function redirect(path) { throw new Error('redirect:' + path); }",
       "next/headers":
-        "export async function cookies() { return { set(...args) { globalThis.loginTest.cookies.push(args); } }; }",
+        "export async function cookies() { return { get(name) { const value = globalThis.loginTest.localeCookie; return name === 'wardly_locale' && value !== undefined ? { name, value } : undefined; }, set(...args) { globalThis.loginTest.cookies.push(args); } }; }",
       "@/lib/email":
         "export async function sendLoginEmail(opts) { globalThis.loginTest.emails.push(opts); }",
     };
@@ -82,7 +82,12 @@ test("local login uses real hashed codes and sessions, skips email, and enforces
     });
     assert.notEqual(login.code_hash, LOCAL_LOGIN_CODE);
     assert.equal(globalThis.loginTest.emails.length, 0);
+    globalThis.loginTest.localeCookie = "it";
     await assert.rejects(verify(), /redirect:\/members/);
+    assert.equal(
+      (await prisma.user.findUniqueOrThrow({ where: { id: user.id } })).locale,
+      "it",
+    );
     assert.equal(await prisma.login.count(), 0);
     const [name, token, options] = globalThis.loginTest.cookies[0];
     assert.equal(name, SESSION_COOKIE_NAME);
