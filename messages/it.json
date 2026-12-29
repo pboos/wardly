@@ -15,7 +15,23 @@
     "description": "L’assistente per ogni rione o ramo."
   },
   "languageSelector": {
-    "label": "Lingua: {language}",
+    "label": "{code} – Lingua: {language}",
     "menuLabel": "Lingua"
+  },
+  "profile": {
+    "title": "Profilo",
+    "description": "Il tuo nome, la lingua e il formato della data.",
+    "name": "Nome",
+    "language": "Lingua",
+    "dateFormat": "Formato data",
+    "dateFormatAuto": "Automatico (dalla lingua)",
+    "patternDay": "GG",
+    "patternMonth": "MM",
+    "patternYear": "AAAA",
+    "timeZoneNote": "Date e orari usano sempre il fuso orario del rione ({timeZone}).",
+    "save": "Salva profilo",
+    "saving": "Salvataggio…",
+    "saved": "Profilo salvato.",
+    "saveError": "Impossibile salvare il profilo. Riprova."
   }
 }

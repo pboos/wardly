@@ -30,13 +30,13 @@ export function LanguageSelector({ className }: { className?: string }) {
     UI_LANGUAGES[0];
 
   function select(next: string) {
-    if (next === current.locale) return;
+    if (isPending || next === current.locale) return;
     startTransition(async () => {
       try {
-        // eslint-disable-next-line app-actions/protected-action -- public action: works signed out and returns no ActionResult
+        // eslint-disable-next-line app-actions/protected-action -- public action; works signed out, not an authenticated action
         const result = await setLanguage(next);
         if (result.ok) router.refresh();
-        else toast.error(result.error);
+        else toast.error(tCommon("error"));
       } catch {
         toast.error(tCommon("error"));
       }
@@ -49,9 +49,15 @@ export function LanguageSelector({ className }: { className?: string }) {
         <Button
           variant="ghost"
           size="sm"
-          className={cn("min-h-11 gap-1.5 px-2", className)}
-          disabled={isPending}
-          aria-label={t("label", { language: current.label })}
+          className={cn(
+            "min-h-11 gap-1.5 px-2 aria-disabled:opacity-50",
+            className,
+          )}
+          aria-disabled={isPending || undefined}
+          aria-label={t("label", {
+            code: current.locale.toUpperCase(),
+            language: current.label,
+          })}
         >
           <FlagIcon flag={current.flag} />
           <span className="text-xs font-semibold">

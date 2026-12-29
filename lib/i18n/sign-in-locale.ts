@@ -4,8 +4,12 @@ import { prisma } from "@/lib/prisma";
 import { LOCALE_COOKIE_NAME } from "./constants";
 import { adoptCookieLocale } from "./preferences";
 
-/** Keeps a language picked before sign-in when the profile has none yet. */
+/** Keeps a language picked before sign-in when the profile has none yet. Best-effort: never fails sign-in. */
 export async function adoptLocaleCookieOnSignIn(userId: string) {
-  const cookieValue = (await cookies()).get(LOCALE_COOKIE_NAME)?.value;
-  await adoptCookieLocale(prisma, userId, cookieValue);
+  try {
+    const cookieValue = (await cookies()).get(LOCALE_COOKIE_NAME)?.value;
+    await adoptCookieLocale(prisma, userId, cookieValue);
+  } catch (error) {
+    console.error("[i18n] Could not adopt the locale cookie on sign-in:", error);
+  }
 }

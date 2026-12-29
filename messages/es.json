@@ -15,7 +15,23 @@
     "description": "El asistente para cualquier barrio o rama."
   },
   "languageSelector": {
-    "label": "Idioma: {language}",
+    "label": "{code} – Idioma: {language}",
     "menuLabel": "Idioma"
+  },
+  "profile": {
+    "title": "Perfil",
+    "description": "Tu nombre, idioma y formato de fecha.",
+    "name": "Nombre",
+    "language": "Idioma",
+    "dateFormat": "Formato de fecha",
+    "dateFormatAuto": "Automático (según el idioma)",
+    "patternDay": "DD",
+    "patternMonth": "MM",
+    "patternYear": "AAAA",
+    "timeZoneNote": "Las fechas y horas siempre usan la zona horaria del barrio ({timeZone}).",
+    "save": "Guardar perfil",
+    "saving": "Guardando…",
+    "saved": "Perfil guardado.",
+    "saveError": "No se pudo guardar tu perfil. Inténtalo de nuevo."
   }
 }

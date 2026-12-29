@@ -15,7 +15,23 @@
     "description": "Der Assistent für jede Gemeinde und jeden Zweig."
   },
   "languageSelector": {
-    "label": "Sprache: {language}",
+    "label": "{code} – Sprache: {language}",
     "menuLabel": "Sprache"
+  },
+  "profile": {
+    "title": "Profil",
+    "description": "Dein Name, deine Sprache und dein Datumsformat.",
+    "name": "Name",
+    "language": "Sprache",
+    "dateFormat": "Datumsformat",
+    "dateFormatAuto": "Automatisch (nach Sprache)",
+    "patternDay": "TT",
+    "patternMonth": "MM",
+    "patternYear": "JJJJ",
+    "timeZoneNote": "Datum und Uhrzeit richten sich immer nach der Zeitzone der Gemeinde ({timeZone}).",
+    "save": "Profil speichern",
+    "saving": "Wird gespeichert …",
+    "saved": "Profil gespeichert.",
+    "saveError": "Das Profil konnte nicht gespeichert werden. Bitte versuche es erneut."
   }
 }

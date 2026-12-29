@@ -17,10 +17,12 @@ import { UserAvatar } from "@/components/user-avatar";
 import { DesktopNavigation } from "@/components/desktop-navigation";
 import { MobileNavigation } from "@/components/mobile-navigation";
 import { LanguageSelector } from "@/components/language-selector";
-import { IconLogout } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { IconLogout, IconUser } from "@tabler/icons-react";
 
 export function SiteHeader({ userName }: { userName: string }) {
   const pathname = usePathname();
+  const tProfile = useTranslations("profile");
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur">
@@ -66,6 +68,12 @@ export function SiteHeader({ userName }: { userName: string }) {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
+              <DropdownMenuItem asChild className="min-h-11">
+                <Link href="/profile">
+                  <IconUser />
+                  {tProfile("title")}
+                </Link>
+              </DropdownMenuItem>
               <DropdownMenuItem asChild className="min-h-11">
                 <a href="/logout">
                   <IconLogout />

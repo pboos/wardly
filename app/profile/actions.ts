@@ -16,6 +16,8 @@ import {
 
 type PreferenceResult = { ok: true } | { ok: false; error: string };
 
+type ProfileInput = { name: string; locale: string; dateFormat: string };
+
 const MAX_NAME_LENGTH = 100;
 
 /** Works signed out too, so it is not wrapped in `authenticatedAction`. */
@@ -32,12 +34,15 @@ export async function setLanguage(locale: string): Promise<PreferenceResult> {
 
 export async function updateProfile(
   identity: SessionIdentity | null,
-  input: { name: string; locale: string; dateFormat: string },
+  input: ProfileInput,
 ) {
   return authenticatedAction(
     identity,
     async (user): Promise<PreferenceResult> => {
-      const name = typeof input?.name === "string" ? input.name.trim() : "";
+      if (typeof input !== "object" || input === null || Array.isArray(input)) {
+        return { ok: false, error: "Please fill in your profile." };
+      }
+      const name = typeof input.name === "string" ? input.name.trim() : "";
       if (!name) return { ok: false, error: "Please enter your name." };
       if (name.length > MAX_NAME_LENGTH) {
         return {

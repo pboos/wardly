@@ -15,7 +15,23 @@
     "description": "O assistente para qualquer ala ou ramo."
   },
   "languageSelector": {
-    "label": "Idioma: {language}",
+    "label": "{code} – Idioma: {language}",
     "menuLabel": "Idioma"
+  },
+  "profile": {
+    "title": "Perfil",
+    "description": "Seu nome, idioma e formato de data.",
+    "name": "Nome",
+    "language": "Idioma",
+    "dateFormat": "Formato de data",
+    "dateFormatAuto": "Automático (pelo idioma)",
+    "patternDay": "DD",
+    "patternMonth": "MM",
+    "patternYear": "AAAA",
+    "timeZoneNote": "Datas e horários sempre usam o fuso horário da ala ({timeZone}).",
+    "save": "Salvar perfil",
+    "saving": "Salvando…",
+    "saved": "Perfil salvo.",
+    "saveError": "Não foi possível salvar seu perfil. Tente novamente."
   }
 }

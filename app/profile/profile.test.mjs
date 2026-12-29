@@ -183,6 +183,42 @@ test("sign-in adopts a valid cookie locale only when the profile has none", asyn
   assert.equal(await localeOf("bob"), "fr");
 });
 
+test("sign-in locale adoption never fails sign-in when the write throws", async () => {
+  await reset();
+  state.cookies.set(LOCALE_COOKIE_NAME, "it");
+  const original = prisma.user.updateMany;
+  const originalError = console.error;
+  const logged = [];
+  prisma.user.updateMany = async () => {
+    throw new Error("database is locked");
+  };
+  console.error = (...args) => logged.push(args);
+  try {
+    await adoptLocaleCookieOnSignIn(alice.id);
+  } finally {
+    prisma.user.updateMany = original;
+    console.error = originalError;
+  }
+  assert.equal(logged.length, 1);
+  assert.match(String(logged[0].at(-1)), /database is locked/);
+  assert.equal(await localeOf("alice"), null);
+});
+
+test("updateProfile rejects non-object input", async () => {
+  await reset();
+  signIn(alice);
+  const { updateProfile } = bindActionsForTest(actions, {
+    userId: "alice",
+    wardId: "w1",
+  });
+  for (const input of [null, undefined, "Alice", 42, ["Alice", "de", "auto"]]) {
+    const result = await updateProfile(input);
+    assert.equal(result.ok, false, String(input));
+    assert.ok(result.error);
+  }
+  assert.equal(state.sets.length, 0);
+});
+
 test("adoptCookieLocale ignores missing or tampered cookies", async () => {
   await reset();
   for (const value of [undefined, "", "xx", "../de"]) {

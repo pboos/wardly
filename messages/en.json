@@ -15,7 +15,23 @@
     "description": "The assistant to any ward or branch."
   },
   "languageSelector": {
-    "label": "Language: {language}",
+    "label": "{code} – Language: {language}",
     "menuLabel": "Language"
+  },
+  "profile": {
+    "title": "Profile",
+    "description": "Your name, language and date format.",
+    "name": "Name",
+    "language": "Language",
+    "dateFormat": "Date format",
+    "dateFormatAuto": "Automatic (from language)",
+    "patternDay": "DD",
+    "patternMonth": "MM",
+    "patternYear": "YYYY",
+    "timeZoneNote": "Dates and times always use the ward time zone ({timeZone}).",
+    "save": "Save profile",
+    "saving": "Saving…",
+    "saved": "Profile saved.",
+    "saveError": "Could not save your profile. Please try again."
   }
 }

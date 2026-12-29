@@ -15,7 +15,23 @@
     "description": "L’assistant de toute paroisse ou branche."
   },
   "languageSelector": {
-    "label": "Langue : {language}",
+    "label": "{code} – Langue : {language}",
     "menuLabel": "Langue"
+  },
+  "profile": {
+    "title": "Profil",
+    "description": "Votre nom, votre langue et votre format de date.",
+    "name": "Nom",
+    "language": "Langue",
+    "dateFormat": "Format de date",
+    "dateFormatAuto": "Automatique (selon la langue)",
+    "patternDay": "JJ",
+    "patternMonth": "MM",
+    "patternYear": "AAAA",
+    "timeZoneNote": "Les dates et heures utilisent toujours le fuseau horaire de la paroisse ({timeZone}).",
+    "save": "Enregistrer le profil",
+    "saving": "Enregistrement…",
+    "saved": "Profil enregistré.",
+    "saveError": "Impossible d’enregistrer votre profil. Veuillez réessayer."
   }
 }
