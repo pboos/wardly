@@ -16,6 +16,11 @@ import { createSession } from "@/lib/auth/session";
 import { deleteExpiredLogins } from "@/lib/auth/cleanup";
 import { LOCAL_LOGIN_CODE, MAX_LOGIN_ATTEMPTS } from "@/lib/auth/constants";
 import { localAuthBypassEnabled } from "@/lib/auth/local-development";
+import { allowLoginRequest } from "@/lib/auth/login-rate-limit";
+import {
+  isValidEmailAddress,
+  normalizeEmailAddress,
+} from "@/lib/email-address";
 
 export type LoginState =
   | { status: "idle" }
@@ -28,12 +33,17 @@ export async function requestLogin(
   formData: FormData,
 ): Promise<LoginState> {
   const localLogin = localAuthBypassEnabled();
-  const email = String(formData.get("email") ?? "")
-    .trim()
-    .toLowerCase();
+  const email = normalizeEmailAddress(formData.get("email"));
   const redirect = sanitizeRedirect(String(formData.get("redirect") ?? ""));
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!isValidEmailAddress(email)) {
     return { status: "error", message: "Please enter a valid email address." };
+  }
+  // Applied to every address, so the response never reveals whether it exists.
+  if (!allowLoginRequest(email)) {
+    return {
+      status: "error",
+      message: "Too many login requests. Please wait a few minutes and try again.",
+    };
   }
 
   await deleteExpiredLogins(); // lazy cleanup
@@ -80,9 +90,7 @@ export async function verifyCode(
   formData: FormData,
 ): Promise<LoginState> {
   const localLogin = localAuthBypassEnabled();
-  const email = String(formData.get("email") ?? "")
-    .trim()
-    .toLowerCase();
+  const email = normalizeEmailAddress(formData.get("email"));
   const code = String(formData.get("code") ?? "")
     .trim()
     .toUpperCase();
@@ -106,17 +114,27 @@ export async function verifyCode(
     };
   }
 
+  // Reserve the attempt atomically so parallel guesses cannot exceed the cap.
+  const reserved = await prisma.login.updateMany({
+    where: { user_id: user.id, attempts: { lt: MAX_LOGIN_ATTEMPTS } },
+    data: { attempts: { increment: 1 } },
+  });
+  if (reserved.count === 0) {
+    await prisma.login.deleteMany({ where: { user_id: user.id } });
+    return {
+      status: "error",
+      message: "Too many attempts. Please request a new code.",
+    };
+  }
+
   if (
     (!localLogin && code === LOCAL_LOGIN_CODE) ||
     !(await verifyHashCode(login.code_hash, code, user.id))
   ) {
-    await prisma.login.update({
-      where: { user_id: user.id },
-      data: { attempts: { increment: 1 } },
+    const exhausted = await prisma.login.deleteMany({
+      where: { user_id: user.id, attempts: { gte: MAX_LOGIN_ATTEMPTS } },
     });
-    // If this was the MAX_LOGIN_ATTEMPTS-th attempt, wipe all login rows for this user.
-    if (login.attempts + 1 >= MAX_LOGIN_ATTEMPTS) {
-      await prisma.login.deleteMany({ where: { user_id: user.id } });
+    if (exhausted.count > 0) {
       return {
         status: "error",
         message: "Too many attempts. Please request a new code.",
@@ -125,9 +143,14 @@ export async function verifyCode(
     return { status: "error", message: "Incorrect code." };
   }
 
-  // Success: delete the login row and issue a session.
+  // Success: consume the login row exactly once, then issue a session.
   const target = verifyRouteTarget(login);
-  await prisma.login.delete({ where: { user_id: user.id } });
+  const consumed = await prisma.login.deleteMany({
+    where: { user_id: user.id, code_hash: login.code_hash },
+  });
+  if (consumed.count !== 1) {
+    return { status: "error", message: "Invalid or expired code." };
+  }
   await createSession({
     id: user.id,
     email: user.email,

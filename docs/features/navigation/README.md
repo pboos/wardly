@@ -15,7 +15,8 @@ Ward settings, and Sync.
 - Sunday opens the [schedule](../sunday-meetings/schedule.md) at `/meetings/sunday`.
   The schedule's Open upcoming meeting action opens the next local meeting.
 - The account button has an accessible name that includes the user's name,
-  including when only the avatar is visible. Its menu contains Log out.
+  including when only the avatar is visible. Its menu contains Log out, which
+  submits a same-origin POST form to `/logout`.
 
 ## Implementation and verification
 

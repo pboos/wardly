@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -20,6 +21,7 @@ import { IconLogout } from "@tabler/icons-react";
 
 export function SiteHeader({ userName }: { userName: string }) {
   const pathname = usePathname();
+  const logoutFormRef = useRef<HTMLFormElement>(null);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur">
@@ -63,15 +65,24 @@ export function SiteHeader({ userName }: { userName: string }) {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem asChild className="min-h-11">
-                <a href="/logout">
-                  <IconLogout />
-                  Log out
-                </a>
+              {/* The menu unmounts before a native submit button's default
+                  action runs, so submit the form outside the portal. */}
+              <DropdownMenuItem
+                className="min-h-11"
+                onSelect={() => logoutFormRef.current?.requestSubmit()}
+              >
+                <IconLogout />
+                Log out
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
+        <form
+          ref={logoutFormRef}
+          action="/logout"
+          method="post"
+          className="hidden"
+        />
       </div>
     </header>
   );

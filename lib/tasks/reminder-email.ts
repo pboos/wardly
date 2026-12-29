@@ -1,4 +1,5 @@
 import { digestProgress, groupDigestTasks } from "./reminder-groups";
+import { escapeHtml } from "../escape-html";
 
 export type DigestTask = {
   assignment:
@@ -29,19 +30,6 @@ export type TaskDigest = {
   tasks: DigestTask[];
 };
 
-function escapeHtml(value: string): string {
-  return value.replace(
-    /[&<>"']/g,
-    (char) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      })[char]!,
-  );
-}
 
 // Email clients need literal sRGB colors and inline styles rather than app CSS.
 const palette = {

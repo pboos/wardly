@@ -33,7 +33,11 @@ export async function GET(req: Request) {
 
   const target = verifyRouteTarget(login);
 
-  await prisma.login.delete({ where: { user_id: login.user_id } });
+  const consumed = await prisma.login.deleteMany({
+    where: { user_id: login.user_id, token_hash: login.token_hash },
+  });
+  if (consumed.count !== 1)
+    return errorResponse("This link is invalid or has already been used.");
   await createSession({
     id: user.id,
     email: user.email,

@@ -1,6 +1,7 @@
 import "server-only";
 import nodemailer from "nodemailer";
 import { renderTaskDigest, type TaskDigest } from "@/lib/tasks/reminder-email";
+import { escapeHtml } from "@/lib/escape-html";
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
@@ -33,7 +34,10 @@ export async function sendLoginEmail(opts: {
   code: string;
 }) {
   const baseUrl = process.env.APP_URL ?? "http://localhost:3000";
-  const link = `${baseUrl}/login/verify?token=${opts.token}`;
+  const link = `${baseUrl}/login/verify?token=${encodeURIComponent(opts.token)}`;
+  const name = escapeHtml(opts.name);
+  const code = escapeHtml(opts.code);
+  const htmlLink = escapeHtml(link);
 
   const text = [
     `Hi ${opts.name},`,
@@ -49,10 +53,10 @@ export async function sendLoginEmail(opts: {
   ].join("\n");
 
   const html = `<!doctype html><html><body style="font-family:sans-serif;line-height:1.5">
-    <p>Hi ${opts.name},</p>
+    <p>Hi ${name},</p>
     <p>Use this code to log in to Wardly:</p>
-    <p style="font-size:24px;letter-spacing:4px;font-weight:bold">${opts.code}</p>
-    <p>Or click this link to log in directly:<br><a href="${link}">${link}</a></p>
+    <p style="font-size:24px;letter-spacing:4px;font-weight:bold">${code}</p>
+    <p>Or click this link to log in directly:<br><a href="${htmlLink}">${htmlLink}</a></p>
     <p style="color:#666">The code and link expire in 5 minutes.</p>
     <p style="color:#666">If you didn't request this, you can ignore this email.</p>
   </body></html>`;

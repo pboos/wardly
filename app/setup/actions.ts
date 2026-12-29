@@ -4,8 +4,17 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { isHymnLocale } from "@/lib/hymns/locales";
 import { isIanaTimeZone, isMeetingTime } from "@/lib/tasks/reminder-schedule";
+import {
+  isValidEmailAddress,
+  normalizeEmailAddress,
+} from "@/lib/email-address";
+import { setupTokenMatches } from "@/lib/auth/setup-token";
 
 export async function setupInitialWard(formData: FormData) {
+  if (!setupTokenMatches(formData.get("setupToken"))) {
+    throw new Error("Invalid setup token.");
+  }
+
   // Guard: if a ward already exists, refuse to create another
   const existing = await prisma.ward.count();
   if (existing > 0) {
@@ -17,9 +26,7 @@ export async function setupInitialWard(formData: FormData) {
   const timeZone = formData.get("timeZone");
   const sacramentStartTime = formData.get("sacramentStartTime");
   const userName = String(formData.get("userName") ?? "").trim();
-  const userEmail = String(formData.get("userEmail") ?? "")
-    .trim()
-    .toLowerCase();
+  const userEmail = normalizeEmailAddress(formData.get("userEmail"));
 
   // Basic validation
   if (!wardName || !userName || !userEmail) {
@@ -36,9 +43,7 @@ export async function setupInitialWard(formData: FormData) {
     throw new Error("Please enter a valid sacrament meeting start time.");
   }
 
-  // Email format check (simple)
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(userEmail)) {
+  if (!isValidEmailAddress(userEmail)) {
     throw new Error("Please enter a valid email address.");
   }
 

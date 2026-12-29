@@ -13,6 +13,7 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { hymnLanguages } from "@/lib/hymns/locales";
 import { MeetingFields } from "./meeting-fields";
+import { setupTokenStatus } from "@/lib/auth/setup-token";
 import {
   Select,
   SelectContent,
@@ -29,6 +30,23 @@ export default async function SetupPage() {
     notFound();
   }
 
+  const tokenStatus = setupTokenStatus();
+  if (tokenStatus === "missing") {
+    return (
+      <main className="flex min-h-svh items-center justify-center px-4 py-6">
+        <Card className="w-full max-w-sm">
+          <CardHeader>
+            <CardTitle className="text-2xl">Setup is locked</CardTitle>
+            <CardDescription>
+              Set the SETUP_TOKEN environment variable to a secret of at least
+              16 characters and restart Wardly to continue.
+            </CardDescription>
+          </CardHeader>
+        </Card>
+      </main>
+    );
+  }
+
   return (
     <main className="flex min-h-svh items-center justify-center px-4 py-6">
       <Card className="w-full max-w-sm">
@@ -41,6 +59,18 @@ export default async function SetupPage() {
         <CardContent>
           <form action={setupInitialWard} className="w-full">
             <FieldGroup>
+              {tokenStatus === "required" && (
+                <Field>
+                  <FieldLabel htmlFor="setupToken">Setup token</FieldLabel>
+                  <Input
+                    id="setupToken"
+                    name="setupToken"
+                    type="password"
+                    required
+                    autoComplete="off"
+                  />
+                </Field>
+              )}
               <Field>
                 <FieldLabel htmlFor="wardName">Ward name</FieldLabel>
                 <Input

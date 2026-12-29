@@ -9,6 +9,7 @@ import Database from "better-sqlite3";
 import { localAuthBypassEnabled } from "../../lib/auth/local-development.ts";
 import {
   LOCAL_LOGIN_CODE,
+  LOGIN_REQUEST_LIMIT,
   LOGIN_TTL_MS,
   MAX_LOGIN_ATTEMPTS,
   SESSION_COOKIE_NAME,
@@ -94,6 +95,13 @@ test("local login uses real hashed codes and sessions, skips email, and enforces
       assert.equal((await verify("WRONG!")).status, "error");
     assert.equal(await prisma.login.count(), 0);
     await request();
+    // Parallel guesses must not exceed the attempt cap and keep the code alive.
+    await Promise.all(
+      Array.from({ length: MAX_LOGIN_ATTEMPTS + 2 }, () => verify("WRONG!")),
+    );
+    assert.equal(await prisma.login.count(), 0);
+    assert.equal((await verify()).status, "error");
+    await request();
     await prisma.login.update({
       where: { user_id: user.id },
       data: { created_at: new Date(Date.now() - LOGIN_TTL_MS - 1000) },
@@ -105,6 +113,20 @@ test("local login uses real hashed codes and sessions, skips email, and enforces
         .status,
       "error",
     );
+    for (let i = 0; i < LOGIN_REQUEST_LIMIT; i++)
+      assert.equal(
+        (await requestLogin(idle, form("limited@example.test"))).status,
+        "email_sent",
+      );
+    assert.match(
+      (await requestLogin(idle, form("limited@example.test"))).message,
+      /Too many login requests/,
+    );
+    for (const invalid of ['a"b@example.test', "a;b@example.test", "a@b.test>"])
+      assert.match(
+        (await requestLogin(idle, form(invalid))).message,
+        /valid email/,
+      );
     await request();
     process.env.LOCAL_AUTH_BYPASS = "false";
     process.env.NODE_ENV = "production";
