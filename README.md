@@ -2,20 +2,33 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Install [Node.js 24 LTS](https://nodejs.org/), which includes npm. From the
+repository root, install dependencies, including the tools needed for local
+development:
+
+```bash
+npm install --include=dev
+```
+
 ### Local demo (no email setup)
 
 ```bash
 npm run dev:demo
 ```
 
+No `.env` file is needed. The launcher generates the Prisma client, applies
+migrations, and seeds an isolated demo database before starting the server.
+
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000), log in with
-`demo@example.test`, then enter code **123456**. This prepares a separate local
-database with German demo content and the `Europe/Zurich` timezone. Your edits
+`demo@example.test`, then enter code **123456**. The demo uses German content
+and the `Europe/Zurich` timezone. Your edits
 persist across restarts. Stop the server and run `npm run demo:reset` to start over.
 Normal server startup never adds demo data.
 
 For other demo users, automation, and email-free login with your own local data,
 see [local development](docs/features/local-development/README.md).
+If startup reports a `NODE_MODULE_VERSION` mismatch after changing Node.js
+versions, see [Rebuild SQLite after changing Node.js versions](docs/features/local-development/README.md#rebuild-sqlite-after-changing-nodejs-versions).
 
 ### Environment variables
 - Copy `.env.example` to `.env` and fill in the values. `.env.example` is committed to git; all other `.env*` files are gitignored and must **never** be committed.
@@ -25,17 +38,16 @@ see [local development](docs/features/local-development/README.md).
 
 Generate prisma code:
 ```bash
-bun prisma generate
+npm run db:generate
 ```
 
 Create db & run migrations
 ```bash
-bun prisma migrate dev
+npm run db:migrate
 ```
 
 ```bash
-bun dev
-# or: npm run dev
+npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
