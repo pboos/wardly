@@ -21,6 +21,8 @@ or lets the user follow the existing email link.
 - Verification disables the code control and button; duplicate submissions are
   ignored while a request is running.
 - Verification errors currently return to the email step to request another code.
+- A language selector in the top-right corner sets the `wardly_locale` cookie
+  before sign-in (see [navigation](../navigation/README.md)).
 - After a successful code or link verification, a valid `wardly_locale` cookie
   (language picked before sign-in) is saved to the profile when the profile has
   no language yet; an existing profile language is never overwritten.

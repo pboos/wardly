@@ -16,6 +16,7 @@ import {
 import { UserAvatar } from "@/components/user-avatar";
 import { DesktopNavigation } from "@/components/desktop-navigation";
 import { MobileNavigation } from "@/components/mobile-navigation";
+import { LanguageSelector } from "@/components/language-selector";
 import { IconLogout } from "@tabler/icons-react";
 
 export function SiteHeader({ userName }: { userName: string }) {
@@ -42,6 +43,8 @@ export function SiteHeader({ userName }: { userName: string }) {
           <DesktopNavigation pathname={pathname} />
           <MobileNavigation pathname={pathname} />
         </div>
+
+        <LanguageSelector className="-mr-2 shrink-0" />
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

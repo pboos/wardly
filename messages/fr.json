@@ -13,5 +13,9 @@
   "metadata": {
     "title": "Wardly",
     "description": "L’assistant de toute paroisse ou branche."
+  },
+  "languageSelector": {
+    "label": "Langue : {language}",
+    "menuLabel": "Langue"
   }
 }

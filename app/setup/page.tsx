@@ -13,6 +13,7 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { hymnLanguages } from "@/lib/hymns/locales";
 import { MeetingFields } from "./meeting-fields";
+import { LanguageSelector } from "@/components/language-selector";
 import {
   Select,
   SelectContent,
@@ -30,7 +31,10 @@ export default async function SetupPage() {
   }
 
   return (
-    <main className="flex min-h-svh items-center justify-center px-4 py-6">
+    <main className="relative flex min-h-svh items-center justify-center px-4 py-16">
+      <div className="absolute top-2 right-2">
+        <LanguageSelector />
+      </div>
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle className="text-2xl">Set up your ward</CardTitle>

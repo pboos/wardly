@@ -13,5 +13,9 @@
   "metadata": {
     "title": "Wardly",
     "description": "El asistente para cualquier barrio o rama."
+  },
+  "languageSelector": {
+    "label": "Idioma: {language}",
+    "menuLabel": "Idioma"
   }
 }

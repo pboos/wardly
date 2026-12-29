@@ -13,5 +13,9 @@
   "metadata": {
     "title": "Wardly",
     "description": "O assistente para qualquer ala ou ramo."
+  },
+  "languageSelector": {
+    "label": "Idioma: {language}",
+    "menuLabel": "Idioma"
   }
 }

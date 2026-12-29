@@ -16,6 +16,13 @@ Ward settings, and Sync.
   The schedule's Open upcoming meeting action opens the next local meeting.
 - The account button has an accessible name that includes the user's name,
   including when only the avatar is visible. Its menu contains Log out.
+- The [language selector](../../../components/language-selector.tsx) sits left of
+  the account button. It shows the current flag and code (`DE`), has a translated
+  name ("Language: Deutsch"), and lists flag, code and endonym with the current
+  language checked. Choosing a language calls `setLanguage` (cookie, plus the
+  profile when signed in) and refreshes; the trigger is disabled while saving and
+  failures show an error toast. The login and setup pages show it top-right.
+  Flags are inline SVGs in [FlagIcon](../../../components/flag-icon.tsx).
 
 ## Implementation and verification
 

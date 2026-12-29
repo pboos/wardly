@@ -13,5 +13,9 @@
   "metadata": {
     "title": "Wardly",
     "description": "The assistant to any ward or branch."
+  },
+  "languageSelector": {
+    "label": "Language: {language}",
+    "menuLabel": "Language"
   }
 }

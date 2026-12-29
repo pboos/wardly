@@ -13,5 +13,9 @@
   "metadata": {
     "title": "Wardly",
     "description": "Der Assistent für jede Gemeinde und jeden Zweig."
+  },
+  "languageSelector": {
+    "label": "Sprache: {language}",
+    "menuLabel": "Sprache"
   }
 }

@@ -13,5 +13,9 @@
   "metadata": {
     "title": "Wardly",
     "description": "L’assistente per ogni rione o ramo."
+  },
+  "languageSelector": {
+    "label": "Lingua: {language}",
+    "menuLabel": "Lingua"
   }
 }
