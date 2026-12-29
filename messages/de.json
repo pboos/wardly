@@ -258,5 +258,118 @@
     "searchPlaceholder": "Zeitzonen suchen…",
     "empty": "Keine Zeitzonen gefunden.",
     "detected": "Von deinem Gerät erkannt. Wähle die Zeitzone der Gemeinde, falls sie abweicht."
+  },
+  "members": {
+    "title": "Mitglieder",
+    "shownOfTotal": "{total, plural, one {{shown}/# insgesamt in deiner Gemeinde.} other {{shown}/# insgesamt in deiner Gemeinde.}}",
+    "filters": {
+      "name": "Nach Name filtern",
+      "namePlaceholder": "Mitglieder suchen…",
+      "membership": "Mitgliedschaft",
+      "current": "Aktuelle Mitglieder",
+      "moved": "Weggezogen",
+      "all": "Alle Mitglieder",
+      "includeTags": "Tags einschließen (alle)",
+      "excludeTags": "Tags ausschließen"
+    },
+    "empty": "Keine passenden Mitglieder.",
+    "selectAllShownLabel": "Alle angezeigten Mitglieder auswählen",
+    "selectAllShown": "Alle angezeigten auswählen",
+    "shownCount": "{count, plural, one {# Mitglied.} other {# Mitglieder.}}",
+    "columns": {
+      "name": "Name",
+      "gender": "Geschlecht",
+      "birthDate": "Geburtsdatum",
+      "tags": "Tags"
+    },
+    "gender": {
+      "m": "m",
+      "f": "w"
+    },
+    "selectMember": "{name} auswählen",
+    "headOfHousehold": "Haushaltsvorstand:",
+    "householdLabel": "Haushalt {name}",
+    "memberTags": {
+      "movedOut": "Weggezogen",
+      "movedOutTitle": "Weggezogen – wird von der Mitgliedersynchronisierung verwaltet",
+      "movedOutSummary": "Weggezogen (von der Synchronisierung verwaltet)",
+      "editFor": "Tags für {name} bearbeiten",
+      "saveFailed": "Die Tags konnten nicht gespeichert werden. Deine Änderung wurde zurückgesetzt."
+    },
+    "tagOptions": {
+      "search": "Tags suchen",
+      "searchPlaceholder": "Tags suchen…",
+      "noMatches": "Keine passenden Tags.",
+      "noTags": "Erstelle Tags unter „Tags verwalten“."
+    },
+    "bulk": {
+      "region": "Ausgewählte Mitglieder",
+      "selected": "{count, plural, one {# ausgewählt} other {# ausgewählt}}",
+      "add": "Tags hinzufügen",
+      "remove": "Tags entfernen",
+      "clear": "Auswahl aufheben",
+      "noTags": "Erstelle zuerst Tags unter „Tags verwalten“.",
+      "addDescription": "{count, plural, one {Füge die gewählten Tags dem ausgewählten Mitglied hinzu. Andere Tags bleiben unverändert.} other {Füge die gewählten Tags # ausgewählten Mitgliedern hinzu. Andere Tags bleiben unverändert.}}",
+      "removeDescription": "{count, plural, one {Entferne die gewählten Tags vom ausgewählten Mitglied. Andere Tags bleiben unverändert.} other {Entferne die gewählten Tags von # ausgewählten Mitgliedern. Andere Tags bleiben unverändert.}}",
+      "choose": "Tags wählen",
+      "tooMany": "Wähle höchstens 50 Tags auf einmal.",
+      "applying": "Wird angewendet…",
+      "apply": "{count, plural, one {Auf # Mitglied anwenden} other {Auf # Mitglieder anwenden}}",
+      "added": "{count, plural, one {Tags zu # Mitglied hinzugefügt.} other {Tags zu # Mitgliedern hinzugefügt.}}",
+      "removed": "{count, plural, one {Tags von # Mitglied entfernt.} other {Tags von # Mitgliedern entfernt.}}",
+      "failed": "Die Tag-Änderung konnte nicht bestätigt werden. Deine Auswahl bleibt erhalten; versuche es erneut oder lade die Seite neu, um die aktuellen Tags zu prüfen."
+    },
+    "tagEditor": {
+      "updated": "Tag aktualisiert.",
+      "created": "Tag erstellt.",
+      "saveFailed": "Der Tag konnte nicht gespeichert werden.",
+      "name": "Name",
+      "color": "Farbe",
+      "colors": {
+        "gray": "Grau",
+        "blue": "Blau",
+        "green": "Grün",
+        "amber": "Bernstein",
+        "purple": "Lila",
+        "rose": "Rosa"
+      },
+      "excludeByDefault": "Standardmäßig ausschließen",
+      "excludeDescription": "Mitglieder mit diesem Tag werden im Verzeichnis standardmäßig ausgeblendet. In Mitgliederauswahlen bleiben sie unten auffindbar.",
+      "preview": "Vorschau",
+      "namePlaceholder": "Tag-Name",
+      "saving": "Wird gespeichert…",
+      "save": "Tag speichern"
+    },
+    "tagManager": {
+      "manage": "Tags verwalten",
+      "deleteTitle": "Tag löschen?",
+      "create": "Tag erstellen",
+      "editTitle": "Tag bearbeiten",
+      "deleteDescription": "{count, plural, one {„{name}“ löschen und von # Mitglied entfernen? Mitglieder werden nicht gelöscht.} other {„{name}“ löschen und von # Mitgliedern entfernen? Mitglieder werden nicht gelöscht.}}",
+      "description": "Tags werden mit allen in deiner Gemeinde geteilt.",
+      "deleted": "Tag gelöscht.",
+      "deleteFailed": "Der Tag konnte nicht gelöscht werden. Lade die Seite neu und versuche es erneut.",
+      "deleting": "Wird gelöscht…",
+      "delete": "Tag löschen",
+      "empty": "Noch keine Tags. Erstelle deinen ersten Tag, um Mitglieder zu kennzeichnen.",
+      "memberCount": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
+      "excludedByDefault": "Standardmäßig ausgeschlossen",
+      "editLabel": "{name} bearbeiten",
+      "deleteLabel": "{name} löschen"
+    },
+    "errors": {
+      "invalidTagId": "Ungültige Tag-ID.",
+      "invalidExclusion": "Ungültige Ausschlusseinstellung.",
+      "tagUnavailable": "Der Tag ist nicht verfügbar. Lade die Liste neu.",
+      "duplicateName": "Ein Tag mit diesem Namen existiert bereits.",
+      "invalidAssignment": "Ungültige Tag-Zuweisung.",
+      "memberOrTagUnavailable": "Mitglied oder Tag ist nicht verfügbar. Lade die Liste neu.",
+      "invalidSelection": "Ungültige Auswahl.",
+      "invalidOperation": "Ungültiger Vorgang.",
+      "someUnavailable": "Einige Mitglieder oder Tags sind nicht verfügbar. Lade die Liste neu.",
+      "invalidTag": "Ungültiger Tag.",
+      "nameLength": "Tag-Namen müssen 1–40 Zeichen enthalten.",
+      "invalidColor": "Wähle eine gültige Farbe."
+    }
   }
 }

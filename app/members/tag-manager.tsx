@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -24,6 +25,8 @@ export function TagManager({
   tags: MemberTag[];
   disabled?: boolean;
 }) {
+  const t = useTranslations("members.tagManager");
+  const tc = useTranslations("common");
   const { execute: deleteTag } = useAppMutation(deleteTagAction);
 
   const [editing, setEditing] = useState<MemberTag | "new" | null>(null);
@@ -38,24 +41,27 @@ export function TagManager({
     >
       <DialogTrigger asChild>
         <Button variant="outline" disabled={disabled}>
-          Manage tags
+          {t("manage")}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[85dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
             {deleting
-              ? "Delete tag?"
+              ? t("deleteTitle")
               : editing
                 ? editing === "new"
-                  ? "Create tag"
-                  : "Edit tag"
-                : "Manage tags"}
+                  ? t("create")
+                  : t("editTitle")
+                : t("manage")}
           </DialogTitle>
           <DialogDescription>
             {deleting
-              ? `Delete “${deleting.name}” and remove it from ${deleting.memberCount} members? Members will not be deleted.`
-              : "Tags are shared with everyone in your ward."}
+              ? t("deleteDescription", {
+                  name: deleting.name,
+                  count: deleting.memberCount,
+                })
+              : t("description")}
           </DialogDescription>
         </DialogHeader>
         {deleting ? (
@@ -65,7 +71,7 @@ export function TagManager({
               disabled={pending}
               onClick={() => setDeleting(null)}
             >
-              Cancel
+              {tc("cancel")}
             </Button>
             <Button
               variant="destructive"
@@ -75,14 +81,14 @@ export function TagManager({
                   try {
                     await deleteTag(deleting.id);
                     setDeleting(null);
-                    toast.success("Tag deleted.");
+                    toast.success(t("deleted"));
                   } catch {
-                    toast.error("Could not delete tag. Reload and try again.");
+                    toast.error(t("deleteFailed"));
                   }
                 })
               }
             >
-              {pending ? "Deleting…" : "Delete tag"}
+              {pending ? t("deleting") : t("delete")}
             </Button>
           </div>
         ) : editing ? (
@@ -93,11 +99,9 @@ export function TagManager({
           />
         ) : (
           <div className="flex flex-col gap-3">
-            <Button onClick={() => setEditing("new")}>Create tag</Button>
+            <Button onClick={() => setEditing("new")}>{t("create")}</Button>
             {!tags.length && (
-              <p className="text-sm text-muted-foreground">
-                No tags yet. Create your first tag to label members.
-              </p>
+              <p className="text-sm text-muted-foreground">{t("empty")}</p>
             )}
             {tags.map((tag) => (
               <div
@@ -107,26 +111,26 @@ export function TagManager({
                 <div className="flex min-w-0 flex-col gap-1">
                   <TagBadge tag={tag} />
                   <span className="text-xs text-muted-foreground">
-                    {tag.memberCount} members
-                    {tag.isDefaultExcluded && " · Excluded by default"}
+                    {t("memberCount", { count: tag.memberCount })}
+                    {tag.isDefaultExcluded && ` · ${t("excludedByDefault")}`}
                   </span>
                 </div>
                 <div className="flex gap-1">
                   <Button
                     variant="ghost"
                     size="sm"
-                    aria-label={`Edit ${tag.name}`}
+                    aria-label={t("editLabel", { name: tag.name })}
                     onClick={() => setEditing(tag)}
                   >
-                    Edit
+                    {tc("edit")}
                   </Button>
                   <Button
                     variant="ghost"
                     size="sm"
-                    aria-label={`Delete ${tag.name}`}
+                    aria-label={t("deleteLabel", { name: tag.name })}
                     onClick={() => setDeleting(tag)}
                   >
-                    Delete
+                    {tc("delete")}
                   </Button>
                 </div>
               </div>

@@ -258,5 +258,118 @@
     "searchPlaceholder": "Search time zones…",
     "empty": "No time zones found.",
     "detected": "Detected from your device. Choose the ward’s time zone if different."
+  },
+  "members": {
+    "title": "Members",
+    "shownOfTotal": "{total, plural, one {{shown}/# total in your ward.} other {{shown}/# total in your ward.}}",
+    "filters": {
+      "name": "Filter by name",
+      "namePlaceholder": "Search members…",
+      "membership": "Membership",
+      "current": "Current members",
+      "moved": "Moved out",
+      "all": "All members",
+      "includeTags": "Include tags (all)",
+      "excludeTags": "Exclude tags"
+    },
+    "empty": "No members match.",
+    "selectAllShownLabel": "Select all shown members",
+    "selectAllShown": "Select all shown",
+    "shownCount": "{count, plural, one {# member.} other {# members.}}",
+    "columns": {
+      "name": "Name",
+      "gender": "Gender",
+      "birthDate": "Birth date",
+      "tags": "Tags"
+    },
+    "gender": {
+      "m": "m",
+      "f": "f"
+    },
+    "selectMember": "Select {name}",
+    "headOfHousehold": "Head of household:",
+    "householdLabel": "{name} household",
+    "memberTags": {
+      "movedOut": "Moved out",
+      "movedOutTitle": "Moved out — managed by member sync",
+      "movedOutSummary": "Moved out (managed by sync)",
+      "editFor": "Edit tags for {name}",
+      "saveFailed": "Could not save tags. Your change was reverted."
+    },
+    "tagOptions": {
+      "search": "Search tags",
+      "searchPlaceholder": "Search tags…",
+      "noMatches": "No matching tags.",
+      "noTags": "Create tags in Manage tags."
+    },
+    "bulk": {
+      "region": "Selected members",
+      "selected": "{count, plural, one {# selected} other {# selected}}",
+      "add": "Add tags",
+      "remove": "Remove tags",
+      "clear": "Clear",
+      "noTags": "Create tags in Manage tags first.",
+      "addDescription": "{count, plural, one {Add the chosen tags to # selected member. Other tags stay unchanged.} other {Add the chosen tags to # selected members. Other tags stay unchanged.}}",
+      "removeDescription": "{count, plural, one {Remove the chosen tags from # selected member. Other tags stay unchanged.} other {Remove the chosen tags from # selected members. Other tags stay unchanged.}}",
+      "choose": "Choose tags",
+      "tooMany": "Choose up to 50 tags at a time.",
+      "applying": "Applying…",
+      "apply": "{count, plural, one {Apply to # member} other {Apply to # members}}",
+      "added": "{count, plural, one {Tags added to # member.} other {Tags added to # members.}}",
+      "removed": "{count, plural, one {Tags removed from # member.} other {Tags removed from # members.}}",
+      "failed": "Could not confirm the tag update. Your selection is retained; retry or reload to check the latest tags."
+    },
+    "tagEditor": {
+      "updated": "Tag updated.",
+      "created": "Tag created.",
+      "saveFailed": "Could not save tag.",
+      "name": "Name",
+      "color": "Color",
+      "colors": {
+        "gray": "Gray",
+        "blue": "Blue",
+        "green": "Green",
+        "amber": "Amber",
+        "purple": "Purple",
+        "rose": "Rose"
+      },
+      "excludeByDefault": "Exclude by default",
+      "excludeDescription": "Hide members with this tag by default in the directory. They remain searchable at the bottom of member selectors.",
+      "preview": "Preview",
+      "namePlaceholder": "Tag name",
+      "saving": "Saving…",
+      "save": "Save tag"
+    },
+    "tagManager": {
+      "manage": "Manage tags",
+      "deleteTitle": "Delete tag?",
+      "create": "Create tag",
+      "editTitle": "Edit tag",
+      "deleteDescription": "{count, plural, one {Delete “{name}” and remove it from # member? Members will not be deleted.} other {Delete “{name}” and remove it from # members? Members will not be deleted.}}",
+      "description": "Tags are shared with everyone in your ward.",
+      "deleted": "Tag deleted.",
+      "deleteFailed": "Could not delete tag. Reload and try again.",
+      "deleting": "Deleting…",
+      "delete": "Delete tag",
+      "empty": "No tags yet. Create your first tag to label members.",
+      "memberCount": "{count, plural, one {# member} other {# members}}",
+      "excludedByDefault": "Excluded by default",
+      "editLabel": "Edit {name}",
+      "deleteLabel": "Delete {name}"
+    },
+    "errors": {
+      "invalidTagId": "Invalid tag ID.",
+      "invalidExclusion": "Invalid exclusion setting.",
+      "tagUnavailable": "Tag is unavailable. Reload the list.",
+      "duplicateName": "A tag with that name already exists.",
+      "invalidAssignment": "Invalid tag assignment.",
+      "memberOrTagUnavailable": "Member or tag is unavailable. Reload the list.",
+      "invalidSelection": "Invalid selection.",
+      "invalidOperation": "Invalid operation.",
+      "someUnavailable": "Some members or tags are unavailable. Reload the list.",
+      "invalidTag": "Invalid tag.",
+      "nameLength": "Tag names must contain 1–40 characters.",
+      "invalidColor": "Choose a valid color."
+    }
   }
 }

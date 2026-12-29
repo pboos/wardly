@@ -55,7 +55,7 @@ export function groupMembersByHousehold<T extends HouseholdMember>(
       members,
       isHousehold,
       displayHeadId: head.id,
-      label: `${first.first_name} ${first.last_name}${isHousehold ? " household" : ""}`,
+      headName: `${first.first_name} ${first.last_name}`,
     };
   }).sort((a, b) => compareNames(a.members[0], b.members[0]));
 }

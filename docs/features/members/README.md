@@ -89,6 +89,16 @@ results per group, followed by the existing free-text alternative.
 Household data comes from [member sync](../member-sync/README.md). No household
 membership is inferred from names, addresses, or age.
 
+## Translation
+
+The directory, tag dialogs, bulk toolbar, toasts, and action errors use the
+`members` message namespace in the user's UI language; counts use ICU plurals.
+Tag validation throws `TagInputError` with a message key, which the action
+translates via `members.errors`. Gender abbreviations (`m`/`f`) are translated;
+birth dates use the user's date format. Member names, household head names, and
+tag names are data and are never translated. Household accessible names come
+from `members.householdLabel`, not from [grouping](../../../app/members/households.ts).
+
 ## Implementation
 
 - [Ward query and client data](../../../app/members/page.tsx)
@@ -96,6 +106,7 @@ membership is inferred from names, addresses, or age.
 - [Filters and responsive list](../../../app/members/members-list.tsx)
 - [Inline tag editing](../../../app/members/member-tags.tsx) and [tag management](../../../app/members/tag-manager.tsx)
 - [Tag actions](../../../app/members/actions.ts) and [validation/filter rules](../../../app/members/tags.ts)
+- [Messages](../../../messages/en.json) under `members`
 
 Run `npm test` for grouping, AND/exclusion filters, tag lifecycle, ward isolation,
 returning-member tag clearing, and atomic bulk updates across batches.

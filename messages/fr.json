@@ -258,5 +258,118 @@
     "searchPlaceholder": "Rechercher un fuseau horaire…",
     "empty": "Aucun fuseau horaire trouvé.",
     "detected": "Détecté depuis votre appareil. Choisissez le fuseau horaire de la paroisse s’il est différent."
+  },
+  "members": {
+    "title": "Membres",
+    "shownOfTotal": "{total, plural, one {{shown}/# au total dans votre paroisse.} other {{shown}/# au total dans votre paroisse.}}",
+    "filters": {
+      "name": "Filtrer par nom",
+      "namePlaceholder": "Rechercher des membres…",
+      "membership": "Statut",
+      "current": "Membres actuels",
+      "moved": "Partis",
+      "all": "Tous les membres",
+      "includeTags": "Inclure les étiquettes (toutes)",
+      "excludeTags": "Exclure les étiquettes"
+    },
+    "empty": "Aucun membre ne correspond.",
+    "selectAllShownLabel": "Sélectionner tous les membres affichés",
+    "selectAllShown": "Tout sélectionner",
+    "shownCount": "{count, plural, one {# membre.} other {# membres.}}",
+    "columns": {
+      "name": "Nom",
+      "gender": "Sexe",
+      "birthDate": "Date de naissance",
+      "tags": "Étiquettes"
+    },
+    "gender": {
+      "m": "H",
+      "f": "F"
+    },
+    "selectMember": "Sélectionner {name}",
+    "headOfHousehold": "Chef de famille :",
+    "householdLabel": "Foyer {name}",
+    "memberTags": {
+      "movedOut": "Parti",
+      "movedOutTitle": "Parti — géré par la synchronisation des membres",
+      "movedOutSummary": "Parti (géré par la synchronisation)",
+      "editFor": "Modifier les étiquettes de {name}",
+      "saveFailed": "Impossible d’enregistrer les étiquettes. Votre modification a été annulée."
+    },
+    "tagOptions": {
+      "search": "Rechercher des étiquettes",
+      "searchPlaceholder": "Rechercher des étiquettes…",
+      "noMatches": "Aucune étiquette correspondante.",
+      "noTags": "Créez des étiquettes dans « Gérer les étiquettes »."
+    },
+    "bulk": {
+      "region": "Membres sélectionnés",
+      "selected": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
+      "add": "Ajouter des étiquettes",
+      "remove": "Retirer des étiquettes",
+      "clear": "Désélectionner",
+      "noTags": "Créez d’abord des étiquettes dans « Gérer les étiquettes ».",
+      "addDescription": "{count, plural, one {Ajouter les étiquettes choisies à # membre sélectionné. Les autres étiquettes restent inchangées.} other {Ajouter les étiquettes choisies à # membres sélectionnés. Les autres étiquettes restent inchangées.}}",
+      "removeDescription": "{count, plural, one {Retirer les étiquettes choisies de # membre sélectionné. Les autres étiquettes restent inchangées.} other {Retirer les étiquettes choisies de # membres sélectionnés. Les autres étiquettes restent inchangées.}}",
+      "choose": "Choisir des étiquettes",
+      "tooMany": "Choisissez au maximum 50 étiquettes à la fois.",
+      "applying": "Application…",
+      "apply": "{count, plural, one {Appliquer à # membre} other {Appliquer à # membres}}",
+      "added": "{count, plural, one {Étiquettes ajoutées à # membre.} other {Étiquettes ajoutées à # membres.}}",
+      "removed": "{count, plural, one {Étiquettes retirées de # membre.} other {Étiquettes retirées de # membres.}}",
+      "failed": "Impossible de confirmer la mise à jour des étiquettes. Votre sélection est conservée ; réessayez ou rechargez la page pour vérifier les étiquettes actuelles."
+    },
+    "tagEditor": {
+      "updated": "Étiquette mise à jour.",
+      "created": "Étiquette créée.",
+      "saveFailed": "Impossible d’enregistrer l’étiquette.",
+      "name": "Nom",
+      "color": "Couleur",
+      "colors": {
+        "gray": "Gris",
+        "blue": "Bleu",
+        "green": "Vert",
+        "amber": "Ambre",
+        "purple": "Violet",
+        "rose": "Rose"
+      },
+      "excludeByDefault": "Exclure par défaut",
+      "excludeDescription": "Masquer par défaut dans l’annuaire les membres ayant cette étiquette. Ils restent accessibles en bas des sélecteurs de membres.",
+      "preview": "Aperçu",
+      "namePlaceholder": "Nom de l’étiquette",
+      "saving": "Enregistrement…",
+      "save": "Enregistrer l’étiquette"
+    },
+    "tagManager": {
+      "manage": "Gérer les étiquettes",
+      "deleteTitle": "Supprimer l’étiquette ?",
+      "create": "Créer une étiquette",
+      "editTitle": "Modifier l’étiquette",
+      "deleteDescription": "{count, plural, one {Supprimer « {name} » et la retirer de # membre ? Les membres ne seront pas supprimés.} other {Supprimer « {name} » et la retirer de # membres ? Les membres ne seront pas supprimés.}}",
+      "description": "Les étiquettes sont partagées avec tous les utilisateurs de votre paroisse.",
+      "deleted": "Étiquette supprimée.",
+      "deleteFailed": "Impossible de supprimer l’étiquette. Rechargez la page et réessayez.",
+      "deleting": "Suppression…",
+      "delete": "Supprimer l’étiquette",
+      "empty": "Aucune étiquette pour l’instant. Créez votre première étiquette pour classer les membres.",
+      "memberCount": "{count, plural, one {# membre} other {# membres}}",
+      "excludedByDefault": "Exclue par défaut",
+      "editLabel": "Modifier {name}",
+      "deleteLabel": "Supprimer {name}"
+    },
+    "errors": {
+      "invalidTagId": "Identifiant d’étiquette non valide.",
+      "invalidExclusion": "Paramètre d’exclusion non valide.",
+      "tagUnavailable": "L’étiquette n’est pas disponible. Rechargez la liste.",
+      "duplicateName": "Une étiquette portant ce nom existe déjà.",
+      "invalidAssignment": "Attribution d’étiquette non valide.",
+      "memberOrTagUnavailable": "Le membre ou l’étiquette n’est pas disponible. Rechargez la liste.",
+      "invalidSelection": "Sélection non valide.",
+      "invalidOperation": "Opération non valide.",
+      "someUnavailable": "Certains membres ou certaines étiquettes ne sont pas disponibles. Rechargez la liste.",
+      "invalidTag": "Étiquette non valide.",
+      "nameLength": "Les noms d’étiquettes doivent contenir entre 1 et 40 caractères.",
+      "invalidColor": "Choisissez une couleur valide."
+    }
   }
 }

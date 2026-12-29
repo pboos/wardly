@@ -258,5 +258,118 @@
     "searchPlaceholder": "Buscar zonas horarias…",
     "empty": "No se encontraron zonas horarias.",
     "detected": "Detectada desde tu dispositivo. Elige la zona horaria del barrio si es diferente."
+  },
+  "members": {
+    "title": "Miembros",
+    "shownOfTotal": "{total, plural, one {{shown}/# en total en tu barrio.} other {{shown}/# en total en tu barrio.}}",
+    "filters": {
+      "name": "Filtrar por nombre",
+      "namePlaceholder": "Buscar miembros…",
+      "membership": "Membresía",
+      "current": "Miembros actuales",
+      "moved": "Se mudaron",
+      "all": "Todos los miembros",
+      "includeTags": "Incluir etiquetas (todas)",
+      "excludeTags": "Ocultar etiquetas"
+    },
+    "empty": "Ningún miembro coincide.",
+    "selectAllShownLabel": "Seleccionar todos los miembros mostrados",
+    "selectAllShown": "Seleccionar todos",
+    "shownCount": "{count, plural, one {# miembro.} other {# miembros.}}",
+    "columns": {
+      "name": "Nombre",
+      "gender": "Sexo",
+      "birthDate": "Fecha de nacimiento",
+      "tags": "Etiquetas"
+    },
+    "gender": {
+      "m": "H",
+      "f": "M"
+    },
+    "selectMember": "Seleccionar a {name}",
+    "headOfHousehold": "Cabeza de familia:",
+    "householdLabel": "Hogar de {name}",
+    "memberTags": {
+      "movedOut": "Se mudó",
+      "movedOutTitle": "Se mudó — gestionado por la sincronización de miembros",
+      "movedOutSummary": "Se mudó (gestionado por la sincronización)",
+      "editFor": "Editar etiquetas de {name}",
+      "saveFailed": "No se pudieron guardar las etiquetas. Se revirtió tu cambio."
+    },
+    "tagOptions": {
+      "search": "Buscar etiquetas",
+      "searchPlaceholder": "Buscar etiquetas…",
+      "noMatches": "No hay etiquetas que coincidan.",
+      "noTags": "Crea etiquetas en «Administrar etiquetas»."
+    },
+    "bulk": {
+      "region": "Miembros seleccionados",
+      "selected": "{count, plural, one {# seleccionado} other {# seleccionados}}",
+      "add": "Añadir etiquetas",
+      "remove": "Quitar etiquetas",
+      "clear": "Deseleccionar",
+      "noTags": "Primero crea etiquetas en «Administrar etiquetas».",
+      "addDescription": "{count, plural, one {Añadir las etiquetas elegidas a # miembro seleccionado. Las demás etiquetas no cambian.} other {Añadir las etiquetas elegidas a # miembros seleccionados. Las demás etiquetas no cambian.}}",
+      "removeDescription": "{count, plural, one {Quitar las etiquetas elegidas de # miembro seleccionado. Las demás etiquetas no cambian.} other {Quitar las etiquetas elegidas de # miembros seleccionados. Las demás etiquetas no cambian.}}",
+      "choose": "Elegir etiquetas",
+      "tooMany": "Elige como máximo 50 etiquetas a la vez.",
+      "applying": "Aplicando…",
+      "apply": "{count, plural, one {Aplicar a # miembro} other {Aplicar a # miembros}}",
+      "added": "{count, plural, one {Etiquetas añadidas a # miembro.} other {Etiquetas añadidas a # miembros.}}",
+      "removed": "{count, plural, one {Etiquetas quitadas de # miembro.} other {Etiquetas quitadas de # miembros.}}",
+      "failed": "No se pudo confirmar la actualización de etiquetas. Tu selección se mantiene; vuelve a intentarlo o recarga la página para comprobar las etiquetas actuales."
+    },
+    "tagEditor": {
+      "updated": "Etiqueta actualizada.",
+      "created": "Etiqueta creada.",
+      "saveFailed": "No se pudo guardar la etiqueta.",
+      "name": "Nombre",
+      "color": "Color",
+      "colors": {
+        "gray": "Gris",
+        "blue": "Azul",
+        "green": "Verde",
+        "amber": "Ámbar",
+        "purple": "Morado",
+        "rose": "Rosa"
+      },
+      "excludeByDefault": "Excluir de forma predeterminada",
+      "excludeDescription": "Oculta de forma predeterminada en el directorio a los miembros con esta etiqueta. Siguen apareciendo al final de los selectores de miembros.",
+      "preview": "Vista previa",
+      "namePlaceholder": "Nombre de la etiqueta",
+      "saving": "Guardando…",
+      "save": "Guardar etiqueta"
+    },
+    "tagManager": {
+      "manage": "Administrar etiquetas",
+      "deleteTitle": "¿Eliminar la etiqueta?",
+      "create": "Crear etiqueta",
+      "editTitle": "Editar etiqueta",
+      "deleteDescription": "{count, plural, one {¿Eliminar «{name}» y quitarla de # miembro? Los miembros no se eliminarán.} other {¿Eliminar «{name}» y quitarla de # miembros? Los miembros no se eliminarán.}}",
+      "description": "Las etiquetas se comparten con todos los usuarios de tu barrio.",
+      "deleted": "Etiqueta eliminada.",
+      "deleteFailed": "No se pudo eliminar la etiqueta. Recarga la página e inténtalo de nuevo.",
+      "deleting": "Eliminando…",
+      "delete": "Eliminar etiqueta",
+      "empty": "Aún no hay etiquetas. Crea tu primera etiqueta para clasificar a los miembros.",
+      "memberCount": "{count, plural, one {# miembro} other {# miembros}}",
+      "excludedByDefault": "Excluida de forma predeterminada",
+      "editLabel": "Editar {name}",
+      "deleteLabel": "Eliminar {name}"
+    },
+    "errors": {
+      "invalidTagId": "ID de etiqueta no válido.",
+      "invalidExclusion": "Configuración de exclusión no válida.",
+      "tagUnavailable": "La etiqueta no está disponible. Recarga la lista.",
+      "duplicateName": "Ya existe una etiqueta con ese nombre.",
+      "invalidAssignment": "Asignación de etiqueta no válida.",
+      "memberOrTagUnavailable": "El miembro o la etiqueta no está disponible. Recarga la lista.",
+      "invalidSelection": "Selección no válida.",
+      "invalidOperation": "Operación no válida.",
+      "someUnavailable": "Algunos miembros o etiquetas no están disponibles. Recarga la lista.",
+      "invalidTag": "Etiqueta no válida.",
+      "nameLength": "Los nombres de etiqueta deben tener entre 1 y 40 caracteres.",
+      "invalidColor": "Elige un color válido."
+    }
   }
 }

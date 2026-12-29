@@ -258,5 +258,118 @@
     "searchPlaceholder": "Pesquisar fusos horários…",
     "empty": "Nenhum fuso horário encontrado.",
     "detected": "Detectado pelo seu dispositivo. Escolha o fuso horário da ala se for diferente."
+  },
+  "members": {
+    "title": "Membros",
+    "shownOfTotal": "{total, plural, one {{shown}/# no total na sua ala.} other {{shown}/# no total na sua ala.}}",
+    "filters": {
+      "name": "Filtrar por nome",
+      "namePlaceholder": "Pesquisar membros…",
+      "membership": "Situação",
+      "current": "Membros atuais",
+      "moved": "Mudaram-se",
+      "all": "Todos os membros",
+      "includeTags": "Incluir etiquetas (todas)",
+      "excludeTags": "Ocultar etiquetas"
+    },
+    "empty": "Nenhum membro corresponde.",
+    "selectAllShownLabel": "Selecionar todos os membros exibidos",
+    "selectAllShown": "Selecionar todos",
+    "shownCount": "{count, plural, one {# membro.} other {# membros.}}",
+    "columns": {
+      "name": "Nome",
+      "gender": "Sexo",
+      "birthDate": "Data de nascimento",
+      "tags": "Etiquetas"
+    },
+    "gender": {
+      "m": "M",
+      "f": "F"
+    },
+    "selectMember": "Selecionar {name}",
+    "headOfHousehold": "Chefe de família:",
+    "householdLabel": "Família de {name}",
+    "memberTags": {
+      "movedOut": "Mudou-se",
+      "movedOutTitle": "Mudou-se — gerenciado pela sincronização de membros",
+      "movedOutSummary": "Mudou-se (gerenciado pela sincronização)",
+      "editFor": "Editar etiquetas de {name}",
+      "saveFailed": "Não foi possível salvar as etiquetas. Sua alteração foi desfeita."
+    },
+    "tagOptions": {
+      "search": "Pesquisar etiquetas",
+      "searchPlaceholder": "Pesquisar etiquetas…",
+      "noMatches": "Nenhuma etiqueta correspondente.",
+      "noTags": "Crie etiquetas em “Gerenciar etiquetas”."
+    },
+    "bulk": {
+      "region": "Membros selecionados",
+      "selected": "{count, plural, one {# selecionado} other {# selecionados}}",
+      "add": "Adicionar etiquetas",
+      "remove": "Remover etiquetas",
+      "clear": "Limpar seleção",
+      "noTags": "Primeiro crie etiquetas em “Gerenciar etiquetas”.",
+      "addDescription": "{count, plural, one {Adicionar as etiquetas escolhidas a # membro selecionado. As outras etiquetas não mudam.} other {Adicionar as etiquetas escolhidas a # membros selecionados. As outras etiquetas não mudam.}}",
+      "removeDescription": "{count, plural, one {Remover as etiquetas escolhidas de # membro selecionado. As outras etiquetas não mudam.} other {Remover as etiquetas escolhidas de # membros selecionados. As outras etiquetas não mudam.}}",
+      "choose": "Escolher etiquetas",
+      "tooMany": "Escolha no máximo 50 etiquetas por vez.",
+      "applying": "Aplicando…",
+      "apply": "{count, plural, one {Aplicar a # membro} other {Aplicar a # membros}}",
+      "added": "{count, plural, one {Etiquetas adicionadas a # membro.} other {Etiquetas adicionadas a # membros.}}",
+      "removed": "{count, plural, one {Etiquetas removidas de # membro.} other {Etiquetas removidas de # membros.}}",
+      "failed": "Não foi possível confirmar a atualização das etiquetas. Sua seleção foi mantida; tente novamente ou recarregue a página para verificar as etiquetas atuais."
+    },
+    "tagEditor": {
+      "updated": "Etiqueta atualizada.",
+      "created": "Etiqueta criada.",
+      "saveFailed": "Não foi possível salvar a etiqueta.",
+      "name": "Nome",
+      "color": "Cor",
+      "colors": {
+        "gray": "Cinza",
+        "blue": "Azul",
+        "green": "Verde",
+        "amber": "Âmbar",
+        "purple": "Roxo",
+        "rose": "Rosa"
+      },
+      "excludeByDefault": "Ocultar por padrão",
+      "excludeDescription": "Oculta por padrão no diretório os membros com esta etiqueta. Eles continuam pesquisáveis no fim dos seletores de membros.",
+      "preview": "Pré-visualização",
+      "namePlaceholder": "Nome da etiqueta",
+      "saving": "Salvando…",
+      "save": "Salvar etiqueta"
+    },
+    "tagManager": {
+      "manage": "Gerenciar etiquetas",
+      "deleteTitle": "Excluir etiqueta?",
+      "create": "Criar etiqueta",
+      "editTitle": "Editar etiqueta",
+      "deleteDescription": "{count, plural, one {Excluir “{name}” e removê-la de # membro? Os membros não serão excluídos.} other {Excluir “{name}” e removê-la de # membros? Os membros não serão excluídos.}}",
+      "description": "As etiquetas são compartilhadas com todos os usuários da sua ala.",
+      "deleted": "Etiqueta excluída.",
+      "deleteFailed": "Não foi possível excluir a etiqueta. Recarregue a página e tente novamente.",
+      "deleting": "Excluindo…",
+      "delete": "Excluir etiqueta",
+      "empty": "Ainda não há etiquetas. Crie sua primeira etiqueta para classificar os membros.",
+      "memberCount": "{count, plural, one {# membro} other {# membros}}",
+      "excludedByDefault": "Oculta por padrão",
+      "editLabel": "Editar {name}",
+      "deleteLabel": "Excluir {name}"
+    },
+    "errors": {
+      "invalidTagId": "ID de etiqueta inválido.",
+      "invalidExclusion": "Configuração de exclusão inválida.",
+      "tagUnavailable": "A etiqueta não está disponível. Recarregue a lista.",
+      "duplicateName": "Já existe uma etiqueta com esse nome.",
+      "invalidAssignment": "Atribuição de etiqueta inválida.",
+      "memberOrTagUnavailable": "O membro ou a etiqueta não está disponível. Recarregue a lista.",
+      "invalidSelection": "Seleção inválida.",
+      "invalidOperation": "Operação inválida.",
+      "someUnavailable": "Alguns membros ou etiquetas não estão disponíveis. Recarregue a lista.",
+      "invalidTag": "Etiqueta inválida.",
+      "nameLength": "Os nomes das etiquetas devem ter de 1 a 40 caracteres.",
+      "invalidColor": "Escolha uma cor válida."
+    }
   }
 }

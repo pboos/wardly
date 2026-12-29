@@ -34,5 +34,8 @@ follows the ward content language, not this table. Native speakers should review
 | moved out (member) | weggezogen | parti | trasferito | se mudó | mudou-se |
 | ward content language | Inhaltssprache der Gemeinde | langue du contenu de la paroisse | lingua dei contenuti del rione | idioma del contenido del barrio | idioma do conteúdo da ala |
 | ward time zone | Zeitzone der Gemeinde | fuseau horaire de la paroisse | fuso orario del rione | zona horaria del barrio | fuso horário da ala |
+| tag (member label) | Tag | étiquette | tag | etiqueta | etiqueta |
+| household | Haushalt | foyer | famiglia | hogar | família |
+| head of household | Haushaltsvorstand | chef de famille | capofamiglia | cabeza de familia | chefe de família |
 
 Keep “LCR” (Leader and Clerk Resources) and JSON field names such as `externalUuid` untranslated.

@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
 import { BulkTagToolbar } from "./bulk-tag-toolbar";
 import { bulkUpdateMemberTags as bulkUpdateMemberTagsAction } from "./bulk-tag-actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
@@ -57,6 +59,8 @@ export function MembersList({
   members: Member[];
   onShownCountChange?: (count: number) => void;
 }) {
+  const t = useTranslations("members");
+  const { calendar } = useFormatDate();
   const { execute: bulkUpdateMemberTags } = useAppMutation(
     bulkUpdateMemberTagsAction,
   );
@@ -126,12 +130,12 @@ export function MembersList({
         await bulkUpdateMemberTags(selectedIds, tagIds, operation);
         setSelectedIds([]);
         toast.success(
-          `Tags ${operation === "add" ? "added to" : "removed from"} ${selectedIds.length} members.`,
+          t(operation === "add" ? "bulk.added" : "bulk.removed", {
+            count: selectedIds.length,
+          }),
         );
       } catch {
-        toast.error(
-          "Could not confirm the tag update. Your selection is retained; retry or reload to check the latest tags.",
-        );
+        toast.error(t("bulk.failed"));
       }
     });
   }
@@ -148,6 +152,11 @@ export function MembersList({
       .filter((household) => household.members.length > 0);
   }, [members, filtered]);
 
+  const householdLabel = (household: (typeof households)[number]) =>
+    household.isHousehold
+      ? t("householdLabel", { name: household.headName })
+      : household.headName;
+
   useEffect(() => {
     onShownCountChange?.(filtered.length);
   }, [filtered, onShownCountChange]);
@@ -156,17 +165,17 @@ export function MembersList({
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
         <div className="flex flex-col gap-1.5 sm:flex-1">
-          <Label htmlFor="name-filter">Filter by name</Label>
+          <Label htmlFor="name-filter">{t("filters.name")}</Label>
           <Input
             disabled={pending}
             id="name-filter"
             value={nameQuery}
             onChange={(e) => setNameQuery(e.target.value)}
-            placeholder="Search members…"
+            placeholder={t("filters.namePlaceholder")}
           />
         </div>
         <div className="flex flex-col gap-1.5 sm:w-56">
-          <Label htmlFor="status-scope">Membership</Label>
+          <Label htmlFor="status-scope">{t("filters.membership")}</Label>
           <Select
             disabled={pending}
             value={statusScope}
@@ -177,9 +186,9 @@ export function MembersList({
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="current">Current members</SelectItem>
-                <SelectItem value="moved">Moved out</SelectItem>
-                <SelectItem value="all">All members</SelectItem>
+                <SelectItem value="current">{t("filters.current")}</SelectItem>
+                <SelectItem value="moved">{t("filters.moved")}</SelectItem>
+                <SelectItem value="all">{t("filters.all")}</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
@@ -189,7 +198,7 @@ export function MembersList({
       <div className="flex flex-wrap items-center gap-2">
         <TagPicker
           disabled={pending}
-          label="Include tags (all)"
+          label={t("filters.includeTags")}
           tags={tags}
           selected={includedIds}
           onChange={(id, checked) => {
@@ -202,7 +211,7 @@ export function MembersList({
         />
         <TagPicker
           disabled={pending}
-          label="Exclude tags"
+          label={t("filters.excludeTags")}
           tags={tags}
           selected={excludedIds}
           onChange={(id, checked) => {
@@ -224,21 +233,21 @@ export function MembersList({
       )}
       {filtered.length === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">
-          No members match.
+          {t("empty")}
         </p>
       ) : (
         <>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 sm:hidden">
               <MemberSelection
-                label="Select all shown members"
+                label={t("selectAllShownLabel")}
                 checked={selectionState}
                 disabled={pending}
                 onChange={selectShown}
               />
-              <span className="text-sm">Select all shown</span>
+              <span className="text-sm">{t("selectAllShown")}</span>
             </div>
-            <p>{filtered.length} members.</p>
+            <p>{t("shownCount", { count: filtered.length })}</p>
           </div>
           {/* Desktop: table */}
           <div className="hidden sm:block">
@@ -247,22 +256,22 @@ export function MembersList({
                 <TableRow>
                   <TableHead className="w-10">
                     <MemberSelection
-                      label="Select all shown members"
+                      label={t("selectAllShownLabel")}
                       checked={selectionState}
                       disabled={pending}
                       onChange={selectShown}
                     />
                   </TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Gender</TableHead>
-                  <TableHead>Birth date</TableHead>
-                  <TableHead>Tags</TableHead>
+                  <TableHead>{t("columns.name")}</TableHead>
+                  <TableHead>{t("columns.gender")}</TableHead>
+                  <TableHead>{t("columns.birthDate")}</TableHead>
+                  <TableHead>{t("columns.tags")}</TableHead>
                 </TableRow>
               </TableHeader>
               {households.map((household, index) => (
                 <TableBody
                   key={household.key}
-                  aria-label={household.label}
+                  aria-label={householdLabel(household)}
                   className={cn(
                     "border-b border-border last:border-b-0",
                     index % 2 === 1 && "bg-muted/40",
@@ -278,7 +287,9 @@ export function MembersList({
                     >
                       <TableCell>
                         <MemberSelection
-                          label={`Select ${m.first_name} ${m.last_name}`}
+                          label={t("selectMember", {
+                            name: `${m.first_name} ${m.last_name}`,
+                          })}
                           checked={selectedIds.includes(m.id)}
                           disabled={pending}
                           onChange={(checked) => toggleMember(m.id, checked)}
@@ -294,12 +305,20 @@ export function MembersList({
                       >
                         {household.isHousehold &&
                           m.id === household.displayHeadId && (
-                            <span className="sr-only">Head of household: </span>
+                            <span className="sr-only">
+                              {t("headOfHousehold")}{" "}
+                            </span>
                           )}
                         {m.last_name}, {m.first_name}
                       </TableCell>
-                      <TableCell>{m.gender}</TableCell>
-                      <TableCell>{m.birth_date ?? "—"}</TableCell>
+                      <TableCell>
+                        {m.gender === "m" || m.gender === "f"
+                          ? t(`gender.${m.gender}`)
+                          : m.gender}
+                      </TableCell>
+                      <TableCell>
+                        {m.birth_date ? calendar(m.birth_date) : "—"}
+                      </TableCell>
                       <TableCell>
                         <MemberTags
                           disabled={pending}
@@ -324,7 +343,7 @@ export function MembersList({
                 key={household.key}
                 className={cn("py-1", index % 2 === 1 && "bg-muted/40")}
               >
-                <ul aria-label={household.label}>
+                <ul aria-label={householdLabel(household)}>
                   {household.members.map((m) => (
                     <li
                       key={m.id}
@@ -337,7 +356,9 @@ export function MembersList({
                       )}
                     >
                       <MemberSelection
-                        label={`Select ${m.first_name} ${m.last_name}`}
+                        label={t("selectMember", {
+                          name: `${m.first_name} ${m.last_name}`,
+                        })}
                         checked={selectedIds.includes(m.id)}
                         disabled={pending}
                         onChange={(checked) => toggleMember(m.id, checked)}
@@ -345,7 +366,9 @@ export function MembersList({
                       <span className="min-w-0 flex-1 break-words text-sm">
                         {household.isHousehold &&
                           m.id === household.displayHeadId && (
-                            <span className="sr-only">Head of household: </span>
+                            <span className="sr-only">
+                              {t("headOfHousehold")}{" "}
+                            </span>
                           )}
                         {m.first_name} {m.last_name}
                       </span>
