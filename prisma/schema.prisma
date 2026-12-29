@@ -33,12 +33,14 @@ model ward {
 }
 
 model user {
-  id         String   @id @default(uuid())
-  ward_id    String
-  email      String
-  name       String
-  created_at DateTime @default(now())
-  updated_at DateTime @default(now())
+  id          String   @id @default(uuid())
+  ward_id     String
+  email       String
+  name        String
+  locale      String? // UI locale (en|de|fr|it|es|pt); null = not chosen
+  date_format String   @default("auto")
+  created_at  DateTime @default(now())
+  updated_at  DateTime @default(now())
 
   ward                 ward                   @relation(fields: [ward_id], references: [id], onDelete: Cascade)
   login                login?

@@ -25,3 +25,20 @@ export const UI_LANGUAGES: {
   { locale: "es", label: "Español", flag: "ES" },
   { locale: "pt", label: "Português", flag: "PT" },
 ];
+
+export const DATE_FORMATS = [
+  "auto",
+  "dd.MM.yyyy",
+  "dd/MM/yyyy",
+  "MM/dd/yyyy",
+  "yyyy-MM-dd",
+] as const;
+
+export type DateFormat = (typeof DATE_FORMATS)[number];
+
+export function isDateFormat(value: unknown): value is DateFormat {
+  return (
+    typeof value === "string" &&
+    (DATE_FORMATS as readonly string[]).includes(value)
+  );
+}

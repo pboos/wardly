@@ -6,12 +6,12 @@ export type Messages = typeof en;
 type MessageTree = { [key: string]: string | MessageTree };
 
 const loaders: Record<UiLocale, () => Promise<{ default: unknown }>> = {
-  en: () => import("../../messages/en.json"),
-  de: () => import("../../messages/de.json"),
-  fr: () => import("../../messages/fr.json"),
-  it: () => import("../../messages/it.json"),
-  es: () => import("../../messages/es.json"),
-  pt: () => import("../../messages/pt.json"),
+  en: () => import("../../messages/en.json", { with: { type: "json" } }),
+  de: () => import("../../messages/de.json", { with: { type: "json" } }),
+  fr: () => import("../../messages/fr.json", { with: { type: "json" } }),
+  it: () => import("../../messages/it.json", { with: { type: "json" } }),
+  es: () => import("../../messages/es.json", { with: { type: "json" } }),
+  pt: () => import("../../messages/pt.json", { with: { type: "json" } }),
 };
 
 // English sits underneath every translation so a key missing at runtime
@@ -28,10 +28,13 @@ function withEnglish(base: MessageTree, overrides: MessageTree): MessageTree {
   return merged;
 }
 
+export function mergeWithEnglish(translation: MessageTree): Messages {
+  return withEnglish(en as MessageTree, translation) as Messages;
+}
+
 export async function loadMessages(locale: UiLocale): Promise<Messages> {
   if (locale === "en") return en;
-  const messages = (await loaders[locale]()).default as MessageTree;
-  return withEnglish(en as MessageTree, messages) as Messages;
+  return mergeWithEnglish((await loaders[locale]()).default as MessageTree);
 }
 
 export function englishFallback(key: string, namespace?: string): string {
