@@ -37,5 +37,13 @@ follows the ward content language, not this table. Native speakers should review
 | tag (member label) | Tag | étiquette | tag | etiqueta | etiqueta |
 | household | Haushalt | foyer | famiglia | hogar | família |
 | head of household | Haushaltsvorstand | chef de famille | capofamiglia | cabeza de familia | chefe de família |
+| call (to a calling, verb) | berufen | appeler | chiamare | llamar | chamar |
+| release (from a calling, verb) | entlassen | relever | rilasciare | relevar | desobrigar |
+| sustained (date, status) | bestätigt | soutenu | sostenuto | sostenido | apoiado |
+| vacant (calling) | unbesetzt | vacant | vacante | vacante | vago |
+| variant (callings plan) | Variante | variante | variante | variante | variante |
+| organisation (ward unit) | Organisation | organisation | organizzazione | organización | organização |
+| organisation chart | Organigramm | organigramme | organigramma | organigrama | organograma |
+| tenure (time in calling) | Dienstzeit | ancienneté | durata del servizio | tiempo de servicio | tempo de serviço |
 
 Keep “LCR” (Leader and Clerk Resources) and JSON field names such as `externalUuid` untranslated.

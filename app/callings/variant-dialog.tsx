@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -24,6 +25,8 @@ export function VariantDialog({
   pending: boolean;
   close: () => void;
 }) {
+  const t = useTranslations("callings.variant");
+  const tCommon = useTranslations("common");
   const thisYear = Number(board.today.slice(0, 4));
   const [year, setYear] = useState(String(thisYear));
   const [name, setName] = useState("");
@@ -32,10 +35,8 @@ export function VariantDialog({
     <Dialog open onOpenChange={(open) => !open && !pending && close()}>
       <DialogContent className="max-h-[90dvh] overflow-y-auto" showCloseButton={!pending}>
         <DialogHeader>
-          <DialogTitle>New variant</DialogTitle>
-          <DialogDescription>
-            Try changes without updating current callings. All ward users can see this plan.
-          </DialogDescription>
+          <DialogTitle>{t("title")}</DialogTitle>
+          <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
         <form
           className="flex flex-col gap-5"
@@ -52,7 +53,7 @@ export function VariantDialog({
         >
           <FieldGroup className="gap-4">
             <Field>
-              <FieldLabel htmlFor="plan-name">Variant name</FieldLabel>
+              <FieldLabel htmlFor="plan-name">{t("name")}</FieldLabel>
               <Input
                 id="plan-name"
                 maxLength={70}
@@ -64,37 +65,35 @@ export function VariantDialog({
             </Field>
             <Field>
               <TaskDetailSelect
-                label="Planning year"
+                label={t("year")}
                 value={year}
                 onChange={setYear}
                 options={[thisYear, thisYear + 1].map((y) => ({ value: String(y), label: String(y) }))}
               />
-              <FieldDescription>Use next year to include youth moving to a new group in January.</FieldDescription>
+              <FieldDescription>{t("yearHint")}</FieldDescription>
             </Field>
             {board.variants.length > 0 && (
               <Field>
                 <TaskDetailSelect
-                  label="Start from"
+                  label={t("startFrom")}
                   value={copyId}
                   onChange={setCopyId}
                   options={[
-                    { value: "current", label: "Current callings" },
+                    { value: "current", label: t("currentCallings") },
                     ...board.variants.map((v) => ({ value: v.id, label: v.name })),
                   ]}
                 />
                 {copyId !== "current" && (
-                  <FieldDescription>
-                    Copies proposals and memos. Existing tasks stay with the original variant.
-                  </FieldDescription>
+                  <FieldDescription>{t("copyHint")}</FieldDescription>
                 )}
               </Field>
             )}
           </FieldGroup>
           <DialogFooter>
             <Button type="button" variant="outline" disabled={pending} onClick={close}>
-              Cancel
+              {tCommon("cancel")}
             </Button>
-            <Button disabled={pending || !name.trim()}>Create variant</Button>
+            <Button disabled={pending || !name.trim()}>{t("create")}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { IconArrowRight } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import { TaskDetailSelect } from "@/app/tasks/task-detail-select";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
@@ -23,6 +24,8 @@ export function AddCalling({
   choose: (position: Position) => void;
   cancel: () => void;
 }) {
+  const t = useTranslations("callings");
+  const tCommon = useTranslations("common");
   const [organisation, setOrganisation] = useState(initial ?? "");
   const [section, setSection] = useState("main");
   const [mode, setMode] = useState("preset");
@@ -42,18 +45,18 @@ export function AddCalling({
       ? { organisation, ...group?.placement, title }
       : null
     : options.find((p) => positionKey(p) === selected);
-  const label =
+  const sectionLabel =
     organisation === "aaronic_priesthood_quorums"
-      ? "Quorum"
+      ? t("add.quorumOptional")
       : organisation === "young_women"
-        ? "Class"
-        : "Subgroup";
+        ? t("add.classOptional")
+        : t("add.subgroupOptional");
 
   return (
     <>
       <DialogHeader className="pr-7">
-        <DialogTitle>Add calling</DialogTitle>
-        <DialogDescription>Choose where the calling belongs, then select a member.</DialogDescription>
+        <DialogTitle>{t("add.title")}</DialogTitle>
+        <DialogDescription>{t("add.description")}</DialogDescription>
       </DialogHeader>
       <form
         className="flex flex-col gap-5"
@@ -63,7 +66,7 @@ export function AddCalling({
         }}
       >
         <TaskDetailSelect
-          label="Organisation"
+          label={t("add.organisation")}
           options={organisations}
           value={organisation}
           onChange={(value) => {
@@ -74,10 +77,13 @@ export function AddCalling({
         />
         {!!groups.length && (
           <TaskDetailSelect
-            label={label + " (optional)"}
+            label={sectionLabel}
             options={[
-              { value: "main", label: "Organisation level" },
-              ...groups.map((g) => ({ value: g.value, label: g.age ? g.label + " · " + g.age : g.label })),
+              { value: "main", label: t("add.organisationLevel") },
+              ...groups.map((g) => ({
+                value: g.value,
+                label: g.age ? g.label + " · " + t("ageRange", g.age) : g.label,
+              })),
             ]}
             value={section}
             onChange={(value) => {
@@ -90,21 +96,21 @@ export function AddCalling({
           <Field className="gap-2">
             {!!options.length && (
               <Tabs value={mode} onValueChange={setMode}>
-                <FieldLabel>Calling</FieldLabel>
-                <TabsList aria-label="Calling type" className="w-full">
-                  <TabsTrigger value="preset">From list</TabsTrigger>
-                  <TabsTrigger value="custom">Custom title</TabsTrigger>
+                <FieldLabel>{t("add.calling")}</FieldLabel>
+                <TabsList aria-label={t("add.callingType")} className="w-full">
+                  <TabsTrigger value="preset">{t("add.fromList")}</TabsTrigger>
+                  <TabsTrigger value="custom">{t("add.customTitle")}</TabsTrigger>
                 </TabsList>
               </Tabs>
             )}
             {customMode ? (
               <>
                 <FieldLabel className={options.length ? "sr-only" : undefined} htmlFor="custom-calling">
-                  Custom title
+                  {t("add.customTitle")}
                 </FieldLabel>
                 <Input
                   id="custom-calling"
-                  placeholder="Enter a custom title"
+                  placeholder={t("add.customPlaceholder")}
                   maxLength={140}
                   value={custom}
                   onChange={(e) => setCustom(e.target.value)}
@@ -113,14 +119,14 @@ export function AddCalling({
             ) : (
               <>
                 <FieldLabel htmlFor="select-calling" className="sr-only">
-                  Calling
+                  {t("add.calling")}
                 </FieldLabel>
                 <Combobox
                   id="select-calling"
                   items={options.map((p) => ({ value: positionKey(p), label: shortTitle(p) }))}
                   value={selected}
-                  placeholder="Choose a calling"
-                  searchPlaceholder="Search callings"
+                  placeholder={t("add.choose")}
+                  searchPlaceholder={t("add.search")}
                   onChange={setSelected}
                 />
               </>
@@ -129,10 +135,10 @@ export function AddCalling({
         )}
         <DialogFooter>
           <Button type="button" variant="outline" onClick={cancel}>
-            Cancel
+            {tCommon("cancel")}
           </Button>
           <Button type="submit" disabled={!organisation || !position}>
-            Choose member <IconArrowRight data-icon="inline-end" />
+            {t("add.chooseMember")} <IconArrowRight data-icon="inline-end" />
           </Button>
         </DialogFooter>
       </form>

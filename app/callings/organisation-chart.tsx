@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { IconChevronDown, IconChevronLeft, IconChevronRight, IconSearch } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -16,6 +17,7 @@ import { OrganisationCard, type ChartProps } from "./organisation-card";
 import styles from "./organisation-chart.module.css";
 
 export function OrganisationChart(props: ChartProps) {
+  const t = useTranslations("callings");
   const { data, variant } = props;
   const viewport = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
@@ -31,7 +33,7 @@ export function OrganisationChart(props: ChartProps) {
           rows: group.rows.filter((row) => {
             if (!row.memberId && hideVacancies) return false;
             if (!query) return true;
-            const person = row.memberId ? fullName(data.members.get(row.memberId)) : "Vacant";
+            const person = row.memberId ? fullName(data.members.get(row.memberId), t("unknownMember")) : t("vacant");
             return [card.label, group.label, positionLabel(row.position), person]
               .join(" ")
               .toLowerCase()
@@ -89,9 +91,9 @@ export function OrganisationChart(props: ChartProps) {
           <IconSearch className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
           <Input
             className="pl-8"
-            aria-label="Search chart"
+            aria-label={t("chart.search")}
             type="search"
-            placeholder="Find a calling or member"
+            placeholder={t("chart.searchPlaceholder")}
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -108,7 +110,7 @@ export function OrganisationChart(props: ChartProps) {
               viewport.current?.scrollTo(0, 0);
             }}
           />
-          Hide vacancies
+          {t("chart.hideVacancies")}
         </Label>
         {variant && (
           <Label className="mx-2 text-[13px] font-medium">
@@ -119,15 +121,15 @@ export function OrganisationChart(props: ChartProps) {
                 viewport.current?.scrollTo(0, 0);
               }}
             />
-            Changes only
+            {t("chart.changesOnly")}
           </Label>
         )}
         <div className="ml-auto flex gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" disabled={!cards.length}>
-                <span className="sm:hidden">Jump to</span>
-                <span className="hidden sm:inline">Jump to organisation</span>{" "}
+                <span className="sm:hidden">{t("chart.jumpTo")}</span>
+                <span className="hidden sm:inline">{t("chart.jumpToOrganisation")}</span>{" "}
                 <IconChevronDown data-icon="inline-end" />
               </Button>
             </DropdownMenuTrigger>
@@ -144,7 +146,7 @@ export function OrganisationChart(props: ChartProps) {
             variant="outline"
             size="icon"
             disabled={!canScrollLeft}
-            aria-label="Scroll left"
+            aria-label={t("chart.scrollLeft")}
             onClick={() => step(-1)}
           >
             <IconChevronLeft />
@@ -153,23 +155,23 @@ export function OrganisationChart(props: ChartProps) {
             variant="outline"
             size="icon"
             disabled={!canScrollRight}
-            aria-label="Scroll right"
+            aria-label={t("chart.scrollRight")}
             onClick={() => step(1)}
           >
             <IconChevronRight />
           </Button>
         </div>
       </div>
-      <div ref={viewport} className={styles.viewport} role="region" aria-label="Callings chart" tabIndex={0}>
+      <div ref={viewport} className={styles.viewport} role="region" aria-label={t("chart.region")} tabIndex={0}>
         {!cards.length ? (
           <p className="p-3 text-sm text-muted-foreground">
             {changesOnly && !data.changes.length
-              ? "No changes in this variant yet."
+              ? t("chart.noChanges")
               : data.cards.length || changesOnly
-                ? "No matching callings."
+                ? t("chart.noMatches")
                 : variant
-                  ? "Use Add calling to start this plan."
-                  : "Import a report to see the organisation chart."}
+                  ? t("chart.startPlan")
+                  : t("chart.importFirst")}
           </p>
         ) : (
           <div className={styles.tree}>

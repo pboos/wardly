@@ -101,6 +101,20 @@ item dated today or earlier. Otherwise it stays blank until import. Reopening a
 task does not undo or repeat a recorded change. Tasks disconnected by resetting
 a proposal or deleting a variant leave Current unchanged.
 
+## Translation
+
+The board, organisation chart, member picker, import, and review dialogs use the
+`callings` [message namespace](../../../messages/en.json) in the user's UI
+language. Workflow statuses (call, release, conflict, fulfilled), counts (ICU
+plurals), age ranges, and tenure use translated messages; sustaining and birth
+dates use the user's date format. Plan validation throws `PlanError` with a
+message key, which the [action](../../../app/callings/actions.ts) translates via
+`callings.errors`. The [PDF parser](../../../lib/callings/pdf.ts) throws
+`CallingReportError` with a key and page number, which the import dialog
+translates via `callings.import.errors`. Calling titles, organisation and group
+names, and member names are ward content and are never translated. Task states
+shown on a change come from Tasks.
+
 ## Implementation and verification
 
 The [page](../../../app/callings/page.tsx) loads ward data for the

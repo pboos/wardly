@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { IconFileImport, IconPlus } from "@tabler/icons-react";
 import { toast } from "sonner";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
@@ -27,6 +28,7 @@ function selectVariant(id: string) {
 }
 
 export function CallingsView({ board }: { board: Board }) {
+  const t = useTranslations("callings");
   const search = useSearchParams();
   const variant = board.variants.find((v) => v.id === search.get("variant")) ?? null;
   const [dialog, setDialog] = useState<"import" | "variant" | null>(null);
@@ -43,17 +45,17 @@ export function CallingsView({ board }: { board: Board }) {
       if (result.variantId) selectVariant(result.variantId);
       if (command.action === "deleteVariant") {
         selectVariant("current");
-        toast.success("Variant deleted.");
+        toast.success(t("toast.variantDeleted"));
       }
       if (command.action === "import") {
         selectVariant("current");
-        toast.success("Current callings updated for all variants.");
+        toast.success(t("toast.imported"));
       }
-      if (command.action === "task") toast.success("Task created.");
+      if (command.action === "task") toast.success(t("toast.taskCreated"));
       setDialog(null);
       return true;
     } catch {
-      toast.error("Could not save. Refresh to check the latest callings before retrying.");
+      toast.error(t("toast.saveFailed"));
       return false;
     }
   }
@@ -62,10 +64,10 @@ export function CallingsView({ board }: { board: Board }) {
     <div data-callings className="flex min-w-0 flex-col gap-3 h-full">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Callings</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-sm text-muted-foreground">
             {board.current.length
-              ? `${count} current assignments · ${board.current.length - count} vacancies`
+              ? t("summary", { assigned: count, vacancies: board.current.length - count })
               : board.ward}
           </p>
         </div>
@@ -75,24 +77,21 @@ export function CallingsView({ board }: { board: Board }) {
             disabled={isPending}
             onClick={() => setDialog("import")}
           >
-            <IconFileImport data-icon="inline-start" /> Import PDF
+            <IconFileImport data-icon="inline-start" /> {t("importPdf")}
           </Button>
           <Button
             variant={board.current.length ? "default" : "outline"}
             disabled={isPending}
             onClick={() => setDialog("variant")}
           >
-            <IconPlus data-icon="inline-start" /> New variant
+            <IconPlus data-icon="inline-start" /> {t("newVariant")}
           </Button>
         </div>
       </header>
       {!board.current.length && (
         <Alert>
-          <AlertTitle>Start with the ward’s current callings</AlertTitle>
-          <AlertDescription>
-            Import the Organizations and Callings PDF from LCR. You can also start a variant now and add callings
-            to it. Every variant uses the same current callings.
-          </AlertDescription>
+          <AlertTitle>{t("emptyTitle")}</AlertTitle>
+          <AlertDescription>{t("emptyDescription")}</AlertDescription>
         </Alert>
       )}
       <OrganisationBoard
@@ -105,11 +104,11 @@ export function CallingsView({ board }: { board: Board }) {
           board.variants.length > 0 && (
             <Tabs className="min-w-0 max-w-full" value={variant?.id ?? "current"} onValueChange={selectVariant}>
               <TabsList
-                aria-label="Calling plans"
+                aria-label={t("plans")}
                 className="max-w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none] *:h-full *:after:hidden"
               >
                 <TabsTrigger value="current" disabled={isPending} className="flex-none px-3">
-                  Current
+                  {t("current")}
                 </TabsTrigger>
                 {board.variants.map((v) => (
                   <TabsTrigger

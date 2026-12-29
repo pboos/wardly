@@ -1,5 +1,6 @@
 import { type ReactNode, useMemo, useState, useSyncExternalStore } from "react";
 import { IconListCheck, IconPlus, IconTrash, IconUsers } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -38,6 +39,8 @@ export function OrganisationBoard({
   run: Run;
   pending: boolean;
 }) {
+  const t = useTranslations("callings");
+  const tCommon = useTranslations("common");
   const data = useMemo(() => boardView(board, variant), [board, variant]);
   const [panel, open] = useState<Panel | null>(null);
   const desktop = useSyncExternalStore(
@@ -71,7 +74,7 @@ export function OrganisationBoard({
     />
   );
   return (
-    <section aria-label="Organisation chart" className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
+    <section aria-label={t("board.region")} className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         {tabs}
         {variant && (
@@ -79,8 +82,8 @@ export function OrganisationBoard({
             variant="ghost"
             size="icon"
             className="text-muted-foreground hover:text-destructive"
-            aria-label="Delete variant"
-            title={`Delete “${variant.name}”`}
+            aria-label={t("board.deleteVariant")}
+            title={t("board.deleteVariantNamed", { name: variant.name })}
             disabled={pending}
             onClick={() => open({ view: "delete" })}
           >
@@ -93,36 +96,36 @@ export function OrganisationBoard({
           disabled={pending}
           onClick={() => open({ view: "members" })}
         >
-          <IconUsers data-icon="inline-start" /> Members
+          <IconUsers data-icon="inline-start" /> {t("board.members")}
         </Button>
         {variant && (
           <>
             <Button variant="outline" disabled={pending} onClick={review}>
-              <IconListCheck data-icon="inline-start" /> Changes · {data.changes.length}
-              {conflicts > 0 && <Badge variant="destructive">{conflicts} in conflict</Badge>}
+              <IconListCheck data-icon="inline-start" /> {t("board.changes", { count: data.changes.length })}
+              {conflicts > 0 && <Badge variant="destructive">{t("board.conflicts", { count: conflicts })}</Badge>}
             </Button>
             <Button disabled={pending} onClick={() => open({ view: "add" })}>
-              <IconPlus data-icon="inline-start" /> Add calling
+              <IconPlus data-icon="inline-start" /> {t("board.addCalling")}
             </Button>
           </>
         )}
         <div className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground sm:ml-auto">
-          Tenure
+          {t("board.tenure")}
           <Badge variant="memberTag" data-color="green">
-            Under 2y
+            {t("board.tenureShort")}
           </Badge>
           <Badge variant="memberTag" data-color="amber">
-            2 to &lt;5y
+            {t("board.tenureMedium")}
           </Badge>
           <Badge variant="memberTag" data-color="rose">
-            5y+
+            {t("board.tenureLong")}
           </Badge>
         </div>
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-1 gap-3.5 lg:grid-cols-[16.75rem_minmax(0,1fr)]">
         {desktop && (
           <aside
-            aria-label="Member list"
+            aria-label={t("board.memberList")}
             className="flex min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain rounded-xl border p-3.5 text-sm wrap-anywhere"
           >
             {members}
@@ -149,8 +152,8 @@ export function OrganisationBoard({
         >
           {panel?.view === "members" && (
             <>
-              <DialogTitle className="sr-only">Ward members</DialogTitle>
-              <DialogDescription className="sr-only">Search the ward directory.</DialogDescription>
+              <DialogTitle className="sr-only">{t("board.wardMembers")}</DialogTitle>
+              <DialogDescription className="sr-only">{t("board.searchDirectory")}</DialogDescription>
               {members}
             </>
           )}
@@ -167,22 +170,19 @@ export function OrganisationBoard({
           {panel?.view === "delete" && variant && (
             <>
               <DialogHeader>
-                <DialogTitle>Delete “{variant.name}”?</DialogTitle>
-                <DialogDescription>
-                  This permanently removes the variant, its planned changes and its notes for everyone in
-                  the ward. Current callings, other variants and linked tasks will stay unchanged.
-                </DialogDescription>
+                <DialogTitle>{t("board.deleteTitle", { name: variant.name })}</DialogTitle>
+                <DialogDescription>{t("board.deleteDescription")}</DialogDescription>
               </DialogHeader>
               <DialogFooter>
                 <Button variant="outline" disabled={pending} onClick={() => open(null)}>
-                  Cancel
+                  {tCommon("cancel")}
                 </Button>
                 <Button
                   variant="destructive"
                   disabled={pending}
                   onClick={() => submit({ action: "deleteVariant", variantId: variant.id })}
                 >
-                  Delete variant
+                  {t("board.deleteVariant")}
                 </Button>
               </DialogFooter>
             </>
@@ -193,7 +193,7 @@ export function OrganisationBoard({
           {panel?.view === "edit" && entry && (
             <EditChange
               key={entry.change.id}
-              name={fullName(data.members.get(entry.change.memberId))}
+              name={fullName(data.members.get(entry.change.memberId), t("unknownMember"))}
               change={entry.change}
               state={entry.state}
               users={board.users}
