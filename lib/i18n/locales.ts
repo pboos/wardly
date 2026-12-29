@@ -1,0 +1,27 @@
+export const UI_LOCALES = ["en", "de", "fr", "it", "es", "pt"] as const;
+
+export type UiLocale = (typeof UI_LOCALES)[number];
+
+export const DEFAULT_UI_LOCALE: UiLocale = "en";
+
+export function isUiLocale(value: unknown): value is UiLocale {
+  return (
+    typeof value === "string" &&
+    (UI_LOCALES as readonly string[]).includes(value)
+  );
+}
+
+export type UiLanguageFlag = "GB" | "DE" | "FR" | "IT" | "ES" | "PT";
+
+export const UI_LANGUAGES: {
+  locale: UiLocale;
+  label: string;
+  flag: UiLanguageFlag;
+}[] = [
+  { locale: "en", label: "English", flag: "GB" },
+  { locale: "de", label: "Deutsch", flag: "DE" },
+  { locale: "fr", label: "Français", flag: "FR" },
+  { locale: "it", label: "Italiano", flag: "IT" },
+  { locale: "es", label: "Español", flag: "ES" },
+  { locale: "pt", label: "Português", flag: "PT" },
+];

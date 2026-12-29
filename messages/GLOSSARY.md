@@ -1,0 +1,32 @@
+# Church terminology glossary
+
+Use these terms for every UI translation so Church vocabulary stays consistent. They follow
+the terms published by The Church of Jesus Christ of Latter-day Saints in each language
+(General Handbook, Gospel Library). Ward content (hymns, leading script, calling titles)
+follows the ward content language, not this table. Native speakers should review changes.
+
+| English | Deutsch (de) | Français (fr) | Italiano (it) | Español (es) | Português (pt) |
+| --- | --- | --- | --- | --- | --- |
+| ward | Gemeinde | paroisse | rione | barrio | ala |
+| branch | Zweig | branche | ramo | rama | ramo |
+| bishopric | Bischofschaft | épiscopat | vescovato | obispado | bispado |
+| branch presidency | Zweigpräsidentschaft | présidence de branche | presidenza del ramo | presidencia de rama | presidência do ramo |
+| ward council | Gemeinderat | conseil de paroisse | consiglio di rione | consejo de barrio | conselho da ala |
+| sacrament meeting | Abendmahlsversammlung | réunion de Sainte-Cène | riunione sacramentale | reunión sacramental | reunião sacramental |
+| calling | Berufung | appel | chiamata | llamamiento | chamado |
+| sustaining | Bestätigung | soutien | sostegno | sostenimiento | apoio |
+| release | Entlassung | relève | rilascio | relevo | desobrigação |
+| set apart | einsetzen | mettre à part | mettere a parte | apartar | designar |
+| ordination | Ordinierung | ordination | ordinazione | ordenación | ordenação |
+| temple recommend | Tempelempfehlungsschein | recommandation à l’usage du temple | raccomandazione per il tempio | recomendación para el templo | recomendação para o templo |
+| quorum | Kollegium | collège | quorum | cuórum | quórum |
+| Relief Society | Frauenhilfsvereinigung (FHV) | Société de Secours | Società di Soccorso | Sociedad de Socorro | Sociedade de Socorro |
+| Young Women | Junge Damen | Jeunes Filles | Giovani Donne | Mujeres Jóvenes | Moças |
+| Primary | Primarvereinigung (PV) | Primaire | Primaria | Primaria | Primária |
+| Sunday School | Sonntagsschule | École du Dimanche | Scuola Domenicale | Escuela Dominical | Escola Dominical |
+| elders quorum | Ältestenkollegium | collège des anciens | quorum degli anziani | cuórum de élderes | quórum de élderes |
+| stake | Pfahl | pieu | palo | estaca | estaca |
+| member | Mitglied | membre | membro | miembro | membro |
+| hymn | Lied | cantique | inno | himno | hino |
+| speaker | Sprecher | orateur | oratore | discursante | orador |
+| prayer | Gebet | prière | preghiera | oración | oração |

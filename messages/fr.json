@@ -1,0 +1,17 @@
+{
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "saved": "Enregistré",
+    "error": "Une erreur s’est produite."
+  },
+  "metadata": {
+    "title": "Wardly",
+    "description": "L’assistant de toute paroisse ou branche."
+  }
+}

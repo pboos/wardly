@@ -1,0 +1,17 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "loading": "Loading…",
+    "retry": "Retry",
+    "saved": "Saved",
+    "error": "Something went wrong."
+  },
+  "metadata": {
+    "title": "Wardly",
+    "description": "The assistant to any ward or branch."
+  }
+}

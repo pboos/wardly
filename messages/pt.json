@@ -1,0 +1,17 @@
+{
+  "common": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "close": "Fechar",
+    "loading": "Carregando…",
+    "retry": "Tentar novamente",
+    "saved": "Salvo",
+    "error": "Algo deu errado."
+  },
+  "metadata": {
+    "title": "Wardly",
+    "description": "O assistente para qualquer ala ou ramo."
+  }
+}

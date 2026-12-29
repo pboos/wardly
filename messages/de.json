@@ -1,0 +1,17 @@
+{
+  "common": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "close": "Schließen",
+    "loading": "Wird geladen …",
+    "retry": "Erneut versuchen",
+    "saved": "Gespeichert",
+    "error": "Etwas ist schiefgelaufen."
+  },
+  "metadata": {
+    "title": "Wardly",
+    "description": "Der Assistent für jede Gemeinde und jeden Zweig."
+  }
+}

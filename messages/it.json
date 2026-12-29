@@ -1,0 +1,17 @@
+{
+  "common": {
+    "save": "Salva",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "close": "Chiudi",
+    "loading": "Caricamento…",
+    "retry": "Riprova",
+    "saved": "Salvato",
+    "error": "Si è verificato un errore."
+  },
+  "metadata": {
+    "title": "Wardly",
+    "description": "L’assistente per ogni rione o ramo."
+  }
+}
