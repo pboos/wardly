@@ -1,17 +1,17 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { WardTimeZoneField } from "@/components/ward-time-zone-field";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
 export function MeetingFields({ timeZones }: { timeZones: string[] }) {
+  const t = useTranslations("setup");
   return (
     <>
       <WardTimeZoneField timeZones={timeZones} />
       <Field>
-        <FieldLabel htmlFor="sacramentStartTime">
-          Sacrament meeting starts
-        </FieldLabel>
+        <FieldLabel htmlFor="sacramentStartTime">{t("sacramentStart")}</FieldLabel>
         <Input
           id="sacramentStartTime"
           name="sacramentStartTime"
@@ -19,10 +19,7 @@ export function MeetingFields({ timeZones }: { timeZones: string[] }) {
           step={60}
           required
         />
-        <FieldDescription>
-          Local ward time. Assigned task reminders are emailed every Sunday one
-          hour before.
-        </FieldDescription>
+        <FieldDescription>{t("sacramentStartDescription")}</FieldDescription>
       </Field>
     </>
   );

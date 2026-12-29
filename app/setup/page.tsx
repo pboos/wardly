@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { hymnLanguages } from "@/lib/hymns/locales";
 import { MeetingFields } from "./meeting-fields";
 import { LanguageSelector } from "@/components/language-selector";
+import { getTranslations } from "next-intl/server";
 import {
   Select,
   SelectContent,
@@ -29,6 +30,7 @@ export default async function SetupPage() {
   if (wardCount > 0) {
     notFound();
   }
+  const t = await getTranslations("setup");
 
   return (
     <main className="relative flex min-h-svh items-center justify-center px-4 py-16">
@@ -37,26 +39,26 @@ export default async function SetupPage() {
       </div>
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-2xl">Set up your ward</CardTitle>
+          <CardTitle className="text-2xl">{t("title")}</CardTitle>
           <CardDescription>
-            Create your first ward and an admin user to get started.
+            {t("description")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form action={setupInitialWard} className="w-full">
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="wardName">Ward name</FieldLabel>
+                <FieldLabel htmlFor="wardName">{t("wardName")}</FieldLabel>
                 <Input
                   id="wardName"
                   name="wardName"
                   type="text"
                   required
-                  placeholder="St. Mary's Ward"
+                  placeholder={t("wardNamePlaceholder")}
                 />
               </Field>
               <Field>
-                <FieldLabel htmlFor="contentLocale">Ward language</FieldLabel>
+                <FieldLabel htmlFor="contentLocale">{t("wardLanguage")}</FieldLabel>
                 <Select name="contentLocale" defaultValue="en" required>
                   <SelectTrigger id="contentLocale" className="w-full">
                     <SelectValue />
@@ -76,17 +78,17 @@ export default async function SetupPage() {
                 timeZones={["UTC", ...Intl.supportedValuesOf("timeZone")]}
               />
               <Field>
-                <FieldLabel htmlFor="userName">Your name</FieldLabel>
+                <FieldLabel htmlFor="userName">{t("userName")}</FieldLabel>
                 <Input
                   id="userName"
                   name="userName"
                   type="text"
                   required
-                  placeholder="Jane Doe"
+                  placeholder={t("userNamePlaceholder")}
                 />
               </Field>
               <Field>
-                <FieldLabel htmlFor="userEmail">Your email</FieldLabel>
+                <FieldLabel htmlFor="userEmail">{t("userEmail")}</FieldLabel>
                 <Input
                   id="userEmail"
                   name="userEmail"
@@ -97,7 +99,7 @@ export default async function SetupPage() {
                 />
               </Field>
               <Button type="submit" className="w-full">
-                Create
+                {t("submit")}
               </Button>
             </FieldGroup>
           </form>

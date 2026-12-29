@@ -4,12 +4,18 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { isHymnLocale } from "@/lib/hymns/locales";
 import { isIanaTimeZone, isMeetingTime } from "@/lib/tasks/reminder-schedule";
+import type { Messages } from "@/lib/i18n/messages";
+import { getServerTranslator } from "@/lib/i18n/server-translator";
+
+async function setupError(key: keyof Messages["setup"]) {
+  return new Error((await getServerTranslator("setup"))(key));
+}
 
 export async function setupInitialWard(formData: FormData) {
   // Guard: if a ward already exists, refuse to create another
   const existing = await prisma.ward.count();
   if (existing > 0) {
-    throw new Error("Setup has already been completed.");
+    throw await setupError("alreadyCompleted");
   }
 
   const wardName = String(formData.get("wardName") ?? "").trim();
@@ -23,23 +29,23 @@ export async function setupInitialWard(formData: FormData) {
 
   // Basic validation
   if (!wardName || !userName || !userEmail) {
-    throw new Error("All fields are required.");
+    throw await setupError("allFieldsRequired");
   }
 
   if (!isHymnLocale(contentLocale)) {
-    throw new Error("Please select a supported ward language.");
+    throw await setupError("invalidWardLanguage");
   }
   if (!isIanaTimeZone(timeZone)) {
-    throw new Error("Please select a valid IANA time zone.");
+    throw await setupError("invalidTimeZone");
   }
   if (!isMeetingTime(sacramentStartTime)) {
-    throw new Error("Please enter a valid sacrament meeting start time.");
+    throw await setupError("invalidStartTime");
   }
 
   // Email format check (simple)
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(userEmail)) {
-    throw new Error("Please enter a valid email address.");
+    throw await setupError("invalidEmail");
   }
 
   // Create the ward + first user in a transaction

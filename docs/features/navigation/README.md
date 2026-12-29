@@ -28,7 +28,8 @@ Ward settings, and Sync.
 
 [SiteHeader](../../../components/site-header.tsx) owns the brand and account menu.
 The readonly link/group registry and path matcher live in
-[site-navigation.ts](../../../components/site-navigation.ts).
+[site-navigation.ts](../../../components/site-navigation.ts). It stores message
+keys (`labelKey: "nav.members"`), not text; the renderers translate them.
 [DesktopNavigation](../../../components/desktop-navigation.tsx) and
 [MobileNavigation](../../../components/mobile-navigation.tsx) render that registry
 with the shared Radix dropdown components.

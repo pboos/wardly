@@ -53,6 +53,9 @@ redirects. The session endpoint is uncached and returns only user/ward IDs.
 - [Login form](../../../app/login/login-form.tsx): steps, focus, and submission.
 - [Code input](../../../app/login/login-code-input.tsx): slots and paste handling.
 - [Server actions](../../../app/login/actions.ts): request and verification.
+  Error messages use [the server translator](../../../lib/i18n/server-translator.ts),
+  which resolves the locale like page requests and falls back to English outside
+  a request.
 - [Sign-in locale adoption](../../../lib/i18n/sign-in-locale.ts): cookie → profile
   language on sign-in, also used by the [link route](../../../app/login/verify/route.ts).
 - [Auth constants](../../../lib/auth/constants.ts): login/session lifetimes.

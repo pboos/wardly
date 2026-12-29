@@ -17,11 +17,18 @@ import { deleteExpiredLogins } from "@/lib/auth/cleanup";
 import { LOCAL_LOGIN_CODE, MAX_LOGIN_ATTEMPTS } from "@/lib/auth/constants";
 import { localAuthBypassEnabled } from "@/lib/auth/local-development";
 import { adoptLocaleCookieOnSignIn } from "@/lib/i18n/sign-in-locale";
+import type { Messages } from "@/lib/i18n/messages";
+import { getServerTranslator } from "@/lib/i18n/server-translator";
 
 export type LoginState =
   | { status: "idle" }
   | { status: "email_sent"; email: string }
   | { status: "error"; message: string };
+
+async function loginError(key: keyof Messages["login"]): Promise<LoginState> {
+  const t = await getServerTranslator("login");
+  return { status: "error", message: t(key) };
+}
 
 // Step 1: user submits their email.
 export async function requestLogin(
@@ -34,7 +41,7 @@ export async function requestLogin(
     .toLowerCase();
   const redirect = sanitizeRedirect(String(formData.get("redirect") ?? ""));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { status: "error", message: "Please enter a valid email address." };
+    return loginError("invalidEmail");
   }
 
   await deleteExpiredLogins(); // lazy cleanup
@@ -88,23 +95,20 @@ export async function verifyCode(
     .trim()
     .toUpperCase();
   if (!email || !code) {
-    return { status: "error", message: "Please enter the code." };
+    return loginError("codeRequired");
   }
 
   await deleteExpiredLogins();
 
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) return { status: "error", message: "Invalid or expired code." };
+  if (!user) return loginError("invalidCode");
 
   const login = await prisma.login.findUnique({ where: { user_id: user.id } });
-  if (!login) return { status: "error", message: "Invalid or expired code." };
+  if (!login) return loginError("invalidCode");
 
   if (isExpired(login.created_at)) {
     await prisma.login.deleteMany({ where: { user_id: user.id } });
-    return {
-      status: "error",
-      message: "The code has expired. Please request a new one.",
-    };
+    return loginError("codeExpired");
   }
 
   if (
@@ -118,12 +122,9 @@ export async function verifyCode(
     // If this was the MAX_LOGIN_ATTEMPTS-th attempt, wipe all login rows for this user.
     if (login.attempts + 1 >= MAX_LOGIN_ATTEMPTS) {
       await prisma.login.deleteMany({ where: { user_id: user.id } });
-      return {
-        status: "error",
-        message: "Too many attempts. Please request a new code.",
-      };
+      return loginError("tooManyAttempts");
     }
-    return { status: "error", message: "Incorrect code." };
+    return loginError("incorrectCode");
   }
 
   // Success: delete the login row and issue a session.

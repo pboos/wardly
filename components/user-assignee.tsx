@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { IconCheck } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,6 +37,7 @@ export function UserAssignee({
   label: string;
   showNameOnDesktop?: boolean;
 }) {
+  const t = useTranslations("assignee");
   const [open, setOpen] = useState(false);
   const assigneeName =
     name ?? items.find((item) => item.value === value)?.label ?? "?";
@@ -53,7 +55,7 @@ export function UserAssignee({
           size={showNameOnDesktop ? "sm" : "icon-sm"}
           disabled={disabled}
           aria-label={label}
-          title={value ? assigneeName : "No assignee"}
+          title={value ? assigneeName : t("none")}
           className={cn(
             "size-6 rounded-full p-0",
             !value && "border border-dashed border-border text-muted-foreground",
@@ -63,7 +65,7 @@ export function UserAssignee({
         >
           {value ? <UserAvatar name={assigneeName} size="sm" /> : "+"}
           {showNameOnDesktop && (
-            <span className="hidden truncate text-xs font-normal md:inline">{value ? assigneeName : "Unassigned"}</span>
+            <span className="hidden truncate text-xs font-normal md:inline">{value ? assigneeName : t("unassigned")}</span>
           )}
         </Button>
       </PopoverTrigger>
@@ -76,19 +78,19 @@ export function UserAssignee({
       >
         <Command>
           <CommandInput
-            placeholder="Search users…"
-            aria-label="Search users"
+            placeholder={t("searchPlaceholder")}
+            aria-label={t("searchLabel")}
             disabled={disabled}
           />
           <CommandList>
-            <CommandEmpty>No users found.</CommandEmpty>
+            <CommandEmpty>{t("empty")}</CommandEmpty>
             <CommandGroup>
               <CommandItem
                 disabled={disabled}
                 onSelect={() => select(null)}
                 className="text-muted-foreground"
               >
-                No assignee
+                {t("none")}
               </CommandItem>
               {items.map((item) => (
                 <CommandItem

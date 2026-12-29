@@ -13,6 +13,8 @@ import {
   saveUserLocale,
   saveUserProfile,
 } from "@/lib/i18n/preferences";
+import type { Messages } from "@/lib/i18n/messages";
+import { getServerTranslator } from "@/lib/i18n/server-translator";
 
 type PreferenceResult = { ok: true } | { ok: false; error: string };
 
@@ -20,10 +22,15 @@ type ProfileInput = { name: string; locale: string; dateFormat: string };
 
 const MAX_NAME_LENGTH = 100;
 
+async function profileError(key: keyof Messages["profile"]): Promise<PreferenceResult> {
+  const t = await getServerTranslator("profile");
+  return { ok: false, error: t(key) };
+}
+
 /** Works signed out too, so it is not wrapped in `authenticatedAction`. */
 export async function setLanguage(locale: string): Promise<PreferenceResult> {
   if (!isUiLocale(locale)) {
-    return { ok: false, error: "Please select a supported language." };
+    return profileError("unsupportedLanguage");
   }
   const user = await getSessionUser();
   if (user) await saveUserLocale(prisma, user.id, locale);
@@ -40,21 +47,19 @@ export async function updateProfile(
     identity,
     async (user): Promise<PreferenceResult> => {
       if (typeof input !== "object" || input === null || Array.isArray(input)) {
-        return { ok: false, error: "Please fill in your profile." };
+        return profileError("fillIn");
       }
       const name = typeof input.name === "string" ? input.name.trim() : "";
-      if (!name) return { ok: false, error: "Please enter your name." };
+      if (!name) return profileError("nameRequired");
       if (name.length > MAX_NAME_LENGTH) {
-        return {
-          ok: false,
-          error: `Please keep your name to ${MAX_NAME_LENGTH} characters or fewer.`,
-        };
+        const t = await getServerTranslator("profile");
+        return { ok: false, error: t("nameTooLong", { max: MAX_NAME_LENGTH }) };
       }
       if (!isUiLocale(input.locale)) {
-        return { ok: false, error: "Please select a supported language." };
+        return profileError("unsupportedLanguage");
       }
       if (!isDateFormat(input.dateFormat)) {
-        return { ok: false, error: "Please select a supported date format." };
+        return profileError("unsupportedDateFormat");
       }
 
       await saveUserProfile(prisma, user.id, {

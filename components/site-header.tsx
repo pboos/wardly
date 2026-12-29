@@ -23,6 +23,7 @@ import { IconLogout, IconUser } from "@tabler/icons-react";
 export function SiteHeader({ userName }: { userName: string }) {
   const pathname = usePathname();
   const tProfile = useTranslations("profile");
+  const tNav = useTranslations("nav");
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur">
@@ -54,7 +55,7 @@ export function SiteHeader({ userName }: { userName: string }) {
               variant="ghost"
               size="sm"
               className="flex min-h-11 items-center gap-2 px-2"
-              aria-label={`Account menu for ${userName}`}
+              aria-label={tNav("accountMenu", { name: userName })}
             >
               <UserAvatar name={userName} size="sm" />
               <span className="hidden max-w-32 truncate sm:inline">
@@ -77,7 +78,7 @@ export function SiteHeader({ userName }: { userName: string }) {
               <DropdownMenuItem asChild className="min-h-11">
                 <a href="/logout">
                   <IconLogout />
-                  Log out
+                  {tNav("logOut")}
                 </a>
               </DropdownMenuItem>
             </DropdownMenuGroup>
