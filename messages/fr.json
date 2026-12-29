@@ -63,7 +63,7 @@
   },
   "login": {
     "title": "Connexion",
-    "localDescription": "Développement local : utilisez le code {code}. Aucun e-mail n’est envoyé.",
+    "localDescription": "Développement local : utilisez le code {code}. Aucun e-mail n’est envoyé.",
     "codeDescription": "Saisissez le code que nous vous avons envoyé par e-mail.",
     "emailDescription": "Saisissez votre adresse e-mail pour recevoir un code de connexion.",
     "email": "E-mail",

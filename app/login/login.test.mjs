@@ -22,7 +22,7 @@ registerHooks({
       "next/navigation":
         "export function redirect(path) { throw new Error('redirect:' + path); }",
       "next/headers":
-        "export async function cookies() { return { get(name) { const value = globalThis.loginTest.localeCookie; return name === 'wardly_locale' && value !== undefined ? { name, value } : undefined; }, set(...args) { globalThis.loginTest.cookies.push(args); } }; }",
+        "export async function headers() { return new Headers(); } export async function cookies() { return { get(name) { const value = globalThis.loginTest.localeCookie; return name === 'wardly_locale' && value !== undefined ? { name, value } : undefined; }, set(...args) { globalThis.loginTest.cookies.push(args); } }; }",
       "@/lib/email":
         "export async function sendLoginEmail(opts) { globalThis.loginTest.emails.push(opts); }",
     };

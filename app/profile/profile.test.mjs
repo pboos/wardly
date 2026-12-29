@@ -17,7 +17,8 @@ registerHooks({
   resolve(specifier, context, nextResolve) {
     const stubs = {
       "next/cache": "export function revalidatePath() {}",
-      "next/headers": `export async function cookies() {
+      "next/headers": `export async function headers() { return new Headers(); }
+      export async function cookies() {
         const t = globalThis.profileTest;
         return {
           get(name) { return t.cookies.has(name) ? { name, value: t.cookies.get(name) } : undefined; },
