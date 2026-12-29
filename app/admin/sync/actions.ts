@@ -4,10 +4,12 @@ import { revalidatePath } from "next/cache";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
+import { getServerTranslator } from "@/lib/i18n/server-translator";
 import {
   matchMembers,
   memberData,
   parseIncoming,
+  SyncInputError,
   type ResolvedPlan,
   type SyncDiff,
 } from "./sync-model";
@@ -19,6 +21,26 @@ export type {
   ResolvedPlan,
 } from "./sync-model";
 
+type SyncTranslator = Awaited<
+  ReturnType<typeof getServerTranslator<"admin.sync">>
+>;
+
+function syncInputMessage(error: unknown, t: SyncTranslator) {
+  if (!(error instanceof SyncInputError)) return null;
+  const message = t(`errors.${error.key}`, error.values);
+  return error.row === undefined
+    ? message
+    : t("errors.row", { row: error.row, message });
+}
+
+function parseIncomingOrThrow(rawText: string, t: SyncTranslator) {
+  try {
+    return parseIncoming(rawText);
+  } catch (error) {
+    throw new Error(syncInputMessage(error, t) ?? t("errors.invalidList"));
+  }
+}
+
 export async function parseSync(
   identity: SessionIdentity | null,
   rawText: string,
@@ -26,14 +48,12 @@ export async function parseSync(
   return authenticatedAction(
     identity,
     async (user): Promise<SyncDiff | { error: string }> => {
+      const t = await getServerTranslator("admin.sync");
       let incoming;
       try {
         incoming = parseIncoming(rawText);
       } catch (error) {
-        return {
-          error:
-            error instanceof Error ? error.message : "Invalid member list.",
-        };
+        return { error: syncInputMessage(error, t) ?? t("errors.invalidList") };
       }
       const members = await prisma.member.findMany({
         where: { ward_id: user.ward_id },
@@ -52,23 +72,26 @@ export async function commitSync(
     async (
       user,
     ): Promise<{ added: number; moved: number; updated: number }> => {
+      const t = await getServerTranslator("admin.sync");
       if (
         !plan ||
         !Array.isArray(plan.inserts) ||
         !Array.isArray(plan.updates) ||
         !Array.isArray(plan.moves)
       )
-        throw new Error("Invalid sync plan.");
+        throw new Error(t("errors.invalidPlan"));
       // Validate again at the server boundary, including uniqueness across all writes.
       const rows = [...plan.inserts, ...plan.updates];
-      const normalized = rows.length ? parseIncoming(JSON.stringify(rows)) : [];
+      const normalized = rows.length
+        ? parseIncomingOrThrow(JSON.stringify(rows), t)
+        : [];
       const updateIds = plan.updates.map((row) => row.id);
       const ids = [...plan.moves, ...updateIds];
       if (
         ids.some((id) => typeof id !== "string" || !id) ||
         new Set(ids).size !== ids.length
       )
-        throw new Error("Invalid or duplicate member IDs in sync plan.");
+        throw new Error(t("errors.invalidIds"));
       const summary = await prisma.$transaction(async (tx) => {
         let moved = 0;
         for (const incoming of normalized.slice(0, plan.inserts.length)) {
@@ -86,10 +109,7 @@ export async function commitSync(
             where: { id, ward_id: user.ward_id, external_uuid: { not: null } },
             data: { is_moved_out: true, updated_at: new Date() },
           });
-          if (result.count !== 1)
-            throw new Error(
-              "Member changed or is unavailable. Preview the sync again.",
-            );
+          if (result.count !== 1) throw new Error(t("errors.memberChanged"));
           moved += result.count;
         }
         for (const [index, update] of plan.updates.entries()) {
@@ -102,9 +122,7 @@ export async function commitSync(
             },
           });
           if (!current)
-            throw new Error(
-              "Member identity changed or is unavailable. Preview the sync again.",
-            );
+            throw new Error(t("errors.memberIdentityChanged"));
           if (current.is_moved_out) {
             await tx.member_tag_assignment.deleteMany({
               where: { member_id: current.id },
@@ -123,9 +141,7 @@ export async function commitSync(
             },
           });
           if (result.count !== 1)
-            throw new Error(
-              "Member identity changed or is unavailable. Preview the sync again.",
-            );
+            throw new Error(t("errors.memberIdentityChanged"));
         }
         return {
           added: plan.inserts.length,

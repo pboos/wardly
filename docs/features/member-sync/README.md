@@ -93,6 +93,15 @@ The exporter cannot prove completeness or detect every server-side filter or
 pagination scheme. Always compare counts before reviewing moved-member changes.
 Missing email addresses cannot be recovered from this payload.
 
+## Translation
+
+The page, preview, and action errors use the `admin.sync` message namespace in
+the user's UI language. Validation throws `SyncInputError` with a message key and
+values; actions translate it (rows get a `Row n:` prefix). JSON field names stay
+untranslated. The console script and its output stay English, so the instructions
+quote its English messages. Member names and birth dates are data; birth dates
+use the user's date format.
+
 ## Implementation and verification
 
 - [Console script](../../../app/admin/sync/lcr-script.ts)
@@ -100,6 +109,7 @@ Missing email addresses cannot be recovered from this payload.
 - [Preview and confirmation UI](../../../app/admin/sync/sync-form.tsx)
 - [Server actions and applying](../../../app/admin/sync/actions.ts)
 - [Validation, matching, and field mapping](../../../app/admin/sync/sync-model.ts)
+- [Messages](../../../messages/en.json) under `admin.sync`
 - [Synthetic browser tests](../../../app/admin/sync/lcr-script.test.mjs)
 - [Sync identity and persistence tests](../../../app/admin/sync/actions.test.mjs)
 

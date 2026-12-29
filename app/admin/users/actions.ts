@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
+import { getServerTranslator } from "@/lib/i18n/server-translator";
 
 export type WardUser = {
   id: string;
@@ -20,16 +21,17 @@ export async function addUser(
   return authenticatedAction(
     identity,
     async (user): Promise<{ ok: true } | { ok: false; error: string }> => {
+      const t = await getServerTranslator("admin.users");
       const normalizedEmail = email.trim().toLowerCase();
       const normalizedName = name.trim();
 
       if (!normalizedEmail || !normalizedName) {
-        return { ok: false, error: "Email and name are required." };
+        return { ok: false, error: t("fieldsRequired") };
       }
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(normalizedEmail)) {
-        return { ok: false, error: "Please enter a valid email address." };
+        return { ok: false, error: t("invalidEmail") };
       }
 
       const existing = await prisma.user.findUnique({
@@ -37,10 +39,7 @@ export async function addUser(
         select: { id: true },
       });
       if (existing) {
-        return {
-          ok: false,
-          error: "A user with that email already exists.",
-        };
+        return { ok: false, error: t("emailTaken") };
       }
 
       await prisma.user.create({
@@ -65,15 +64,13 @@ export async function removeUser(
   return authenticatedAction(
     identity,
     async (user): Promise<{ ok: true } | { ok: false; error: string }> => {
+      const t = await getServerTranslator("admin.users");
       if (userIdToRemove === user.id) {
-        return { ok: false, error: "You cannot remove yourself." };
+        return { ok: false, error: t("cannotRemoveSelf") };
       }
 
       if (userIdToRemove === reassignToUserId) {
-        return {
-          ok: false,
-          error: "Select a different user to reassign tasks to.",
-        };
+        return { ok: false, error: t("differentReassign") };
       }
 
       const [target, reassignTo] = await Promise.all([
@@ -88,13 +85,10 @@ export async function removeUser(
       ]);
 
       if (!target || target.ward_id !== user.ward_id) {
-        return { ok: false, error: "User not found in your ward." };
+        return { ok: false, error: t("userNotFound") };
       }
       if (!reassignTo || reassignTo.ward_id !== user.ward_id) {
-        return {
-          ok: false,
-          error: "Reassign target not found in your ward.",
-        };
+        return { ok: false, error: t("reassignNotFound") };
       }
 
       await prisma.$transaction(async (tx) => {

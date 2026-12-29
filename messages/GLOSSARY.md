@@ -30,3 +30,9 @@ follows the ward content language, not this table. Native speakers should review
 | hymn | Lied | cantique | inno | himno | hino |
 | speaker | Sprecher | orateur | oratore | discursante | orador |
 | prayer | Gebet | prière | preghiera | oración | oração |
+| user (Wardly account) | Benutzer | utilisateur | utente | usuario | usuário |
+| moved out (member) | weggezogen | parti | trasferito | se mudó | mudou-se |
+| ward content language | Inhaltssprache der Gemeinde | langue du contenu de la paroisse | lingua dei contenuti del rione | idioma del contenido del barrio | idioma do conteúdo da ala |
+| ward time zone | Zeitzone der Gemeinde | fuseau horaire de la paroisse | fuso orario del rione | zona horaria del barrio | fuso horário da ala |
+
+Keep “LCR” (Leader and Clerk Resources) and JSON field names such as `externalUuid` untranslated.

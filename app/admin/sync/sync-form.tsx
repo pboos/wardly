@@ -6,6 +6,7 @@ import { MemberRow } from "./member-row";
 import { PreviewSection } from "./preview-section";
 
 import { useTransition, useState } from "react";
+import { useTranslations } from "next-intl";
 import { IconCopy, IconCheck } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -33,6 +34,8 @@ export function SyncForm() {
   const { execute: parseSync } = useAppMutation(parseSyncAction);
   const { execute: commitSync } = useAppMutation(commitSyncAction);
 
+  const t = useTranslations("admin.sync");
+  const tCommon = useTranslations("common");
   const [plan, setPlan] = useState<Plan>({ step: "idle" });
   const [rawText, setRawText] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -49,9 +52,7 @@ export function SyncForm() {
         }
         setPlan({ step: "preview", diff: result });
       } catch (error) {
-        setError(
-          error instanceof Error ? error.message : "Could not preview sync.",
-        );
+        setError(error instanceof Error ? error.message : t("previewError"));
       }
     });
   }
@@ -77,7 +78,7 @@ export function SyncForm() {
         const summary = await commitSync(resolvedPlan);
         setPlan({ step: "done", summary });
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Failed to commit sync.");
+        setError(e instanceof Error ? e.message : t("commitError"));
       }
     });
   }
@@ -104,9 +105,7 @@ export function SyncForm() {
     return (
       <div className="flex flex-col gap-4">
         <Field>
-          <FieldLabel htmlFor="json-input">
-            Paste the copied JSON array here
-          </FieldLabel>
+          <FieldLabel htmlFor="json-input">{t("jsonLabel")}</FieldLabel>
           <Textarea
             id="json-input"
             value={rawText}
@@ -122,7 +121,7 @@ export function SyncForm() {
         )}
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={handleSync} disabled={isPending || !rawText.trim()}>
-            {isPending ? "Syncing…" : "Sync"}
+            {isPending ? t("syncing") : t("sync")}
           </Button>
           <Button variant="outline" onClick={handleCopyScript}>
             {copied ? (
@@ -130,7 +129,7 @@ export function SyncForm() {
             ) : (
               <IconCopy data-icon="inline-start" />
             )}
-            {copied ? "Copied!" : "Copy script"}
+            {copied ? t("copied") : t("copyScript")}
           </Button>
         </div>
       </div>
@@ -149,10 +148,10 @@ export function SyncForm() {
         )}
 
         <PreviewSection
-          title="New members"
+          title={t("newMembers")}
           badgeText={diff.new.length}
           badgeVariant="default"
-          emptyText="No new members."
+          emptyText={t("noNewMembers")}
         >
           <div className="flex flex-col gap-1">
             {diff.new.map((m, i) => (
@@ -162,10 +161,10 @@ export function SyncForm() {
         </PreviewSection>
 
         <PreviewSection
-          title="Moved out"
+          title={t("movedOut")}
           badgeText={diff.moved.length}
           badgeVariant="destructive"
-          emptyText="No members moved out."
+          emptyText={t("noMovedOut")}
         >
           <div className="flex flex-col gap-1">
             {diff.moved.map((m) => (
@@ -175,10 +174,10 @@ export function SyncForm() {
         </PreviewSection>
 
         <PreviewSection
-          title="Updated"
+          title={t("updated")}
           badgeText={diff.updated.length}
           badgeVariant="secondary"
-          emptyText="No updates."
+          emptyText={t("noUpdates")}
         >
           <div className="flex flex-col gap-3">
             {diff.updated.map((u, i) => (
@@ -188,7 +187,7 @@ export function SyncForm() {
                     {u.incoming.firstName} {u.incoming.lastName}
                   </span>
                   {u.reactivate && (
-                    <Badge variant="outline">Returning · tags cleared</Badge>
+                    <Badge variant="outline">{t("returning")}</Badge>
                   )}
                 </div>
                 <FieldChangeList changes={u.changes} />
@@ -199,7 +198,7 @@ export function SyncForm() {
 
         {diff.unchanged.length > 0 && (
           <PreviewSection
-            title="Unchanged"
+            title={t("unchanged")}
             badgeText={diff.unchanged.length}
             badgeVariant="outline"
             emptyText=""
@@ -214,10 +213,10 @@ export function SyncForm() {
 
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={handleConfirm} disabled={isPending}>
-            {isPending ? "Committing…" : "Confirm"}
+            {isPending ? t("committing") : t("confirm")}
           </Button>
           <Button variant="outline" onClick={handleCancel} disabled={isPending}>
-            Cancel
+            {tCommon("cancel")}
           </Button>
         </div>
       </div>
@@ -230,13 +229,19 @@ export function SyncForm() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="default">{summary.added} added</Badge>
-          <Badge variant="destructive">{summary.moved} moved</Badge>
-          <Badge variant="secondary">{summary.updated} updated</Badge>
+          <Badge variant="default">
+            {t("addedCount", { count: summary.added })}
+          </Badge>
+          <Badge variant="destructive">
+            {t("movedCount", { count: summary.moved })}
+          </Badge>
+          <Badge variant="secondary">
+            {t("updatedCount", { count: summary.updated })}
+          </Badge>
         </div>
       </div>
       <Button onClick={handleSyncAgain} variant="outline">
-        Sync again
+        {t("syncAgain")}
       </Button>
     </div>
   );
