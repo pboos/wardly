@@ -58,8 +58,9 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Deploy to server
 
-GitHub Actions builds and publishes `ghcr.io/pboos/wardly:latest` whenever `main`
-is pushed. Images build only on `main`, including manual workflow runs; pull
+GitHub Actions builds and publishes `ghcr.io/pboos/wardly:latest` for
+`linux/amd64` and `linux/arm64` (e.g. Raspberry Pi or Rock Pi with a 64-bit OS)
+whenever `main` is pushed. Images build only on `main`, including manual workflow runs; pull
 requests, other branches, and Git tags do not build images. No additional GitHub
 secret is needed.
 
@@ -70,6 +71,8 @@ To build and transfer an image manually:
 
 ```bash
 docker build -t wardly:latest .
+# For an ARM64 server built on an x86 machine:
+# docker buildx build --platform linux/arm64 -t wardly:latest --load .
 docker save wardly:latest | gzip > wardly.tar.gz
 scp wardly.tar.gz user@your-server:/tmp/
 ssh user@your-server 'gunzip -c /tmp/wardly.tar.gz | docker load'
