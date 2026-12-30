@@ -1,4 +1,7 @@
+import { DEFAULT_TASK_TYPES } from "./defaults";
 import type { TaskType } from "./types";
+
+const DEFAULT_NAMES = new Map(DEFAULT_TASK_TYPES.map((type) => [type.type, type.name]));
 
 /** Accepts `useTranslations()`, `getTranslations()` and `createTranslator()` results. */
 export type Translator = {
@@ -18,12 +21,14 @@ function translate(t: Translator, key: string, stored: string): string {
 
 /**
  * Display name of a task type. Built-in types (`source: "default"`) use
- * `taskDefaults.<type>.name`; ward overrides and custom types keep their stored name.
+ * `taskDefaults.<type>.name`. Ward overrides whose stored name still equals the
+ * built-in English name (for example rows created by a settings change) translate
+ * the same way; renamed overrides and custom types keep their stored name.
  *
  * Pass a root translator (`useTranslations()` / `getTranslations()` without a namespace).
  */
 export function taskTypeName(type: TaskType, t: Translator): string {
-  if (type.source !== "default") return type.name;
+  if (type.source !== "default" && DEFAULT_NAMES.get(type.type) !== type.name) return type.name;
   return translate(t, `taskDefaults.${type.type}.name`, type.name);
 }
 

@@ -186,8 +186,9 @@ type names and state labels live under `taskDefaults.<type>.name` and
 exposes `taskTypeName` and `taskStateLabel`, which take a root translator.
 Detail-dependent labels (quorum sustaining, first conferral, welcome reason,
 announcement) carry a `label_key`. Built-in states of ward overrides are
-translated too, but override and custom type names, custom states and states
-stored in the database keep their stored label. Dates use the user's date format.
+translated too, as are override names still equal to the built-in English name.
+Renamed overrides, custom types, custom states and states stored in the database
+keep their stored label. Dates use the user's date format.
 Hide-until errors throw `TaskDateError` with a key under `tasks.dateFields.errors`;
 calling conflicts on completion return keys under `tasks.errors`. Organisation,
 quorum option, role and age-group names, calling titles and the quorum sustaining
