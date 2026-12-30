@@ -50,11 +50,11 @@ export async function updateSundayItemInTransaction(
 ): Promise<void> {
   const item = await requireItem(tx, wardId, itemId);
   if (!isLocalMeetingType(asMeetingType(item.sunday_meeting.type))) {
-    fail("Conference meetings do not have a local agenda.");
+    fail("conferenceNoAgenda");
   }
 
   const currentType = asItemType(item.type);
-  if (parseItemMetadata(item.metadata)?.welcomed) fail("This welcome is already recorded.");
+  if (parseItemMetadata(item.metadata)?.welcomed) fail("welcomeRecorded");
   const currentSection = asSection(item.section);
   const targetType = input.type ?? currentType;
   const targetSection = currentSection;
@@ -62,19 +62,19 @@ export async function updateSundayItemInTransaction(
     item.slot &&
     (!isStandardSlot(item.slot) || !slotAllowsItemType(item.slot, targetType))
   ) {
-    fail("A standard slot must keep its item type.");
+    fail("slotKeepsType");
   }
   if (
     !isSundayMeetingItemType(targetType) ||
     !isSundayMeetingSection(targetSection)
   ) {
-    fail("Invalid agenda item.");
+    fail("invalidItem");
   }
   if (isTaskExclusiveSundayMeetingItemType(targetType) && !item.task_id && targetType !== currentType) {
-    fail("Task presentation items must be added from a suggested task.");
+    fail("taskItemFromSuggestion");
   }
   if (item.task_id && targetType !== currentType) {
-    fail("A task-linked item must keep its task presentation type.");
+    fail("taskItemKeepsType");
   }
   if (
     (targetType === "leader" || targetType === "presiding") &&
@@ -91,7 +91,7 @@ export async function updateSundayItemInTransaction(
   const content =
     input.content === undefined
       ? item.content
-      : trimmedOrNullCapped(input.content, MAX_ITEM_TEXT_LENGTH, "Item text");
+      : trimmedOrNullCapped(input.content, MAX_ITEM_TEXT_LENGTH, "itemTextTooLong");
   const metadata =
     input.metadata === undefined
       ? parseItemMetadata(item.metadata)
@@ -175,10 +175,10 @@ export async function deleteSundayItem(
   await prisma.$transaction(async (tx) => {
     const item = await requireItem(tx, wardId, itemId);
     if (!isLocalMeetingType(asMeetingType(item.sunday_meeting.type))) {
-      fail("Conference meetings do not have a local agenda.");
+      fail("conferenceNoAgenda");
     }
-    if (item.slot) fail("Clear the standard entry instead of deleting it.");
-    if (parseItemMetadata(item.metadata)?.welcomed) fail("This welcome is already recorded.");
+    if (item.slot) fail("clearSlotInsteadOfDelete");
+    if (parseItemMetadata(item.metadata)?.welcomed) fail("welcomeRecorded");
     await tx.sunday_meeting_item.delete({ where: { id: itemId } });
     await normalizeMeetingOrder(tx, item.sunday_meeting_id);
     const remaining = await meetingSortableItems(tx, item.sunday_meeting_id);

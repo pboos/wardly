@@ -21,6 +21,8 @@ export type TaskState = {
   id?: string;
   state: string;
   label: string;
+  /** Message key under `taskDefaults.<type>.states` when the label depends on task details. */
+  label_key?: string;
   color: string;
   order_index: number;
   state_group: StateGroup;

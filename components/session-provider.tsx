@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
   sameIdentity,
@@ -24,6 +25,7 @@ export function SessionProvider({
   identity: SessionIdentity | null;
   children: ReactNode;
 }) {
+  const t = useTranslations("session");
   const [originalIdentity] = useState(identity);
   const [failure, setFailure] = useState<AuthFailure | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -32,14 +34,12 @@ export function SessionProvider({
 
   const onFailure = useCallback((reason: AuthFailure) => {
     if (reason === "forbidden") {
-      toast.error("You do not have permission to perform this action.", {
-        id: "auth-forbidden",
-      });
+      toast.error(t("forbidden"), { id: "auth-forbidden" });
     } else {
       setMessage(null);
       setFailure(reason);
     }
-  }, []);
+  }, [t]);
   const session = useMemo(
     () => ({ identity: originalIdentity, onFailure }),
     [originalIdentity, onFailure],
@@ -54,11 +54,11 @@ export function SessionProvider({
       const response = await fetch("/api/auth/session", { cache: "no-store" });
       if (response.status === 401) {
         setFailure("unauthenticated");
-        setMessage("You are still signed out. Log in, then check again.");
+        setMessage(t("stillSignedOut"));
         return;
       }
       if (response.status === 403) {
-        setMessage("Access denied. Your account does not have permission.");
+        setMessage(t("accessDenied"));
         return;
       }
       if (!response.ok) throw new Error("Session check failed");
@@ -68,16 +68,14 @@ export function SessionProvider({
         return;
       }
       setFailure(null);
-      toast.success("You’re logged in. Please retry your change.");
+      toast.success(t("loggedIn"));
     } catch {
-      setMessage(
-        "Could not check your login. Check your connection and try again.",
-      );
+      setMessage(t("checkFailed"));
     } finally {
       inFlight.current = false;
       setChecking(false);
     }
-  }, [originalIdentity]);
+  }, [originalIdentity, t]);
 
   useEffect(() => {
     if (!failure) return;

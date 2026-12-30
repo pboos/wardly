@@ -1,6 +1,7 @@
 "use client";
 
 import { IconPlus } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { TableCell, TableRow } from "@/components/ui/table";
 
@@ -15,16 +16,17 @@ export function SundayScheduleBoundaryAction({
   accessibleName: string;
   colSpan?: number;
 }) {
+  const t = useTranslations("sundayMeetings.schedule");
   const button = (
     <Button
       type="button"
       size="sm"
       variant="outline"
       aria-label={accessibleName}
-      onClick={() => run(action, "Could not extend the Sunday schedule.")}
+      onClick={() => run(action, t("extendFailed"))}
     >
       <IconPlus data-icon="inline-start" />
-      Add Sunday
+      {t("addSunday")}
     </Button>
   );
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { IconArrowLeft, IconArrowRight, IconRestore } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -15,6 +16,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { positionLabel } from "@/lib/callings/catalog";
+import { callingTaskStatus } from "@/lib/callings/task-status";
 import type { Board, Change, Run, Status } from "@/lib/callings/types";
 
 export function EditChange({
@@ -34,6 +36,9 @@ export function EditChange({
   submit: Run;
   back?: () => void;
 }) {
+  const t = useTranslations("callings");
+  const tCommon = useTranslations("common");
+  const tRoot = useTranslations();
   const [mode, setMode] = useState<"details" | "task" | "reset">("details");
   const [memo, setMemo] = useState(change.memo);
   const [pray, setPray] = useState(change.pray);
@@ -46,33 +51,33 @@ export function EditChange({
     <>
       <DialogHeader className="pr-7">
         <DialogTitle>
-          {change.kind === "call" ? "Call" : "Release"} {name}
+          {t(change.kind === "call" ? "edit.callTitle" : "edit.releaseTitle", { name })}
         </DialogTitle>
         <DialogDescription>{positionLabel(change.position)}</DialogDescription>
       </DialogHeader>
       {mode === "reset" ? (
         <>
-          <p>Remove this change and its memo from the variant? Other changes and existing tasks will stay.</p>
+          <p>{t("edit.resetQuestion")}</p>
           <DialogFooter>
             <Button variant="outline" disabled={pending} onClick={() => setMode("details")}>
-              Cancel
+              {tCommon("cancel")}
             </Button>
             <Button variant="destructive" disabled={pending} onClick={() => submit({ action: "reset", changeId })}>
-              Confirm reset
+              {t("edit.confirmReset")}
             </Button>
           </DialogFooter>
         </>
       ) : mode === "task" ? (
         <>
           <p className="text-sm text-muted-foreground">
-            Marking this task Done updates Current for the ward and removes this change from the variant.
+            {t("edit.taskHint")}
           </p>
           <FieldGroup className="gap-4">
             <Field>
-              <FieldLabel htmlFor="responsible">Responsible</FieldLabel>
+              <FieldLabel htmlFor="responsible">{t("edit.responsible")}</FieldLabel>
               <Select value={assigneeId} onValueChange={setAssigneeId} disabled={pending}>
                 <SelectTrigger id="responsible" className="w-full">
-                  <SelectValue placeholder="Choose a ward user" />
+                  <SelectValue placeholder={t("edit.chooseUser")} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
@@ -86,7 +91,7 @@ export function EditChange({
               </Select>
             </Field>
             <Field>
-              <FieldLabel htmlFor="task-note">Task note (optional)</FieldLabel>
+              <FieldLabel htmlFor="task-note">{t("edit.taskNote")}</FieldLabel>
               <Textarea
                 id="task-note"
                 value={note}
@@ -98,13 +103,13 @@ export function EditChange({
           </FieldGroup>
           <DialogFooter>
             <Button variant="outline" disabled={pending} onClick={() => setMode("details")}>
-              Back
+              {t("edit.back")}
             </Button>
             <Button
               disabled={pending || !assigneeId}
               onClick={() => submit({ action: "task", changeId, assigneeId, memo: note })}
             >
-              Create task
+              {t("edit.createTask")}
             </Button>
           </DialogFooter>
         </>
@@ -112,14 +117,13 @@ export function EditChange({
         <>
           {state === "conflict" && (
             <p className="text-destructive">
-              Conflict. This change cannot apply to the current assignments or member. Check the chart before
-              resetting it.
+              {t("edit.conflict")}
             </p>
           )}
-          {state === "fulfilled" && <p>Current callings already reflect this change.</p>}
+          {state === "fulfilled" && <p>{t("edit.fulfilled")}</p>}
           <FieldGroup className="gap-3">
             <Field>
-              <FieldLabel htmlFor="change-memo">Memo</FieldLabel>
+              <FieldLabel htmlFor="change-memo">{t("memo")}</FieldLabel>
               <Textarea
                 id="change-memo"
                 disabled={pending || !!task}
@@ -135,38 +139,38 @@ export function EditChange({
                 disabled={pending || !!task}
                 onCheckedChange={(checked) => setPray(checked === true)}
               />
-              <FieldLabel htmlFor="pray">Pray</FieldLabel>
+              <FieldLabel htmlFor="pray">{t("pray")}</FieldLabel>
             </Field>
           </FieldGroup>
           {task ? (
             <Button asChild variant="outline" className="h-auto min-h-9 whitespace-normal wrap-anywhere">
               <Link href={`/tasks?task=${encodeURIComponent(task.id)}`}>
-                View task · {task.status} · {task.assignee ?? "Unassigned"}{" "}
+                {t("edit.viewTask", { status: callingTaskStatus(task, tRoot), assignee: task.assignee ?? t("edit.unassigned") })}{" "}
                 <IconArrowRight data-icon="inline-end" />
               </Link>
             </Button>
           ) : (
             state === "pending" && (
               <Button variant="outline" disabled={pending || dirty} onClick={() => setMode("task")}>
-                Create task <IconArrowRight data-icon="inline-end" />
+                {t("edit.createTask")} <IconArrowRight data-icon="inline-end" />
               </Button>
             )
           )}
           <DialogFooter>
             {back && (
               <Button variant="ghost" disabled={pending} onClick={back}>
-                <IconArrowLeft data-icon="inline-start" /> Changes
+                <IconArrowLeft data-icon="inline-start" /> {t("edit.changes")}
               </Button>
             )}
             <Button variant="ghost" disabled={pending} onClick={() => setMode("reset")}>
-              <IconRestore data-icon="inline-start" /> Reset change
+              <IconRestore data-icon="inline-start" /> {t("edit.reset")}
             </Button>
             {!task && (
               <Button
                 disabled={pending || !dirty}
                 onClick={() => submit({ action: "note", changeId, pray, memo })}
               >
-                Save
+                {tCommon("save")}
               </Button>
             )}
           </DialogFooter>

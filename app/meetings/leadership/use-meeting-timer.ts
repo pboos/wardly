@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { createMeetingAlarm } from "@/lib/meetings/play-alarm";
+import { useTranslations } from "next-intl";
+import { AlarmError, createMeetingAlarm } from "@/lib/meetings/play-alarm";
 type Clock = {
   remainingMs: number;
   plannedMinutes: number;
@@ -23,6 +24,7 @@ function pauseClocks(current: Record<string, Clock>, time: number) {
   );
 }
 export function useMeetingTimer() {
+  const t = useTranslations("leadershipMeetings.sound");
   const [clocks, setClocks] = useState<Record<string, Clock>>({});
   const [muted, setMuted] = useState(false);
   const [soundError, setSoundError] = useState("");
@@ -50,16 +52,17 @@ export function useMeetingTimer() {
     if (sounded.current.has(key)) return;
     sounded.current.add(key);
     if (!muted && !alarm.current?.play())
-      setSoundError("Alarm sound is unavailable. Use Test sound to enable it.");
-  }, [runningId, expired, expiry, muted]);
+      setSoundError(t("alarmUnavailable"));
+  }, [runningId, expired, expiry, muted, t]);
+  function soundMessage(cause: unknown, fallback: "enableFailed" | "playFailed") {
+    return cause instanceof AlarmError ? t(cause.code) : t(fallback);
+  }
   function primeSound() {
     alarm.current ??= createMeetingAlarm();
     void alarm.current.prime().then(
       () => setSoundError(""),
       (cause: unknown) =>
-        setSoundError(
-          cause instanceof Error ? cause.message : "Unable to enable sound.",
-        ),
+        setSoundError(soundMessage(cause, "enableFailed")),
     );
   }
   return {
@@ -89,9 +92,7 @@ export function useMeetingTimer() {
           setSoundError("");
         },
         (cause: unknown) =>
-          setSoundError(
-            cause instanceof Error ? cause.message : "Unable to play sound.",
-          ),
+          setSoundError(soundMessage(cause, "playFailed")),
       );
     },
     start(id: string, minutes: number) {

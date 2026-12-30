@@ -22,6 +22,13 @@ the English or German [leading script](../sunday-meetings/leading.md). Time zone
 start time and zone affect subsequent [reminder scheduling](../tasks/reminders.md).
 No schema change or database reset is required.
 
+The form labels this setting **ward content language** and explains that each
+user's app language is chosen separately in their profile. UI strings, including
+action errors, use the `admin.ward` and shared `timeZone` message namespaces in
+the user's UI language; the ward name and time-zone identifiers stay as entered. Changing the content
+language never changes any user's UI language, and vice versa; see
+[languages](../languages/README.md).
+
 ## Implementation and verification
 
 - [Page](../../../app/admin/ward/page.tsx) loads the authenticated ward.

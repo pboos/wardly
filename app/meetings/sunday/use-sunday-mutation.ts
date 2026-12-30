@@ -2,6 +2,7 @@
 import { useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 export type SundayMutationRunner = (
   action: () => Promise<unknown>,
@@ -11,6 +12,7 @@ export type SundayMutationRunner = (
 /** Keep actions and the refreshed server view in one pending transition. */
 export function useSundayMutation() {
   const router = useRouter();
+  const t = useTranslations("sundayMeetings");
   const [pending, startTransition] = useTransition();
   const busy = useRef(false);
   const run: SundayMutationRunner = (action, fallback) => {
@@ -22,7 +24,7 @@ export function useSundayMutation() {
         router.refresh();
       } catch (error) {
         toast.error(error instanceof Error ? error.message : fallback, {
-          action: { label: "Reload", onClick: () => router.refresh() },
+          action: { label: t("reload"), onClick: () => router.refresh() },
         });
       } finally {
         busy.current = false;

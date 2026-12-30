@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useTranslations } from "next-intl";
 import type { AuthFailure } from "@/lib/auth/action-result";
 
 export function SessionRecoveryDialog({
@@ -22,6 +23,7 @@ export function SessionRecoveryDialog({
   checking: boolean;
   checkSession: () => Promise<void>;
 }) {
+  const t = useTranslations("session");
   const changed = failure === "session_changed";
   return (
     <Dialog open={failure !== null}>
@@ -33,12 +35,10 @@ export function SessionRecoveryDialog({
       >
         <DialogHeader>
           <DialogTitle>
-            {changed ? "Your account changed" : "Your session expired"}
+            {changed ? t("changedTitle") : t("expiredTitle")}
           </DialogTitle>
           <DialogDescription>
-            {changed
-              ? "Sign in with the original account and ward to continue. Your unsaved inputs remain in this tab."
-              : "Log in in another tab, then return here and retry your change. Your unsaved inputs remain in this tab."}
+            {changed ? t("changedDescription") : t("expiredDescription")}
           </DialogDescription>
         </DialogHeader>
         {message && (
@@ -52,12 +52,12 @@ export function SessionRecoveryDialog({
             onClick={() => void checkSession()}
             disabled={checking}
           >
-            {checking ? "Checking…" : "Check login"}
+            {checking ? t("checking") : t("checkLogin")}
           </Button>
           {changed ? (
             <form action="/logout" method="post" target="_blank">
               <Button type="submit" className="w-full">
-                Switch account in a new tab
+                {t("switchAccount")}
               </Button>
             </form>
           ) : (
@@ -67,7 +67,7 @@ export function SessionRecoveryDialog({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Log in in a new tab
+                {t("logInNewTab")}
               </a>
             </Button>
           )}

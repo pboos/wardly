@@ -10,8 +10,9 @@ The reader defaults to short notes. Its top button switches to detailed reading
 text with `?mode=detailed`; switching back removes the query. Only the exact
 `detailed` value selects detailed text, including after reload. Both modes keep
 the same dated meeting and use no client mode state.
-The edit and mode-switch buttons use English UI labels, independent of the ward
-content language. Their labels live in the reader component, outside the script copy.
+The edit and mode-switch buttons use the user's UI language (`sundayMeetings`
+messages), independent of the ward content language. Their labels live in the reader
+component, outside the script copy.
 
 The reading view uses large responsive text, bold participant names, simple lists,
 subheadings and horizontal separators. It has no editing controls and does not
@@ -47,7 +48,9 @@ includes two visible bracketed pause instructions.
   numbers and resolved titles use the same bold highlight as names, with generic
   emphasis spans. Missing prompts retain their warning style.
 - Musical numbers show saved content or task title and optional named performers,
-  with thanks only for named performers. Detailed text uses a fuller introduction.
+  with thanks only for named performers. Without content or task, the ward-language
+  label introduces the performers, or the missing-details prompt when none are named.
+  Detailed text uses a fuller introduction.
   Empty optional interludes are omitted. Transitions render a horizontal separator.
 - Notes show only the labeled sacrament hymn, a separate sentence announcing
   blessing/passing after the hymn, and a stop separator. Detailed text retains

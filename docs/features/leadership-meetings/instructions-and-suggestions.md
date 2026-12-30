@@ -58,7 +58,9 @@ command. Reusing a UUID for a different operation is rejected.
 ## Implementation and verification
 
 [Catalog defaults](../../../lib/leadership-meetings/suggestions.ts) supply the
-order, instructions, relevance, and recurrence. [Suggestion commands](../../../lib/leadership-meetings/suggestion-service.ts)
+order, relevance, Handbook source, and recurrence; titles and instructions come from
+the `leadershipMeetings.catalog` messages via [suggestion text](../../../lib/leadership-meetings/suggestion-text.ts)
+(see [Languages](README.md#languages)). [Suggestion commands](../../../lib/leadership-meetings/suggestion-service.ts)
 share [eligibility](../../../lib/leadership-meetings/suggestion-state.ts) with the
 loader. [Bulk ordering](../../../lib/leadership-meetings/suggestion-order.ts) keeps
 fixed discussion slots. The [Markdown renderer](../../../app/meetings/leadership/markdown-instructions.tsx)

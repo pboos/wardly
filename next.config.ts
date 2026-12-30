@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 // Fail at startup/build if the development login is accidentally enabled.
 // Keep config self-contained: the Docker runner does not copy application sources.
@@ -8,6 +9,8 @@ if (
 ) {
   throw new Error("LOCAL_AUTH_BYPASS is only allowed in development.");
 }
+
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 // Baseline policy that does not restrict scripts/styles (that would need
 // per-request nonces); it blocks framing, plugins, <base> and foreign form targets.
@@ -43,4 +46,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

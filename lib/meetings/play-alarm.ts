@@ -1,3 +1,14 @@
+/** Expected alarm failure; `code` lets the UI show a translated message. */
+export class AlarmError extends Error {
+  readonly code: "unavailable" | "unsupported" | "blocked";
+
+  constructor(code: AlarmError["code"], message: string) {
+    super(message);
+    this.name = "AlarmError";
+    this.code = code;
+  }
+}
+
 function playBeep(ctx: AudioContext, startTime: number) {
   const oscillator = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -20,14 +31,14 @@ export function createMeetingAlarm() {
   return {
     async prime() {
       if (typeof window === "undefined")
-        throw new Error("Sound is unavailable.");
+        throw new AlarmError("unavailable", "Sound is unavailable.");
       const Constructor = window.AudioContext;
       if (!Constructor)
-        throw new Error("This browser does not support alarm sound.");
+        throw new AlarmError("unsupported", "This browser does not support alarm sound.");
       context ??= new Constructor();
       await context.resume();
       if (context.state !== "running")
-        throw new Error("Sound is blocked. Use Test sound to enable it.");
+        throw new AlarmError("blocked", "Sound is blocked. Use Test sound to enable it.");
     },
     play() {
       if (context?.state !== "running") return false;

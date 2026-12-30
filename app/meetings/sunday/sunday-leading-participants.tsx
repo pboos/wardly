@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import {
   Card,
   CardContent,
@@ -24,10 +25,11 @@ export function SundayLeadingParticipants({
   showSupportText: boolean;
   supportText: SundayMeetingSupportText[];
 }) {
+  const t = useTranslations("sundayMeetings");
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Meeting context</CardTitle>
+        <CardTitle>{t("leading.meetingContext")}</CardTitle>
         {meeting.information && (
           <CardDescription>{meeting.information}</CardDescription>
         )}
@@ -37,31 +39,31 @@ export function SundayLeadingParticipants({
           meeting={meeting}
           members={members}
           type="leader"
-          label="Meeting leader"
+          label={t("leading.meetingLeader")}
         />
         <SundayContextPeople
           meeting={meeting}
           members={members}
           type="organist"
-          label="Organist"
+          label={t("items.organist")}
         />
         <SundayContextPeople
           meeting={meeting}
           members={members}
           type="music_conductor"
-          label="Music conductor"
+          label={t("items.music_conductor")}
         />
         <SundayContextPeople
           meeting={meeting}
           members={members}
           type="visitor"
-          label="Visitor"
+          label={t("items.visitor")}
         />
         <SundayContextPeople
           meeting={meeting}
           members={members}
           type="presiding"
-          label="Presiding"
+          label={t("items.presiding")}
         />
         {showSupportText && supportText.length > 0 && (
           <div className="flex flex-col gap-2 rounded-md bg-muted p-3 text-sm text-muted-foreground">

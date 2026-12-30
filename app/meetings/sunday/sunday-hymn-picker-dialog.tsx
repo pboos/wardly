@@ -1,5 +1,7 @@
 "use client";
 import { useCallback, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -43,6 +45,9 @@ export function SundayHymnPickerDialog({
   onCloseAutoFocus?: (event: Event) => void;
 }) {
   const { hymns, lastSung } = useSundayHymns();
+  const t = useTranslations("sundayMeetings.hymns");
+  const tCommon = useTranslations("common");
+  const { calendar } = useFormatDate();
   const inputRef = useRef<HTMLInputElement>(null);
   const focusInput = useCallback(
     (input: HTMLInputElement | null) => {
@@ -71,6 +76,7 @@ export function SundayHymnPickerDialog({
     ...(musical ? ["musical"] : []),
   ];
   const selected = values.includes(selectedValue) ? selectedValue : values[0];
+  const lastSungDate = selected ? lastSung[Number(selected)] : undefined;
   function save(value = selected) {
     if (!value || pending) return;
     onSave(
@@ -100,11 +106,9 @@ export function SundayHymnPickerDialog({
       }}
     >
       <DialogHeader>
-        <DialogTitle>Select hymn</DialogTitle>
+        <DialogTitle>{t("selectHymn")}</DialogTitle>
         <DialogDescription>
-          Enter a hymn number. Press Enter to select.
-          {allowMusicalNumber &&
-            " Or type musical-number details and performer names. Choose the last suggestion to save your text as a musical number."}
+          {allowMusicalNumber ? t("descriptionWithMusical") : t("description")}
         </DialogDescription>
       </DialogHeader>
       <form
@@ -131,13 +135,13 @@ export function SundayHymnPickerDialog({
             ref={focusInput}
             aria-label={
               allowMusicalNumber
-                ? "Hymn number or musical number"
-                : "Hymn number"
+                ? t("inputLabelWithMusical")
+                : t("inputLabel")
             }
             placeholder={
               allowMusicalNumber
-                ? "Hymn number or musical-number details…"
-                : "Enter hymn number…"
+                ? t("placeholderWithMusical")
+                : t("placeholder")
             }
             value={query}
             disabled={pending}
@@ -146,7 +150,7 @@ export function SundayHymnPickerDialog({
               setSelectedValue("");
             }}
           />
-          <CommandList className="max-h-[min(16rem,40svh)]" aria-label="Hymns">
+          <CommandList className="max-h-[min(16rem,40svh)]" aria-label={t("listLabel")}>
             <CommandGroup>
               {manual && (
                 <CommandItem
@@ -154,7 +158,7 @@ export function SundayHymnPickerDialog({
                   disabled={pending}
                   onSelect={() => save(String(number))}
                 >
-                  Hymn {number} — title unavailable
+                  {t("titleUnavailable", { number: String(number) })}
                 </CommandItem>
               )}
               {choices.map((hymn) => (
@@ -178,7 +182,7 @@ export function SundayHymnPickerDialog({
                   <span className="flex min-w-0 flex-col gap-1 whitespace-normal break-words">
                     <span>{query.trim()}</span>
                     <span className="text-muted-foreground">
-                      Enter to add a musical number
+                      {t("enterToAddMusical")}
                     </span>
                   </span>
                 </CommandItem>
@@ -187,15 +191,17 @@ export function SundayHymnPickerDialog({
             {!values.length && (
               <p className="px-3 py-4 text-sm text-muted-foreground">
                 {allowMusicalNumber
-                  ? "Enter a hymn number or musical-number details."
-                  : "Enter a whole hymn number from 1 to 9999."}
+                  ? t("emptyWithMusical")
+                  : t("empty")}
               </p>
             )}
           </CommandList>
         </Command>
         {selected && selected !== "musical" && (
           <p aria-live="polite" className="text-sm text-muted-foreground">
-            Last sung: {lastSung[Number(selected)] ?? "Never recorded"}
+            {lastSungDate
+              ? t("lastSung", { date: calendar(lastSungDate, "short") })
+              : t("neverSung")}
           </p>
         )}
         {error && (
@@ -218,7 +224,7 @@ export function SundayHymnPickerDialog({
                 })
               }
             >
-              Clear
+              {t("clear")}
             </Button>
           )}
           <Button
@@ -227,14 +233,14 @@ export function SundayHymnPickerDialog({
             disabled={pending}
             onClick={onCancel}
           >
-            Cancel
+            {tCommon("cancel")}
           </Button>
           <Button type="submit" disabled={pending || !selected}>
             {pending
-              ? "Saving…"
+              ? t("saving")
               : selected === "musical"
-                ? "Add musical number"
-                : "Select hymn"}
+                ? t("addMusicalNumber")
+                : t("selectHymn")}
           </Button>
         </DialogFooter>
       </form>

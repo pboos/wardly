@@ -1,3 +1,4 @@
+import { leadershipError } from "./error-messages";
 import { localToday } from "./calendar";
 import { itemForWard, seriesForWard, type Db } from "./store";
 
@@ -8,10 +9,10 @@ export async function removeAgenda(
   scope: "this" | "future",
 ) {
   if (scope !== "this" && scope !== "future")
-    throw new Error("Choose a removal scope.");
+    throw leadershipError("chooseRemovalScope");
   const item = await itemForWard(db, wardId, itemId);
   if (!["pending", "removed"].includes(item.outcome))
-    throw new Error("Only pending items can be removed.");
+    throw leadershipError("onlyPendingRemoved");
   const templateIds = item.occurrences.map((o) => o.occurrence.template_id);
   const series = await seriesForWard(db, wardId, item.meeting.series_id);
   if (scope === "future")
@@ -67,9 +68,7 @@ export async function restoreAgenda(db: Db, wardId: string, itemId: string) {
   const item = await itemForWard(db, wardId, itemId);
   if (item.outcome === "pending") return;
   if (item.outcome !== "removed")
-    throw new Error(
-      "Only a removed occurrence can be restored. Completed discussions remain in history.",
-    );
+    throw leadershipError("onlyRemovedRestored");
   await db.meeting_agenda_occurrence.updateMany({
     where: {
       id: { in: item.occurrences.map((o) => o.occurrence_id) },

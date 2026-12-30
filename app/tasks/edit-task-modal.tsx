@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
 import { Button } from "@/components/ui/button";
 import { Combobox, type ComboboxItem } from "@/components/ui/combobox";
 import {
@@ -12,7 +14,7 @@ import {
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { parseTaskDate, resolveHideUntil, taskDateLabel } from "@/lib/tasks/dates";
+import { parseTaskDate, resolveHideUntil, TaskDateError } from "@/lib/tasks/dates";
 import { resolveTaskType } from "@/lib/tasks/details";
 import { withAaronicSustaining } from "@/lib/tasks/calling-details";
 import { changedTaskFields, taskEditValues, type TaskPatch } from "@/lib/tasks/edit";
@@ -47,6 +49,11 @@ export function EditTaskModal({
   onClose: () => void;
   onSave: (patch: TaskPatch) => Promise<void>;
 }) {
+  const t = useTranslations("tasks.edit");
+  const tDates = useTranslations("tasks.dateFields");
+  const tCommon = useTranslations("common");
+  const tAssignee = useTranslations("assignee");
+  const { calendar } = useFormatDate();
   const [initial] = useState(() => taskEditValues(task));
   const baseType = findTaskType(taskTypes, task.type);
   const release = task.type === "calling_release";
@@ -90,25 +97,28 @@ export function EditTaskModal({
   let hideError: string | null = null;
   let parsedDueDate: string | null = null;
   let parsedHideUntil: string | null = null;
+  const dateError = (error: unknown, field: string) => error instanceof TaskDateError
+    ? tDates(`errors.${error.code}`, { field })
+    : error instanceof Error ? error.message : tDates("errors.invalidDate", { field });
   try { parsedDueDate = parseTaskDate(dueDate, "Due date"); }
-  catch (error) { dueError = error instanceof Error ? error.message : "Invalid due date."; }
+  catch (error) { dueError = dateError(error, tDates("dueDate")); }
   try { parsedHideUntil = resolveHideUntil(hideUntil, today); }
-  catch (error) { hideError = error instanceof Error ? error.message : "Invalid hide until date."; }
+  catch (error) { hideError = dateError(error, tDates("hideUntil")); }
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     if (saving.current || dueError || hideError) return;
     const titleValue = title.trim() || null;
     if ((memberRequired || (titleOnlyOrdination && !titleValue)) && !memberId) {
-      setError("Choose a member.");
+      setError(t("errors.chooseMember"));
       return;
     }
     if (detailsDraft && !details) {
-      setError("Complete the task details before saving.");
+      setError(t("errors.detailsBeforeSave"));
       return;
     }
     if (details?.kind === "member_welcome" && !memberId && !titleValue) {
-      setError("Enter the member’s name.");
+      setError(t("errors.memberName"));
       return;
     }
 
@@ -130,7 +140,7 @@ export function EditTaskModal({
       if (Object.keys(patch).length) await onSave(patch);
       onClose();
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Failed to save task.");
+      setError(error instanceof Error ? error.message : t("errors.saveFailed"));
     } finally {
       saving.current = false;
       setPending(false);
@@ -150,14 +160,14 @@ export function EditTaskModal({
         aria-describedby={undefined}
       >
         <DialogHeader>
-          <DialogTitle>Edit task</DialogTitle>
+          <DialogTitle>{t("title")}</DialogTitle>
           {baseType && <TypeBadge taskType={baseType} size="big" />}
         </DialogHeader>
         <form onSubmit={handleSubmit} className="flex min-w-0 flex-col gap-4">
           <fieldset disabled={pending} className="min-w-0">
             <FieldGroup className="gap-4">
               <Field className="gap-1.5">
-                <FieldLabel htmlFor="edit-member">Member</FieldLabel>
+                <FieldLabel htmlFor="edit-member">{t("member")}</FieldLabel>
                 <Combobox
                   id="edit-member"
                   items={memberItems}
@@ -173,18 +183,18 @@ export function EditTaskModal({
                     }
                     setMemberId(id);
                   }}
-                  placeholder="Select member"
-                  searchPlaceholder="Search members…"
-                  emptyText="No members found."
+                  placeholder={t("selectMember")}
+                  searchPlaceholder={t("searchMembers")}
+                  emptyText={t("noMembers")}
                   clearable={!memberRequired}
-                  clearLabel="No member"
+                  clearLabel={t("noMember")}
                   className="min-h-11"
                 />
               </Field>
 
               {showTitle && (
                 <Field className="gap-1.5">
-                  <FieldLabel htmlFor="edit-title">{kind === "member_welcome" ? "Name" : "Title"}</FieldLabel>
+                  <FieldLabel htmlFor="edit-title">{kind === "member_welcome" ? t("name") : t("titleLabel")}</FieldLabel>
                   <Input id="edit-title" value={title} onChange={(event) => setTitle(event.target.value)} className="min-h-11" />
                 </Field>
               )}
@@ -205,18 +215,18 @@ export function EditTaskModal({
                 />
               ) : kind && (
                 <Field className="gap-1.5">
-                  <FieldDescription>This task was saved without {kind === "priesthood_aaronic" ? "ordination" : baseType?.name.toLowerCase() ?? "task"} details.</FieldDescription>
+                  <FieldDescription>{t("savedWithoutDetails", { kind: release ? "calling_release" : kind })}</FieldDescription>
                   <Button type="button" variant="outline" className="w-fit" onClick={() =>
                     setDetailsDraft(makeTaskDetailsDraft(kind, currentYear, birthYear))
                   }>
-                    Add details
+                    {t("addDetails")}
                   </Button>
                 </Field>
               )}
 
               {typeDef && (
                 <Field className="gap-1.5">
-                  <FieldLabel htmlFor="edit-status">Status</FieldLabel>
+                  <FieldLabel htmlFor="edit-status">{t("status")}</FieldLabel>
                   <StatePicker
                     id="edit-status"
                     typeDef={typeDef}
@@ -230,39 +240,39 @@ export function EditTaskModal({
 
               <FieldGroup className="grid gap-4 sm:grid-cols-2">
                 <Field className="min-w-0 gap-1.5">
-                  <FieldLabel htmlFor="edit-assignee">Assignee</FieldLabel>
+                  <FieldLabel htmlFor="edit-assignee">{t("assignee")}</FieldLabel>
                   <Combobox
                     items={userItems}
                     id="edit-assignee"
                     value={assignedUserId}
                     onChange={setAssignedUserId}
-                    placeholder="Select assignee"
-                    searchPlaceholder="Search users…"
-                    emptyText="No users found."
+                    placeholder={t("selectAssignee")}
+                    searchPlaceholder={tAssignee("searchPlaceholder")}
+                    emptyText={tAssignee("empty")}
                     clearable
-                    clearLabel="No assignee"
+                    clearLabel={tAssignee("none")}
                     className="min-h-11"
                   />
                 </Field>
                 <Field className="min-w-0 gap-1.5">
-                  <FieldLabel htmlFor="edit-owner">Owner</FieldLabel>
+                  <FieldLabel htmlFor="edit-owner">{t("owner")}</FieldLabel>
                   <Combobox
                     id="edit-owner"
                     items={userItems}
                     value={ownerUserId}
                     onChange={setOwnerUserId}
-                    placeholder="Select owner"
-                    searchPlaceholder="Search users…"
-                    emptyText="No users found."
+                    placeholder={t("selectOwner")}
+                    searchPlaceholder={tAssignee("searchPlaceholder")}
+                    emptyText={tAssignee("empty")}
                     clearable
-                    clearLabel="No owner"
+                    clearLabel={t("noOwner")}
                     className="min-h-11"
                   />
                 </Field>
               </FieldGroup>
 
               <Field className="gap-1.5">
-                <FieldLabel htmlFor="edit-description">Description</FieldLabel>
+                <FieldLabel htmlFor="edit-description">{t("description")}</FieldLabel>
                 <Textarea
                   id="edit-description"
                   value={description}
@@ -279,7 +289,7 @@ export function EditTaskModal({
                 dueError={dueError}
                 hideError={hideError}
                 hidePreview={parsedHideUntil
-                  ? parsedHideUntil > today ? `Visible on ${taskDateLabel(parsedHideUntil)}.` : "Visible now."
+                  ? parsedHideUntil > today ? t("visibleOn", { date: calendar(parsedHideUntil) }) : t("visibleNow")
                   : null}
               />
             </FieldGroup>
@@ -287,9 +297,9 @@ export function EditTaskModal({
 
           {error && <FieldError>{error}</FieldError>}
           <DialogFooter>
-            <Button type="button" variant="outline" disabled={pending} onClick={onClose}>Cancel</Button>
+            <Button type="button" variant="outline" disabled={pending} onClick={onClose}>{tCommon("cancel")}</Button>
             <Button type="submit" disabled={pending || !!dueError || !!hideError}>
-              {pending ? "Saving…" : "Save"}
+              {pending ? t("saving") : tCommon("save")}
             </Button>
           </DialogFooter>
         </form>

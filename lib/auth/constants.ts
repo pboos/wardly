@@ -20,3 +20,7 @@ export const LOGIN_REQUEST_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 export const JWT_LIFETIME = "24h"; // jose setExpirationTime string
 export const JWT_REFRESH_THRESHOLD_MS = 12 * 60 * 60 * 1000; // refresh if <12h left
 export const SESSION_COOKIE_MAX_AGE_S = 24 * 60 * 60; // 24h, matches JWT_LIFETIME
+
+// --- UI language cookie (readable by the client; not a secret) ---
+export const LOCALE_COOKIE_NAME = "wardly_locale";
+export const LOCALE_COOKIE_MAX_AGE_SECONDS = 365 * 24 * 60 * 60; // 1 year

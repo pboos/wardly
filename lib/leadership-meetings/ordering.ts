@@ -1,3 +1,4 @@
+import { leadershipError } from "./error-messages";
 import type { Db } from "./store";
 import { meetingForWard } from "./store";
 import { localToday, parseRule } from "./calendar";
@@ -87,9 +88,7 @@ export async function saveFutureOrder(
     new Set(itemIds).size !== rows.length ||
     rows.some((r) => !itemIds.includes(r.id))
   )
-    throw new Error(
-      "The agenda changed. Refresh before saving its future order.",
-    );
+    throw leadershipError("agendaChangedFutureOrder");
   const templates = await activeTemplates(db, meeting.series_id);
   const active = new Set(templates.map((t) => t.id));
   const represented = [
@@ -103,9 +102,7 @@ export async function saveFutureOrder(
     ),
   ];
   if (represented.length < 2)
-    throw new Error(
-      "Choose at least two recurring items to save their future order.",
-    );
+    throw leadershipError("futureOrderTooFew");
   const representedSet = new Set(represented);
   let index = 0;
   const ordered = templates.map((t) =>

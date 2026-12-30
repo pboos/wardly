@@ -167,7 +167,10 @@ function resolveCalling(base: TaskType, details: CallingDetails | null): TaskSta
         const label = audience === "age_group"
           ? "Sustain in age group"
           : `Sustain in ${quorumLabel ?? "elders quorum"}`;
-        return { ...state, label, sunday_meeting_item_type: null };
+        const label_key = audience === "age_group"
+          ? "sustain_age_group"
+          : `sustain_${quorumLabel ? `${details.quorum}_quorum` : "elders_quorum"}`;
+        return { ...state, label, label_key, sunday_meeting_item_type: null };
       }
       if (audience !== "ward" && state.sunday_meeting_item_type === "sustain") {
         return { ...state, sunday_meeting_item_type: null };
@@ -182,12 +185,19 @@ function resolveAaronic(base: TaskType, details: AaronicDetails | null): TaskSta
     .map((state): TaskState => {
       if (details && state.sunday_meeting_item_type === "sustain") return state;
       if (state.state === "sustain" && details) {
-        return { ...state, label: "Sustain in sacrament meeting", sunday_meeting_item_type: "sustain" };
+        return {
+          ...state,
+          label: "Sustain in sacrament meeting",
+          label_key: "sustain_sacrament_meeting",
+          sunday_meeting_item_type: "sustain",
+        };
       }
-      const label = state.state === "confer_ordain" && details
-        ? details.firstConferral ? "Confer & Ordain" : "Ordain"
-        : state.label;
-      return { ...state, label, sunday_meeting_item_type: null };
+      if (state.state === "confer_ordain" && details) {
+        return details.firstConferral
+          ? { ...state, label: "Confer & Ordain", label_key: "confer_ordain_first", sunday_meeting_item_type: null }
+          : { ...state, label: "Ordain", label_key: "ordain", sunday_meeting_item_type: null };
+      }
+      return { ...state, sunday_meeting_item_type: null };
     });
 
   if (!details && !states.some((state) => state.id)) {
@@ -218,11 +228,13 @@ export function resolveTaskType(base: TaskType, details: TaskDetails | null): Ta
       break;
     case "member_welcome":
       states = base.states.map((state) => {
-        const label = state.state === "todo" && !state.id && details?.kind === "member_welcome"
-          ? details.reason === "moved_in" ? "Obtain membership record" : "Verify baptism and confirmation"
-          : state.label;
         const sunday_meeting_item_type = state.state === "welcome" ? "member_welcome" : null;
-        return { ...state, label, sunday_meeting_item_type };
+        if (state.state === "todo" && !state.id && details?.kind === "member_welcome") {
+          return details.reason === "moved_in"
+            ? { ...state, label: "Obtain membership record", label_key: "todo_moved_in", sunday_meeting_item_type }
+            : { ...state, label: "Verify baptism and confirmation", label_key: "todo_recent_convert", sunday_meeting_item_type };
+        }
+        return { ...state, sunday_meeting_item_type };
       });
       break;
     default:

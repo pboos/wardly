@@ -22,7 +22,14 @@ export const getSessionUser = cache(async () => {
   if (!payload) return null;
   return prisma.user.findUnique({
     where: { id: payload[CLAIM_USER_ID] },
-    select: { id: true, email: true, name: true, ward_id: true },
+    select: {
+      id: true,
+      email: true,
+      name: true,
+      ward_id: true,
+      locale: true,
+      date_format: true,
+    },
   });
 });
 

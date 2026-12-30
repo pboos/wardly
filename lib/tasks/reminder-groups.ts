@@ -2,7 +2,7 @@ import type { DigestTask } from "./reminder-email";
 
 const GROUPS = [
   {
-    name: "Temple",
+    key: "temple",
     types: [
       "temple_recommend",
       "temple_recommend_limited",
@@ -11,12 +11,12 @@ const GROUPS = [
     ],
   },
   {
-    name: "Priesthood",
+    key: "priesthood",
     types: ["priesthood_aaronic", "priesthood_aaronic_adult", "priesthood_melchizedek"],
   },
-  { name: "Callings", types: ["calling", "calling_release"] },
+  { key: "callings", types: ["calling", "calling_release"] },
   {
-    name: "Interviews & recommendations",
+    key: "interviews",
     types: [
       "youth_interview",
       "check_in",
@@ -25,11 +25,13 @@ const GROUPS = [
     ],
   },
   {
-    name: "Children & ordinances",
+    key: "children",
     types: ["child_baptism", "child_naming_blessing"],
   },
-  { name: "Other tasks", types: [] },
-];
+  { key: "other", types: [] },
+] as const satisfies readonly { key: string; types: readonly string[] }[];
+
+export type DigestGroupKey = (typeof GROUPS)[number]["key"];
 
 export function digestProgress(task: DigestTask): number {
   return Number.isFinite(task.progress)
@@ -37,10 +39,11 @@ export function digestProgress(task: DigestTask): number {
     : 0;
 }
 
-/** Stable ties retain the service's newest-created-first input order. */
+/** Groups carry stable keys; renderers translate them. Stable ties retain the service's newest-created-first input order. */
 export function groupDigestTasks(tasks: DigestTask[]) {
   const grouped = GROUPS.map((group) => ({
     ...group,
+    types: group.types as readonly string[],
     tasks: [] as DigestTask[],
   }));
   for (const task of tasks) {
@@ -52,7 +55,7 @@ export function groupDigestTasks(tasks: DigestTask[]) {
   return grouped
     .filter((group) => group.tasks.length)
     .map((group) => ({
-      name: group.name,
+      key: group.key,
       tasks: group.tasks.sort(
         (a, b) =>
           digestProgress(b) - digestProgress(a) || a.type.localeCompare(b.type),

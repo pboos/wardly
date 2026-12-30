@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { FieldDescription, FieldGroup, FieldSet } from "@/components/ui/field";
 import type {
   AgendaRow,
@@ -19,15 +20,18 @@ export function DiscussionAssignment({
   pending: boolean;
   onSave: (command: MeetingCommand) => Promise<boolean>;
 }) {
+  const t = useTranslations("leadershipMeetings.assignment");
   const defaultName =
     data.users.find((user) => user.id === item.defaultAssignedUserId)?.name ??
-    "Unassigned";
+    t("unassigned");
   if (!editable)
     return (
       <p className="text-sm text-muted-foreground">
-        Assigned to:{" "}
-        {data.users.find((user) => user.id === item.assignedUserId)?.name ??
-          "Unassigned"}
+        {t("assignedToValue", {
+          name:
+            data.users.find((user) => user.id === item.assignedUserId)?.name ??
+            t("unassigned"),
+        })}
       </p>
     );
   return (
@@ -35,7 +39,7 @@ export function DiscussionAssignment({
       <FieldGroup>
         <ChoiceField
           id="discussion-assignee"
-          label="Assigned to"
+          label={t("assignedTo")}
           value={
             !item.assignmentOverridden &&
             item.assignedUserId === item.defaultAssignedUserId
@@ -58,14 +62,14 @@ export function DiscussionAssignment({
           options={[
             {
               value: "default",
-              label: `Use ${item.repeating ? "recurring " : ""}default (${defaultName})`,
+              label: t(item.repeating ? "useRecurringDefault" : "useDefault", { name: defaultName }),
             },
-            { value: "unassigned", label: "Unassigned" },
+            { value: "unassigned", label: t("unassigned") },
             ...data.users.map((user) => ({ value: user.id, label: user.name })),
           ]}
         />
         <FieldDescription>
-          Changes apply to this discussion only.
+          {t("thisDiscussionOnly")}
         </FieldDescription>
       </FieldGroup>
     </FieldSet>

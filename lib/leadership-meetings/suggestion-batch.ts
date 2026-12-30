@@ -4,11 +4,11 @@ import { localToday, scheduleThrough } from "./calendar";
 import { recurrenceDues, targetForDue } from "./reconciliation-rules";
 import { nextTemplatePosition } from "./ordering";
 import { ensureSchedule, reconcile, type Db } from "./store";
+import { suggestionAnchor, type Suggestion } from "./suggestions";
 import {
-  suggestionAnchor,
-  suggestionInstructions,
-  type Suggestion,
-} from "./suggestions";
+  englishSuggestionText,
+  type SuggestionLocalizer,
+} from "./suggestion-localizer";
 
 export async function createSuggestedAgenda(
   db: Db,
@@ -19,26 +19,30 @@ export async function createSuggestedAgenda(
     series: { time_zone: string };
   },
   suggestions: Suggestion[],
+  localize: SuggestionLocalizer = englishSuggestionText,
 ) {
   if (!suggestions.length) return;
   const today = localToday(meeting.series.time_zone);
   const through = scheduleThrough(today);
   await ensureSchedule(db, meeting.series_id, through);
   const position = await nextTemplatePosition(db, meeting.series_id);
-  const templates = suggestions.map((suggestion, index) => ({
-    id: randomUUID(),
-    topic_id: randomUUID(),
-    position: position + index,
-    series_id: meeting.series_id,
-    title: suggestion.title,
-    instructions: suggestionInstructions(suggestion),
-    duration_minutes: suggestion.duration,
-    recurrence: JSON.stringify(suggestion.recurrence),
-    anchor_date: suggestionAnchor(suggestion.key, meeting.date),
-    suggestion_key: suggestion.key,
-    after_date: null,
-    after_meeting_date: null,
-  }));
+  const templates = suggestions.map((suggestion, index) => {
+    const text = localize(suggestion);
+    return {
+      id: randomUUID(),
+      topic_id: randomUUID(),
+      position: position + index,
+      series_id: meeting.series_id,
+      title: text.title,
+      instructions: text.instructions,
+      duration_minutes: suggestion.duration,
+      recurrence: JSON.stringify(suggestion.recurrence),
+      anchor_date: suggestionAnchor(suggestion.key, meeting.date),
+      suggestion_key: suggestion.key,
+      after_date: null,
+      after_meeting_date: null,
+    };
+  });
   const meetings = await db.leadership_meeting.findMany({
     where: { series_id: meeting.series_id },
     orderBy: { date: "asc" },

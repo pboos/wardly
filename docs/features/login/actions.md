@@ -20,6 +20,8 @@ their own validation and guards; they do not use session recovery.
 - [Mutation hook](../../../lib/actions/use-app-mutation.ts) binds the action to
   the current React context and exposes `execute` and `isPending`. It counts
   concurrent invocations, clears pending state on failure, and never retries.
+  It replaces the English text of auth failures with the user's language
+  (`session.*` messages) before rejecting.
 - [Execution helper](../../../lib/actions/execute-action.ts) unwraps the typed
   result, notifies session recovery for auth failures, and rejects into the
   caller's existing catch/finally path. It knows no dialog, global client state,

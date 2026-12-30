@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -13,35 +14,36 @@ export function TaskDateFields({
   hideError: string | null;
   hidePreview: string | null;
 }) {
+  const t = useTranslations("tasks.dateFields");
   return (
     <FieldGroup>
       <Field data-invalid={!!dueError}>
-        <FieldLabel htmlFor="edit-due-date">Due date</FieldLabel>
+        <FieldLabel htmlFor="edit-due-date">{t("dueDate")}</FieldLabel>
         <div className="flex items-center gap-2">
           <Input id="edit-due-date" type="date" value={dueDate}
             onChange={(event) => onDueDateChange(event.target.value)}
             aria-invalid={!!dueError} aria-describedby={dueError ? "edit-due-error" : undefined} />
           <Button type="button" variant="ghost" size="sm" disabled={!dueDate}
-            onClick={() => onDueDateChange("")} aria-label="Clear due date">Clear</Button>
+            onClick={() => onDueDateChange("")} aria-label={t("clearDueDate")}>{t("clear")}</Button>
         </div>
         {dueError && <FieldError id="edit-due-error">{dueError}</FieldError>}
       </Field>
       <Field data-invalid={!!hideError}>
-        <FieldLabel htmlFor="edit-hide-until">Hide until</FieldLabel>
+        <FieldLabel htmlFor="edit-hide-until">{t("hideUntil")}</FieldLabel>
         <div className="flex items-center gap-2">
           <Input id="edit-hide-until" value={hideUntil}
             onChange={(event) => onHideUntilChange(event.target.value)}
-            placeholder="YYYY-MM-DD or 5d, 2w, 1m" autoComplete="off"
+            placeholder={t("hidePlaceholder")} autoComplete="off"
             aria-invalid={!!hideError}
             aria-describedby={hideError ? "edit-hide-help edit-hide-error" : "edit-hide-help edit-hide-preview"} />
           <Button type="button" variant="ghost" size="sm" disabled={!hideUntil}
-            onClick={() => onHideUntilChange("")} aria-label="Clear hide until date">Clear</Button>
+            onClick={() => onHideUntilChange("")} aria-label={t("clearHideUntil")}>{t("clear")}</Button>
         </div>
         <FieldDescription id="edit-hide-help">
-          Enter a date (YYYY-MM-DD) or days, weeks, or months from today in the ward’s time zone.
+          {t("hideHelp")}
         </FieldDescription>
         {!hideError && <FieldDescription id="edit-hide-preview" aria-live="polite">
-          {hidePreview ?? "Leave blank to keep the task visible."}
+          {hidePreview ?? t("hideBlank")}
         </FieldDescription>}
         {hideError && <FieldError id="edit-hide-error">{hideError}</FieldError>}
       </Field>

@@ -16,6 +16,13 @@ import { createSession } from "@/lib/auth/session";
 import { deleteExpiredLogins } from "@/lib/auth/cleanup";
 import { LOCAL_LOGIN_CODE, MAX_LOGIN_ATTEMPTS } from "@/lib/auth/constants";
 import { localAuthBypassEnabled } from "@/lib/auth/local-development";
+import { adoptLocaleCookieOnSignIn } from "@/lib/i18n/sign-in-locale";
+import type { Messages } from "@/lib/i18n/messages";
+import { emailLocale, isUiLocale, type UiLocale } from "@/lib/i18n/locales";
+import {
+  getRequestLocalePreference,
+  getServerTranslator,
+} from "@/lib/i18n/server-translator";
 import { allowLoginRequest } from "@/lib/auth/login-rate-limit";
 import {
   isValidEmailAddress,
@@ -27,6 +34,20 @@ export type LoginState =
   | { status: "email_sent"; email: string }
   | { status: "error"; message: string };
 
+// The person requesting the code sits at this browser, so its language beats the ward default.
+async function loginEmailLocale(user: {
+  locale: string | null;
+  ward: { content_locale: string };
+}): Promise<UiLocale> {
+  if (isUiLocale(user.locale)) return user.locale;
+  return (await getRequestLocalePreference()) ?? emailLocale(user, user.ward);
+}
+
+async function loginError(key: keyof Messages["login"]): Promise<LoginState> {
+  const t = await getServerTranslator("login");
+  return { status: "error", message: t(key) };
+}
+
 // Step 1: user submits their email.
 export async function requestLogin(
   state: LoginState,
@@ -36,19 +57,19 @@ export async function requestLogin(
   const email = normalizeEmailAddress(formData.get("email"));
   const redirect = sanitizeRedirect(String(formData.get("redirect") ?? ""));
   if (!isValidEmailAddress(email)) {
-    return { status: "error", message: "Please enter a valid email address." };
+    return loginError("invalidEmail");
   }
   // Applied to every address, so the response never reveals whether it exists.
   if (!allowLoginRequest(email)) {
-    return {
-      status: "error",
-      message: "Too many login requests. Please wait a few minutes and try again.",
-    };
+    return loginError("tooManyRequests");
   }
 
   await deleteExpiredLogins(); // lazy cleanup
 
-  const user = await prisma.user.findUnique({ where: { email } });
+  const user = await prisma.user.findUnique({
+    where: { email },
+    include: { ward: { select: { content_locale: true } } },
+  });
 
   if (user) {
     const token = generateToken();
@@ -73,7 +94,13 @@ export async function requestLogin(
     });
     try {
       if (!localLogin) {
-        await sendLoginEmail({ to: user.email, name: user.name, token, code });
+        await sendLoginEmail({
+          to: user.email,
+          name: user.name,
+          token,
+          code,
+          locale: await loginEmailLocale(user),
+        });
       }
     } catch {
       // Log server-side; still tell the user "email sent" to avoid leaking.
@@ -95,23 +122,20 @@ export async function verifyCode(
     .trim()
     .toUpperCase();
   if (!email || !code) {
-    return { status: "error", message: "Please enter the code." };
+    return loginError("codeRequired");
   }
 
   await deleteExpiredLogins();
 
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) return { status: "error", message: "Invalid or expired code." };
+  if (!user) return loginError("invalidCode");
 
   const login = await prisma.login.findUnique({ where: { user_id: user.id } });
-  if (!login) return { status: "error", message: "Invalid or expired code." };
+  if (!login) return loginError("invalidCode");
 
   if (isExpired(login.created_at)) {
     await prisma.login.deleteMany({ where: { user_id: user.id } });
-    return {
-      status: "error",
-      message: "The code has expired. Please request a new one.",
-    };
+    return loginError("codeExpired");
   }
 
   // Reserve the attempt atomically so parallel guesses cannot exceed the cap.
@@ -121,10 +145,7 @@ export async function verifyCode(
   });
   if (reserved.count === 0) {
     await prisma.login.deleteMany({ where: { user_id: user.id } });
-    return {
-      status: "error",
-      message: "Too many attempts. Please request a new code.",
-    };
+    return loginError("tooManyAttempts");
   }
 
   if (
@@ -135,12 +156,9 @@ export async function verifyCode(
       where: { user_id: user.id, attempts: { gte: MAX_LOGIN_ATTEMPTS } },
     });
     if (exhausted.count > 0) {
-      return {
-        status: "error",
-        message: "Too many attempts. Please request a new code.",
-      };
+      return loginError("tooManyAttempts");
     }
-    return { status: "error", message: "Incorrect code." };
+    return loginError("incorrectCode");
   }
 
   // Success: consume the login row exactly once, then issue a session.
@@ -149,7 +167,7 @@ export async function verifyCode(
     where: { user_id: user.id, code_hash: login.code_hash },
   });
   if (consumed.count !== 1) {
-    return { status: "error", message: "Invalid or expired code." };
+    return loginError("invalidCode");
   }
   await createSession({
     id: user.id,
@@ -157,5 +175,6 @@ export async function verifyCode(
     name: user.name,
     ward_id: user.ward_id,
   });
+  await adoptLocaleCookieOnSignIn(user.id);
   redirect(target);
 }

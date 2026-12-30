@@ -48,48 +48,85 @@ export type ResolvedPlan = {
   updates: (IncomingMember & { id: string; reactivate: boolean })[];
 };
 
+export type SyncErrorKey =
+  | "tooLarge"
+  | "invalidJson"
+  | "notArray"
+  | "empty"
+  | "tooManyRows"
+  | "rowNotObject"
+  | "externalUuidRequired"
+  | "duplicateExternalUuid"
+  | "namesRequired"
+  | "stringOrNull"
+  | "isBaptizedInvalid"
+  | "genderInvalid";
+
+/** Invalid import input; actions translate `key` via `admin.sync.errors`. */
+export class SyncInputError extends Error {
+  readonly key: SyncErrorKey;
+  readonly values: Record<string, string | number>;
+  readonly row?: number;
+
+  constructor(
+    key: SyncErrorKey,
+    values: Record<string, string | number> = {},
+    row?: number,
+  ) {
+    super(row === undefined ? key : `Row ${row}: ${key}`);
+    this.name = "SyncInputError";
+    this.key = key;
+    this.values = values;
+    this.row = row;
+  }
+}
+
 export function parseIncoming(rawText: string): IncomingMember[] {
   if (Buffer.byteLength(rawText, "utf8") > MAX_SYNC_BYTES)
-    throw new Error("Input exceeds 5 MB limit.");
+    throw new SyncInputError("tooLarge", {
+      megabytes: MAX_SYNC_BYTES / 1_000_000,
+    });
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawText);
   } catch {
-    throw new Error("Invalid JSON. Copy the array from the console.");
+    throw new SyncInputError("invalidJson");
   }
-  if (!Array.isArray(parsed))
-    throw new Error("Expected a JSON array of member objects.");
-  if (!parsed.length) throw new Error("The member list must not be empty.");
+  if (!Array.isArray(parsed)) throw new SyncInputError("notArray");
+  if (!parsed.length) throw new SyncInputError("empty");
   if (parsed.length > MAX_SYNC_ROWS)
-    throw new Error(`Input exceeds ${MAX_SYNC_ROWS} row limit.`);
+    throw new SyncInputError("tooManyRows", { max: MAX_SYNC_ROWS });
   const ids = new Set<string>();
   return parsed.map((row, index) => {
-    const fail = (message: string): never => {
-      throw new Error(`Row ${index + 1}: ${message}`);
+    const fail = (
+      key: SyncErrorKey,
+      values?: Record<string, string>,
+    ): never => {
+      throw new SyncInputError(key, values, index + 1);
     };
     if (!row || typeof row !== "object" || Array.isArray(row))
-      fail("expected an object.");
+      fail("rowNotObject");
     if (typeof row.externalUuid !== "string" || !row.externalUuid.trim())
-      fail("externalUuid is required. Re-export the member list from LCR.");
+      fail("externalUuidRequired");
     const externalUuid = row.externalUuid.trim();
-    if (ids.has(externalUuid)) fail("duplicate externalUuid.");
+    if (ids.has(externalUuid)) fail("duplicateExternalUuid");
     ids.add(externalUuid);
     if (typeof row.firstName !== "string" || typeof row.lastName !== "string")
-      fail("firstName and lastName are required strings.");
+      fail("namesRequired");
     const optionalString = (key: string) => {
       if (row[key] === undefined) return undefined;
       if (row[key] !== null && typeof row[key] !== "string")
-        fail(`${key} must be a string or null, or omitted to preserve it.`);
+        fail("stringOrNull", { field: key });
       return row[key]?.trim() || null;
     };
     if (row.isBaptized != null && typeof row.isBaptized !== "boolean")
-      fail("isBaptized must be a boolean, null, or omitted.");
+      fail("isBaptizedInvalid");
     const rawGender =
       typeof row.gender === "string" ? row.gender.trim().toLowerCase() : "";
     const gender =
       rawGender === "male" ? "m" : rawGender === "female" ? "f" : rawGender;
     if (gender !== "m" && gender !== "f") {
-      return fail("gender must be m or f (male/female are also accepted).");
+      return fail("genderInvalid");
     }
     // Explicit allowlist: nested source data and arbitrary keys never reach writes.
     return {

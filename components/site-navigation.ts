@@ -1,12 +1,15 @@
+/** Message key under the `nav` namespace, translated where the item is rendered. */
+export type NavigationLabelKey = `nav.${string}`;
+
 export type NavigationLink = {
   readonly kind: "link";
-  readonly label: string;
+  readonly labelKey: NavigationLabelKey;
   readonly href: string;
 };
 
 type NavigationGroup = {
   readonly kind: "group";
-  readonly label: string;
+  readonly labelKey: NavigationLabelKey;
   readonly match: string;
   readonly items: readonly NavigationLink[];
 };
@@ -14,27 +17,27 @@ type NavigationGroup = {
 export type NavigationItem = NavigationLink | NavigationGroup;
 
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
-  { kind: "link", label: "Members", href: "/members" },
-  { kind: "link", label: "Callings", href: "/callings" },
-  { kind: "link", label: "Tasks", href: "/tasks" },
+  { kind: "link", labelKey: "nav.members", href: "/members" },
+  { kind: "link", labelKey: "nav.callings", href: "/callings" },
+  { kind: "link", labelKey: "nav.tasks", href: "/tasks" },
   {
     kind: "group",
-    label: "Meetings",
+    labelKey: "nav.meetings",
     match: "/meetings",
     items: [
-      { kind: "link", label: "Sunday", href: "/meetings/sunday" },
-      { kind: "link", label: "Bishopric", href: "/meetings/bishopric" },
-      { kind: "link", label: "Ward council", href: "/meetings/ward-council" },
+      { kind: "link", labelKey: "nav.sunday", href: "/meetings/sunday" },
+      { kind: "link", labelKey: "nav.bishopric", href: "/meetings/bishopric" },
+      { kind: "link", labelKey: "nav.wardCouncil", href: "/meetings/ward-council" },
     ],
   },
   {
     kind: "group",
-    label: "Admin",
+    labelKey: "nav.admin",
     match: "/admin",
     items: [
-      { kind: "link", label: "Users", href: "/admin/users" },
-      { kind: "link", label: "Ward settings", href: "/admin/ward" },
-      { kind: "link", label: "Sync", href: "/admin/sync" },
+      { kind: "link", labelKey: "nav.users", href: "/admin/users" },
+      { kind: "link", labelKey: "nav.wardSettings", href: "/admin/ward" },
+      { kind: "link", labelKey: "nav.sync", href: "/admin/sync" },
     ],
   },
 ];

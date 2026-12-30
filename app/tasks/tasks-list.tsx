@@ -8,6 +8,7 @@ import { findTaskState, findTaskType, getPreviousState } from "@/lib/tasks/utils
 import { sortTasksByProgress } from "@/lib/tasks/sort";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
   changeTaskState as changeTaskStateAction,
@@ -60,6 +61,7 @@ export function TasksList({
     updateTaskAssigneeAction,
   );
   const { execute: saveTaskEdit } = useAppMutation(saveTaskEditAction);
+  const t = useTranslations("tasks.list");
 
   const router = useRouter();
   const [, start] = useTransition();
@@ -121,8 +123,8 @@ export function TasksList({
         await fn();
       } catch (e) {
         router.refresh();
-        toast.error(e instanceof Error ? e.message : "Action failed.", {
-          action: { label: "Reload", onClick: () => router.refresh() },
+        toast.error(e instanceof Error ? e.message : t("actionFailed"), {
+          action: { label: t("reload"), onClick: () => router.refresh() },
         });
       }
     });
@@ -198,18 +200,18 @@ export function TasksList({
     <>
       <section aria-labelledby="active-tasks-title" className="min-w-0">
         <h2 id="active-tasks-title" className="mb-2 flex items-center gap-2 text-xs font-medium text-muted-foreground">
-          Active tasks <Badge variant="secondary">{visibleTasks.length}</Badge>
+          {t("activeTasks")} <Badge variant="secondary">{visibleTasks.length}</Badge>
         </h2>
         {visibleTasks.length === 0 ? (
           <p className="py-6 text-center text-sm text-muted-foreground">
-            {matchingTasks.length ? "No visible tasks." : "No tasks yet."}
+            {matchingTasks.length ? t("noVisibleTasks") : t("noTasks")}
           </p>
         ) : grouped ? (
           <TaskGroups tasks={visibleTasks} taskTypes={taskTypes} renderRows={(rows) => renderTasks(rows, true)} />
         ) : (
           <div className="overflow-hidden rounded-lg border">
             <div aria-hidden="true" className={cn(styles.header, "items-center border-b bg-muted/50 py-1 text-xs font-medium text-muted-foreground")}>
-              <span /><span>Task</span><span>Status</span><span>Assignee</span><span>Due</span>
+              <span /><span>{t("columns.task")}</span><span>{t("columns.status")}</span><span>{t("columns.assignee")}</span><span>{t("columns.due")}</span>
             </div>
             {renderTasks(visibleTasks)}
           </div>

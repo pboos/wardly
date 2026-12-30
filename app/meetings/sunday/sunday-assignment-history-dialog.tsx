@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { IconSelector } from "@tabler/icons-react";
 import {
   Command,
@@ -36,6 +37,7 @@ export function SundayAssignmentHistoryDialog({
   members: SundayMeetingMemberHistory[];
   today: string;
 }) {
+  const t = useTranslations("sundayMeetings.history");
   const [includeNeverAssigned, setIncludeNeverAssigned] = useState(false);
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
   const [memberPickerOpen, setMemberPickerOpen] = useState(false);
@@ -56,18 +58,15 @@ export function SundayAssignmentHistoryDialog({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm">Assignment history</Button>
+        <Button variant="outline" size="sm">{t("title")}</Button>
       </DialogTrigger>
       <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle>Assignment history</DialogTitle>
-          <DialogDescription>
-            Most recent assignment, oldest first. Includes future bookings. Current
-            members only. Members with an Exclude by default tag are hidden.
-          </DialogDescription>
+          <DialogTitle>{t("title")}</DialogTitle>
+          <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
         <Field>
-          <FieldLabel htmlFor="history-member">Member</FieldLabel>
+          <FieldLabel htmlFor="history-member">{t("member")}</FieldLabel>
           <Popover
             modal
             open={memberPickerOpen}
@@ -83,7 +82,7 @@ export function SundayAssignmentHistoryDialog({
                 className="w-full justify-between"
               >
                 <span className="truncate">
-                  {selectedMember?.name ?? "All members"}
+                  {selectedMember?.name ?? t("allMembers")}
                 </span>
                 <IconSelector data-icon="inline-end" />
               </Button>
@@ -94,22 +93,22 @@ export function SundayAssignmentHistoryDialog({
             >
               <Command>
                 <CommandInput
-                  aria-label="Search members"
-                  placeholder="Search members…"
+                  aria-label={t("search")}
+                  placeholder={t("searchPlaceholder")}
                 />
                 <CommandList>
-                  <CommandEmpty>No members found.</CommandEmpty>
+                  <CommandEmpty>{t("noMembers")}</CommandEmpty>
                   <CommandGroup>
                     <CommandItem
                       value="all-members"
-                      keywords={["All members"]}
+                      keywords={[t("allMembers")]}
                       data-checked={selectedMemberId === null}
                       onSelect={() => {
                         setSelectedMemberId(null);
                         setMemberPickerOpen(false);
                       }}
                     >
-                      All members
+                      {t("allMembers")}
                     </CommandItem>
                     {eligibleMembers.map((member) => (
                       <CommandItem
@@ -138,7 +137,7 @@ export function SundayAssignmentHistoryDialog({
             onCheckedChange={setIncludeNeverAssigned}
           />
           <FieldLabel htmlFor="include-never-assigned">
-            Include members with no recorded assignment in each list
+            {t("includeNever")}
           </FieldLabel>
         </Field>
         <div className="grid min-w-0 gap-6 sm:grid-cols-2">

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type {
   SundayMeeting,
   SundayMeetingMemberHistory,
@@ -24,6 +25,7 @@ export function PrayerCell({
   slot: PrayerSlot;
   members: SundayMeetingMemberHistory[];
 }) {
+  const t = useTranslations("sundayMeetings.schedule.columns");
   const { execute: updateSundayAgendaItem } = useAppMutation(
     updateSundayAgendaItemAction,
   );
@@ -36,7 +38,7 @@ export function PrayerCell({
   );
   if (!entry) return <EmptyCell />;
   const item = findSlotItem(meeting.items, slot);
-  const title = slot === "opening_prayer" ? "Opening prayer" : "Closing prayer";
+  const title = t(slot === "opening_prayer" ? "openingPrayer" : "closingPrayer");
 
   return (
     <SundayPeoplePicker

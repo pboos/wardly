@@ -97,12 +97,47 @@ function pageLines(items: (TextItem | object)[]) {
   return lines.sort((a, b) => b.y - a.y);
 }
 
-class CallingReportError extends Error {}
+const reportErrors = {
+  notPdf: "Choose a PDF of the Organizations and Callings report exported from LCR.",
+  incomplete: "The PDF download is incomplete. Export the report from LCR again.",
+  wrongReport: "Choose an English or German Organizations and Callings report from LCR.",
+  passwordProtected: "The PDF is password protected. Export an unlocked report from LCR.",
+  noRows: "The report contains no calling rows. Include callings when exporting the report from LCR.",
+};
+const pageReasons = {
+  languageChanged: "The report title or language changed.",
+  unitChanged: "The ward or branch header is missing or has changed.",
+  pageNumbers: "The printed page numbers are missing or out of order.",
+  countWithoutTable: "A printed count is missing its table.",
+  countMismatch: "A calling table does not match its printed count.",
+  missingCount: "A calling table is missing its printed count.",
+  incompleteHeader: "The calling table header is missing its organisation or a required column.",
+  missingTitleOrName: "A calling title or name is missing.",
+  invalidSustained: "A calling has an invalid sustained date.",
+  unreadable: "The PDF could not be read.",
+};
+export type ReportErrorKey = keyof typeof reportErrors;
+export type PageReason = keyof typeof pageReasons;
 
-function malformed(page: number, reason: string): never {
-  throw new CallingReportError(
-    `Page ${page} is incomplete or unreadable. ${reason} Export the full Organizations and Callings report from LCR.`,
-  );
+/** Unusable report; `message` is English, the import dialog translates `key` (with `page` for page reasons). */
+export class CallingReportError extends Error {
+  readonly key: ReportErrorKey | PageReason;
+  readonly page?: number;
+
+  constructor(key: ReportErrorKey | PageReason, page?: number) {
+    super(
+      key in pageReasons
+        ? `Page ${page} is incomplete or unreadable. ${pageReasons[key as PageReason]} Export the full Organizations and Callings report from LCR.`
+        : reportErrors[key as ReportErrorKey],
+    );
+    this.name = "CallingReportError";
+    this.key = key;
+    this.page = page;
+  }
+}
+
+function malformed(page: number, reason: PageReason): never {
+  throw new CallingReportError(reason, page);
 }
 
 async function loadPdf() {
@@ -115,10 +150,10 @@ async function loadPdf() {
 export async function readReport(data: Uint8Array): Promise<Report> {
   const decoder = new TextDecoder();
   if (!decoder.decode(data.subarray(0, 1024)).includes("%PDF-")) {
-    throw new CallingReportError("Choose a PDF of the Organizations and Callings report exported from LCR.");
+    throw new CallingReportError("notPdf");
   }
   if (!/%%EOF\s*$/.test(decoder.decode(data.subarray(-1024)))) {
-    throw new CallingReportError("The PDF download is incomplete. Export the report from LCR again.");
+    throw new CallingReportError("incomplete");
   }
 
   const pdfjs = await loadPdf();
@@ -142,16 +177,16 @@ export async function readReport(data: Uint8Array): Promise<Report> {
         header.some((line) => joinPieces(line.pieces) === reportLabels[code].heading),
       );
       if (!language && !pageLanguage) {
-        throw new CallingReportError("Choose an English or German Organizations and Callings report from LCR.");
+        throw new CallingReportError("wrongReport");
       }
       if (!pageLanguage || (language && pageLanguage !== language)) {
-        malformed(pageNumber, "The report title or language changed.");
+        malformed(pageNumber, "languageChanged");
       }
       language = pageLanguage;
       const labels = reportLabels[language];
       const pageUnit = header.map((line) => joinPieces(line.pieces)).find((text) => /\(\d+\)$/.test(text));
       if (!pageUnit || (unit && pageUnit !== unit)) {
-        malformed(pageNumber, "The ward or branch header is missing or has changed.");
+        malformed(pageNumber, "unitChanged");
       }
       unit = pageUnit;
       const footerPage = lines
@@ -159,7 +194,7 @@ export async function readReport(data: Uint8Array): Promise<Report> {
         .flatMap((line) => line.pieces)
         .find((piece) => piece.x > right * 0.8 && /^\d+$/.test(piece.text.trim()));
       if (Number(footerPage?.text) !== pageNumber) {
-        malformed(pageNumber, "The printed page numbers are missing or out of order.");
+        malformed(pageNumber, "pageNumbers");
       }
 
       let firstBodyLine = true;
@@ -173,9 +208,9 @@ export async function readReport(data: Uint8Array): Promise<Report> {
         const count = labels.count.exec(text);
 
         if (count) {
-          if (!table) malformed(pageNumber, "A printed count is missing its table.");
+          if (!table) malformed(pageNumber, "countWithoutTable");
           if (table.kind === "callings" && table.count !== Number(count[1])) {
-            malformed(pageNumber, "A calling table does not match its printed count.");
+            malformed(pageNumber, "countMismatch");
           }
           table = undefined;
           continue;
@@ -183,7 +218,7 @@ export async function readReport(data: Uint8Array): Promise<Report> {
         if (labels.customLegend.test(text)) continue;
 
         if (line.height > 8.8) {
-          if (table?.kind === "callings") malformed(pageNumber, "A calling table is missing its printed count.");
+          if (table?.kind === "callings") malformed(pageNumber, "missingCount");
           table = undefined;
           if (line.height > 10.5 && !labels.memberHeading.test(text)) {
             organisation = text;
@@ -199,16 +234,16 @@ export async function readReport(data: Uint8Array): Promise<Report> {
             (caption) => line.pieces.find((piece) => piece.text.trim() === caption)?.x ?? -1,
           );
           if (!organisation || columns.some((x, i) => x < 0 || (i > 0 && x <= columns[i - 1]))) {
-            malformed(pageNumber, "The calling table header is missing its organisation or a required column.");
+            malformed(pageNumber, "incompleteHeader");
           }
           if (table?.kind === "callings" && !startsPage) {
-            malformed(pageNumber, "A calling table is missing its printed count.");
+            malformed(pageNumber, "missingCount");
           }
           table = { kind: "callings", columns, count: table?.kind === "callings" ? table.count : 0 };
           continue;
         }
         if (label === "Name") {
-          if (table?.kind === "callings") malformed(pageNumber, "A calling table is missing its printed count.");
+          if (table?.kind === "callings") malformed(pageNumber, "missingCount");
           table = { kind: "other" };
           continue;
         }
@@ -220,32 +255,30 @@ export async function readReport(data: Uint8Array): Promise<Report> {
           joinPieces(line.pieces.filter(({ x }) => x >= from - 3 && x < to - 3));
         const title = column(titleX, nameX);
         const name = column(nameX, dateX);
-        if (!title || !name) malformed(pageNumber, "A calling title or name is missing.");
+        if (!title || !name) malformed(pageNumber, "missingTitleOrName");
         const vacant = labels.vacancy.test(name);
         const dateText = column(dateX, setApartX);
         const sustained = dateText ? sustainedDate(dateText) : null;
         if (dateText && (!sustained || vacant)) {
-          malformed(pageNumber, "A calling has an invalid sustained date.");
+          malformed(pageNumber, "invalidSustained");
         }
         rows.push({ organisation, group, title, name: vacant ? null : name, sustained });
         table.count++;
       }
     }
-    if (table?.kind === "callings") malformed(document.numPages, "A calling table is missing its printed count.");
+    if (table?.kind === "callings") malformed(document.numPages, "missingCount");
   } catch (error) {
     if (error instanceof CallingReportError) throw error;
     if (error instanceof Error && error.name === "PasswordException") {
-      throw new CallingReportError("The PDF is password protected. Export an unlocked report from LCR.");
+      throw new CallingReportError("passwordProtected");
     }
-    malformed(pageNumber, "The PDF could not be read.");
+    malformed(pageNumber, "unreadable");
   } finally {
     await task.destroy().catch(() => {});
   }
 
   if (!language || !unit || !rows.length) {
-    throw new CallingReportError(
-      "The report contains no calling rows. Include callings when exporting the report from LCR.",
-    );
+    throw new CallingReportError("noRows");
   }
   return { rows, unit, language };
 }

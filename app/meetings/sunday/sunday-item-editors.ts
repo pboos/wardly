@@ -1,15 +1,18 @@
+import type { useTranslations } from "next-intl";
 import type { SundayMeetingItemType } from "@/lib/sunday-meetings/types";
-import { ITEM_LABELS } from "./sunday-leading-labels";
+
+/** `useTranslations("sundayMeetings")` result. */
+export type SundayTranslator = ReturnType<typeof useTranslations<"sundayMeetings">>;
 
 /** Types whose row carries one person; talk/prayer keep their history indicator. */
 export const PERSON_EDITORS: Partial<
   Record<
     SundayMeetingItemType,
-    { title?: string; history?: "speaker" | "prayer" }
+    { speakerTitle?: boolean; history?: "speaker" | "prayer" }
   >
 > = {
   prayer: { history: "prayer" },
-  talk: { title: "Speaker", history: "speaker" },
+  talk: { speakerTitle: true, history: "speaker" },
   sacrament_blessing: {},
   sacrament_passing: {},
   primary_presentation: {},
@@ -22,13 +25,13 @@ export const PERSON_EDITORS: Partial<
   custom_program: {},
 };
 
-export function personTitle(type: SundayMeetingItemType): string {
-  return PERSON_EDITORS[type]?.title ?? ITEM_LABELS[type];
+export function personTitle(type: SundayMeetingItemType, t: SundayTranslator): string {
+  return PERSON_EDITORS[type]?.speakerTitle ? t("editors.speaker") : t(`items.${type}`);
 }
 
 /** Dialog label of the item text; null when the type has no text editor. */
-export function contentLabel(type: SundayMeetingItemType): string | null {
-  if (type === "talk") return "Talk topic";
+export function contentLabel(type: SundayMeetingItemType, t: SundayTranslator): string | null {
+  if (type === "talk") return t("editors.talkTopic");
   if (
     [
       "prayer",
@@ -43,6 +46,15 @@ export function contentLabel(type: SundayMeetingItemType): string | null {
   )
     return null;
   if (type === "ward_business" || type === "conductor_text")
-    return ITEM_LABELS[type];
-  return "Item details";
+    return t(`items.${type}`);
+  return t("editors.itemDetails");
+}
+/**
+ * Label used inside a sentence ("Add speaker"). German nouns stay capitalised;
+ * elsewhere the first letter is lowercased unless the label starts with an acronym.
+ */
+export function inlineLabel(label: string, locale: string): string {
+  if (locale === "de" || label.length < 2) return label;
+  const [first, second] = label;
+  return second === second.toLowerCase() ? first.toLowerCase() + label.slice(1) : label;
 }

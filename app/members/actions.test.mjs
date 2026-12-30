@@ -13,12 +13,19 @@ registerHooks({
     if (specifier === "@/lib/auth/dal")
       return {
         shortCircuit: true,
-        url: 'data:text/javascript,export async function getSessionUser() { return { id: "test-user", ward_id: "ward-a" }; }',
+        url: 'data:text/javascript,export async function getSessionUser() { return { id: "test-user", ward_id: "ward-a", locale: globalThis.membersTestLocale ?? null }; }',
       };
     if (specifier === "next/cache")
       return {
         shortCircuit: true,
         url: "data:text/javascript,export function revalidatePath() {}",
+      };
+    if (specifier === "next/headers")
+      return {
+        shortCircuit: true,
+        url: `data:text/javascript,${encodeURIComponent(
+          "export async function headers() { return new Headers(); } export async function cookies() { return { get() { return undefined; } }; }",
+        )}`,
       };
     return nextResolve(specifier, context);
   },
@@ -199,6 +206,45 @@ test("tag actions isolate wards, share edits, avoid duplicates and cascade delet
     assert.deepEqual(await snapshot(), [[a.id, tagIds[0]]]);
   } finally {
     await prisma.$disconnect();
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("tag action errors use the user's UI language", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "wardly-tags-de-"));
+  process.env.DATABASE_URL = `file:${join(directory, "test.db")}`;
+  const identity = { userId: "test-user", wardId: "ward-a" };
+  const { saveTag, deleteTag } = bindActionsForTest(
+    await import("./actions.ts"),
+    identity,
+  );
+  const { bulkUpdateMemberTags } = bindActionsForTest(
+    await import("./bulk-tag-actions.ts"),
+    identity,
+  );
+  globalThis.membersTestLocale = "de";
+  try {
+    // The server returns the message instead of throwing, so Next.js production builds cannot redact it.
+    const { deleteTag: rawDeleteTag } = await import("./actions.ts");
+    assert.deepEqual(await rawDeleteTag(identity, ""), {
+      ok: false,
+      error: "Ungültige Tag-ID.",
+    });
+    await assert.rejects(deleteTag(""), /Ungültige Tag-ID/);
+    await assert.rejects(
+      saveTag(null, " ", "blue", false),
+      /Tag-Namen müssen 1–40 Zeichen enthalten/,
+    );
+    await assert.rejects(
+      saveTag(null, "Focus", "invalid", false),
+      /gültige Farbe/,
+    );
+    await assert.rejects(
+      bulkUpdateMemberTags([], ["tag"], "add"),
+      /Ungültige Auswahl/,
+    );
+  } finally {
+    delete globalThis.membersTestLocale;
     rmSync(directory, { recursive: true, force: true });
   }
 });

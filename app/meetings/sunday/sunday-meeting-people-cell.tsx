@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type {
   SundayMeeting,
   SundayMeetingMemberHistory,
@@ -29,7 +30,8 @@ export function MeetingPeopleCell({
     deleteSundayAgendaItemAction,
   );
 
-  const label = role === "organist" ? "Organist" : "Music conductor";
+  const t = useTranslations("sundayMeetings");
+  const label = t(`items.${role}`);
 
   return (
     <SundayPeoplePicker

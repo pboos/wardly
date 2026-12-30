@@ -3,6 +3,7 @@ import { useRef, useState, useTransition, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { useScheduleCellEditor } from "./use-schedule-cell-editor";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { IconPlus } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
@@ -14,6 +15,7 @@ import type {
 } from "@/lib/sunday-meetings/types";
 import { SundayPersonChip } from "./sunday-person-chip";
 import { SundayPersonPickerDialog } from "./sunday-person-picker-dialog";
+import { inlineLabel } from "./sunday-item-editors";
 
 /** One shared display and modal for all Sunday person assignments. */
 export function SundayPeoplePicker({
@@ -40,6 +42,8 @@ export function SundayPeoplePicker({
   onRemove: (item: SundayMeetingItem) => Promise<unknown>;
 }) {
   const router = useRouter();
+  const t = useTranslations("sundayMeetings.people");
+  const lowerLabel = inlineLabel(label, useLocale());
   const rootRef = useRef<HTMLDivElement>(null);
   const addRef = useRef<HTMLButtonElement>(null);
   const busy = useRef(false);
@@ -79,7 +83,7 @@ export function SundayPeoplePicker({
         setError(
           cause instanceof Error
             ? cause.message
-            : `Could not update ${label.toLowerCase()}.`,
+            : t("updateFailed", { label: lowerLabel }),
         );
       } finally {
         busy.current = false;
@@ -96,12 +100,12 @@ export function SundayPeoplePicker({
         size={people.length || compact ? "icon-sm" : "sm"}
         className="shrink-0"
         disabled={pending}
-        aria-label={`Add ${label.toLowerCase()}`}
+        aria-label={t("add", { label: lowerLabel })}
       >
         <IconPlus
           data-icon={people.length || compact ? undefined : "inline-start"}
         />
-        {!people.length && !compact && `Add ${label.toLowerCase()}`}
+        {!people.length && !compact && t("add", { label: lowerLabel })}
       </Button>
     </DialogTrigger>
   );

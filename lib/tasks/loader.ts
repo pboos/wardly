@@ -91,7 +91,7 @@ export async function loadTaskTypes(wardId: string, db: Prisma.TransactionClient
     const row = typeRowsByType.get(defaultType.type);
     let states = statesByType.get(defaultType.type) ?? defaultType.states;
     if (defaultType.type === "calling" && statesByType.has("calling")) {
-      const announcement = { ...defaultType.states.find((state) => state.state === "announce")! };
+      const announcement = { ...defaultType.states.find((state) => state.state === "announce")!, label_key: "announce" };
       for (let suffix = 1; states.some(s => s.state === announcement.state); suffix++) {
         announcement.state = `announce_youth_${suffix}`;
       }

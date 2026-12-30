@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { useTranslations } from "next-intl";
 import { Combobox } from "@/components/ui/combobox";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -18,6 +19,7 @@ export function WardTimeZoneField({
   defaultValue?: string;
   disabled?: boolean;
 }) {
+  const t = useTranslations("timeZone");
   const detected = useSyncExternalStore(subscribe, browserZone, serverZone);
   const [selected, setSelected] = useState<string | null>(null);
   const timeZone = selected ?? defaultValue ?? detected;
@@ -27,21 +29,20 @@ export function WardTimeZoneField({
 
   return (
     <Field data-disabled={disabled}>
-      <FieldLabel htmlFor="timeZone">Ward time zone</FieldLabel>
+      <FieldLabel htmlFor="timeZone">{t("label")}</FieldLabel>
       <Combobox
         id="timeZone"
         items={zones.map((value) => ({ value, label: value }))}
         value={timeZone}
         onChange={setSelected}
         disabled={disabled}
-        placeholder="Select time zone…"
-        searchPlaceholder="Search time zones…"
+        placeholder={t("placeholder")}
+        searchPlaceholder={t("searchPlaceholder")}
+        emptyText={t("empty")}
       />
       <Input type="hidden" name="timeZone" value={timeZone} />
       {defaultValue === undefined && (
-        <FieldDescription>
-          Detected from your device. Choose the ward’s time zone if different.
-        </FieldDescription>
+        <FieldDescription>{t("detected")}</FieldDescription>
       )}
     </Field>
   );

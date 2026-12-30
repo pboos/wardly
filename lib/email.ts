@@ -1,7 +1,8 @@
 import "server-only";
 import nodemailer from "nodemailer";
+import { renderLoginEmail } from "@/lib/auth/login-email";
+import type { UiLocale } from "@/lib/i18n/locales";
 import { renderTaskDigest, type TaskDigest } from "@/lib/tasks/reminder-email";
-import { escapeHtml } from "@/lib/escape-html";
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
@@ -21,7 +22,7 @@ export async function sendTaskDigestEmail(digest: TaskDigest) {
   const result = await transporter.sendMail({
     from: process.env.SMTP_FROM ?? '"Wardly" <wardly@benritec.com>',
     to: digest.to,
-    ...renderTaskDigest(digest),
+    ...(await renderTaskDigest(digest)),
   });
   if (!result.accepted.length)
     throw new Error("SMTP did not accept the recipient.");
@@ -32,40 +33,20 @@ export async function sendLoginEmail(opts: {
   name: string;
   token: string;
   code: string;
+  locale: UiLocale;
 }) {
   const baseUrl = process.env.APP_URL ?? "http://localhost:3000";
   const link = `${baseUrl}/login/verify?token=${encodeURIComponent(opts.token)}`;
-  const name = escapeHtml(opts.name);
-  const code = escapeHtml(opts.code);
-  const htmlLink = escapeHtml(link);
-
-  const text = [
-    `Hi ${opts.name},`,
-    ``,
-    `Use this code to log in to Wardly: ${opts.code}`,
-    ``,
-    `Or click this link to log in directly:`,
+  const email = await renderLoginEmail({
+    name: opts.name,
+    code: opts.code,
     link,
-    ``,
-    `The code and link expire in 5 minutes.`,
-    ``,
-    `If you didn't request this, you can ignore this email.`,
-  ].join("\n");
-
-  const html = `<!doctype html><html><body style="font-family:sans-serif;line-height:1.5">
-    <p>Hi ${name},</p>
-    <p>Use this code to log in to Wardly:</p>
-    <p style="font-size:24px;letter-spacing:4px;font-weight:bold">${code}</p>
-    <p>Or click this link to log in directly:<br><a href="${htmlLink}">${htmlLink}</a></p>
-    <p style="color:#666">The code and link expire in 5 minutes.</p>
-    <p style="color:#666">If you didn't request this, you can ignore this email.</p>
-  </body></html>`;
+    locale: opts.locale,
+  });
 
   await transporter.sendMail({
     from: process.env.SMTP_FROM ?? '"Wardly" <wardly@benritec.com>',
     to: opts.to,
-    subject: "Your Wardly login code",
-    text,
-    html,
+    ...email,
   });
 }

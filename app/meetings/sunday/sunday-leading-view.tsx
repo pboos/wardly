@@ -3,13 +3,14 @@
 import { useSundayMutation } from "./use-sunday-mutation";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
 import {
   IconArrowLeft,
   IconArrowRight,
 } from "@tabler/icons-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { SUNDAY_MEETING_TYPE_LABELS } from "@/lib/sunday-meetings/types";
 import { nextSunday, previousSunday } from "@/lib/sunday-meetings/calendar";
 import type { loadLeadingSundayMeeting } from "@/lib/sunday-meetings/loaders";
 import { SundayLeadingAgenda } from "./sunday-leading-agenda";
@@ -21,6 +22,9 @@ type LeadingData = Awaited<ReturnType<typeof loadLeadingSundayMeeting>>;
 export function SundayLeadingView({ data }: { data: LeadingData }) {
   const { meeting } = data;
   const { pending, run } = useSundayMutation();
+  const t = useTranslations("sundayMeetings");
+  const { calendar } = useFormatDate();
+  const typeLabel = t(`meetingTypes.${meeting.type}`);
   const previousDate = previousSunday(meeting.date);
   const nextDate = nextSunday(meeting.date);
 
@@ -31,22 +35,22 @@ export function SundayLeadingView({ data }: { data: LeadingData }) {
           <Button variant="outline" size="sm" asChild>
             <Link href={`/meetings/sunday/${previousDate}`}>
               <IconArrowLeft data-icon="inline-start" />
-              Previous Sunday
+              {t("leading.previousSunday")}
             </Link>
           </Button>
           <Button variant="outline" size="sm" asChild>
             <Link href={`/meetings/sunday/${nextDate}`}>
-              Next Sunday
+              {t("leading.nextSunday")}
               <IconArrowRight data-icon="inline-end" />
             </Link>
           </Button>
         </div>
         <div className="flex flex-col gap-1">
           <p className="text-sm text-muted-foreground">
-            {formatDate(meeting.date)}
+            {calendar(meeting.date, "long")}
           </p>
           <h1 className="text-2xl font-semibold text-foreground">
-            {SUNDAY_MEETING_TYPE_LABELS[meeting.type]}
+            {typeLabel}
           </h1>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -55,26 +59,25 @@ export function SundayLeadingView({ data }: { data: LeadingData }) {
             today={data.today}
           />
           <Button variant="outline" size="sm" asChild>
-            <Link href={`/meetings/sunday/${meeting.date}/leading`}>Leading mode</Link>
+            <Link href={`/meetings/sunday/${meeting.date}/leading`}>{t("leading.leadingMode")}</Link>
           </Button>
         </div>
       </header>
 
       {!data.isLocal ? (
         <Alert>
-          <AlertTitle>No local agenda</AlertTitle>
+          <AlertTitle>{t("leading.noLocalAgenda")}</AlertTitle>
           <AlertDescription>
-            {SUNDAY_MEETING_TYPE_LABELS[meeting.type]} is recorded as a date and
-            type only.
+            {t("leading.noLocalAgendaDescription", { type: typeLabel })}
           </AlertDescription>
         </Alert>
       ) : (
         <>
           {!data.isReadyToLead && (
             <Alert>
-              <AlertTitle>Choose a meeting leader</AlertTitle>
+              <AlertTitle>{t("leading.chooseLeader")}</AlertTitle>
               <AlertDescription>
-                A local meeting needs one leader before it is ready to lead.
+                {t("leading.chooseLeaderDescription")}
               </AlertDescription>
             </Alert>
           )}
@@ -87,7 +90,7 @@ export function SundayLeadingView({ data }: { data: LeadingData }) {
           />
 
           <section className="flex flex-col gap-3">
-            <h2 className="text-lg font-medium">Agenda</h2>
+            <h2 className="text-lg font-medium">{t("leading.agenda")}</h2>
             <SundayLeadingAgenda
               taskCandidates={data.taskCandidates}
               pending={pending}
@@ -102,14 +105,4 @@ export function SundayLeadingView({ data }: { data: LeadingData }) {
       )}
     </div>
   );
-}
-
-function formatDate(date: string): string {
-  return new Intl.DateTimeFormat("en", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${date}T12:00:00Z`));
 }

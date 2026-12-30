@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { IconDoorExit } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { setMemberTag as setMemberTagAction } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
 import { TagBadge } from "./tag-badge";
@@ -29,6 +30,7 @@ export function MemberTags({
   compact?: boolean;
   disabled?: boolean;
 }) {
+  const t = useTranslations("members.memberTags");
   const { execute: setMemberTag } = useAppMutation(setMemberTagAction);
 
   const [pending, startTransition] = useTransition();
@@ -41,7 +43,7 @@ export function MemberTags({
   );
   const assignedTags = tags.filter((tag) => selected.includes(tag.id));
   const summary = [
-    ...(movedOut ? ["Moved out (managed by sync)"] : []),
+    ...(movedOut ? [t("movedOutSummary")] : []),
     ...assignedTags.map((tag) => tag.name),
   ].join(", ");
   return (
@@ -62,12 +64,9 @@ export function MemberTags({
       >
         {movedOut && (
           <>
-            <Badge
-              variant="secondary"
-              title="Moved out — managed by member sync"
-            >
+            <Badge variant="secondary" title={t("movedOutTitle")}>
               <IconDoorExit data-icon="inline-start" />
-              Moved out
+              {t("movedOut")}
             </Badge>
             {compact && " "}
           </>
@@ -81,7 +80,7 @@ export function MemberTags({
       </div>
       <TagPicker
         iconOnly
-        label={`Edit tags for ${name}`}
+        label={t("editFor", { name })}
         tags={tags}
         selected={selected}
         disabled={pending || disabled}
@@ -91,7 +90,7 @@ export function MemberTags({
             try {
               await setMemberTag(memberId, id, assigned);
             } catch {
-              toast.error("Could not save tags. Your change was reverted.");
+              toast.error(t("saveFailed"));
             }
           })
         }

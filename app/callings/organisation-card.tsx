@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import { IconPlus } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Assignment } from "@/lib/callings/types";
@@ -26,6 +27,7 @@ export function OrganisationCard({
   open,
   selected,
 }: ChartProps & { card: BoardView["cards"][number] }) {
+  const t = useTranslations("callings");
   const { label, organisation, color, groups } = card;
   const bishopric = organisation === "bishopric";
   return (
@@ -50,7 +52,7 @@ export function OrganisationCard({
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label={`Add calling in ${label}`}
+              aria-label={t("chart.addIn", { organisation: label })}
               disabled={pending}
               onClick={() => open({ view: "add", organisation })}
             >
@@ -68,7 +70,7 @@ export function OrganisationCard({
               <h3 className="col-span-full flex items-center gap-2 px-1 pt-2 text-[13px] font-semibold first:pt-0.5">
                 <span className="min-w-0 wrap-anywhere">{label}</span>
                 <span className={cn(styles.divider, "h-px flex-1")} />
-                {age && <span className="text-xs font-normal text-muted-foreground">{age}</span>}
+                {age && <span className="text-xs font-normal text-muted-foreground">{t("ageRange", age)}</span>}
               </h3>
             )}
             {rows.map((row, index) => (

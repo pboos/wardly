@@ -4,21 +4,33 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { isHymnLocale } from "@/lib/hymns/locales";
 import { isIanaTimeZone, isMeetingTime } from "@/lib/tasks/reminder-schedule";
+import type { Messages } from "@/lib/i18n/messages";
+import { getServerTranslator } from "@/lib/i18n/server-translator";
 import {
   isValidEmailAddress,
   normalizeEmailAddress,
 } from "@/lib/email-address";
 import { setupTokenMatches } from "@/lib/auth/setup-token";
 
-export async function setupInitialWard(formData: FormData) {
+export type SetupState = { error: string | null };
+
+/** Returned, not thrown: Next.js redacts thrown server-action messages in production. */
+async function setupError(key: keyof Messages["setup"]): Promise<SetupState> {
+  return { error: (await getServerTranslator("setup"))(key) };
+}
+
+export async function setupInitialWard(
+  _previous: SetupState,
+  formData: FormData,
+): Promise<SetupState> {
   if (!setupTokenMatches(formData.get("setupToken"))) {
-    throw new Error("Invalid setup token.");
+    return setupError("invalidSetupToken");
   }
 
   // Guard: if a ward already exists, refuse to create another
   const existing = await prisma.ward.count();
   if (existing > 0) {
-    throw new Error("Setup has already been completed.");
+    return setupError("alreadyCompleted");
   }
 
   const wardName = String(formData.get("wardName") ?? "").trim();
@@ -30,21 +42,21 @@ export async function setupInitialWard(formData: FormData) {
 
   // Basic validation
   if (!wardName || !userName || !userEmail) {
-    throw new Error("All fields are required.");
+    return setupError("allFieldsRequired");
   }
 
   if (!isHymnLocale(contentLocale)) {
-    throw new Error("Please select a supported ward language.");
+    return setupError("invalidWardLanguage");
   }
   if (!isIanaTimeZone(timeZone)) {
-    throw new Error("Please select a valid IANA time zone.");
+    return setupError("invalidTimeZone");
   }
   if (!isMeetingTime(sacramentStartTime)) {
-    throw new Error("Please enter a valid sacrament meeting start time.");
+    return setupError("invalidStartTime");
   }
 
   if (!isValidEmailAddress(userEmail)) {
-    throw new Error("Please enter a valid email address.");
+    return setupError("invalidEmail");
   }
 
   // Create the ward + first user in a transaction

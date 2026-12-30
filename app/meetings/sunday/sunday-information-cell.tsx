@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
 import { Textarea } from "@/components/ui/textarea";
 import type { SundayMeeting } from "@/lib/sunday-meetings/types";
 import { updateSundayMeetingInformation as updateSundayMeetingInformationAction } from "./actions";
@@ -11,6 +13,8 @@ import { useScheduleCellEditor } from "./use-schedule-cell-editor";
 
 export function InformationCell({ meeting }: { meeting: SundayMeeting }) {
   const router = useRouter();
+  const t = useTranslations("sundayMeetings.information");
+  const { calendar } = useFormatDate();
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const busy = useRef(false);
   const cancelled = useRef(false);
@@ -52,7 +56,7 @@ export function InformationCell({ meeting }: { meeting: SundayMeeting }) {
       router.refresh();
     } catch (cause) {
       setError(
-        cause instanceof Error ? cause.message : "Could not save information.",
+        cause instanceof Error ? cause.message : t("saveFailed"),
       );
     } finally {
       busy.current = false;
@@ -64,14 +68,14 @@ export function InformationCell({ meeting }: { meeting: SundayMeeting }) {
         className="block line-clamp-2 whitespace-pre-wrap break-words"
         title={meeting.information ?? undefined}
       >
-        {meeting.information || "Add information"}
+        {meeting.information || t("add")}
       </span>
     );
   return (
     <div className="flex min-w-40 flex-col gap-1">
       <Textarea
         ref={inputRef}
-        aria-label={`Meeting information for ${meeting.date}`}
+        aria-label={t("label", { date: calendar(meeting.date, "short") })}
         aria-invalid={Boolean(error)}
         value={value}
         rows={3}

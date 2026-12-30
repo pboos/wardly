@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import type {
   SundayMeeting,
   SundayMeetingTaskCandidateGroup,
@@ -14,7 +15,6 @@ import { SundayBusinessTasks } from "./sunday-business-tasks";
 import { SundayLeadingItemRow } from "./sunday-leading-item-row";
 import { SundayAddSpeaker } from "./sunday-add-speaker";
 import { AddAgendaItemDialog } from "./sunday-leading-add-item";
-import { SECTION_LABELS } from "./sunday-leading-labels";
 import type { SundayMutationRunner } from "./use-sunday-mutation";
 
 export function SundayLeadingAgenda({
@@ -34,6 +34,7 @@ export function SundayLeadingAgenda({
   pending: boolean;
   run: SundayMutationRunner;
 }) {
+  const t = useTranslations("sundayMeetings.sections");
   const rows = buildAgendaRows(meeting, showSupportText);
   return (
     <div className="flex flex-col gap-6" aria-busy={pending}>
@@ -41,10 +42,10 @@ export function SundayLeadingAgenda({
         <section
           key={section}
           className="flex flex-col gap-3"
-          aria-label={SECTION_LABELS[section]}
+          aria-label={t(section)}
         >
           <div className="flex items-center justify-between gap-3">
-            <h3 className="text-lg font-medium">{SECTION_LABELS[section]}</h3>
+            <h3 className="text-lg font-medium">{t(section)}</h3>
             <AddAgendaItemDialog
               meeting={meeting}
               section={section}

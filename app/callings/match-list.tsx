@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useFormatDate } from "@/components/use-format-date";
 import { positionKey, positionLabel, presets } from "@/lib/callings/catalog";
 import type { Match } from "@/lib/callings/import";
 import type { Member } from "@/lib/callings/types";
@@ -18,6 +20,9 @@ export function MatchList({
   members: Member[];
   update: (index: number, match: Match) => void;
 }) {
+  const t = useTranslations("callings");
+  const { calendar } = useFormatDate();
+  const unknown = t("unknownMember");
   const [search, setSearch] = useState("");
   const [edit, setEdit] = useState<number>();
   const byId = new Map(members.map((m) => [m.id, m]));
@@ -25,7 +30,7 @@ export function MatchList({
     .filter((m) => !m.moved)
     .map((m) => ({
       value: m.id,
-      label: fullName(m) + (m.birth ? " · " + m.birth : ""),
+      label: fullName(m, unknown) + (m.birth ? " · " + calendar(m.birth) : ""),
     }));
   const positions = new Map([...presets(), ...matches.map((m) => m.position)].map((p) => [positionKey(p), p]));
   const options = Array.from(positions, ([value, p]) => ({ value, label: positionLabel(p) }));
@@ -40,7 +45,7 @@ export function MatchList({
       source.title,
       source.organisation,
       positionLabel(position),
-      memberId && fullName(byId.get(memberId)),
+      memberId && fullName(byId.get(memberId), unknown),
     ]
       .join(" ")
       .toLowerCase()
@@ -50,18 +55,18 @@ export function MatchList({
     <>
       <Field>
         <FieldLabel htmlFor="search-report" className="sr-only">
-          Search report
+          {t("match.search")}
         </FieldLabel>
         <Input
           id="search-report"
           type="search"
           value={search}
-          placeholder="Search names or callings"
+          placeholder={t("match.searchPlaceholder")}
           onChange={(e) => setSearch(e.target.value)}
         />
       </Field>
       <div className="min-h-28 divide-y overflow-y-auto overscroll-contain">
-        {!visible.length && <p>No matching report rows.</p>}
+        {!visible.length && <p>{t("match.noMatches")}</p>}
         {visible.map((i) => {
           const match = matches[i];
           const { source, position, memberId, skipped } = match;
@@ -70,9 +75,9 @@ export function MatchList({
               <div className="flex items-center gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="font-medium">
-                    {source.name ?? "Vacant"}
+                    {source.name ?? t("vacant")}
                     {source.sustained && (
-                      <span className="text-xs font-normal text-muted-foreground"> · {source.sustained}</span>
+                      <span className="text-xs font-normal text-muted-foreground"> · {calendar(source.sustained)}</span>
                     )}
                   </p>
                   <p className="text-xs text-muted-foreground">
@@ -80,13 +85,13 @@ export function MatchList({
                   </p>
                   <p className="mt-1 text-sm">
                     {skipped ? (
-                      <Badge variant="secondary">Skipped</Badge>
+                      <Badge variant="secondary">{t("match.skipped")}</Badge>
                     ) : (
                       <>
                         {unresolved(match) ? (
-                          <Badge variant="outline">Needs match</Badge>
+                          <Badge variant="outline">{t("match.needsMatch")}</Badge>
                         ) : (
-                          memberId && fullName(byId.get(memberId))
+                          memberId && fullName(byId.get(memberId), unknown)
                         )}
                         {source.name && " · "}
                         {positionLabel(position)}
@@ -95,26 +100,26 @@ export function MatchList({
                   </p>
                 </div>
                 <Button variant="outline" size="sm" onClick={() => setEdit(edit === i ? undefined : i)}>
-                  {edit === i ? "Done" : unresolved(match) ? "Match" : "Edit"}
+                  {edit === i ? t("match.done") : unresolved(match) ? t("match.match") : t("match.edit")}
                 </Button>
               </div>
               {edit === i && (
                 <>
                   {source.name && (
                     <Field>
-                      <FieldLabel htmlFor="matched-member">Ward member</FieldLabel>
+                      <FieldLabel htmlFor="matched-member">{t("match.member")}</FieldLabel>
                       <Combobox
                         id="matched-member"
                         items={choices}
                         value={memberId}
                         clearable
-                        placeholder="Choose a member"
+                        placeholder={t("match.chooseMember")}
                         onChange={(id) => update(i, { ...match, memberId: id, skipped: false })}
                       />
                     </Field>
                   )}
                   <Field>
-                    <FieldLabel htmlFor="matched-position">Calling</FieldLabel>
+                    <FieldLabel htmlFor="matched-position">{t("match.calling")}</FieldLabel>
                     <Combobox
                       id="matched-position"
                       items={options}
@@ -133,7 +138,7 @@ export function MatchList({
                       setEdit(undefined);
                     }}
                   >
-                    {skipped ? "Include row" : "Skip this row"}
+                    {skipped ? t("match.include") : t("match.skip")}
                   </Button>
                 </>
               )}

@@ -1,9 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { ActionError } from "@/lib/actions/action-error";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { CallingConflict } from "@/lib/callings/calling-task";
+import { getServerTranslator } from "@/lib/i18n/server-translator";
 import { prisma } from "@/lib/prisma";
 import { parseItemMetadata } from "@/lib/sunday-meetings/types";
 import type { TaskPatch } from "@/lib/tasks/edit";
@@ -31,9 +33,14 @@ async function saveChange(wardId: string, taskId: string, change: TaskChange) {
   try {
     const result = await prisma.$transaction(tx => updateTask(tx, wardId, taskId, change));
     refreshTasks();
-    return result;
+    if (!result) return;
+    const t = await getServerTranslator("tasks.errors");
+    return { notice: t(result.notice) };
   } catch (error) {
-    if (error instanceof CallingConflict) return { error: error.message };
+    if (error instanceof CallingConflict) {
+      const t = await getServerTranslator("tasks.errors");
+      return { error: t(error.key) };
+    }
     throw error;
   }
 }
@@ -83,7 +90,10 @@ export async function updateTaskOwner(
       where: { id: taskId, ward_id: user.ward_id },
       data: { owner_user_id: ownerId, updated_at: new Date() },
     });
-    if (result.count === 0) throw new Error("Task not found.");
+    if (result.count === 0) {
+      const t = await getServerTranslator("tasks.errors");
+      throw new ActionError(t("taskNotFound"));
+    }
     revalidatePath("/tasks");
   });
 }

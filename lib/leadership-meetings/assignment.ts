@@ -1,3 +1,4 @@
+import { leadershipError } from "./error-messages";
 import { object, text } from "./calendar";
 import type { AgendaAssignment } from "./types";
 import { itemForWard, type Db } from "./store";
@@ -36,7 +37,7 @@ export async function wardAssignee(db: Db, wardId: string, value: unknown) {
       select: { id: true },
     }))
   )
-    throw new Error("Assignee not found in this ward.");
+    throw leadershipError("assigneeNotInWard");
   return id;
 }
 export async function assignAgenda(
@@ -48,7 +49,7 @@ export async function assignAgenda(
   object(raw);
   const item = await itemForWard(db, wardId, itemId);
   if (item.outcome !== "pending")
-    throw new Error("Only pending items can be assigned.");
+    throw leadershipError("onlyPendingAssigned");
   const template =
     item.occurrences.find((o) => !o.occurrence.template.archived)?.occurrence
       .template ?? item.occurrences[0]?.occurrence.template;
@@ -61,7 +62,7 @@ export async function assignAgenda(
     );
   else if (raw.kind === "override")
     assignedUserId = await wardAssignee(db, wardId, raw.userId);
-  else throw new Error("Choose a valid assignment.");
+  else throw leadershipError("invalidAssignment");
   await db.meeting_agenda_item.update({
     where: { id: item.id },
     data: {

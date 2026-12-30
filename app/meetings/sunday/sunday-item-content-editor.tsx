@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import type { SundayMeetingItem } from "@/lib/sunday-meetings/types";
 import { updateSundayAgendaItem as updateSundayAgendaItemAction } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
@@ -16,6 +17,7 @@ export function SundayItemContentEditor({
   const { execute: updateSundayAgendaItem } = useAppMutation(
     updateSundayAgendaItemAction,
   );
+  const t = useTranslations("sundayMeetings");
 
   if (item.type === "hymn" || item.type === "musical_number") {
     return (
@@ -31,7 +33,7 @@ export function SundayItemContentEditor({
       />
     );
   }
-  const label = contentLabel(item.type);
+  const label = contentLabel(item.type, t);
   return label ? (
     <ItemContentDialog
       label={label}
@@ -40,8 +42,8 @@ export function SundayItemContentEditor({
         inline
           ? item.content ||
             item.task?.title ||
-            (item.type === "talk" ? "Add topic" : "Add details")
-          : "Edit details"
+            (item.type === "talk" ? t("editors.addTopic") : t("editors.addDetails"))
+          : t("editors.editDetails")
       }
       initialValue={item.content ?? ""}
       onSave={(content) => updateSundayAgendaItem(item.id, { content })}

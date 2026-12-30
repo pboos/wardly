@@ -12,8 +12,8 @@ export type Panel =
   | { view: "delete" }
   | { view: "edit"; id: string; fromReview?: boolean };
 
-export function fullName(member?: Member) {
-  return member ? `${member.first} ${member.last}`.trim() : "Unknown member";
+export function fullName(member: Member | undefined, unknown: string) {
+  return member ? `${member.first} ${member.last}`.trim() : unknown;
 }
 
 export function tenure(start: string, today: string) {
@@ -22,7 +22,8 @@ export function tenure(start: string, today: string) {
   const months = Math.max(0, (now - year) * 12 + current - month - Number(date < day));
   return {
     color: months < 24 ? "green" : months < 60 ? "amber" : "rose",
-    text: months < 12 ? `${months}m` : `${Math.floor(months / 12)}y ${months % 12}m`,
+    years: Math.floor(months / 12),
+    months: months % 12,
   };
 }
 
@@ -48,7 +49,7 @@ export function sections(positions: Position[]) {
       value,
       label,
       placement: quorum ? { quorum } : group ? { group } : {},
-      age: ages && `${ages.min}–${ages.max}y`,
+      age: ages && { min: ages.min, max: ages.max },
       order: !label ? Infinity : ages?.min ?? 0,
     };
   }).sort((a, b) => b.order - a.order);
@@ -130,7 +131,7 @@ export function memberGroups(data: BoardView, today: string, search: string, pos
     if (age !== null && age < 12) continue;
     if (
       query &&
-      !fullName(member).toLowerCase().includes(query) &&
+      !fullName(member, "").toLowerCase().includes(query) &&
       !`${member.last} ${member.first}`.toLowerCase().includes(query)
     )
       continue;
@@ -145,9 +146,9 @@ export function memberGroups(data: BoardView, today: string, search: string, pos
     group.push({ member, age });
   }
   const groups = [
-    { id: "available", label: "Without a calling", members: available },
-    { id: "serving", label: "Already serving", members: serving },
-    { id: "hidden", label: "Hidden", members: hidden },
+    { id: "available", members: available },
+    { id: "serving", members: serving },
+    { id: "hidden", members: hidden },
   ] as const;
   for (const { members } of groups) {
     members.sort(

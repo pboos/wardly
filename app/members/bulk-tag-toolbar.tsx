@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -26,6 +27,8 @@ export function BulkTagToolbar({
   onClear: () => void;
   onApply: (tagIds: string[], operation: "add" | "remove") => void;
 }) {
+  const t = useTranslations("members.bulk");
+  const tc = useTranslations("common");
   const [mode, setMode] = useState<"add" | "remove" | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const chosen = selected.filter((id) => tags.some((tag) => tag.id === id));
@@ -33,11 +36,11 @@ export function BulkTagToolbar({
     <>
       <div
         role="region"
-        aria-label="Selected members"
+        aria-label={t("region")}
         className="flex flex-wrap items-center gap-2 rounded-md border bg-muted p-3"
       >
         <span className="text-sm font-medium" aria-live="polite">
-          {count} selected
+          {t("selected", { count })}
         </span>
         <Button
           size="sm"
@@ -48,7 +51,7 @@ export function BulkTagToolbar({
             setMode("add");
           }}
         >
-          Add tags
+          {t("add")}
         </Button>
         <Button
           size="sm"
@@ -59,15 +62,13 @@ export function BulkTagToolbar({
             setMode("remove");
           }}
         >
-          Remove tags
+          {t("remove")}
         </Button>
         <Button size="sm" variant="ghost" disabled={pending} onClick={onClear}>
-          Clear
+          {t("clear")}
         </Button>
         {!tags.length && (
-          <span className="text-sm text-muted-foreground">
-            Create tags in Manage tags first.
-          </span>
+          <span className="text-sm text-muted-foreground">{t("noTags")}</span>
         )}
       </div>
       <Dialog
@@ -81,18 +82,15 @@ export function BulkTagToolbar({
           showCloseButton={!pending}
         >
           <DialogHeader>
-            <DialogTitle>
-              {mode === "add" ? "Add tags" : "Remove tags"}
-            </DialogTitle>
+            <DialogTitle>{mode === "add" ? t("add") : t("remove")}</DialogTitle>
             <DialogDescription>
-              {mode === "add"
-                ? "Add the chosen tags to"
-                : "Remove the chosen tags from"}{" "}
-              {count} selected members. Other tags stay unchanged.
+              {t(mode === "add" ? "addDescription" : "removeDescription", {
+                count,
+              })}
             </DialogDescription>
           </DialogHeader>
           <TagOptions
-            label="Choose tags"
+            label={t("choose")}
             tags={tags}
             selected={chosen}
             disabled={pending}
@@ -104,7 +102,7 @@ export function BulkTagToolbar({
           />
           {chosen.length > 50 && (
             <p role="alert" className="text-sm text-destructive">
-              Choose up to 50 tags at a time.
+              {t("tooMany")}
             </p>
           )}
           <DialogFooter>
@@ -113,13 +111,13 @@ export function BulkTagToolbar({
               disabled={pending}
               onClick={() => setMode(null)}
             >
-              Cancel
+              {tc("cancel")}
             </Button>
             <Button
               disabled={pending || !chosen.length || chosen.length > 50}
               onClick={() => mode && onApply(chosen, mode)}
             >
-              {pending ? "Applying…" : `Apply to ${count} members`}
+              {pending ? t("applying") : t("apply", { count })}
             </Button>
           </DialogFooter>
         </DialogContent>

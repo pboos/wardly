@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import {
@@ -26,6 +27,7 @@ export function TagOptions({
   label: string;
   disabled?: boolean;
 }) {
+  const t = useTranslations("members.tagOptions");
   const [query, setQuery] = useState("");
   const id = useId();
   const matches = tags.filter((tag) =>
@@ -35,13 +37,13 @@ export function TagOptions({
     <FieldSet>
       <FieldLegend className="sr-only">{label}</FieldLegend>
       <Field>
-        <FieldLabel htmlFor={id}>Search tags</FieldLabel>
+        <FieldLabel htmlFor={id}>{t("search")}</FieldLabel>
         <Input
           disabled={disabled}
           id={id}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search tags…"
+          placeholder={t("searchPlaceholder")}
         />
       </Field>
       <FieldGroup className="max-h-64 overflow-y-auto p-1">
@@ -60,7 +62,7 @@ export function TagOptions({
         ))}
         {!matches.length && (
           <p className="text-sm text-muted-foreground">
-            {tags.length ? "No matching tags." : "Create tags in Manage tags."}
+            {tags.length ? t("noMatches") : t("noTags")}
           </p>
         )}
       </FieldGroup>

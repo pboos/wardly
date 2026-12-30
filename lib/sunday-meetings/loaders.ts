@@ -1,3 +1,4 @@
+import { sundayMeetingError } from "./error-messages.ts";
 import { isStandardSlot } from "./templates.ts";
 import type { Prisma } from "@/generated/prisma/client";
 import { loadTaskTypes } from "@/lib/tasks/loader";
@@ -143,7 +144,7 @@ export async function getSundayMeetingSettings(wardId: string) {
     select: { content_locale: true, time_zone: true },
   });
   if (!ward) {
-    throw new Error("Ward not found.");
+    throw sundayMeetingError("wardNotFound");
   }
   return ward;
 }
@@ -321,7 +322,7 @@ async function defaultLeadingMeeting(
     }
     date = nextSunday(date);
   }
-  throw new Error("Could not find an upcoming local Sunday meeting.");
+  throw sundayMeetingError("noUpcomingMeeting");
 }
 
 function nextSundayFromDate(date: string): string {
@@ -416,6 +417,7 @@ export async function loadLeadingSundayMeeting(
     const base = taskTypes.find((type) => type.type === task.type);
     const type = base && resolveTaskType(base, task.details);
     task.typeLabel = type?.name ?? task.type;
+    task.labelType = type;
     task.stateLabel =
       type?.states.find((state) => state.state === task.state)?.label ??
       task.state;

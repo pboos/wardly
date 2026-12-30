@@ -15,14 +15,23 @@ Ward settings, and Sync.
 - Sunday opens the [schedule](../sunday-meetings/schedule.md) at `/meetings/sunday`.
   The schedule's Open upcoming meeting action opens the next local meeting.
 - The account button has an accessible name that includes the user's name,
-  including when only the avatar is visible. Its menu contains Log out, which
-  submits a same-origin POST form to `/logout`.
+  including when only the avatar is visible. Its menu contains Profile
+  (`/profile`: name, [language and date format](../languages/README.md)) and Log out,
+  which submits a same-origin POST form to `/logout`.
+- The [language selector](../../../components/language-selector.tsx) sits left of
+  the account button. It shows the current flag and code (`DE`), has a translated
+  name ("Language: Deutsch"), and lists flag, code and endonym with the current
+  language checked. Choosing a language calls `setLanguage` (cookie, plus the
+  profile when signed in) and refreshes; the trigger is disabled while saving and
+  failures show an error toast. The login and setup pages show it top-right.
+  Flags are inline SVGs in [FlagIcon](../../../components/flag-icon.tsx).
 
 ## Implementation and verification
 
 [SiteHeader](../../../components/site-header.tsx) owns the brand and account menu.
 The readonly link/group registry and path matcher live in
-[site-navigation.ts](../../../components/site-navigation.ts).
+[site-navigation.ts](../../../components/site-navigation.ts). It stores message
+keys (`labelKey: "nav.members"`), not text; the renderers translate them.
 [DesktopNavigation](../../../components/desktop-navigation.tsx) and
 [MobileNavigation](../../../components/mobile-navigation.tsx) render that registry
 with the shared Radix dropdown components.

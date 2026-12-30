@@ -13,7 +13,9 @@ import { UserAvatar } from "@/components/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { AgendaRow } from "@/lib/leadership-meetings/loaders";
-import { ruleLabel } from "@/lib/leadership-meetings/calendar";
+import { useTranslations } from "next-intl";
+import { useRuleLabel } from "./use-rule-label";
+import { outcomeKey } from "./outcome-key";
 import { formatTimer, type MeetingTimer } from "./use-meeting-timer";
 export function AgendaItem({
   item,
@@ -40,6 +42,8 @@ export function AgendaItem({
   today: string;
   users: { id: string; name: string }[];
 }) {
+  const t = useTranslations("leadershipMeetings");
+  const ruleLabel = useRuleLabel();
   const [dragging, setDragging] = useState(false);
   const target = useRef<string | null>(null);
   const running = timer.runningId === item.id;
@@ -62,7 +66,7 @@ export function AgendaItem({
           variant="ghost"
           size="icon-sm"
           disabled={readOnly || pending}
-          aria-label={`Reorder ${item.title}. Use up and down arrow keys.`}
+          aria-label={t("item.reorder", { title: item.title })}
           className="shrink-0 touch-none cursor-grab"
           onClick={(event) => event.stopPropagation()}
           onKeyDown={(event) => {
@@ -104,7 +108,7 @@ export function AgendaItem({
           size="icon-sm"
           variant="ghost"
           disabled={pending}
-          aria-label={`${unresolved && !readOnly ? "Mark done" : "Discuss"} ${item.title}`}
+          aria-label={t(unresolved && !readOnly ? "item.markDone" : "item.discuss", { title: item.title })}
           onClick={(event) => {
             event.stopPropagation();
             if (unresolved && !readOnly) onComplete();
@@ -129,17 +133,11 @@ export function AgendaItem({
           {item.repeating && <span>{ruleLabel(item.recurrence)}</span>}
           {!unresolved && (
             <span>
-              {item.outcome === "done"
-                ? "Done"
-                : item.outcome === "continued"
-                  ? "Continued"
-                  : item.outcome === "deferred"
-                    ? "Moved"
-                    : "Skipped"}
+              {t(`outcome.${outcomeKey(item.outcome)}`)}
             </span>
           )}
           {unresolved && item.dueDates.some((date) => date < today) && (
-            <Badge variant="destructive">Overdue</Badge>
+            <Badge variant="destructive">{t("item.overdue")}</Badge>
           )}
           {running && (
             <span className="font-mono text-primary tabular-nums">
@@ -151,13 +149,13 @@ export function AgendaItem({
       {item.tasks.length > 0 && (
         <Button variant="ghost" size="icon-sm"
           className="shrink-0"
-          aria-label={`${item.tasks.length} follow-up tasks for ${item.title}`}
+          aria-label={t("item.tasks", { count: item.tasks.length, title: item.title })}
           onClick={(event) => { event.stopPropagation(); onOpen(); }}>
           <span className="inline-flex items-center gap-0.5 text-xs"><ListTodo className="size-3" />{item.tasks.length}</span>
         </Button>
       )}
       <span className="w-10 shrink-0 text-right text-xs text-muted-foreground tabular-nums sm:w-12">
-        {item.durationMinutes + timer.extension(item.id)} min
+        {t("minutes", { minutes: item.durationMinutes + timer.extension(item.id) })}
       </span>
       <div className="flex w-6 shrink-0 justify-center">
         {!readOnly && unresolved ? (
@@ -167,10 +165,10 @@ export function AgendaItem({
             name={assignee?.name}
             onChange={onAssign}
             disabled={pending}
-            label={`${item.assignedUserId ? "Change assignee" : "Assign user"} for ${item.title}`}
+            label={t(item.assignedUserId ? "item.changeAssignee" : "item.assignUser", { title: item.title })}
           />
         ) : assignee ? (
-          <span title={assignee.name} aria-label={`Assigned to ${assignee.name}`}>
+          <span title={assignee.name} aria-label={t("item.assignedTo", { name: assignee.name })}>
             <UserAvatar name={assignee.name} size="sm" />
           </span>
         ) : null}
@@ -178,7 +176,7 @@ export function AgendaItem({
       <div className="w-8 shrink-0">
         {!readOnly && unresolved && (
           <Button size="icon-sm" disabled={pending}
-            aria-label={`${running ? "Open" : "Start"} ${item.title}`}
+            aria-label={t(running ? "item.open" : "item.start", { title: item.title })}
             onClick={(event) => { event.stopPropagation(); onStart(); }}>
             <Play />
           </Button>

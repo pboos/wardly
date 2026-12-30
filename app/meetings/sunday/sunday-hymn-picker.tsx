@@ -3,6 +3,7 @@ import { useRef, useState, useTransition } from "react";
 import { flushSync } from "react-dom";
 import { useScheduleCellEditor } from "./use-schedule-cell-editor";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import type {
@@ -34,6 +35,7 @@ export function SundayHymnPicker({
   onSave: (input: SundayHymnSlotInput) => Promise<unknown>;
 }) {
   const router = useRouter();
+  const t = useTranslations("sundayMeetings.hymns");
   const { hymns } = useSundayHymns();
   const [seed, setSeed] = useState<string | undefined>();
   const [open, setOpen] = useState(false);
@@ -47,10 +49,10 @@ export function SundayHymnPicker({
     .join(" — ");
   const label =
     item?.type === "musical_number"
-      ? musicalText || "Musical number"
+      ? musicalText || t("musicalNumber")
       : number
         ? `${number}${title ? ` · ${title}` : ""}`
-        : "+ Add hymn";
+        : t("addHymn");
   function openEditor(value?: string) {
     if (saving.current) return;
     flushSync(() => {
@@ -74,7 +76,7 @@ export function SundayHymnPicker({
         router.refresh();
       } catch (cause) {
         setError(
-          cause instanceof Error ? cause.message : "Could not update hymn.",
+          cause instanceof Error ? cause.message : t("updateFailed"),
         );
       } finally {
         saving.current = false;
@@ -99,7 +101,7 @@ export function SundayHymnPicker({
           size="sm"
           className="h-auto min-h-8 max-w-full whitespace-normal break-words text-left"
           disabled={pending}
-          aria-label={`${item?.type === "musical_number" ? "Edit musical number" : "Select hymn"}: ${label}`}
+          aria-label={t(item?.type === "musical_number" ? "editMusicalNumberLabel" : "selectHymnLabel", { label })}
         >
           {label}
         </Button>

@@ -95,7 +95,11 @@ export async function loadBoardSnapshot(db: Prisma.TransactionClient, wardId: st
             task?.ward_id === wardId
               ? {
                   id: task.id,
+                  state: task.state,
                   status: type?.states.find((s) => s.state === task.state)?.label ?? task.state,
+                  labelType: type
+                    ? { type: type.type, source: type.source, states: type.states.filter((s) => s.state === task.state) }
+                    : null,
                   assignee: users.find((user) => user.id === task.assigned_user_id)?.name ?? null,
                 }
               : null,
