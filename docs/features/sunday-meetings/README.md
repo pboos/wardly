@@ -65,9 +65,9 @@ messages. Lib services throw [`SundayMeetingError`](../../../lib/sunday-meetings
 with a message key and an English message; [server actions](../../../app/meetings/sunday/translate-error.ts)
 return or rethrow it translated, and Prisma “record not found” becomes a translated
 refresh hint. Malformed action payload errors stay English. Names, talk topics,
-announcements, custom item text and hymn titles are content and are never translated;
-text saved from a built-in label (for example an added musical number) is stored in the
-adding user's language.
+announcements, custom item text and hymn titles are content and are never translated.
+Added items without text store no content (never a UI-language label): the UI shows
+the translated item label, and the leading script uses its ward-language copy.
 
 ## Verification
 

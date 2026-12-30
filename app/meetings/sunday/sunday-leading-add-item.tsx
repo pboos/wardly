@@ -30,7 +30,11 @@ import type {
   SundayMeetingItemType,
   SundayMeetingSection,
 } from "@/lib/sunday-meetings/types";
-import { addableAgendaItemTypes } from "@/lib/sunday-meetings/add-item-rules";
+import {
+  addableAgendaItemTypes,
+  addItemContent,
+  addItemSupportsContent,
+} from "@/lib/sunday-meetings/add-item-rules";
 import { addSundayAgendaItem as addSundayAgendaItemAction } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
 
@@ -67,10 +71,7 @@ export function AddAgendaItemDialog({
         await addSundayAgendaItem(meeting.id, {
           type,
           section,
-          content: supportsContent
-            ? content.trim() ||
-              (type === "musical_number" ? t("items.musical_number") : null)
-            : null,
+          content: addItemContent(type, content),
           // Only hymns carry a hymn number — never leak one entered while
           // an earlier type selection had the hymn field open.
           metadata:
@@ -90,15 +91,7 @@ export function AddAgendaItemDialog({
     });
   }
 
-  const supportsContent = ![
-    "hymn",
-    "prayer",
-    "sacrament_blessing",
-    "sacrament_passing",
-    "transition",
-    "convert_confirmation",
-    "child_naming_blessing",
-  ].includes(type);
+  const supportsContent = addItemSupportsContent(type);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

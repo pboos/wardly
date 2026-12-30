@@ -48,7 +48,9 @@ includes two visible bracketed pause instructions.
   numbers and resolved titles use the same bold highlight as names, with generic
   emphasis spans. Missing prompts retain their warning style.
 - Musical numbers show saved content or task title and optional named performers,
-  with thanks only for named performers. Detailed text uses a fuller introduction.
+  with thanks only for named performers. Without content or task, the ward-language
+  label introduces the performers, or the missing-details prompt when none are named.
+  Detailed text uses a fuller introduction.
   Empty optional interludes are omitted. Transitions render a horizontal separator.
 - Notes show only the labeled sacrament hymn, a separate sentence announcing
   blessing/passing after the hymn, and a stop separator. Detailed text retains
