@@ -29,26 +29,26 @@ export async function addTaskItemInTransaction(
 ): Promise<string> {
   const meeting = await requireMeeting(tx, wardId, meetingId);
   if (!isLocalMeetingType(asMeetingType(meeting.type))) {
-    fail("Conference meetings do not have a local agenda.");
+    fail("conferenceNoAgenda");
   }
   if (!isSundayMeetingTaskItemType(itemType)) {
-    fail("Task state has an invalid Sunday meeting item type.");
+    fail("taskInvalidItemType");
   }
   const task = await tx.task.findFirst({
     where: { id: taskId, ward_id: wardId },
     select: { id: true },
   });
   if (!task) {
-    fail("Task not found in this ward.");
+    fail("taskNotFound");
   }
   const duplicate = await tx.sunday_meeting_item.findFirst({
     where: { task_id: taskId },
   });
   if (parseItemMetadata(duplicate?.metadata ?? null)?.welcomed) {
-    fail("This welcome is already recorded.");
+    fail("welcomeRecorded");
   }
   if (duplicate?.sunday_meeting_id === meetingId) {
-    fail("This task is already on the meeting agenda.");
+    fail("taskAlreadyOnAgenda");
   }
 
   const data = {
@@ -91,17 +91,17 @@ export async function markTaskWelcomed(
 ): Promise<void> {
   await prisma.$transaction(async (tx) => {
     const item = await requireItem(tx, wardId, itemId);
-    if (item.type !== "member_welcome" || !item.task_id) fail("Select a linked welcome task.");
+    if (item.type !== "member_welcome" || !item.task_id) fail("selectWelcomeTask");
     if (item.sunday_meeting_id !== meetingId) {
-      fail("This welcome moved to another Sunday. Reload the agenda.");
+      fail("welcomeMoved");
     }
     if (parseItemMetadata(item.metadata)?.welcomed) return;
     const task = await tx.task.findFirst({
       where: { id: item.task_id, ward_id: wardId, type: "member_welcome", state: "welcome", completed_at: null },
       select: { id: true, type: true, details: true },
     });
-    if (!task) fail("This task is no longer ready for a welcome.");
-    if (!parseTaskDetails(task.type, task.details)) fail("Set the welcome reason in Tasks first.");
+    if (!task) fail("welcomeNotReady");
+    if (!parseTaskDetails(task.type, task.details)) fail("welcomeReasonMissing");
     await transitionTask(tx, wardId, task.id, "done");
   });
 }

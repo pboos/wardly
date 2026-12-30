@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { authenticatedAction } from "@/lib/auth/action";
+import { withTranslatedErrors } from "./translate-error";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import {
   addSundayItem,
@@ -81,10 +82,12 @@ export async function updateSundayMeetingType(
   meetingId: string,
   type: SundayMeetingType,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    await changeMeetingType(user.ward_id, meetingId, type);
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      await changeMeetingType(user.ward_id, meetingId, type);
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }
 
 export async function updateSundayMeetingInformation(
@@ -92,10 +95,12 @@ export async function updateSundayMeetingInformation(
   meetingId: string,
   information: string | null,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    await updateMeetingInformation(user.ward_id, meetingId, information);
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      await updateMeetingInformation(user.ward_id, meetingId, information);
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }
 
 export async function addSundayAgendaItem(
@@ -103,19 +108,21 @@ export async function addSundayAgendaItem(
   meetingId: string,
   input: AddSundayItemInput,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    assertPlainObject(input, "Agenda item input must be an object.");
-    assertOptionalText(input.content, "Agenda item content must be text.");
-    assertOptionalPerson(input.person);
-    assertOptionalMetadata(input.metadata);
-    assertOptionalText(
-      input.afterItemId,
-      "Agenda position must be an item id.",
-    );
-    const id = await addSundayItem(user.ward_id, meetingId, input);
-    revalidateSundayMeetingRoutes();
-    return id;
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      assertPlainObject(input, "Agenda item input must be an object.");
+      assertOptionalText(input.content, "Agenda item content must be text.");
+      assertOptionalPerson(input.person);
+      assertOptionalMetadata(input.metadata);
+      assertOptionalText(
+        input.afterItemId,
+        "Agenda position must be an item id.",
+      );
+      const id = await addSundayItem(user.ward_id, meetingId, input);
+      revalidateSundayMeetingRoutes();
+      return id;
+    }),
+  );
 }
 
 export async function updateSundayAgendaItem(
@@ -123,24 +130,28 @@ export async function updateSundayAgendaItem(
   itemId: string,
   input: UpdateSundayItemInput,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    assertPlainObject(input, "Agenda item input must be an object.");
-    assertOptionalText(input.content, "Agenda item content must be text.");
-    assertOptionalPerson(input.person);
-    assertOptionalMetadata(input.metadata);
-    await updateSundayItem(user.ward_id, itemId, input);
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      assertPlainObject(input, "Agenda item input must be an object.");
+      assertOptionalText(input.content, "Agenda item content must be text.");
+      assertOptionalPerson(input.person);
+      assertOptionalMetadata(input.metadata);
+      await updateSundayItem(user.ward_id, itemId, input);
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }
 
 export async function deleteSundayAgendaItem(
   identity: SessionIdentity | null,
   itemId: string,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    await deleteSundayItem(user.ward_id, itemId);
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      await deleteSundayItem(user.ward_id, itemId);
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }
 
 /** Slot cells, leader, and presiding: find-first-by type+section, update or create. */
@@ -149,14 +160,16 @@ export async function upsertSundaySlotItem(
   meetingId: string,
   input: UpsertSundayItemInput,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    assertPlainObject(input, "Slot item input must be an object.");
-    assertOptionalText(input.content, "Slot item content must be text.");
-    assertOptionalPerson(input.person);
-    assertOptionalMetadata(input.metadata);
-    await upsertSundayItem(user.ward_id, meetingId, input);
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      assertPlainObject(input, "Slot item input must be an object.");
+      assertOptionalText(input.content, "Slot item content must be text.");
+      assertOptionalPerson(input.person);
+      assertOptionalMetadata(input.metadata);
+      await upsertSundayItem(user.ward_id, meetingId, input);
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }
 
 /** Move one visible entry, or explicitly move an extra entry to another section. */
@@ -165,11 +178,13 @@ export async function moveSundayAgendaItem(
   itemId: string,
   input: MoveSundayItemInput,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    assertPlainObject(input, "Agenda move input must be an object.");
-    await moveSundayItem(user.ward_id, itemId, input);
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      assertPlainObject(input, "Agenda move input must be an object.");
+      await moveSundayItem(user.ward_id, itemId, input);
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }
 
 export async function addSuggestedSundayTask(
@@ -177,11 +192,17 @@ export async function addSuggestedSundayTask(
   meetingId: string,
   taskId: string,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    const id = await addSuggestedTaskToMeeting(user.ward_id, meetingId, taskId);
-    revalidateSundayMeetingRoutes();
-    return id;
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      const id = await addSuggestedTaskToMeeting(
+        user.ward_id,
+        meetingId,
+        taskId,
+      );
+      revalidateSundayMeetingRoutes();
+      return id;
+    }),
+  );
 }
 
 export async function addSuggestedSundayTasks(
@@ -189,26 +210,30 @@ export async function addSuggestedSundayTasks(
   meetingId: string,
   taskIds: string[],
 ) {
-  return authenticatedAction(identity, async (user) => {
-    const ids = await addSuggestedTasksToMeeting(
-      user.ward_id,
-      meetingId,
-      taskIds,
-    );
-    revalidateSundayMeetingRoutes();
-    return ids;
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      const ids = await addSuggestedTasksToMeeting(
+        user.ward_id,
+        meetingId,
+        taskIds,
+      );
+      revalidateSundayMeetingRoutes();
+      return ids;
+    }),
+  );
 }
 
 export async function carrySundayAgendaItemForward(
   identity: SessionIdentity | null,
   itemId: string,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    const result = await carryForwardItem(user.ward_id, itemId);
-    revalidateSundayMeetingRoutes();
-    return result;
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      const result = await carryForwardItem(user.ward_id, itemId);
+      revalidateSundayMeetingRoutes();
+      return result;
+    }),
+  );
 }
 
 export async function markSundayTaskWelcomed(
@@ -216,11 +241,13 @@ export async function markSundayTaskWelcomed(
   itemId: string,
   meetingId: string,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    await markTaskWelcomed(user.ward_id, itemId, meetingId);
-    revalidatePath("/tasks");
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      await markTaskWelcomed(user.ward_id, itemId, meetingId);
+      revalidatePath("/tasks");
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }
 
 export async function updateSundayMeetingWardSettings(
@@ -230,37 +257,45 @@ export async function updateSundayMeetingWardSettings(
     timeZone: string;
   },
 ) {
-  return authenticatedAction(identity, async (user) => {
-    await updateSundayMeetingSettings(user.ward_id, input);
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      await updateSundayMeetingSettings(user.ward_id, input);
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }
 
 export async function addSundayMeetingBeforeEarliest(
   identity: SessionIdentity | null,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    await createSundayMeetingBeforeEarliest(user.ward_id);
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      await createSundayMeetingBeforeEarliest(user.ward_id);
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }
 
 export async function addSundayMeetingAfterLatest(
   identity: SessionIdentity | null,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    await createSundayMeetingAfterLatest(user.ward_id);
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      await createSundayMeetingAfterLatest(user.ward_id);
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }
 
 export async function bootstrapSundaySchedule(
   identity: SessionIdentity | null,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    await bootstrapSundayMeeting(user.ward_id);
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      await bootstrapSundayMeeting(user.ward_id);
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }
 
 export async function addSundaySacramentPerson(
@@ -268,9 +303,11 @@ export async function addSundaySacramentPerson(
   itemId: string,
   person: SundayPersonInput,
 ) {
-  return authenticatedAction(identity, async (user) => {
-    assertOptionalPerson(person);
-    await addSacramentPerson(user.ward_id, itemId, person);
-    revalidateSundayMeetingRoutes();
-  });
+  return authenticatedAction(identity, (user) =>
+    withTranslatedErrors(async () => {
+      assertOptionalPerson(person);
+      await addSacramentPerson(user.ward_id, itemId, person);
+      revalidateSundayMeetingRoutes();
+    }),
+  );
 }

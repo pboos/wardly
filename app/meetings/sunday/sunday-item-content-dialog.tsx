@@ -2,6 +2,7 @@
 
 import { useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
+import { inlineLabel } from "./sunday-item-editors";
 
 export function ItemContentDialog({
   label,
@@ -29,6 +31,9 @@ export function ItemContentDialog({
   onSave: (value: string | null) => Promise<void>;
 }) {
   const router = useRouter();
+  const t = useTranslations("sundayMeetings");
+  const tCommon = useTranslations("common");
+  const locale = useLocale();
   const id = useId();
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -44,7 +49,7 @@ export function ItemContentDialog({
         toast.error(
           error instanceof Error
             ? error.message
-            : "Could not update agenda item.",
+            : t("editors.updateFailed"),
         );
       }
     });
@@ -57,7 +62,7 @@ export function ItemContentDialog({
         variant={inline ? "ghost" : "outline"}
         size="sm"
         className="h-auto min-h-8 max-w-full justify-start whitespace-pre-wrap break-words text-left"
-        aria-label={`Edit ${label.toLowerCase()}: ${triggerLabel}`}
+        aria-label={t("editors.editLabel", { label: inlineLabel(label, locale), value: triggerLabel })}
         onClick={() => {
           setValue(initialValue);
           setOpen(true);
@@ -87,10 +92,10 @@ export function ItemContentDialog({
               variant="outline"
               onClick={() => setOpen(false)}
             >
-              Cancel
+              {tCommon("cancel")}
             </Button>
             <Button type="button" disabled={pending} onClick={save}>
-              Save
+              {tCommon("save")}
             </Button>
           </DialogFooter>
         </DialogContent>

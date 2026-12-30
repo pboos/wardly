@@ -3,6 +3,8 @@
 import { useSundayMutation } from "./use-sunday-mutation";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -33,7 +35,7 @@ import {
   bootstrapSundaySchedule as bootstrapSundayScheduleAction,
 } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
-import { formatDate, speakerCount } from "./sunday-schedule-format";
+import { speakerCount } from "./sunday-schedule-format";
 import { SundayScheduleGrid } from "./sunday-schedule-grid";
 import { ScheduleTableRow } from "./sunday-schedule-table-row";
 import { SundayScheduleBoundaryAction } from "./sunday-schedule-boundary-action";
@@ -71,6 +73,8 @@ export function SundayScheduleView({
   );
 
   const { run } = useSundayMutation();
+  const t = useTranslations("sundayMeetings.schedule");
+  const { calendar } = useFormatDate();
   const speakerColumns = Math.max(3, ...schedule.rows.map(speakerCount));
 
   return (
@@ -81,11 +85,13 @@ export function SundayScheduleView({
       <header className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-col gap-1">
           <h1 className="text-xl font-semibold text-foreground sm:text-2xl">
-            Sunday sacrament meeting
+            {t("title")}
           </h1>
           <p className="text-sm text-muted-foreground">
-            {formatDate(schedule.range.start)} to{" "}
-            {formatDate(schedule.range.end)}
+            {t("range", {
+              start: calendar(schedule.range.start, "short"),
+              end: calendar(schedule.range.end, "short"),
+            })}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -93,14 +99,14 @@ export function SundayScheduleView({
             <Button variant="outline" size="sm" asChild>
               <Link href={`/meetings/sunday?before=${schedule.earlierCursor}`}>
                 <IconArrowLeft data-icon="inline-start" />
-                Earlier
+                {t("earlier")}
               </Link>
             </Button>
           )}
           {schedule.hasLater && (
             <Button variant="outline" size="sm" asChild>
               <Link href={`/meetings/sunday?after=${schedule.laterCursor}`}>
-                Later
+                {t("later")}
                 <IconArrowRight data-icon="inline-end" />
               </Link>
             </Button>
@@ -111,8 +117,8 @@ export function SundayScheduleView({
           />
           <Button size="sm" asChild>
             <Link href="/meetings/sunday/upcoming">
-              <span className="sm:hidden">Upcoming meeting</span>
-              <span className="hidden sm:inline">Open upcoming meeting</span>
+              <span className="sm:hidden">{t("upcomingShort")}</span>
+              <span className="hidden sm:inline">{t("upcoming")}</span>
               <IconChevronRight data-icon="inline-end" />
             </Link>
           </Button>
@@ -122,11 +128,8 @@ export function SundayScheduleView({
       {schedule.rows.length === 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>No Sunday meetings yet</CardTitle>
-            <CardDescription>
-              Start the persisted schedule with the ward-local current or
-              upcoming Sunday.
-            </CardDescription>
+            <CardTitle>{t("emptyTitle")}</CardTitle>
+            <CardDescription>{t("emptyDescription")}</CardDescription>
           </CardHeader>
           <CardContent>
             <Button
@@ -134,12 +137,12 @@ export function SundayScheduleView({
               onClick={() =>
                 run(
                   bootstrapSundaySchedule,
-                  "Could not start the Sunday schedule.",
+                  t("startFailed"),
                 )
               }
             >
               <IconPlus data-icon="inline-start" />
-              Add current Sunday
+              {t("addCurrent")}
             </Button>
           </CardContent>
         </Card>
@@ -151,26 +154,27 @@ export function SundayScheduleView({
             id="schedule-keyboard-help"
             className="sr-only text-xs text-muted-foreground sm:not-sr-only"
           >
-            Use the arrow keys to move. Type to start an entry, or press Enter
-            to edit the selected cell.
+            {t("keyboardHelp")}
           </p>
           <SundayScheduleGrid>
             <TableHeader>
               <TableRow>
-                <TableHead className="sticky left-0 z-20">Date</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Leading</TableHead>
-                <TableHead>Organist(s)</TableHead>
-                <TableHead>Conductor(s)</TableHead>
-                <TableHead>Opening hymn</TableHead>
-                <TableHead>Sacrament hymn</TableHead>
-                <TableHead>Interlude hymn</TableHead>
-                <TableHead>Closing hymn</TableHead>
-                <TableHead>Information</TableHead>
-                <TableHead>Opening prayer</TableHead>
-                <TableHead>Closing prayer</TableHead>
+                <TableHead className="sticky left-0 z-20">{t("columns.date")}</TableHead>
+                <TableHead>{t("columns.type")}</TableHead>
+                <TableHead>{t("columns.leading")}</TableHead>
+                <TableHead>{t("columns.organists")}</TableHead>
+                <TableHead>{t("columns.conductors")}</TableHead>
+                <TableHead>{t("columns.openingHymn")}</TableHead>
+                <TableHead>{t("columns.sacramentHymn")}</TableHead>
+                <TableHead>{t("columns.interludeHymn")}</TableHead>
+                <TableHead>{t("columns.closingHymn")}</TableHead>
+                <TableHead>{t("columns.information")}</TableHead>
+                <TableHead>{t("columns.openingPrayer")}</TableHead>
+                <TableHead>{t("columns.closingPrayer")}</TableHead>
                 {Array.from({ length: speakerColumns }, (_, index) => (
-                  <TableHead key={index}>Speaker {index + 1}</TableHead>
+                  <TableHead key={index}>
+                    {t("columns.speaker", { number: index + 1 })}
+                  </TableHead>
                 ))}
               </TableRow>
             </TableHeader>
@@ -178,7 +182,7 @@ export function SundayScheduleView({
               {schedule.showBefore && (
                 <SundayScheduleBoundaryAction
                   colSpan={12 + speakerColumns}
-                  accessibleName="Add Sunday before the earliest meeting"
+                  accessibleName={t("addBefore")}
                   action={() => addSundayMeetingBeforeEarliest()}
                   run={run}
                 />
@@ -196,7 +200,7 @@ export function SundayScheduleView({
               {schedule.showAfter && (
                 <SundayScheduleBoundaryAction
                   colSpan={12 + speakerColumns}
-                  accessibleName="Add Sunday after the latest meeting"
+                  accessibleName={t("addAfter")}
                   action={() => addSundayMeetingAfterLatest()}
                   run={run}
                 />

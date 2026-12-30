@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import type { SundayMeetingMemberHistory } from "@/lib/sunday-meetings/types";
 import { SundayPeoplePicker } from "./sunday-people-picker";
 import { addSundayAgendaItem as addSundayAgendaItemAction } from "./actions";
@@ -15,9 +16,10 @@ export function SundayAddSpeaker({
     addSundayAgendaItemAction,
   );
 
+  const t = useTranslations("sundayMeetings.editors");
   return (
     <SundayPeoplePicker
-      label="Speaker"
+      label={t("speaker")}
       items={[]}
       members={members}
       layout="vertical"

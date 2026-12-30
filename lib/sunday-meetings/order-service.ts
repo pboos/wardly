@@ -59,15 +59,15 @@ export async function moveSundayItem(
       ? !["up", "down"].includes(input.direction) || input.section !== undefined
       : !isSundayMeetingSection(input.section))
   )
-    fail("Invalid agenda move.");
+    fail("invalidMove");
   await prisma.$transaction(async (tx) => {
     const item = await requireItem(tx, wardId, itemId);
     if (!isLocalMeetingType(asMeetingType(item.sunday_meeting.type)))
-      fail("Conference meetings do not have a local agenda.");
-    if (parseItemMetadata(item.metadata)?.welcomed) fail("This welcome is already recorded.");
+      fail("conferenceNoAgenda");
+    if (parseItemMetadata(item.metadata)?.welcomed) fail("welcomeRecorded");
     const items = await meetingSortableItems(tx, item.sunday_meeting_id);
     const moved = moveAgendaItems(items, itemId, input);
-    if (!moved) fail("This entry cannot move to that position.");
+    if (!moved) fail("cannotMoveThere");
     assertNoAdjacentConductorText(moved);
     await saveItemOrder(
       tx,

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type {
   SundayMeeting,
   SundayMeetingMemberHistory,
@@ -26,10 +27,11 @@ export function LeaderPicker({
     updateSundayAgendaItemAction,
   );
 
+  const t = useTranslations("sundayMeetings.schedule");
   const leader = leaderOfMeeting(meeting.items);
   return (
     <SundayPeoplePicker
-      label="Meeting leader"
+      label={t("leaderLabel")}
       items={leader ? [leader] : []}
       members={members}
       maxPeople={1}

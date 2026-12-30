@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { Table } from "@/components/ui/table";
 
 const cellSelector = '[role="gridcell"]';
@@ -37,6 +38,7 @@ function nextCell(cell: HTMLTableCellElement, key: string) {
 }
 
 export function SundayScheduleGrid({ children }: { children: ReactNode }) {
+  const t = useTranslations("sundayMeetings.schedule");
   const container = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const grid = container.current;
@@ -91,7 +93,7 @@ export function SundayScheduleGrid({ children }: { children: ReactNode }) {
     >
       <Table
         role="grid"
-        aria-label="Sunday meeting schedule"
+        aria-label={t("gridLabel")}
         aria-describedby="schedule-keyboard-help"
         className="w-max min-w-full"
       >

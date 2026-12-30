@@ -59,7 +59,7 @@ async function createOrLoadSundayMeetingRow(
   await requireWard(tx, wardId);
   assertSunday(date);
   if (requestedType && !isSundayMeetingType(requestedType)) {
-    fail("Invalid Sunday meeting type.");
+    fail("invalidMeetingType");
   }
 
   const existing = await tx.sunday_meeting.findUnique({
@@ -96,7 +96,7 @@ export async function createSundayMeetingBeforeEarliest(wardId: string) {
       orderBy: { date: "asc" },
       select: { date: true },
     });
-    if (!earliest) fail("There is no persisted Sunday meeting to extend.");
+    if (!earliest) fail("nothingToExtend");
     return createOrLoadSundayMeetingRow(
       tx,
       wardId,
@@ -113,7 +113,7 @@ export async function createSundayMeetingAfterLatest(wardId: string) {
       orderBy: { date: "desc" },
       select: { date: true },
     });
-    if (!latest) fail("There is no persisted Sunday meeting to extend.");
+    if (!latest) fail("nothingToExtend");
     return createOrLoadSundayMeetingRow(tx, wardId, nextSunday(latest.date));
   });
 }
@@ -126,7 +126,7 @@ export async function bootstrapSundayMeeting(wardId: string) {
       select: { id: true },
     });
     if (existing) {
-      fail("The Sunday schedule already contains a persisted meeting.");
+      fail("scheduleAlreadyPersisted");
     }
     return createOrLoadSundayMeetingRow(
       tx,
@@ -142,7 +142,7 @@ export async function changeMeetingType(
   targetType: SundayMeetingType,
 ): Promise<void> {
   if (!isSundayMeetingType(targetType)) {
-    fail("Invalid Sunday meeting type.");
+    fail("invalidMeetingType");
   }
 
   await prisma.$transaction(async (tx) => {
@@ -168,7 +168,7 @@ export async function changeMeetingType(
             }),
         )
       )
-        fail("Clear the local agenda before changing to a conference meeting.");
+        fail("clearAgendaBeforeConference");
     }
     await tx.sunday_meeting.update({
       where: { id: meetingId },
@@ -186,7 +186,7 @@ export async function updateMeetingInformation(
   await prisma.$transaction(async (tx) => {
     const meeting = await requireMeeting(tx, wardId, meetingId);
     if (!isLocalMeetingType(asMeetingType(meeting.type))) {
-      fail("Conference meetings do not have local meeting information.");
+      fail("conferenceNoInformation");
     }
     await tx.sunday_meeting.update({
       where: { id: meeting.id },
@@ -194,7 +194,7 @@ export async function updateMeetingInformation(
         information: trimmedOrNullCapped(
           information,
           MAX_ITEM_TEXT_LENGTH,
-          "Meeting information",
+          "informationTooLong",
         ),
         updated_at: new Date(),
       },
@@ -208,12 +208,12 @@ export async function updateSundayMeetingSettings(
 ): Promise<void> {
   const contentLocale = input.contentLocale.trim();
   if (!contentLocale) {
-    fail("Content locale is required.");
+    fail("contentLocaleRequired");
   }
   try {
     Intl.getCanonicalLocales(contentLocale);
   } catch {
-    fail("Content locale must be a valid BCP 47 locale.");
+    fail("contentLocaleInvalid");
   }
   assertTimeZone(input.timeZone.trim());
 
@@ -234,9 +234,9 @@ export async function carryForwardItem(
   return prisma.$transaction(async (tx) => {
     const item = await requireItem(tx, wardId, itemId);
     const itemType = asItemType(item.type);
-    if (parseItemMetadata(item.metadata)?.welcomed) fail("This welcome is already recorded.");
+    if (parseItemMetadata(item.metadata)?.welcomed) fail("welcomeRecorded");
     if (!isCarryForwardEligible(itemType)) {
-      fail("This agenda item cannot be carried forward.");
+      fail("cannotCarryForward");
     }
 
     let destinationDate = nextSunday(item.sunday_meeting.date);
@@ -255,7 +255,7 @@ export async function carryForwardItem(
       destinationDate = nextSunday(destinationDate);
     }
     if (!destination || !isLocalMeetingType(asMeetingType(destination.type))) {
-      fail("Could not find a later local Sunday meeting.");
+      fail("noLaterMeeting");
     }
 
     // A task presentation must not end up twice on the same meeting.
@@ -268,7 +268,7 @@ export async function carryForwardItem(
         select: { id: true },
       });
       if (duplicate) {
-        fail("This task is already on that meeting's agenda.");
+        fail("taskAlreadyOnTargetAgenda");
       }
     }
 

@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import {
   IconChevronDown,
   IconChevronUp,
@@ -32,7 +33,6 @@ import {
   moveSundayAgendaItem as moveSundayAgendaItemAction,
 } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
-import { SECTION_LABELS } from "./sunday-leading-labels";
 import type { SundayMutationRunner } from "./use-sunday-mutation";
 
 export function SundayItemActions({
@@ -61,12 +61,13 @@ export function SundayItemActions({
     carrySundayAgendaItemForwardAction,
   );
   const { execute: markSundayTaskWelcomed } = useAppMutation(markSundayTaskWelcomedAction);
+  const t = useTranslations("sundayMeetings");
   if (item.metadata?.welcomed) return null;
 
   function move(input: SundayAgendaMove) {
     run(
       () => moveSundayAgendaItem(item.id, input),
-      "Could not reorder agenda.",
+      t("itemActions.reorderFailed"),
     );
   }
   return (
@@ -81,23 +82,23 @@ export function SundayItemActions({
               disabled={pending}
               onClick={() => run(
                 () => markSundayTaskWelcomed(item.id, item.sundayMeetingId),
-                "Could not record welcome.",
+                t("itemActions.recordWelcomeFailed"),
               )}
             >
-              Mark welcomed
+              {t("itemActions.markWelcomed")}
             </Button>
           )}
           <Button
             type="button"
             variant="ghost"
             size="icon-sm"
-            aria-label="Remove task from this Sunday"
-            title="Remove task from this Sunday"
+            aria-label={t("itemActions.removeTask")}
+            title={t("itemActions.removeTask")}
             disabled={pending}
             onClick={() =>
               run(
                 () => deleteSundayAgendaItem(item.id),
-                "Could not remove task.",
+                t("itemActions.removeTaskFailed"),
               )
             }
           >
@@ -107,13 +108,13 @@ export function SundayItemActions({
             type="button"
             variant="ghost"
             size="icon-sm"
-            aria-label="Move task to next Sunday"
-            title="Move task to next local Sunday"
+            aria-label={t("itemActions.moveTaskNext")}
+            title={t("itemActions.moveTaskNextTitle")}
             disabled={pending}
             onClick={() =>
               run(async () => {
                 await carrySundayAgendaItemForward(item.id);
-              }, "Could not move task.")
+              }, t("itemActions.moveTaskFailed"))
             }
           >
             <IconPlayerSkipForward />
@@ -127,7 +128,7 @@ export function SundayItemActions({
         type="button"
         variant="ghost"
         size="icon-sm"
-        aria-label="Move agenda item earlier"
+        aria-label={t("itemActions.moveEarlier")}
         disabled={pending || !moveUp}
         onClick={() => moveUp && move(moveUp)}
       >
@@ -137,7 +138,7 @@ export function SundayItemActions({
         type="button"
         variant="ghost"
         size="icon-sm"
-        aria-label="Move agenda item later"
+        aria-label={t("itemActions.moveLater")}
         disabled={pending || !moveDown}
         onClick={() => moveDown && move(moveDown)}
       >
@@ -151,13 +152,13 @@ export function SundayItemActions({
               variant="ghost"
               size="icon-sm"
               disabled={pending}
-              aria-label="More agenda item actions"
+              aria-label={t("itemActions.more")}
             >
               <IconDots />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Move to section</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("itemActions.moveToSection")}</DropdownMenuLabel>
             <DropdownMenuGroup>
               {AGENDA_SECTIONS.filter(
                 (section) => section !== item.section,
@@ -167,7 +168,7 @@ export function SundayItemActions({
                   disabled={pending}
                   onSelect={() => move({ section, showSupportText })}
                 >
-                  {SECTION_LABELS[section]}
+                  {t(`sections.${section}`)}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
@@ -179,11 +180,11 @@ export function SundayItemActions({
                 onSelect={() =>
                   run(
                     () => deleteSundayAgendaItem(item.id),
-                    "Could not delete agenda item.",
+                    t("itemActions.deleteFailed"),
                   )
                 }
               >
-                <IconTrash /> Delete agenda item
+                <IconTrash /> {t("itemActions.delete")}
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>

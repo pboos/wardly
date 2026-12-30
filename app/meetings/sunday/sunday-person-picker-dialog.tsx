@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
 import { MemberChoiceLabel } from "@/components/member-choice-label";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +24,7 @@ import type {
   SundayPersonInput,
 } from "@/lib/sunday-meetings/types";
 import { sundayPersonChoices } from "./sunday-person-choices";
+import { inlineLabel } from "./sunday-item-editors";
 
 export function SundayPersonPickerDialog({
   label,
@@ -44,6 +47,10 @@ export function SundayPersonPickerDialog({
   onCancel: () => void;
   onCloseAutoFocus: (event: Event) => void;
 }) {
+  const t = useTranslations("sundayMeetings.people");
+  const tCommon = useTranslations("common");
+  const locale = useLocale();
+  const { calendar } = useFormatDate();
   const inputRef = useRef<HTMLInputElement>(null);
   const focusInput = useCallback((input: HTMLInputElement | null) => {
     inputRef.current = input;
@@ -76,10 +83,8 @@ export function SundayPersonPickerDialog({
       onCloseAutoFocus={onCloseAutoFocus}
     >
       <DialogHeader>
-        <DialogTitle>Add {label.toLowerCase()}</DialogTitle>
-        <DialogDescription>
-          Search members or type a name. Press Enter to add.
-        </DialogDescription>
+        <DialogTitle>{t("add", { label: inlineLabel(label, locale) })}</DialogTitle>
+        <DialogDescription>{t("description")}</DialogDescription>
       </DialogHeader>
       <form
         className="flex min-w-0 flex-col gap-4"
@@ -105,8 +110,8 @@ export function SundayPersonPickerDialog({
           <CommandInput
             ref={focusInput}
             autoFocus
-            aria-label={`${label} name`}
-            placeholder="Search members or enter a name…"
+            aria-label={t("nameLabel", { label })}
+            placeholder={t("placeholder")}
             value={query}
             disabled={pending}
             onValueChange={(value) => {
@@ -114,7 +119,7 @@ export function SundayPersonPickerDialog({
               setSelectedValue("");
             }}
           />
-          <CommandList className="max-h-[min(16rem,40svh)]" aria-label="People">
+          <CommandList className="max-h-[min(16rem,40svh)]" aria-label={t("listLabel")}>
             {[
               choices.filter(
                 (choice) =>
@@ -129,7 +134,7 @@ export function SundayPersonPickerDialog({
                 group.length > 0 && (
                   <CommandGroup
                     key={index}
-                    heading={index === 1 ? "Excluded by default" : undefined}
+                    heading={index === 1 ? t("excluded") : undefined}
                   >
                     {group.map((choice) => (
                       <CommandItem
@@ -147,7 +152,7 @@ export function SundayPersonPickerDialog({
                           />
                           {!choice.member && (
                             <span className="text-muted-foreground">
-                              Enter to add a non-member
+                              {t("enterToAddNonMember")}
                             </span>
                           )}
                         </span>
@@ -158,15 +163,17 @@ export function SundayPersonPickerDialog({
             )}
             {!choices.length && (
               <p className="px-3 py-4 text-sm text-muted-foreground">
-                Type a name to add a person.
+                {t("empty")}
               </p>
             )}
           </CommandList>
         </Command>
         {history && (
           <p className="text-sm text-muted-foreground">
-            Last: {history.last?.date ?? "Never"} · Next:{" "}
-            {history.next?.date ?? "None"}
+            {t("history", {
+              last: history.last ? calendar(history.last.date, "short") : t("never"),
+              next: history.next ? calendar(history.next.date, "short") : t("none"),
+            })}
           </p>
         )}
         {error && (
@@ -176,10 +183,10 @@ export function SundayPersonPickerDialog({
         )}
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onCancel}>
-            Cancel
+            {tCommon("cancel")}
           </Button>
           <Button type="submit" disabled={pending || !selected}>
-            {pending ? "Adding…" : "Add person"}
+            {pending ? t("adding") : t("addPerson")}
           </Button>
         </DialogFooter>
       </form>

@@ -54,6 +54,21 @@ errors on failure. Services enforce ward ownership and domain rules inside trans
 See the [database schema](../../DATABASE_SCHEMA.md#5-sunday_meeting) and
 [design guidelines](../../DESIGN.md) for their respective conventions.
 
+## Languages
+
+The UI (schedule, agenda editor, pickers, leading-view chrome, section, item-type,
+slot, role and meeting-type labels) follows the user's language (`sundayMeetings`
+messages); dates use `useFormatDate`. The spoken leading script and hymn titles follow
+the ward content language: [leading-copy.ts](../../../lib/sunday-meetings/leading-copy.ts)
+and [leading-script.ts](../../../lib/sunday-meetings/leading-script.ts) do not use UI
+messages. Lib services throw [`SundayMeetingError`](../../../lib/sunday-meetings/error.ts)
+with a message key and an English message; [server actions](../../../app/meetings/sunday/translate-error.ts)
+return or rethrow it translated, and Prisma “record not found” becomes a translated
+refresh hint. Malformed action payload errors stay English. Names, talk topics,
+announcements, custom item text and hymn titles are content and are never translated;
+text saved from a built-in label (for example an added musical number) is stored in the
+adding user's language.
+
 ## Verification
 
 `npm test` covers Sunday domain behavior, UI labels, and persistence using an

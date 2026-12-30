@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { flushSync } from "react-dom";
 import { IconSelector } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -18,7 +20,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import {
-  SUNDAY_MEETING_TYPE_LABELS,
   SUNDAY_MEETING_TYPES,
   type SundayMeeting,
   type SundayMeetingType,
@@ -32,6 +33,8 @@ export function MeetingTypePicker({
   meeting: SundayMeeting;
   onChange: (type: SundayMeetingType) => void;
 }) {
+  const t = useTranslations("sundayMeetings");
+  const { calendar } = useFormatDate();
   const [query, setQuery] = useState<string | null>(null);
   const open = (seed = "") => flushSync(() => setQuery(seed));
   const restoreCell = useScheduleCellEditor(open);
@@ -48,16 +51,19 @@ export function MeetingTypePicker({
           variant="outline"
           size="sm"
           className="w-full justify-between font-normal"
-          aria-label={`Meeting type for ${meeting.date}: ${SUNDAY_MEETING_TYPE_LABELS[meeting.type]}`}
+          aria-label={t("typePicker.triggerLabel", {
+            date: calendar(meeting.date, "short"),
+            type: t(`meetingTypes.${meeting.type}`),
+          })}
         >
           <span className="truncate">
-            {SUNDAY_MEETING_TYPE_LABELS[meeting.type]}
+            {t(`meetingTypes.${meeting.type}`)}
           </span>
           <IconSelector data-icon="inline-end" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        aria-label="Meeting type"
+        aria-label={t("typePicker.label")}
         align="start"
         className="w-64 max-w-[calc(100vw-1rem)] p-0"
         onCloseAutoFocus={(event) => {
@@ -68,25 +74,25 @@ export function MeetingTypePicker({
         <Command defaultValue={meeting.type}>
           <CommandInput
             autoFocus
-            aria-label="Search meeting types"
-            placeholder="Search meeting types…"
+            aria-label={t("typePicker.search")}
+            placeholder={t("typePicker.searchPlaceholder")}
             value={query ?? ""}
             onValueChange={setQuery}
           />
           <CommandList>
-            <CommandEmpty>No matching meeting types.</CommandEmpty>
+            <CommandEmpty>{t("typePicker.empty")}</CommandEmpty>
             <CommandGroup>
               {SUNDAY_MEETING_TYPES.map((type) => (
                 <CommandItem
                   key={type}
                   value={type}
-                  keywords={[SUNDAY_MEETING_TYPE_LABELS[type]]}
+                  keywords={[t(`meetingTypes.${type}`)]}
                   onSelect={() => {
                     setQuery(null);
                     if (type !== meeting.type) onChange(type);
                   }}
                 >
-                  {SUNDAY_MEETING_TYPE_LABELS[type]}
+                  {t(`meetingTypes.${type}`)}
                 </CommandItem>
               ))}
             </CommandGroup>

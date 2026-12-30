@@ -69,5 +69,27 @@ follows the ward content language, not this table. Native speakers should review
 | ministering | Dienen | service pastoral | ministero | ministración | ministração |
 | clerk | Sekretär | greffier | archivista | secretario | secretário |
 | tithing declaration | Zehntenerklärung | règlement de la dîme | dichiarazione della decima | declaración de diezmos | declaração de dízimo |
+| talk (sacrament meeting) | Ansprache | discours | discorso | discurso | discurso |
+| musical number | Musikalische Darbietung | numéro musical | numero musicale | número musical | número musical |
+| presiding | Präsidierend | Présidence | Presiede | Preside | Preside |
+| conducting / leader | Leitung | Direction | Dirige | Dirige | Dirige |
+| organist | Organist | organiste | organista | organista | organista |
+| music conductor | Musikleitung | Direction de la musique | Direzione musicale | Director de música | Regente |
+| ward business | Gemeindeangelegenheiten | Affaires de la paroisse | Affari del rione | Asuntos del barrio | Assuntos da ala |
+| fast and testimony meeting | Fast- und Zeugnisversammlung | Jeûne et témoignage | Digiuno e testimonianza | Ayuno y testimonio | Jejum e testemunho |
+| ward conference | Gemeindekonferenz | conférence de paroisse | conferenza di rione | conferencia de barrio | conferência da ala |
+| stake conference | Pfahlkonferenz | conférence de pieu | conferenza di palo | conferencia de estaca | conferência de estaca |
+| general conference | Generalkonferenz | conférence générale | conferenza generale | conferencia general | conferência geral |
+| children’s sacrament meeting presentation | PV-Programm in der Abendmahlsversammlung | présentation des enfants à la réunion de Sainte-Cène | presentazione dei bambini alla riunione sacramentale | presentación de los niños en la reunión sacramental | apresentação das crianças na reunião sacramental |
+| opening hymn | Anfangslied | cantique d’ouverture | inno d’apertura | himno de apertura | hino de abertura |
+| opening prayer | Anfangsgebet | prière d’ouverture | preghiera d’apertura | primera oración | primeira oração |
+| sacrament hymn | Abendmahlslied | cantique de Sainte-Cène | inno sacramentale | himno sacramental | hino sacramental |
+| interlude hymn | Zwischenlied | cantique intermédiaire | inno intermedio | himno intermedio | hino intermediário |
+| closing hymn | Schlusslied | dernier cantique | inno di chiusura | último himno | último hino |
+| closing prayer | Schlussgebet | dernière prière | preghiera di chiusura | última oración | última oração |
+| blessing the sacrament | Segnung des Abendmahls | bénédiction de la Sainte-Cène | benedizione del sacramento | bendición de la Santa Cena | bênção do sacramento |
+| passing the sacrament | Austeilen des Abendmahls | distribution de la Sainte-Cène | distribuzione del sacramento | repartición de la Santa Cena | distribuição do sacramento |
+| welcome (agenda item) | Begrüßung | accueil | benvenuto | bienvenida | boas-vindas |
+| assignment history | Auftragsverlauf | historique des attributions | cronologia degli incarichi | historial de asignaciones | histórico de designações |
 
 Keep “LCR” (Leader and Clerk Resources) and JSON field names such as `externalUuid` untranslated.

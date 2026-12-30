@@ -69,9 +69,9 @@ async function createItem(
     !isSundayMeetingItemType(input.type) ||
     !isSundayMeetingSection(input.section)
   )
-    fail("Invalid agenda item.");
+    fail("invalidItem");
   if (isTaskExclusiveSundayMeetingItemType(input.type))
-    fail("Task presentation items must be added from a suggested task.");
+    fail("taskItemFromSuggestion");
   const participant = [
     "leader",
     "presiding",
@@ -80,20 +80,20 @@ async function createItem(
     "music_conductor",
   ].includes(input.type);
   if (participant !== (input.section === "participants"))
-    fail("Participant roles belong in the participants section.");
+    fail("participantSection");
   if (
     !participant &&
     !existingRoleSection &&
     !canAddAgendaItem(input.type, input.section)
   )
-    fail("This item type cannot be added to the selected section.");
+    fail("itemNotAllowedInSection");
   const meeting = await requireMeeting(tx, wardId, meetingId);
   if (!isLocalMeetingType(asMeetingType(meeting.type)))
-    fail("Conference meetings do not have a local agenda.");
+    fail("conferenceNoAgenda");
   const content = trimmedOrNullCapped(
     input.content,
     MAX_ITEM_TEXT_LENGTH,
-    "Item text",
+    "itemTextTooLong",
   );
   const metadata = serializeMetadata(input.metadata);
   const person = resolvePersonInput(input.person);
@@ -111,7 +111,7 @@ async function createItem(
     ? section.findIndex((item) => item.id === input.afterItemId)
     : -1;
   if (input.afterItemId && anchor < 0)
-    fail("The selected position does not belong to this section.");
+    fail("positionNotInSection");
   const created = await tx.sunday_meeting_item.create({
     data: {
       sunday_meeting_id: meetingId,
@@ -163,16 +163,16 @@ export async function upsertSundayItem(
     !isSundayMeetingItemType(input.type) ||
     !isSundayMeetingSection(input.section)
   )
-    fail("Invalid agenda item.");
+    fail("invalidItem");
   if (
     input.slot !== undefined &&
     (!isStandardSlot(input.slot) || !slotAllowsItemType(input.slot, input.type))
   )
-    fail("Invalid standard slot.");
+    fail("invalidSlot");
   await prisma.$transaction(async (tx) => {
     await requireMeeting(tx, wardId, meetingId);
     if (!input.slot && !["leader", "presiding"].includes(input.type))
-      fail("A standard slot key is required.");
+      fail("slotRequired");
     const existing = await tx.sunday_meeting_item.findFirst({
       where: {
         sunday_meeting_id: meetingId,
@@ -191,7 +191,7 @@ export async function upsertSundayItem(
       return;
     }
     if (input.slot)
-      fail("This standard entry is not available for the meeting type.");
+      fail("slotNotAvailable");
     const person = resolvePersonInput(input.person);
     if (
       isItemDataEmpty({
@@ -216,9 +216,9 @@ export async function addSacramentPerson(
   await prisma.$transaction(async (tx) => {
     const anchor = await requireItem(tx, wardId, itemId);
     if (!isSundayMeetingItemType(anchor.type) || !isSacramentRole(anchor.type))
-      fail("Select a sacrament assignment.");
+      fail("selectSacramentAssignment");
     const resolved = resolvePersonInput(person);
-    if (!resolved.memberId && !resolved.personName) fail("Select a person.");
+    if (!resolved.memberId && !resolved.personName) fail("selectPerson");
     const peers = await tx.sunday_meeting_item.findMany({
       where: {
         sunday_meeting_id: anchor.sunday_meeting_id,

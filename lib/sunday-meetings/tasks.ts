@@ -1,3 +1,4 @@
+import { sundayMeetingError } from "./error-messages.ts";
 import { prisma } from "@/lib/prisma";
 import { loadTaskTypes } from "@/lib/tasks/loader";
 import { memberBirthYear, ordinationIneligible, parseTaskDetails, resolveTaskType } from "@/lib/tasks/details";
@@ -51,6 +52,8 @@ export async function loadSundayMeetingTaskCandidates(
     group.items.push({
       typeLabel: type.name,
       stateLabel: state.label,
+      labelType: type,
+      state: task.state,
       id: task.id,
       itemType,
       title: task.title,
@@ -75,7 +78,7 @@ export async function addSuggestedTasksToMeeting(
     !taskIds.length ||
     taskIds.some((id) => typeof id !== "string" || !id)
   ) {
-    throw new Error("Select at least one task.");
+    throw sundayMeetingError("selectTasks");
   }
   return prisma.$transaction(async (tx) => {
     const candidates = (
@@ -85,9 +88,7 @@ export async function addSuggestedTasksToMeeting(
     for (const taskId of new Set(taskIds)) {
       const candidate = candidates.find((item) => item.id === taskId);
       if (!candidate || !isSundayMeetingTaskItemType(candidate.itemType)) {
-        throw new Error(
-          "Task is not currently suggested for a Sunday meeting.",
-        );
+        throw sundayMeetingError("taskNotSuggested");
       }
       ids.push(
         await addTaskItemInTransaction(

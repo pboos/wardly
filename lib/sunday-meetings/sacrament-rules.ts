@@ -18,5 +18,5 @@ export async function assertSacramentCapacity(
       OR: [{ person_member_id: { not: null } }, { person_name: { not: null } }],
     },
   });
-  if (count >= 2) fail("Blessing the sacrament allows at most two people.");
+  if (count >= 2) fail("blessingMax");
 }

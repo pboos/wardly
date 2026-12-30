@@ -1,3 +1,4 @@
+import { SundayMeetingError } from "./error.ts";
 import type { SundayMeetingType } from "./types.ts";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -6,13 +7,13 @@ export function assertTimeZone(timeZone: string): void {
   try {
     new Intl.DateTimeFormat("en-US", { timeZone }).format();
   } catch {
-    throw new Error("Ward time zone must be a valid IANA time zone.");
+    throw new SundayMeetingError("invalidTimeZone", "Ward time zone must be a valid IANA time zone.");
   }
 }
 
 export function parseLocalDate(value: string): Date {
   if (!ISO_DATE.test(value)) {
-    throw new Error("Date must use the YYYY-MM-DD format.");
+    throw new SundayMeetingError("invalidDateFormat", "Date must use the YYYY-MM-DD format.");
   }
 
   const [year, month, day] = value.split("-").map(Number);
@@ -22,7 +23,7 @@ export function parseLocalDate(value: string): Date {
     date.getUTCMonth() !== month - 1 ||
     date.getUTCDate() !== day
   ) {
-    throw new Error("Date is not a valid calendar date.");
+    throw new SundayMeetingError("invalidDate", "Date is not a valid calendar date.");
   }
 
   return date;
@@ -38,7 +39,7 @@ export function isSunday(date: string): boolean {
 
 export function assertSunday(date: string): void {
   if (!isSunday(date)) {
-    throw new Error("A Sunday meeting date must fall on a Sunday.");
+    throw new SundayMeetingError("notSunday", "A Sunday meeting date must fall on a Sunday.");
   }
 }
 
@@ -86,7 +87,7 @@ export function sundaysBetween(start: string, end: string): string[] {
   const first = parseLocalDate(start);
   const last = parseLocalDate(end);
   if (first > last) {
-    throw new Error("Schedule range start must be before its end.");
+    throw new SundayMeetingError("invalidRange", "Schedule range start must be before its end.");
   }
 
   const cursor = new Date(first);

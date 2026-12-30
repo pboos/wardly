@@ -2,6 +2,9 @@
 
 import { useId, useState } from "react";
 import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
+import { taskTypeName } from "@/lib/tasks/labels";
 import { Button } from "@/components/ui/button";
 import type { SundayMeetingTaskCandidateGroup } from "@/lib/sunday-meetings/types";
 import { addSuggestedSundayTasks as addSuggestedSundayTasksAction } from "./actions";
@@ -23,6 +26,9 @@ export function SundayBusinessTasks({
   const { execute: addSuggestedSundayTasks } = useAppMutation(
     addSuggestedSundayTasksAction,
   );
+  const t = useTranslations("sundayMeetings.businessTasks");
+  const tRoot = useTranslations();
+  const { calendar } = useFormatDate();
   const [expanded, setExpanded] = useState(true);
   const contentId = useId();
   const tasks = groups
@@ -44,16 +50,16 @@ export function SundayBusinessTasks({
         ) : (
           <IconChevronRight data-icon="inline-start" />
         )}
-        Available tasks ({tasks.length})
+        {t("available", { count: tasks.length })}
       </Button>
       <div id={contentId} hidden={!expanded}>
         {tasks.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No available tasks for this meeting.
+            {t("empty")}
           </p>
         ) : (
           <ul
-            aria-label="Tasks available for Ward business"
+            aria-label={t("listLabel")}
             className="flex flex-col divide-y"
           >
             {tasks.map((task) => (
@@ -64,7 +70,9 @@ export function SundayBusinessTasks({
                 <SundayTaskText task={task} />
                 {task.scheduledMeeting && (
                   <span className="text-xs text-muted-foreground">
-                    Moves from {task.scheduledMeeting.date}
+                    {t("movesFrom", {
+                      date: calendar(task.scheduledMeeting.date, "short"),
+                    })}
                   </span>
                 )}
                 <Button
@@ -72,15 +80,17 @@ export function SundayBusinessTasks({
                   variant="outline"
                   size="sm"
                   disabled={pending}
-                  aria-label={`Add task: ${task.memberName ?? task.title ?? task.typeLabel}`}
+                  aria-label={t("addLabel", {
+                    name: task.memberName ?? task.title ?? taskTypeName(task.labelType, tRoot),
+                  })}
                   onClick={() =>
                     run(
                       () => addSuggestedSundayTasks(meetingId, [task.id]),
-                      "Could not add task.",
+                      t("addFailed"),
                     )
                   }
                 >
-                  Add
+                  {t("add")}
                 </Button>
               </li>
             ))}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -6,6 +7,8 @@ import type { LeadingScript } from "@/lib/sunday-meetings/leading-script";
 import { SundayScriptParagraph } from "./sunday-script-paragraph";
 
 export function SundayLeadingScript({ date, script }: { date: string; script: LeadingScript }) {
+  const t = useTranslations("sundayMeetings.script");
+  const uiLocale = useLocale();
   const formattedDate = new Intl.DateTimeFormat(script.locale, {
     dateStyle: "full", timeZone: "UTC",
   }).format(new Date(`${date}T12:00:00Z`));
@@ -13,13 +16,13 @@ export function SundayLeadingScript({ date, script }: { date: string; script: Le
   return (
     <article lang={script.locale} className="mx-auto flex w-full max-w-3xl flex-col gap-8 pb-16">
       <header className="flex flex-col items-start gap-3">
-        <div lang="en" className="flex flex-wrap gap-2">
+        <div lang={uiLocale} className="flex flex-wrap gap-2">
           <Button variant="outline" asChild>
-            <Link href={`/meetings/sunday/${date}`}>Edit mode</Link>
+            <Link href={`/meetings/sunday/${date}`}>{t("editMode")}</Link>
           </Button>
           <Button variant="outline" asChild>
             <Link href={`/meetings/sunday/${date}/leading${script.mode === "notes" ? "?mode=detailed" : ""}`}>
-              {script.mode === "notes" ? "Show detailed reading text" : "Show short notes"}
+              {script.mode === "notes" ? t("showDetailed") : t("showNotes")}
             </Link>
           </Button>
         </div>
