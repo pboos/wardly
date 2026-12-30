@@ -8,6 +8,7 @@ links identify where to verify details or make changes.
 | ----------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Site navigation         | [Overview](navigation/README.md)       | Header links, meeting entry points, mobile menu, and active states                                                   |
 | Ward settings           | [Overview](ward-settings/README.md)     | Admin ward name, content language, meeting start time, and time zone                                               |
+| Backup and restore      | [Overview](backup/README.md)            | Manual and scheduled backups, folder/NFS/SMB and rclone cloud destinations, encryption, restore safety checks |
 | Languages               | [Overview](languages/README.md)         | UI language selector, locale resolution, profile, date formats, email language, adding a language                  |
 | Login                   | [Overview](login/README.md)             | Email/code login, session recovery · [Action architecture](login/actions.md)                                                        |
 | Member sync             | [Overview](member-sync/README.md)       | LCR page export, sync validation, and troubleshooting                                                              |

@@ -43,6 +43,18 @@ a unique index. Claims use atomic conditional updates; only the claim owner
 may finalize a delivery. `sent_at` records SMTP acceptance, not inbox delivery.
 See [task reminders](features/tasks/reminders.md) for retry and crash semantics.
 
+### Backups
+
+`backup_setting` holds one row per ward (`ward_id` unique, cascading): `schedule`
+(`off`, `hourly`, `daily`, `weekly`, `on_change`; default `off`), ward-local
+`time` `HH:mm` (default `02:00`), `weekday` 0–6 with 0 = Sunday, `retention`
+(backups kept per destination, default 14) and timestamps. `backup_target` lists
+destinations: UUID `id`, cascading `ward_id`, `kind` (`directory` or `rclone`),
+normalized `location`, `enabled` (default true) and timestamps; `(ward_id, kind,
+location)` is unique. Run history is a JSON file next to the database, not a
+table, so recording a run never counts as a change. See
+[backup and restore](features/backup/README.md).
+
 ---
 
 ## 2. `user`

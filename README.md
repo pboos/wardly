@@ -80,3 +80,10 @@ docker save wardly:latest | gzip > wardly.tar.gz
 scp wardly.tar.gz user@your-server:/tmp/
 ssh user@your-server 'gunzip -c /tmp/wardly.tar.gz | docker load'
 ```
+
+## Backups
+
+Admin → Backup creates and restores full backups of the ward database, manually
+or on a schedule (hourly, daily, weekly, or after changes), to folders below
+`BACKUP_DIR` (e.g. mounted NFS/SMB shares or synced Dropbox/OneDrive folders) and
+to cloud storage through rclone. See [Backup and restore](docs/features/backup/README.md).

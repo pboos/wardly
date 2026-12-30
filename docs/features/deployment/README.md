@@ -84,3 +84,6 @@ not pull from GHCR.
   referrer policy, a permissions policy, and HSTS in production. Scripts and
   styles are not restricted by CSP (that would need per-request nonces).
 - The Dockerfile pins the Bun version used for lockfile installs.
+- **Backups:** the image includes rclone and reads remotes from
+  `/data/rclone/rclone.conf`. Folder destinations must be mounted below
+  `BACKUP_DIR` and writable by uid 1000; see [backup and restore](../backup/README.md).
