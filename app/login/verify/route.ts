@@ -43,6 +43,7 @@ export async function GET(req: Request) {
     email: user.email,
     name: user.name,
     ward_id: user.ward_id,
+    session_version: user.session_version,
   });
   return NextResponse.redirect(absoluteRedirectUrl(target, req.url));
 }

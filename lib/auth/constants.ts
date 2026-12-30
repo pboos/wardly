@@ -7,6 +7,8 @@ export const CLAIM_USER_ID = `${CLAIM_NAMESPACE}/user_id`;
 export const CLAIM_EMAIL = `${CLAIM_NAMESPACE}/email`;
 export const CLAIM_NAME = `${CLAIM_NAMESPACE}/name`;
 export const CLAIM_WARD_ID = `${CLAIM_NAMESPACE}/ward_id`;
+export const CLAIM_SESSION_VERSION = `${CLAIM_NAMESPACE}/session_version`;
+export const CLAIM_AUTH_TIME = `${CLAIM_NAMESPACE}/auth_time`;
 
 // --- Login row (magic link / code) lifetime ---
 export const LOGIN_TTL_MS = 5 * 60 * 1000; // 5 minutes
@@ -20,3 +22,5 @@ export const LOGIN_REQUEST_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 export const JWT_LIFETIME = "24h"; // jose setExpirationTime string
 export const JWT_REFRESH_THRESHOLD_MS = 12 * 60 * 60 * 1000; // refresh if <12h left
 export const SESSION_COOKIE_MAX_AGE_S = 24 * 60 * 60; // 24h, matches JWT_LIFETIME
+// Sliding refresh never extends a session beyond this time after login.
+export const SESSION_MAX_LIFETIME_S = 30 * 24 * 60 * 60; // 30 days

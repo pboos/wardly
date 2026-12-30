@@ -37,6 +37,8 @@ model user {
   ward_id    String
   email      String
   name       String
+  // Incremented on logout to revoke every session token issued before.
+  session_version Int  @default(0)
   created_at DateTime @default(now())
   updated_at DateTime @default(now())
 

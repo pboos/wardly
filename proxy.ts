@@ -6,7 +6,7 @@ import {
 } from "@/lib/auth/session";
 import { SESSION_COOKIE_NAME } from "@/lib/auth/constants";
 import { buildLoginUrl, getPostLoginRedirect } from "@/lib/auth/redirect";
-import { CLAIM_USER_ID } from "@/lib/auth/constants";
+import { CLAIM_USER_ID, CLAIM_SESSION_VERSION } from "@/lib/auth/constants";
 import { prisma } from "@/lib/prisma";
 
 const PUBLIC_ROUTES = [
@@ -40,10 +40,13 @@ export default async function proxy(req: NextRequest) {
   }
   // Authenticated users visiting /login are sent to their redirect target, or /.
   if (isPublic && session && path === "/login") {
-    // A deleted user can still have a signed JWT. Allow login instead of
-    // bouncing between the protected destination and /login indefinitely.
-    const user = await prisma.user.findUnique({
-      where: { id: session[CLAIM_USER_ID] },
+    // A deleted user or revoked session can still have a signed JWT. Allow
+    // login instead of bouncing between the destination and /login.
+    const user = await prisma.user.findFirst({
+      where: {
+        id: session[CLAIM_USER_ID],
+        session_version: session[CLAIM_SESSION_VERSION],
+      },
       select: { id: true },
     });
     if (!user) {

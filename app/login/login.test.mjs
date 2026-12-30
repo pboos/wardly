@@ -13,6 +13,8 @@ import {
   LOGIN_TTL_MS,
   MAX_LOGIN_ATTEMPTS,
   SESSION_COOKIE_NAME,
+  CLAIM_AUTH_TIME,
+  SESSION_MAX_LIFETIME_S,
 } from "../../lib/auth/constants.ts";
 
 globalThis.loginTest = { emails: [], cookies: [] };
@@ -23,7 +25,8 @@ registerHooks({
       "next/navigation":
         "export function redirect(path) { throw new Error('redirect:' + path); }",
       "next/headers":
-        "export async function cookies() { return { set(...args) { globalThis.loginTest.cookies.push(args); } }; }",
+        "export async function cookies() { return { get() { const value = globalThis.loginTest.session; return value ? { value } : undefined; }, set(...args) { globalThis.loginTest.cookies.push(args); } }; }",
+      "next/server": "export function after(callback) { callback(); }",
       "@/lib/email":
         "export async function sendLoginEmail(opts) { globalThis.loginTest.emails.push(opts); }",
     };
@@ -45,7 +48,8 @@ test("local login uses real hashed codes and sessions, skips email, and enforces
   db.close();
   const { prisma } = await import("../../lib/prisma.ts");
   const { requestLogin, verifyCode } = await import("./actions.ts");
-  const { verifyJwt } = await import("../../lib/auth/session.ts");
+  const { verifyJwt, signJwt } = await import("../../lib/auth/session.ts");
+  const { getSessionUser } = await import("../../lib/auth/dal.ts");
   const form = (email, code) => {
     const data = new FormData();
     data.set("email", email);
@@ -89,6 +93,17 @@ test("local login uses real hashed codes and sessions, skips email, and enforces
     assert.equal(name, SESSION_COOKIE_NAME);
     assert.equal(options.httpOnly, true);
     assert.equal((await verifyJwt(token)).sub, user.id);
+    globalThis.loginTest.session = token;
+    assert.equal((await getSessionUser())?.id, user.id);
+    const { exp, iat, ...claims } = await verifyJwt(token);
+    assert.ok(exp && iat);
+    const tooOld = Math.floor(Date.now() / 1000) - SESSION_MAX_LIFETIME_S - 1;
+    assert.equal(await verifyJwt(await signJwt({ ...claims, [CLAIM_AUTH_TIME]: tooOld })), null);
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { session_version: { increment: 1 } },
+    });
+    assert.equal(await getSessionUser(), null); // Logout revokes earlier tokens.
     assert.equal((await verify()).status, "error"); // Single-use.
     await request();
     for (let attempt = 0; attempt < MAX_LOGIN_ATTEMPTS; attempt++)
