@@ -1,9 +1,12 @@
 # Docker image publishing and deployment
 
 The [Docker workflow](../../../.github/workflows/docker.yml) builds the existing
-[Dockerfile](../../../Dockerfile) and publishes a Linux AMD64 image to
-`ghcr.io/<owner>/<repository>` (currently `ghcr.io/pboos/wardly`). Its OCI source
-label links the package to the GitHub repository. ARM64 images are not built.
+[Dockerfile](../../../Dockerfile) and publishes a multi-architecture image
+(`linux/amd64` and `linux/arm64`) to `ghcr.io/<owner>/<repository>` (currently
+`ghcr.io/pboos/wardly`). Its OCI source label links the package to the GitHub
+repository. `docker pull` selects the matching architecture automatically, so
+the same tags run on x86 servers and 64-bit ARM boards (for example Raspberry Pi
+4/5 or Rock Pi 4 with a 64-bit OS). 32-bit ARM is not supported.
 
 ## Publishing
 
@@ -11,7 +14,13 @@ label links the package to the GitHub repository. ARM64 images are not built.
 - Pull requests, other branches, and Git tags do not build or publish images.
 - **Actions → Docker image → Run workflow** publishes only when `main` is
   selected; runs for other branches or tags skip the build job.
-- Build layers use the GitHub Actions cache. Actions are pinned to commit SHAs.
+- Each architecture builds natively on its own runner (`ubuntu-latest` and
+  `ubuntu-24.04-arm`, no QEMU emulation) and is pushed by digest. A merge job
+  then publishes the tags as one multi-arch manifest, so tags only move once
+  both architectures succeed.
+- Build layers use the GitHub Actions cache, scoped per architecture. Actions
+  are pinned to commit SHAs. Free arm64 runners require a public repository;
+  private repositories need a larger arm64 runner or must drop that matrix entry.
 
 Authentication uses the automatic `GITHUB_TOKEN` with `packages: write`; no
 custom registry secret is required. Repository/organization settings must allow
@@ -44,6 +53,13 @@ Keep `LOCAL_AUTH_BYPASS` disabled in production. The `/data` volume persists the
 SQLite database; back it up before upgrading. The
 [entrypoint](../../../entrypoint.sh) applies committed migrations before starting
 Next.js. See [database setup](../../DATABASE.md) for database rules.
+
+Building on the ARM board itself needs about 4 GB of RAM (plus swap); prefer
+the published image or cross-build elsewhere with
+`docker buildx build --platform linux/arm64 -t wardly:arm64 --load .`.
+In production the session cookie is `Secure`, so serve the app over HTTPS
+(reverse proxy or tunnel) and set `APP_URL` to that origin. For ARM boards with
+a Cloudflare Tunnel, see [Raspberry Pi / ARM deployment](./raspberry-pi.md).
 
 Pulling a newer image does not replace a running container: recreate it with the
 same environment and volume. Use a commit tag for a fixed deployment.

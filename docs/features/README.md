@@ -18,7 +18,7 @@ links identify where to verify details or make changes.
 | Sunday meetings         | [Overview](sunday-meetings/README.md)   | [Schedule, dates, assignments](sunday-meetings/schedule.md) · [Agenda, ordering, tasks](sunday-meetings/agenda.md) · [Leading mode](sunday-meetings/leading.md) |
 | Hymns and ward language | [Overview](hymns/README.md)             | Catalog loading, setup language, refreshing hymns, adding languages                                                |
 | Local development       | [Overview](local-development/README.md) | Demo database, fictional fixtures, email-free login, reset and automation                                          |
-| Deployment              | [Overview](deployment/README.md)        | GitHub Container Registry publishing, image tags, and running Docker images                                        |
+| Deployment              | [Overview](deployment/README.md), [Raspberry Pi / ARM + Cloudflare Tunnel](deployment/raspberry-pi.md) | GitHub Container Registry publishing, image tags, running Docker images, and ARM board deployment |
 
 ## Structure and maintenance
 
