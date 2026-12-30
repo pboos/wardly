@@ -870,7 +870,13 @@
       "rosterChanged": "Le assegnazioni sono cambiate. Esamina il conflitto in Chiamate prima di completare questa attività.",
       "releaseFirst": "Completa il rilascio della persona attuale prima di completare questa chiamata.",
       "reviewRelease": "Esamina il rilascio in Chiamate prima di completare questa attività.",
-      "callingsUnchanged": "Attività completata. Le chiamate attuali non sono state modificate perché il membro o la posizione non erano chiari."
+      "callingsUnchanged": "Attività completata. Le chiamate attuali non sono state modificate perché il membro o la posizione non erano chiari.",
+      "taskNotFound": "Attività non trovata.",
+      "invalidStar": "La stella dell’attività non è valida. Ricarica la pagina e riprova.",
+      "typeNotCreatable": "I tipi di attività non possono essere creati dalle impostazioni.",
+      "stateNotFound": "Stato dell’attività non trovato.",
+      "invalidAssignmentPolicy": "Regola di assegnazione non valida.",
+      "invalidAssignee": "Assegnatario non valido."
     }
   },
   "taskDefaults": {

@@ -1,4 +1,5 @@
 import "server-only";
+import { ActionError } from "@/lib/actions/action-error";
 import { getServerTranslator } from "@/lib/i18n/server-translator";
 import { LeadershipError } from "@/lib/leadership-meetings/error";
 
@@ -17,11 +18,11 @@ export async function withTranslatedErrors<T>(operation: () => Promise<T>): Prom
   } catch (error) {
     if (error instanceof LeadershipError) {
       const t = await getServerTranslator("leadershipMeetings.errors");
-      throw new Error(t(error.key, error.values));
+      throw new ActionError(t(error.key, error.values));
     }
     if (isPrismaNotFound(error)) {
       const t = await getServerTranslator("leadershipMeetings.errors");
-      throw new Error(t("notFound"));
+      throw new ActionError(t("notFound"));
     }
     throw error;
   }

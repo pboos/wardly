@@ -148,7 +148,7 @@
     },
     "users": {
       "title": "Gerenciamento de usuários",
-      "count": "{count, plural, one {# usuário na sua ala.} other {# usuários na sua ala.}}",
+      "count": "{count, plural, =0 {0 usuários na sua ala.} one {# usuário na sua ala.} other {# usuários na sua ala.}}",
       "empty": "Nenhum usuário ainda.",
       "name": "Nome",
       "email": "E-mail",
@@ -206,9 +206,9 @@
       "unchanged": "Sem alterações",
       "confirm": "Confirmar",
       "committing": "Aplicando…",
-      "addedCount": "{count, plural, one {# adicionado} other {# adicionados}}",
-      "movedCount": "{count, plural, one {# mudou-se} other {# mudaram-se}}",
-      "updatedCount": "{count, plural, one {# atualizado} other {# atualizados}}",
+      "addedCount": "{count, plural, =0 {0 adicionados} one {# adicionado} other {# adicionados}}",
+      "movedCount": "{count, plural, =0 {0 mudaram-se} one {# mudou-se} other {# mudaram-se}}",
+      "updatedCount": "{count, plural, =0 {0 atualizados} one {# atualizado} other {# atualizados}}",
       "syncAgain": "Sincronizar novamente",
       "born": "nascido(a) em {date}",
       "noFieldChanges": "Nenhum campo alterado.",
@@ -261,7 +261,7 @@
   },
   "members": {
     "title": "Membros",
-    "shownOfTotal": "{total, plural, one {{shown}/# no total na sua ala.} other {{shown}/# no total na sua ala.}}",
+    "shownOfTotal": "{total, plural, =0 {{shown}/0 no total na sua ala.} one {{shown}/# no total na sua ala.} other {{shown}/# no total na sua ala.}}",
     "filters": {
       "name": "Filtrar por nome",
       "namePlaceholder": "Pesquisar membros…",
@@ -275,7 +275,7 @@
     "empty": "Nenhum membro corresponde.",
     "selectAllShownLabel": "Selecionar todos os membros exibidos",
     "selectAllShown": "Selecionar todos",
-    "shownCount": "{count, plural, one {# membro.} other {# membros.}}",
+    "shownCount": "{count, plural, =0 {0 membros.} one {# membro.} other {# membros.}}",
     "columns": {
       "name": "Nome",
       "gender": "Sexo",
@@ -304,19 +304,19 @@
     },
     "bulk": {
       "region": "Membros selecionados",
-      "selected": "{count, plural, one {# selecionado} other {# selecionados}}",
+      "selected": "{count, plural, =0 {0 selecionados} one {# selecionado} other {# selecionados}}",
       "add": "Adicionar etiquetas",
       "remove": "Remover etiquetas",
       "clear": "Limpar seleção",
       "noTags": "Primeiro crie etiquetas em “Gerenciar etiquetas”.",
-      "addDescription": "{count, plural, one {Adicionar as etiquetas escolhidas a # membro selecionado. As outras etiquetas não mudam.} other {Adicionar as etiquetas escolhidas a # membros selecionados. As outras etiquetas não mudam.}}",
-      "removeDescription": "{count, plural, one {Remover as etiquetas escolhidas de # membro selecionado. As outras etiquetas não mudam.} other {Remover as etiquetas escolhidas de # membros selecionados. As outras etiquetas não mudam.}}",
+      "addDescription": "{count, plural, =0 {Adicionar as etiquetas escolhidas a 0 membros selecionados. As outras etiquetas não mudam.} one {Adicionar as etiquetas escolhidas a # membro selecionado. As outras etiquetas não mudam.} other {Adicionar as etiquetas escolhidas a # membros selecionados. As outras etiquetas não mudam.}}",
+      "removeDescription": "{count, plural, =0 {Remover as etiquetas escolhidas de 0 membros selecionados. As outras etiquetas não mudam.} one {Remover as etiquetas escolhidas de # membro selecionado. As outras etiquetas não mudam.} other {Remover as etiquetas escolhidas de # membros selecionados. As outras etiquetas não mudam.}}",
       "choose": "Escolher etiquetas",
       "tooMany": "Escolha no máximo 50 etiquetas por vez.",
       "applying": "Aplicando…",
-      "apply": "{count, plural, one {Aplicar a # membro} other {Aplicar a # membros}}",
-      "added": "{count, plural, one {Etiquetas adicionadas a # membro.} other {Etiquetas adicionadas a # membros.}}",
-      "removed": "{count, plural, one {Etiquetas removidas de # membro.} other {Etiquetas removidas de # membros.}}",
+      "apply": "{count, plural, =0 {Aplicar a 0 membros} one {Aplicar a # membro} other {Aplicar a # membros}}",
+      "added": "{count, plural, =0 {Etiquetas adicionadas a 0 membros.} one {Etiquetas adicionadas a # membro.} other {Etiquetas adicionadas a # membros.}}",
+      "removed": "{count, plural, =0 {Etiquetas removidas de 0 membros.} one {Etiquetas removidas de # membro.} other {Etiquetas removidas de # membros.}}",
       "failed": "Não foi possível confirmar a atualização das etiquetas. Sua seleção foi mantida; tente novamente ou recarregue a página para verificar as etiquetas atuais."
     },
     "tagEditor": {
@@ -345,14 +345,14 @@
       "deleteTitle": "Excluir etiqueta?",
       "create": "Criar etiqueta",
       "editTitle": "Editar etiqueta",
-      "deleteDescription": "{count, plural, one {Excluir “{name}” e removê-la de # membro? Os membros não serão excluídos.} other {Excluir “{name}” e removê-la de # membros? Os membros não serão excluídos.}}",
+      "deleteDescription": "{count, plural, =0 {Excluir “{name}” e removê-la de 0 membros? Os membros não serão excluídos.} one {Excluir “{name}” e removê-la de # membro? Os membros não serão excluídos.} other {Excluir “{name}” e removê-la de # membros? Os membros não serão excluídos.}}",
       "description": "As etiquetas são compartilhadas com todos os usuários da sua ala.",
       "deleted": "Etiqueta excluída.",
       "deleteFailed": "Não foi possível excluir a etiqueta. Recarregue a página e tente novamente.",
       "deleting": "Excluindo…",
       "delete": "Excluir etiqueta",
       "empty": "Ainda não há etiquetas. Crie sua primeira etiqueta para classificar os membros.",
-      "memberCount": "{count, plural, one {# membro} other {# membros}}",
+      "memberCount": "{count, plural, =0 {0 membros} one {# membro} other {# membros}}",
       "excludedByDefault": "Oculta por padrão",
       "editLabel": "Editar {name}",
       "deleteLabel": "Excluir {name}"
@@ -870,7 +870,13 @@
       "rosterChanged": "As designações mudaram. Revise o conflito em Chamados antes de concluir esta tarefa.",
       "releaseFirst": "Conclua a desobrigação da pessoa atual antes de concluir este chamado.",
       "reviewRelease": "Revise a desobrigação em Chamados antes de concluir esta tarefa.",
-      "callingsUnchanged": "Tarefa concluída. Os chamados atuais não foram alterados porque o membro ou a posição não estava clara."
+      "callingsUnchanged": "Tarefa concluída. Os chamados atuais não foram alterados porque o membro ou a posição não estava clara.",
+      "taskNotFound": "Tarefa não encontrada.",
+      "invalidStar": "O destaque da tarefa é inválido. Atualize a página e tente novamente.",
+      "typeNotCreatable": "Os tipos de tarefa não podem ser criados nas configurações.",
+      "stateNotFound": "Status da tarefa não encontrado.",
+      "invalidAssignmentPolicy": "Regra de designação inválida.",
+      "invalidAssignee": "Responsável inválido."
     }
   },
   "taskDefaults": {

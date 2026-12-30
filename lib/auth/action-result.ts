@@ -8,7 +8,9 @@ export type SessionRecovery = {
 };
 
 export type ActionResult<T> =
-  { ok: true; data: T } | { ok: false; authError: AuthFailure };
+  | { ok: true; data: T }
+  | { ok: false; authError: AuthFailure }
+  | { ok: false; error: string };
 
 export function sameIdentity(
   expected: SessionIdentity | null,

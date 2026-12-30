@@ -870,7 +870,13 @@
       "rosterChanged": "Las asignaciones cambiaron. Revisa el conflicto en Llamamientos antes de completar esta tarea.",
       "releaseFirst": "Completa el relevo de la persona actual antes de completar este llamamiento.",
       "reviewRelease": "Revisa el relevo en Llamamientos antes de completar esta tarea.",
-      "callingsUnchanged": "Tarea completada. Los llamamientos actuales no cambiaron porque el miembro o el puesto no estaban claros."
+      "callingsUnchanged": "Tarea completada. Los llamamientos actuales no cambiaron porque el miembro o el puesto no estaban claros.",
+      "taskNotFound": "Tarea no encontrada.",
+      "invalidStar": "El destacado de la tarea no es válido. Actualiza la página e inténtalo de nuevo.",
+      "typeNotCreatable": "Los tipos de tarea no se pueden crear desde la configuración.",
+      "stateNotFound": "Estado de la tarea no encontrado.",
+      "invalidAssignmentPolicy": "Regla de asignación no válida.",
+      "invalidAssignee": "Responsable no válido."
     }
   },
   "taskDefaults": {

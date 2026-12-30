@@ -14,7 +14,8 @@ setting. Wardly uses next-intl without locale routing: URLs never contain a loca
 - `/profile` (account menu → Profile) edits name, language and date format.
   Saving also rewrites the cookie.
 - Flags are inline SVGs ([FlagIcon](../../../components/flag-icon.tsx)), no emoji.
-  Portuguese is Brazilian (pt-BR, the Church's standard) but shows the Portugal flag.
+  Portuguese is Brazilian (pt-BR, the Church's standard) but shows the Portugal flag;
+  `<html lang>` and email `lang` use `pt-BR` ([htmlLang](../../../lib/i18n/locales.ts)).
 
 ## Locale resolution
 
@@ -29,7 +30,7 @@ setting. Wardly uses next-intl without locale routing: URLs never contain a loca
 At sign-in, a valid cookie is saved to a profile that has no language yet
 ([login](../login/README.md)). The time zone is always the ward's `time_zone` (`UTC`
 when signed out); users have no time-zone setting. Cookie name and lifetime live in
-[constants.ts](../../../lib/i18n/constants.ts).
+[lib/auth/constants.ts](../../../lib/auth/constants.ts), with the other cookie names.
 
 ## Date formats
 
@@ -61,6 +62,18 @@ items, tags, custom types) is shown as entered.
   ward content language, then `en`), in the recipient's date format and the ward
   time zone.
 
+## Server text
+
+- Actions and route handlers translate with
+  [getServerTranslator](../../../lib/i18n/server-translator.ts)(namespace, locale?): the
+  explicit locale, else the request's locale, else `en` outside a request (tests).
+- Expected action errors throw [ActionError](../../../lib/actions/action-error.ts) with
+  translated text. [authenticatedAction](../../../lib/auth/action.ts) returns them as
+  `{ ok: false, error }`, so production does not redact them;
+  [executeAction](../../../lib/actions/execute-action.ts) rethrows them on the client for
+  the caller's toast. Other errors still throw and stay redacted. Setup returns its error
+  as form state.
+
 ## Messages and glossary
 
 - `messages/{locale}.json`, namespaced; English is the source. [loadMessages](../../../lib/i18n/messages.ts)
@@ -88,5 +101,6 @@ The ward content language (hymns, leading script) is separate; see
   picker shows raw `HH:mm`.
 - User data is not translated.
 - The content language is separate from the UI language and supports only en/de.
-- Production builds redact thrown server-action errors with Next's English text.
+- Unexpected server errors (tampered input, failed loaders) are English and redacted in
+  production builds.
 - Some pre-existing calling titles are hard-coded in English.

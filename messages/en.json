@@ -870,7 +870,13 @@
       "rosterChanged": "The roster has changed. Review the conflict in Callings before completing this task.",
       "releaseFirst": "Complete the current holder’s release before completing this calling.",
       "reviewRelease": "Review the release in Callings before completing this task.",
-      "callingsUnchanged": "Task completed. Current callings stayed unchanged because the member or position was unclear."
+      "callingsUnchanged": "Task completed. Current callings stayed unchanged because the member or position was unclear.",
+      "taskNotFound": "Task not found.",
+      "invalidStar": "The task star is invalid. Refresh the page and try again.",
+      "typeNotCreatable": "Task types cannot be created from settings.",
+      "stateNotFound": "Task state not found.",
+      "invalidAssignmentPolicy": "Invalid assignment policy.",
+      "invalidAssignee": "Invalid assignee."
     }
   },
   "taskDefaults": {

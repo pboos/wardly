@@ -224,6 +224,12 @@ test("tag action errors use the user's UI language", async () => {
   );
   globalThis.membersTestLocale = "de";
   try {
+    // The server returns the message instead of throwing, so Next.js production builds cannot redact it.
+    const { deleteTag: rawDeleteTag } = await import("./actions.ts");
+    assert.deepEqual(await rawDeleteTag(identity, ""), {
+      ok: false,
+      error: "Ungültige Tag-ID.",
+    });
     await assert.rejects(deleteTag(""), /Ungültige Tag-ID/);
     await assert.rejects(
       saveTag(null, " ", "blue", false),

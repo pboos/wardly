@@ -27,7 +27,10 @@ test("setup persists supported ward languages and rejects invalid input", async 
   migrateTestDatabase(db);
   db.close();
   const { prisma } = await import("../../lib/prisma.ts");
-  const { setupInitialWard } = await import("./actions.ts");
+  const actions = await import("./actions.ts");
+  const setupInitialWard = (data) => actions.setupInitialWard({ error: null }, data);
+  const rejected = async (data, pattern) =>
+    assert.match((await setupInitialWard(data)).error, pattern);
   const form = (locale) => {
     const data = new FormData();
     data.set("wardName", "Test ward");
@@ -40,10 +43,7 @@ test("setup persists supported ward languages and rejects invalid input", async 
   };
   try {
     for (const locale of [undefined, "fr", "de-CH", ""]) {
-      await assert.rejects(
-        setupInitialWard(form(locale)),
-        /supported ward language/,
-      );
+      await rejected(form(locale), /supported ward language/);
       assert.equal(await prisma.ward.count(), 0);
       assert.equal(await prisma.user.count(), 0);
     }
@@ -57,7 +57,7 @@ test("setup persists supported ward languages and rejects invalid input", async 
     ]) {
       const invalid = form("en");
       invalid.set(field, value);
-      await assert.rejects(setupInitialWard(invalid), /valid/);
+      await rejected(invalid, /valid/);
       assert.equal(await prisma.ward.count(), 0);
     }
     for (const locale of ["en", "de"]) {
@@ -67,10 +67,7 @@ test("setup persists supported ward languages and rejects invalid input", async 
       assert.equal(ward.time_zone, "Europe/Zurich");
       assert.equal(ward.sacrament_start_time, "09:30");
       assert.equal(await prisma.user.count(), 1);
-      await assert.rejects(
-        setupInitialWard(form(locale)),
-        /already been completed/,
-      );
+      await rejected(form(locale), /already been completed/);
       await prisma.ward.deleteMany();
     }
   } finally {

@@ -4,6 +4,7 @@ import { revalidateMemberViews } from "@/lib/members/revalidate";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
+import { ActionError } from "@/lib/actions/action-error";
 import { getServerTranslator } from "@/lib/i18n/server-translator";
 import { TagInputError, validateTag } from "./tags";
 
@@ -17,14 +18,14 @@ export async function saveTag(
   return authenticatedAction(identity, async (user) => {
     const t = await getServerTranslator("members.errors");
     if (id !== null && (typeof id !== "string" || !id))
-      throw new Error(t("invalidTagId"));
+      throw new ActionError(t("invalidTagId"));
     if (typeof isDefaultExcluded !== "boolean")
-      throw new Error(t("invalidExclusion"));
+      throw new ActionError(t("invalidExclusion"));
     let tag;
     try {
       tag = validateTag(name, color);
     } catch (error) {
-      if (error instanceof TagInputError) throw new Error(t(error.key));
+      if (error instanceof TagInputError) throw new ActionError(t(error.key));
       throw error;
     }
     const data = { ...tag, is_default_excluded: isDefaultExcluded };
@@ -38,7 +39,7 @@ export async function saveTag(
           where: { id, ward_id: user.ward_id },
           data: { ...data, updated_at: new Date() },
         });
-        if (result.count !== 1) throw new Error(t("tagUnavailable"));
+        if (result.count !== 1) throw new ActionError(t("tagUnavailable"));
       }
     } catch (error) {
       if (
@@ -47,7 +48,7 @@ export async function saveTag(
         "code" in error &&
         error.code === "P2002"
       ) {
-        throw new Error(t("duplicateName"));
+        throw new ActionError(t("duplicateName"));
       }
       throw error;
     }
@@ -58,11 +59,11 @@ export async function saveTag(
 export async function deleteTag(identity: SessionIdentity | null, id: string) {
   return authenticatedAction(identity, async (user) => {
     const t = await getServerTranslator("members.errors");
-    if (typeof id !== "string" || !id) throw new Error(t("invalidTagId"));
+    if (typeof id !== "string" || !id) throw new ActionError(t("invalidTagId"));
     const result = await prisma.member_tag.deleteMany({
       where: { id, ward_id: user.ward_id },
     });
-    if (result.count !== 1) throw new Error(t("tagUnavailable"));
+    if (result.count !== 1) throw new ActionError(t("tagUnavailable"));
     revalidateMemberViews();
   });
 }
@@ -80,7 +81,7 @@ export async function setMemberTag(
       typeof tagId !== "string" ||
       typeof assigned !== "boolean"
     ) {
-      throw new Error(t("invalidAssignment"));
+      throw new ActionError(t("invalidAssignment"));
     }
     await prisma.$transaction(async (tx) => {
       const member = await tx.member.findFirst({
@@ -89,7 +90,7 @@ export async function setMemberTag(
       const tag = await tx.member_tag.findFirst({
         where: { id: tagId, ward_id: user.ward_id },
       });
-      if (!member || !tag) throw new Error(t("memberOrTagUnavailable"));
+      if (!member || !tag) throw new ActionError(t("memberOrTagUnavailable"));
       if (assigned) {
         await tx.member_tag_assignment.upsert({
           where: { member_id_tag_id: { member_id: memberId, tag_id: tagId } },

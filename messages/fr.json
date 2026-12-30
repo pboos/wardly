@@ -870,7 +870,13 @@
       "rosterChanged": "Les affectations ont changé. Examinez le conflit dans Appels avant de terminer cette tâche.",
       "releaseFirst": "Terminez la relève de la personne actuelle avant de terminer cet appel.",
       "reviewRelease": "Examinez la relève dans Appels avant de terminer cette tâche.",
-      "callingsUnchanged": "Tâche terminée. Les appels actuels n’ont pas été modifiés, car le membre ou le poste n’était pas clair."
+      "callingsUnchanged": "Tâche terminée. Les appels actuels n’ont pas été modifiés, car le membre ou le poste n’était pas clair.",
+      "taskNotFound": "Tâche introuvable.",
+      "invalidStar": "L’étoile de la tâche n’est pas valide. Actualisez la page et réessayez.",
+      "typeNotCreatable": "Les types de tâches ne peuvent pas être créés depuis les paramètres.",
+      "stateNotFound": "Statut de tâche introuvable.",
+      "invalidAssignmentPolicy": "Règle d’attribution non valide.",
+      "invalidAssignee": "Responsable non valide."
     }
   },
   "taskDefaults": {

@@ -870,7 +870,13 @@
       "rosterChanged": "Die Besetzung hat sich geändert. Prüfe den Konflikt unter Berufungen, bevor du diese Aufgabe abschließt.",
       "releaseFirst": "Schließe zuerst die Entlassung der aktuellen Person ab, bevor du diese Berufung abschließt.",
       "reviewRelease": "Prüfe die Entlassung unter Berufungen, bevor du diese Aufgabe abschließt.",
-      "callingsUnchanged": "Aufgabe abgeschlossen. Die aktuellen Berufungen bleiben unverändert, weil Mitglied oder Position unklar war."
+      "callingsUnchanged": "Aufgabe abgeschlossen. Die aktuellen Berufungen bleiben unverändert, weil Mitglied oder Position unklar war.",
+      "taskNotFound": "Aufgabe nicht gefunden.",
+      "invalidStar": "Die Markierung ist ungültig. Lade die Seite neu und versuche es noch einmal.",
+      "typeNotCreatable": "Aufgabentypen können nicht in den Einstellungen erstellt werden.",
+      "stateNotFound": "Aufgabenstatus nicht gefunden.",
+      "invalidAssignmentPolicy": "Ungültige Zuweisungsregel.",
+      "invalidAssignee": "Ungültige zuständige Person."
     }
   },
   "taskDefaults": {

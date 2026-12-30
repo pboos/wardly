@@ -7,15 +7,21 @@ import { isIanaTimeZone, isMeetingTime } from "@/lib/tasks/reminder-schedule";
 import type { Messages } from "@/lib/i18n/messages";
 import { getServerTranslator } from "@/lib/i18n/server-translator";
 
-async function setupError(key: keyof Messages["setup"]) {
-  return new Error((await getServerTranslator("setup"))(key));
+export type SetupState = { error: string | null };
+
+/** Returned, not thrown: Next.js redacts thrown server-action messages in production. */
+async function setupError(key: keyof Messages["setup"]): Promise<SetupState> {
+  return { error: (await getServerTranslator("setup"))(key) };
 }
 
-export async function setupInitialWard(formData: FormData) {
+export async function setupInitialWard(
+  _previous: SetupState,
+  formData: FormData,
+): Promise<SetupState> {
   // Guard: if a ward already exists, refuse to create another
   const existing = await prisma.ward.count();
   if (existing > 0) {
-    throw await setupError("alreadyCompleted");
+    return setupError("alreadyCompleted");
   }
 
   const wardName = String(formData.get("wardName") ?? "").trim();
@@ -29,23 +35,23 @@ export async function setupInitialWard(formData: FormData) {
 
   // Basic validation
   if (!wardName || !userName || !userEmail) {
-    throw await setupError("allFieldsRequired");
+    return setupError("allFieldsRequired");
   }
 
   if (!isHymnLocale(contentLocale)) {
-    throw await setupError("invalidWardLanguage");
+    return setupError("invalidWardLanguage");
   }
   if (!isIanaTimeZone(timeZone)) {
-    throw await setupError("invalidTimeZone");
+    return setupError("invalidTimeZone");
   }
   if (!isMeetingTime(sacramentStartTime)) {
-    throw await setupError("invalidStartTime");
+    return setupError("invalidStartTime");
   }
 
   // Email format check (simple)
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(userEmail)) {
-    throw await setupError("invalidEmail");
+    return setupError("invalidEmail");
   }
 
   // Create the ward + first user in a transaction

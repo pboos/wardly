@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
+import { ActionError } from "@/lib/actions/action-error";
 import { getServerTranslator } from "@/lib/i18n/server-translator";
 import {
   matchMembers,
@@ -37,7 +38,7 @@ function parseIncomingOrThrow(rawText: string, t: SyncTranslator) {
   try {
     return parseIncoming(rawText);
   } catch (error) {
-    throw new Error(syncInputMessage(error, t) ?? t("errors.invalidList"));
+    throw new ActionError(syncInputMessage(error, t) ?? t("errors.invalidList"));
   }
 }
 
@@ -79,7 +80,7 @@ export async function commitSync(
         !Array.isArray(plan.updates) ||
         !Array.isArray(plan.moves)
       )
-        throw new Error(t("errors.invalidPlan"));
+        throw new ActionError(t("errors.invalidPlan"));
       // Validate again at the server boundary, including uniqueness across all writes.
       const rows = [...plan.inserts, ...plan.updates];
       const normalized = rows.length
@@ -91,7 +92,7 @@ export async function commitSync(
         ids.some((id) => typeof id !== "string" || !id) ||
         new Set(ids).size !== ids.length
       )
-        throw new Error(t("errors.invalidIds"));
+        throw new ActionError(t("errors.invalidIds"));
       const summary = await prisma.$transaction(async (tx) => {
         let moved = 0;
         for (const incoming of normalized.slice(0, plan.inserts.length)) {
@@ -109,7 +110,7 @@ export async function commitSync(
             where: { id, ward_id: user.ward_id, external_uuid: { not: null } },
             data: { is_moved_out: true, updated_at: new Date() },
           });
-          if (result.count !== 1) throw new Error(t("errors.memberChanged"));
+          if (result.count !== 1) throw new ActionError(t("errors.memberChanged"));
           moved += result.count;
         }
         for (const [index, update] of plan.updates.entries()) {
@@ -122,7 +123,7 @@ export async function commitSync(
             },
           });
           if (!current)
-            throw new Error(t("errors.memberIdentityChanged"));
+            throw new ActionError(t("errors.memberIdentityChanged"));
           if (current.is_moved_out) {
             await tx.member_tag_assignment.deleteMany({
               where: { member_id: current.id },
@@ -141,7 +142,7 @@ export async function commitSync(
             },
           });
           if (result.count !== 1)
-            throw new Error(t("errors.memberIdentityChanged"));
+            throw new ActionError(t("errors.memberIdentityChanged"));
         }
         return {
           added: plan.inserts.length,

@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { ActionError } from "@/lib/actions/action-error";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { CallingConflict } from "@/lib/callings/calling-task";
@@ -89,7 +90,10 @@ export async function updateTaskOwner(
       where: { id: taskId, ward_id: user.ward_id },
       data: { owner_user_id: ownerId, updated_at: new Date() },
     });
-    if (result.count === 0) throw new Error("Task not found.");
+    if (result.count === 0) {
+      const t = await getServerTranslator("tasks.errors");
+      throw new ActionError(t("taskNotFound"));
+    }
     revalidatePath("/tasks");
   });
 }
