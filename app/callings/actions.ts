@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { PlanError, savePlan } from "@/lib/callings/service";
+import { getServerTranslator } from "@/lib/i18n/server-translator";
 import type { Command } from "@/lib/callings/types";
 
 export async function updatePlan(identity: SessionIdentity | null, revision: number, command: Command) {
@@ -18,7 +19,10 @@ export async function updatePlan(identity: SessionIdentity | null, revision: num
       }
       return { ok: true as const, variantId };
     } catch (error) {
-      if (error instanceof PlanError) return { ok: false as const, error: error.message };
+      if (error instanceof PlanError) {
+        const t = await getServerTranslator("callings.errors");
+        return { ok: false as const, error: t(error.key) };
+      }
       throw error;
     }
   });

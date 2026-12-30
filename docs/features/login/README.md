@@ -21,6 +21,17 @@ or lets the user follow the existing email link.
 - Verification disables the code control and button; duplicate submissions are
   ignored while a request is running.
 - Verification errors currently return to the email step to request another code.
+- A language selector in the top-right corner sets the `wardly_locale` cookie
+  before sign-in (see [navigation](../navigation/README.md)).
+- After a successful code or link verification, a valid `wardly_locale` cookie
+  (language picked before sign-in) is saved to the profile when the profile has
+  no language yet; an existing profile language is never overwritten. See
+  [languages](../languages/README.md) for the full resolution order.
+- The login email (subject, body and HTML) uses the profile language; for a
+  profile without one, the browser's language (`wardly_locale` cookie, then
+  `Accept-Language`); else the ward content language when it is a UI language;
+  else English. Unknown addresses still receive no email and get the same
+  response as known ones.
 - See [local development](../local-development/README.md) for email-free demo login.
 
 ## Security rules
@@ -76,6 +87,13 @@ redirects. The session endpoint is uncached and returns only user/ward IDs.
 - [Login form](../../../app/login/login-form.tsx): steps, focus, and submission.
 - [Code input](../../../app/login/login-code-input.tsx): slots and paste handling.
 - [Server actions](../../../app/login/actions.ts): request and verification.
+  Error messages use [the server translator](../../../lib/i18n/server-translator.ts),
+  which resolves the locale like page requests and falls back to English outside
+  a request.
+- [Sign-in locale adoption](../../../lib/i18n/sign-in-locale.ts): cookie → profile
+  language on sign-in, also used by the [link route](../../../app/login/verify/route.ts).
+- [Login email](../../../lib/auth/login-email.ts): localized `emails.login`
+  rendering, sent via [SMTP](../../../lib/email.ts).
 - [Login request limit](../../../lib/auth/login-rate-limit.ts) and
   [logout route](../../../app/logout/route.ts).
 - [Auth constants](../../../lib/auth/constants.ts): login/session lifetimes.

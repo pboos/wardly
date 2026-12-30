@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,6 +41,7 @@ export function WardSettingsForm({
     updateWardSettingsAction,
   );
 
+  const t = useTranslations("admin.ward");
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
@@ -57,16 +59,16 @@ export function WardSettingsForm({
               setError(result.error);
               return;
             }
-            toast.success("Ward settings saved.");
+            toast.success(t("saved"));
           } catch {
-            setError("Could not save ward settings. Please try again.");
+            setError(t("saveError"));
           }
         });
       }}
     >
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="wardName">Ward name</FieldLabel>
+          <FieldLabel htmlFor="wardName">{t("wardName")}</FieldLabel>
           <Input
             id="wardName"
             name="wardName"
@@ -76,7 +78,7 @@ export function WardSettingsForm({
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="contentLocale">Ward language</FieldLabel>
+          <FieldLabel htmlFor="contentLocale">{t("contentLocale")}</FieldLabel>
           <Select
             name="contentLocale"
             defaultValue={ward.content_locale}
@@ -96,10 +98,11 @@ export function WardSettingsForm({
               </SelectGroup>
             </SelectContent>
           </Select>
+          <FieldDescription>{t("contentLocaleDescription")}</FieldDescription>
         </Field>
         <Field>
           <FieldLabel htmlFor="sacramentStartTime">
-            Sacrament meeting starts
+            {t("sacramentStart")}
           </FieldLabel>
           <Input
             id="sacramentStartTime"
@@ -110,10 +113,7 @@ export function WardSettingsForm({
             required
             disabled={pending}
           />
-          <FieldDescription>
-            Local ward time. Assigned task reminders are emailed every Sunday
-            one hour before.
-          </FieldDescription>
+          <FieldDescription>{t("sacramentStartDescription")}</FieldDescription>
         </Field>
         <WardTimeZoneField
           timeZones={timeZones}
@@ -122,7 +122,7 @@ export function WardSettingsForm({
         />
         {error && <FieldError>{error}</FieldError>}
         <Button type="submit" disabled={pending} className="self-start">
-          {pending ? "Saving…" : "Save settings"}
+          {pending ? t("saving") : t("save")}
         </Button>
       </FieldGroup>
     </form>

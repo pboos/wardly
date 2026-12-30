@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -27,6 +28,7 @@ export function AgendaEditor({
   onClose: () => void;
   onSave: (input: AgendaInput, scope: "this" | "future") => Promise<void>;
 }) {
+  const t = useTranslations("leadershipMeetings.editor");
   const [draft, setDraft] = useState(initial);
   const [scope, setScope] = useState<"this" | "future">("this");
   return (
@@ -39,10 +41,10 @@ export function AgendaEditor({
       <DialogContent className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {editing ? "Edit agenda item" : "Add agenda item"}
+            {editing ? t("editTitle") : t("addTitle")}
           </DialogTitle>
           <DialogDescription>
-            Keep discussion focused on a decision or next action.
+            {t("description")}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -61,7 +63,7 @@ export function AgendaEditor({
               data={data}
             />
             <Button type="submit" disabled={pending}>
-              {pending ? "Saving…" : "Save item"}
+              {pending ? t("saving") : t("save")}
             </Button>
           </FieldSet>
         </form>

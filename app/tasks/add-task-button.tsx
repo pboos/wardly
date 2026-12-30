@@ -5,6 +5,7 @@ import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import type { TaskType, WardMember, WardUser } from "@/lib/tasks/types";
 import { IconPlus } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { NewTaskDialog } from "./new-task-dialog";
 
 export function AddTaskButton({
@@ -18,6 +19,7 @@ export function AddTaskButton({
   users: WardUser[];
   currentYear: number;
 }) {
+  const t = useTranslations("tasks");
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const disabled = taskTypes.length === 0;
@@ -70,9 +72,9 @@ export function AddTaskButton({
         <Button
           size="icon"
           disabled={disabled}
-          aria-label="Add task"
+          aria-label={t("add.label")}
           aria-keyshortcuts="n"
-          title={disabled ? "No task types are enabled" : "Add task (N)"}
+          title={disabled ? t("view.noTypesTitle") : t("add.title")}
         >
           <IconPlus />
         </Button>

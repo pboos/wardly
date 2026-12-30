@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "next-intl";
 import { Field, FieldLabel } from "@/components/ui/field";
 import {
   Select,
@@ -23,6 +24,7 @@ export function TaskDetailSelect<Value extends string>({
   autoFocus?: boolean;
 }) {
   const id = useId();
+  const t = useTranslations("tasks.details");
   return (
     <Field className="gap-1.5">
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
@@ -38,7 +40,7 @@ export function TaskDetailSelect<Value extends string>({
           className="min-h-11 w-full text-left whitespace-normal data-[size=default]:h-auto *:data-[slot=select-value]:line-clamp-none"
           autoFocus={autoFocus}
         >
-          <SelectValue placeholder={`Select ${label.toLowerCase()}`} />
+          <SelectValue placeholder={t("select")} />
         </SelectTrigger>
         <SelectContent position="popper" className="w-(--radix-select-trigger-width)">
           <SelectGroup>

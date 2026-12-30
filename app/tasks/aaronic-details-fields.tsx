@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -8,11 +9,6 @@ import {
   type AaronicDetailsDraft,
 } from "./task-details-draft";
 import { TaskDetailSelect } from "./task-detail-select";
-
-const conferralOptions = [
-  { value: "yes", label: "Yes, confer and ordain" },
-  { value: "no", label: "No, ordain only" },
-];
 
 export function AaronicDetailsFields({
   draft,
@@ -28,6 +24,7 @@ export function AaronicDetailsFields({
   autoFocus?: boolean;
 }) {
   const yearId = useId();
+  const t = useTranslations("tasks.details");
   const year = Number(draft.ordinationYear);
   const validYear = /^\d{4}$/.test(draft.ordinationYear) && year >= 1000;
   const choices = eligibleOffices(birthYear, year);
@@ -39,7 +36,7 @@ export function AaronicDetailsFields({
   return (
     <FieldGroup className="gap-4">
       <Field className="gap-1.5">
-        <FieldLabel htmlFor={yearId}>Ordination year</FieldLabel>
+        <FieldLabel htmlFor={yearId}>{t("aaronic.year")}</FieldLabel>
         <div className="flex flex-wrap items-center gap-2">
           <Input
             id={yearId}
@@ -61,18 +58,18 @@ export function AaronicDetailsFields({
         </div>
         {validYear && choices.length > 0 && (
           <FieldDescription>
-            {birthYear === null ? "No birth date on file. Select the office." : `Turns ${year - birthYear} in ${year}.`}
+            {birthYear === null ? t("aaronic.noBirthDate") : t("aaronic.turnsAge", { age: year - birthYear, year: String(year) })}
           </FieldDescription>
         )}
       </Field>
       {!validYear ? (
-        <FieldDescription>Enter a four-digit year.</FieldDescription>
+        <FieldDescription>{t("aaronic.enterYear")}</FieldDescription>
       ) : choices.length === 0 ? (
-        <FieldDescription>Eligible for deacon from January {birthYear === null ? "" : birthYear + 12}.</FieldDescription>
+        <FieldDescription>{t("aaronic.eligibleFrom", { year: birthYear === null ? "" : String(birthYear + 12) })}</FieldDescription>
       ) : (
         <TaskDetailSelect<AaronicDetails["office"]>
-          label="Office"
-          options={choices}
+          label={t("aaronic.office")}
+          options={choices.map((choice) => ({ ...choice, label: t(`offices.${choice.value}`) }))}
           value={draft.office}
           autoFocus={autoFocus}
           onChange={(office) => onChange({
@@ -83,11 +80,14 @@ export function AaronicDetailsFields({
         />
       )}
       {draft.office === "deacon" ? (
-        <FieldDescription>Confer the Aaronic Priesthood and ordain as a deacon.</FieldDescription>
+        <FieldDescription>{t("aaronic.deaconNote")}</FieldDescription>
       ) : draft.office && (
         <TaskDetailSelect
-          label="First conferral"
-          options={conferralOptions}
+          label={t("aaronic.firstConferral")}
+          options={[
+            { value: "yes", label: t("aaronic.conferYes") },
+            { value: "no", label: t("aaronic.conferNo") },
+          ]}
           value={draft.firstConferral === null ? "" : draft.firstConferral ? "yes" : "no"}
           onChange={(value) => onChange({ ...draft, firstConferral: value === "yes" })}
         />

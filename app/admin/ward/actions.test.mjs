@@ -18,7 +18,12 @@ registerHooks({
     if (specifier === "@/lib/auth/dal")
       return {
         shortCircuit: true,
-        url: 'data:text/javascript,export async function getSessionUser() { if (globalThis.wardSettingsUnauthenticated) throw new Error("unauthenticated"); return { id: "test-user", ward_id: "settings-ward" }; }',
+        url: 'data:text/javascript,export async function getSessionUser() { if (globalThis.wardSettingsUnauthenticated) throw new Error("unauthenticated");         return { id: "test-user", ward_id: "settings-ward", locale: globalThis.wardSettingsLocale ?? null }; }',
+              };
+            if (specifier === "next/headers")
+              return {
+                shortCircuit: true,
+                url: `data:text/javascript,${encodeURIComponent("export async function headers() { return new Headers(); } export async function cookies() { return { get() { return undefined; } }; }")}`,
       };
     return nextResolve(specifier, context);
   },
@@ -91,6 +96,18 @@ test("ward settings validate input, require authentication, and preserve other w
         original,
       );
     }
+    const englishName = form();
+    englishName.set("wardName", " ");
+    assert.equal(
+      (await updateWardSettings(englishName)).error,
+      "Please enter a ward name.",
+    );
+    globalThis.wardSettingsLocale = "de";
+    assert.equal(
+      (await updateWardSettings(englishName)).error,
+      "Bitte gib einen Gemeindenamen ein.",
+    );
+    globalThis.wardSettingsLocale = null;
     globalThis.wardSettingsUnauthenticated = true;
     await assert.rejects(updateWardSettings(form()), /unauthenticated/);
     assert.deepEqual(
@@ -125,6 +142,7 @@ test("ward settings validate input, require authentication, and preserve other w
     assert.deepEqual(await updateWardSettings(second), { ok: true });
   } finally {
     delete globalThis.wardSettingsUnauthenticated;
+    delete globalThis.wardSettingsLocale;
     await prisma.$disconnect();
     rmSync(directory, { recursive: true, force: true });
   }

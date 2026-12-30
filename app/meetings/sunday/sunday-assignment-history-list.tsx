@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
@@ -22,12 +24,16 @@ export function SundayAssignmentHistoryList({
     kind,
     includeNeverAssigned,
   );
-  const title = kind === "prayer" ? "Prayers" : "Talks";
+  const t = useTranslations("sundayMeetings.history");
+  const { calendar } = useFormatDate();
+  const title = kind === "prayer" ? t("prayers") : t("talks");
 
   return (
     <section aria-label={title} className="flex min-w-0 flex-col gap-3">
       <h2 className="font-medium">
-        {title} ({rows.length})
+        {kind === "prayer"
+          ? t("prayersCount", { count: rows.length })
+          : t("talksCount", { count: rows.length })}
       </h2>
       {rows.length ? (
         <ol className="flex flex-col divide-y">
@@ -43,14 +49,14 @@ export function SundayAssignmentHistoryList({
                 {row.latest ? (
                   <>
                     <time dateTime={row.latest.date}>
-                      {formatDate(row.latest.date)}
+                      {calendar(row.latest.date, "short")}
                     </time>
                     {row.latest.date >= today && (
-                      <Badge variant="secondary">Upcoming</Badge>
+                      <Badge variant="secondary">{t("upcoming")}</Badge>
                     )}
                   </>
                 ) : (
-                  "Never recorded"
+                  t("neverRecorded")
                 )}
               </span>
             </li>
@@ -58,23 +64,16 @@ export function SundayAssignmentHistoryList({
         </ol>
       ) : (
         <Alert>
-          <AlertTitle>No members to show</AlertTitle>
+          <AlertTitle>{t("emptyTitle")}</AlertTitle>
           <AlertDescription>
               {includeNeverAssigned
-                ? "No eligible current members."
-                : `No eligible members have recorded ${kind} assignments.`}
+                ? t("emptyAll")
+                : kind === "prayer"
+                  ? t("emptyPrayers")
+                  : t("emptyTalks")}
           </AlertDescription>
         </Alert>
       )}
     </section>
   );
-}
-
-function formatDate(date: string) {
-  return new Intl.DateTimeFormat("en", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${date}T12:00:00Z`));
 }

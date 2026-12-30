@@ -1,7 +1,10 @@
 import { IconLock, IconNotes, IconPray } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { positionLabel } from "@/lib/callings/catalog";
+import { callingTaskStatus } from "@/lib/callings/task-status";
+import { useFormatDate } from "@/components/use-format-date";
 import { cn } from "@/lib/utils";
 import { fullName, shortTitle, tenure, type BoardView, type Panel, type Row } from "./board-view";
 
@@ -18,10 +21,13 @@ export function CallingRow({
   today: string;
   open?: (panel: Panel) => void;
 }) {
+  const t = useTranslations("callings");
+  const tRoot = useTranslations();
+  const { calendar } = useFormatDate();
   const { position, memberId, change, sustained, mirrored } = row;
   const assignments = memberId ? data.serving.get(memberId) : null;
   const age = sustained && tenure(sustained, today);
-  const name = memberId ? fullName(data.members.get(memberId)) : "Vacant";
+  const name = memberId ? fullName(data.members.get(memberId), t("unknownMember")) : t("vacant");
   const release = change?.kind === "release";
   const content = (
     <>
@@ -36,15 +42,15 @@ export function CallingRow({
           </Badge>
         )}
       </span>
-      {mirrored && <IconLock aria-label="Follows the bishop" className="size-4" />}
+      {mirrored && <IconLock aria-label={t("row.followsBishop")} className="size-4" />}
       {change && (
         <span className="flex max-w-[44%] flex-wrap items-center justify-end gap-1 text-xs">
-          {change.memo && <IconNotes aria-label="Memo" className="size-4" />}
-          {change.pray && <IconPray aria-label="Pray" className="size-4" />}
-          {release ? "Release" : "Call"}
-          {row.state === "conflict" && <Badge variant="destructive">Conflict</Badge>}
-          {row.state === "fulfilled" && <Badge variant="secondary">Fulfilled</Badge>}
-          {change.task && <span className="w-full text-right wrap-anywhere">{change.task.status}</span>}
+          {change.memo && <IconNotes aria-label={t("memo")} className="size-4" />}
+          {change.pray && <IconPray aria-label={t("pray")} className="size-4" />}
+          {release ? t("status.release") : t("status.call")}
+          {row.state === "conflict" && <Badge variant="destructive">{t("status.conflict")}</Badge>}
+          {row.state === "fulfilled" && <Badge variant="secondary">{t("status.fulfilled")}</Badge>}
+          {change.task && <span className="w-full text-right wrap-anywhere">{callingTaskStatus(change.task, tRoot)}</span>}
         </span>
       )}
       {age && !change && (
@@ -52,9 +58,11 @@ export function CallingRow({
           variant="memberTag"
           data-color={age.color}
           className="self-end tabular-nums"
-          title={`Sustained ${sustained}`}
+          title={t("row.sustainedOn", { date: calendar(sustained ?? "") })}
         >
-          {age.text}
+          {age.years
+            ? t("row.tenureYears", { years: age.years, months: age.months })
+            : t("row.tenureMonths", { months: age.months })}
         </Badge>
       )}
     </>

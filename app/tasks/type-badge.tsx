@@ -1,4 +1,6 @@
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { taskTypeName } from "@/lib/tasks/labels";
 import type { TaskType } from "@/lib/tasks/types";
 import { TaskTypeIcon } from "./task-type-icon";
 
@@ -9,7 +11,8 @@ export function TypeBadge({
   taskType: TaskType | undefined;
   size?: "big" | "small";
 }) {
-  const name = taskType?.name ?? "Unknown task type";
+  const t = useTranslations();
+  const name = taskType ? taskTypeName(taskType, t) : t("tasks.typeBadge.unknown");
   return (
     <Badge
       variant="secondary"

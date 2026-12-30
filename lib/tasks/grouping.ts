@@ -7,8 +7,13 @@ export type TaskGroup = {
   starred: boolean;
 };
 
-export function groupTasks(sortedTasks: Task[], taskTypes: TaskType[]): TaskGroup[] {
-  const names = new Map(taskTypes.map((type) => [type.type, type.name]));
+/** Groups tasks by type, sorted by `typeName` (defaults to the stored name). */
+export function groupTasks(
+  sortedTasks: Task[],
+  taskTypes: TaskType[],
+  typeName: (type: TaskType) => string = (type) => type.name,
+): TaskGroup[] {
+  const names = new Map(taskTypes.map((type) => [type.type, typeName(type)]));
   const byType = new Map<string, TaskGroup>();
   const starred: TaskGroup = { key: "starred", name: "Starred", tasks: [], starred: true };
 

@@ -17,6 +17,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useTranslations } from "next-intl";
 import { LoginCodeInput } from "./login-code-input";
 import { requestLogin, verifyCode, type LoginState } from "./actions";
 
@@ -38,6 +39,7 @@ export function LoginForm({
   redirect: string;
   localCode?: string;
 }) {
+  const t = useTranslations("login");
   const [{ email, rememberEmail }, setEmailPreference] = useState({
     email: "",
     rememberEmail: false,
@@ -74,13 +76,13 @@ export function LoginForm({
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle className="text-2xl">Log in</CardTitle>
+        <CardTitle className="text-2xl">{t("title")}</CardTitle>
         <CardDescription>
           {localCode
-            ? `Local development: use code ${localCode}. No email is sent.`
+            ? t("localDescription", { code: localCode })
             : showCode
-              ? "Enter the code we sent to your email."
-              : "Enter your email to receive a login code."}
+              ? t("codeDescription")
+              : t("emailDescription")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -110,7 +112,7 @@ export function LoginForm({
           <FieldGroup>
             {!showCode && (
               <Field data-invalid={!!errorMessage}>
-                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <FieldLabel htmlFor="email">{t("email")}</FieldLabel>
                 <Input
                   id="email"
                   type="email"
@@ -142,7 +144,7 @@ export function LoginForm({
                     saveRememberedEmail(email, rememberEmail);
                   }}
                 />
-                <FieldLabel htmlFor="remember-email">Remember email</FieldLabel>
+                <FieldLabel htmlFor="remember-email">{t("rememberEmail")}</FieldLabel>
               </Field>
             )}
 
@@ -150,12 +152,12 @@ export function LoginForm({
               <>
                 <p className="text-sm text-muted-foreground">
                   {localCode
-                    ? `Enter ${localCode} to log in as ${state.email}.`
-                    : `We sent a 6-character code to ${state.email}. Enter it below or click the link in the email.`}
+                    ? t("localCodeHint", { code: localCode, email: state.email })
+                    : t("codeSentHint", { email: state.email })}
                 </p>
                 <input type="hidden" name="email" value={state.email} />
                 <Field data-invalid={!!errorMessage}>
-                  <FieldLabel htmlFor="code">Code</FieldLabel>
+                  <FieldLabel htmlFor="code">{t("code")}</FieldLabel>
                   <LoginCodeInput pending={pending} />
                   {errorMessage && <FieldError>{errorMessage}</FieldError>}
                 </Field>
@@ -163,7 +165,7 @@ export function LoginForm({
             )}
 
             <Button type="submit" className="w-full" disabled={pending}>
-              {showCode ? "Verify" : "Log in"}
+              {showCode ? t("verify") : t("submit")}
             </Button>
           </FieldGroup>
         </form>

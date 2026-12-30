@@ -1,5 +1,6 @@
 import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
+import { englishFallback, type Messages } from "@/lib/i18n/messages";
 import { prisma } from "@/lib/prisma";
 import { createWardTask } from "@/lib/tasks/create";
 import { callingRole, organisations, quorums } from "@/lib/tasks/calling-details";
@@ -18,59 +19,70 @@ import { effective, status, schoolPresidentGender } from "./projection";
 import type { Assignment, Board, Command, PlanCommand, Position } from "./types";
 
 type Tx = Prisma.TransactionClient;
-export class PlanError extends Error {}
+export type PlanErrorKey = keyof Messages["callings"]["errors"];
 
-function check(condition: unknown, message: string): asserts condition {
-  if (!condition) throw new PlanError(message);
+/** Invalid plan input; `message` is English, actions translate `key` via `callings.errors`. */
+export class PlanError extends Error {
+  readonly key: PlanErrorKey;
+
+  constructor(key: PlanErrorKey) {
+    super(englishFallback(key, "callings.errors"));
+    this.name = "PlanError";
+    this.key = key;
+  }
+}
+
+function check(condition: unknown, key: PlanErrorKey): asserts condition {
+  if (!condition) throw new PlanError(key);
 }
 
 function text(value: string, limit: number) {
-  check(typeof value === "string" && value.trim().length <= limit, "Invalid or oversized text.");
+  check(typeof value === "string" && value.trim().length <= limit, "invalidText");
   return value.trim();
 }
 
 function positionFrom(p: Position): Position {
-  check(p && organisations.some((o) => o.value === p.organisation), "Select an organisation.");
+  check(p && organisations.some((o) => o.value === p.organisation), "selectOrganisation");
   const result: Position = { organisation: p.organisation };
   if (p.quorum !== undefined) {
     check(
       p.organisation === "aaronic_priesthood_quorums" && quorums.some((q) => q.value === p.quorum),
-      "Invalid quorum.",
+      "invalidQuorum",
     );
     result.quorum = p.quorum;
   }
   if (p.role !== undefined) {
-    check(callingRole({ kind: "calling", ...result, role: p.role }), "Unknown calling.");
+    check(callingRole({ kind: "calling", ...result, role: p.role }), "unknownCalling");
     result.role = p.role;
   } else {
-    check(p.title && text(p.title, 240), "Enter a calling title.");
+    check(p.title && text(p.title, 240), "enterTitle");
     result.title = p.title.trim();
   }
   if (p.group) {
-    check(!result.quorum, "Choose a quorum or a group.");
+    check(!result.quorum, "quorumOrGroup");
     check(
       !singleton(result) || (p.organisation === "young_women" && !p.role?.startsWith("adult_")),
-      "This position belongs to the organisation.",
+      "organisationLevelPosition",
     );
     result.group = text(p.group, 300);
   }
-  check(!derivedAaronicPosition(result), "Change the bishop in the Bishopric instead.");
+  check(!derivedAaronicPosition(result), "changeBishop");
   return result;
 }
 
 async function replaceRoster(tx: Tx, wardId: string, board: Board, rows: Assignment[]) {
-  check(Array.isArray(rows) && rows.length > 0 && rows.length <= 2000, "Invalid calling list.");
+  check(Array.isArray(rows) && rows.length > 0 && rows.length <= 2000, "invalidList");
   const members = new Set(board.members.filter((m) => !m.moved).map((m) => m.id));
   const singles = new Set<string>();
   const data = rows.map((row) => {
     const position = positionFrom(row.position);
     const key = positionKey(position);
     if (singleton(position)) {
-      check(!singles.has(key), "The report lists a leadership position twice. Check the selected unit.");
+      check(!singles.has(key), "duplicateLeadership");
       singles.add(key);
     }
-    check(row.memberId === null || members.has(row.memberId), "Match each person to a current ward member.");
-    check(row.memberId || row.sustained === null, "A vacancy cannot have a sustained date.");
+    check(row.memberId === null || members.has(row.memberId), "matchEachPerson");
+    check(row.memberId || row.sustained === null, "vacancySustained");
     try {
       return {
         ward_id: wardId,
@@ -79,12 +91,12 @@ async function replaceRoster(tx: Tx, wardId: string, board: Board, rows: Assignm
         sustained: parseTaskDate(row.sustained, "Sustained"),
       };
     } catch {
-      throw new PlanError("Invalid sustained date. Check the PDF.");
+      throw new PlanError("invalidSustained");
     }
   });
   check(
     data.some((row) => row.member_id),
-    "Match at least one current member before replacing callings.",
+    "matchOne",
   );
   await reconcileReleases(tx, wardId, board, rows);
   await tx.current_calling.deleteMany({ where: { ward_id: wardId } });
@@ -93,7 +105,7 @@ async function replaceRoster(tx: Tx, wardId: string, board: Board, rows: Assignm
 
 function variantFor(board: Board, id: string) {
   const variant = board.variants.find((v) => v.id === id);
-  check(variant, "Plan not found. Refresh and try again.");
+  check(variant, "planNotFound");
   return variant;
 }
 
@@ -105,10 +117,10 @@ async function createVariant(
 ) {
   const name = text(input.name, 70);
   const year = Number(board.today.slice(0, 4));
-  check(input.year === year || input.year === year + 1, "Choose this year or next year.");
+  check(input.year === year || input.year === year + 1, "chooseYear");
   check(
     name && !board.variants.some((v) => v.name.toLowerCase() === name.toLowerCase()),
-    "Choose a unique plan name.",
+    "uniqueName",
   );
   const source = input.copyId ? variantFor(board, input.copyId) : null;
   const variant = await tx.calling_variant.create({ data: { ward_id: wardId, name, year: input.year } });
@@ -139,7 +151,7 @@ async function plan(tx: Tx, wardId: string, board: Board, input: Extract<PlanCom
   const assignments = effective(board, variant);
   const holders = assignments.filter((r) => same(r) && r.memberId);
   const insert = async (kind: "call" | "release", memberId: string) => {
-    check(!changes.some((c) => c.memberId === memberId), "Reset the existing change for this person first.");
+    check(!changes.some((c) => c.memberId === memberId), "resetPersonChange");
     await tx.calling_change.create({
       data: {
         ward_id: wardId,
@@ -151,34 +163,34 @@ async function plan(tx: Tx, wardId: string, board: Board, input: Extract<PlanCom
     });
   };
   const release = async (id: string) => {
-    check(id && current.filter((row) => row.memberId === id).length === 1, "Select a single current holder.");
+    check(id && current.filter((row) => row.memberId === id).length === 1, "singleHolder");
     await insert("release", id);
   };
   if (input.kind === "release") return release(input.memberId);
-  check(input.kind === "call", "Invalid change.");
+  check(input.kind === "call", "invalidChange");
   const options = planningPositions(assignments);
   const knownGroup =
     !position.group || options.some((p) => p.organisation === position.organisation && p.group === position.group);
   check(
     options.some((p) => positionKey(p) === key) || (position.title && position.title.length <= 140 && knownGroup),
-    "Choose a listed calling or enter a custom title in this organisation or one of its groups.",
+    "listedOrCustom",
   );
   const member = board.members.find((m) => m.id === input.memberId);
   check(
     member &&
       !member.moved &&
       eligible(position, member, variant.year + "-01-01", schoolPresidentGender(board.members, assignments)),
-    "Choose an eligible current ward member.",
+    "eligibleMember",
   );
-  check(!current.some((r) => r.memberId === member.id), "This member already holds the calling.");
+  check(!current.some((r) => r.memberId === member.id), "alreadyHolds");
   check(
     !singleton(position) || !changes.some((c) => c.kind === "call"),
-    "Reset the existing proposed call for this position first.",
+    "resetProposedCall",
   );
   if (input.replaceId) await release(input.replaceId);
   check(
     !singleton(position) || !holders.some((h) => h.memberId !== input.replaceId),
-    "Release the current holder first.",
+    "releaseHolder",
   );
   await insert("call", member.id);
 }
@@ -191,7 +203,7 @@ async function editChange(
 ) {
   const variant = board.variants.find((v) => v.changes.some((c) => c.id === input.changeId));
   const change = variant?.changes.find((c) => c.id === input.changeId);
-  check(variant && change, "Change not found. Refresh and try again.");
+  check(variant && change, "changeNotFound");
   const where = { id: change.id, ward_id: wardId };
   if (input.action === "reset") {
     if (change.task) {
@@ -204,21 +216,21 @@ async function editChange(
     return;
   }
   const memo = text(input.memo, 2000);
-  check(!change.task, "This change already has a task.");
+  check(!change.task, "hasTask");
   if (input.action === "note") {
-    check(typeof input.pray === "boolean", "Invalid review state.");
+    check(typeof input.pray === "boolean", "invalidReview");
     await tx.calling_change.update({ where, data: { memo, pray: input.pray } });
     return;
   }
   check(
     input.action === "task" && board.users.some((u) => u.id === input.assigneeId),
-    "Choose a responsible ward user.",
+    "chooseResponsible",
   );
-  check(status(board, variant, change) === "pending", "Review this change against the current roster first.");
+  check(status(board, variant, change) === "pending", "reviewFirst");
   const { memberId, position: p } = change;
   check(
     board.members.some((m) => m.id === memberId && !m.moved),
-    "This person has moved out.",
+    "movedOut",
   );
   const { content_locale } = await tx.ward.findUniqueOrThrow({
     where: { id: wardId },
@@ -236,12 +248,12 @@ async function editChange(
 
 export async function savePlan(wardId: string, revision: number, input: Command) {
   return prisma.$transaction(async (tx) => {
-    check(Number.isSafeInteger(revision), "Invalid plan revision.");
+    check(Number.isSafeInteger(revision), "invalidRevision");
     const claimed = await tx.ward.updateMany({
       where: { id: wardId, callings_revision: revision },
       data: { callings_revision: { increment: 1 } },
     });
-    check(claimed.count, "Another leader updated callings. Refresh to review the latest changes.");
+    check(claimed.count, "staleRevision");
     const board = await loadBoard(tx, wardId);
     switch (input.action) {
       case "import":
@@ -264,7 +276,7 @@ export async function savePlan(wardId: string, revision: number, input: Command)
       case "task":
         return editChange(tx, wardId, board, input);
       default:
-        throw new PlanError("Unknown plan action.");
+        throw new PlanError("unknownAction");
     }
   });
 }

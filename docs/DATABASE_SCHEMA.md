@@ -53,6 +53,8 @@ CREATE TABLE user (
   ward_id     TEXT NOT NULL REFERENCES ward (id) ON DELETE CASCADE,
   email       TEXT NOT NULL,
   name        TEXT NOT NULL,
+  locale      TEXT,
+  date_format TEXT NOT NULL DEFAULT 'auto',
   created_at  TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at  TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -60,6 +62,13 @@ CREATE TABLE user (
 CREATE UNIQUE INDEX idx_user_email ON user (email);
 CREATE INDEX idx_user_ward_id ON user (ward_id);
 ```
+
+`locale` is the user's chosen UI language (`en`, `de`, `fr`, `it`, `es`, `pt`);
+null means not chosen, so the request falls back to the `wardly_locale` cookie,
+then `Accept-Language`, then `en`. Unknown stored values are ignored.
+`date_format` is one of `auto`, `dd.MM.yyyy`, `dd/MM/yyyy`, `MM/dd/yyyy`,
+`yyyy-MM-dd`. Both are UI preferences only; ward `content_locale` still drives
+ward content, and all dates use the ward `time_zone`.
 
 ---
 

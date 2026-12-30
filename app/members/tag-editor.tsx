@@ -2,6 +2,7 @@
 
 import { useId, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
@@ -31,6 +32,8 @@ export function TagEditor({
   tag?: MemberTag;
   onDone: () => void;
 }) {
+  const t = useTranslations("members.tagEditor");
+  const tc = useTranslations("common");
   const { execute: saveTag } = useAppMutation(saveTagAction);
 
   const id = useId();
@@ -49,19 +52,17 @@ export function TagEditor({
         startTransition(async () => {
           try {
             await saveTag(tag?.id ?? null, name, color, isDefaultExcluded);
-            toast.success(tag ? "Tag updated." : "Tag created.");
+            toast.success(tag ? t("updated") : t("created"));
             onDone();
           } catch (error) {
-            setError(
-              error instanceof Error ? error.message : "Could not save tag.",
-            );
+            setError(error instanceof Error ? error.message : t("saveFailed"));
           }
         });
       }}
     >
       <FieldGroup>
         <Field data-invalid={!!error}>
-          <FieldLabel htmlFor={id}>Name</FieldLabel>
+          <FieldLabel htmlFor={id}>{t("name")}</FieldLabel>
           <Input
             id={id}
             value={name}
@@ -73,7 +74,7 @@ export function TagEditor({
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor={`${id}-color`}>Color</FieldLabel>
+          <FieldLabel htmlFor={`${id}-color`}>{t("color")}</FieldLabel>
           <Select value={color} onValueChange={setColor} disabled={pending}>
             <SelectTrigger id={`${id}-color`}>
               <SelectValue />
@@ -84,7 +85,7 @@ export function TagEditor({
                   <SelectItem key={value} value={value}>
                     <TagBadge
                       tag={{
-                        name: value[0].toUpperCase() + value.slice(1),
+                        name: t(`colors.${value}`),
                         color: value,
                       }}
                     />
@@ -95,7 +96,9 @@ export function TagEditor({
           </Select>
         </Field>
         <Field>
-          <FieldLabel htmlFor={`${id}-excluded`}>Exclude by default</FieldLabel>
+          <FieldLabel htmlFor={`${id}-excluded`}>
+            {t("excludeByDefault")}
+          </FieldLabel>
           <Switch
             id={`${id}-excluded`}
             checked={isDefaultExcluded}
@@ -104,13 +107,14 @@ export function TagEditor({
             aria-describedby={`${id}-excluded-description`}
           />
           <FieldDescription id={`${id}-excluded-description`}>
-            Hide members with this tag by default in the directory. They remain
-            searchable at the bottom of member selectors.
+            {t("excludeDescription")}
           </FieldDescription>
         </Field>
         <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">Preview</span>
-          <TagBadge tag={{ name: name.trim() || "Tag name", color }} />
+          <span className="text-sm text-muted-foreground">{t("preview")}</span>
+          <TagBadge
+            tag={{ name: name.trim() || t("namePlaceholder"), color }}
+          />
         </div>
         {error && (
           <p role="alert" className="text-sm text-destructive">
@@ -124,10 +128,10 @@ export function TagEditor({
             disabled={pending}
             onClick={onDone}
           >
-            Cancel
+            {tc("cancel")}
           </Button>
           <Button type="submit" disabled={pending || !name.trim()}>
-            {pending ? "Saving…" : "Save tag"}
+            {pending ? t("saving") : t("save")}
           </Button>
         </div>
       </FieldGroup>

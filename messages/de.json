@@ -1,0 +1,1813 @@
+{
+  "common": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "close": "Schliessen",
+    "loading": "Wird geladen …",
+    "retry": "Erneut versuchen",
+    "saved": "Gespeichert",
+    "error": "Etwas ist schiefgelaufen."
+  },
+  "metadata": {
+    "title": "Wardly",
+    "description": "Der Assistent für jede Gemeinde und jeden Zweig."
+  },
+  "languageSelector": {
+    "label": "{code} – Sprache: {language}",
+    "menuLabel": "Sprache"
+  },
+  "profile": {
+    "title": "Profil",
+    "description": "Dein Name, deine Sprache und dein Datumsformat.",
+    "name": "Name",
+    "language": "Sprache",
+    "dateFormat": "Datumsformat",
+    "dateFormatAuto": "Automatisch (nach Sprache)",
+    "patternDay": "TT",
+    "patternMonth": "MM",
+    "patternYear": "JJJJ",
+    "timeZoneNote": "Datum und Uhrzeit richten sich immer nach der Zeitzone der Gemeinde ({timeZone}).",
+    "save": "Profil speichern",
+    "saving": "Wird gespeichert …",
+    "saved": "Profil gespeichert.",
+    "saveError": "Das Profil konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "fillIn": "Bitte fülle dein Profil aus.",
+    "nameRequired": "Bitte gib deinen Namen ein.",
+    "nameTooLong": "Dein Name darf höchstens {max} Zeichen lang sein.",
+    "unsupportedLanguage": "Bitte wähle eine unterstützte Sprache.",
+    "unsupportedDateFormat": "Bitte wähle ein unterstütztes Datumsformat."
+  },
+  "nav": {
+    "mainNavigation": "Hauptnavigation",
+    "menu": "Menü",
+    "members": "Mitglieder",
+    "callings": "Berufungen",
+    "tasks": "Aufgaben",
+    "meetings": "Versammlungen",
+    "sunday": "Sonntag",
+    "bishopric": "Bischofschaft",
+    "wardCouncil": "Gemeinderat",
+    "admin": "Verwaltung",
+    "users": "Benutzer",
+    "wardSettings": "Gemeindeeinstellungen",
+    "sync": "Synchronisierung",
+    "accountMenu": "Kontomenü für {name}",
+    "logOut": "Abmelden"
+  },
+  "home": {
+    "greeting": "Hallo, {name}",
+    "welcome": "Willkommen bei Wardly",
+    "tagline": "Das ist Wardly, der Assistent für jede Gemeinde und jeden Zweig."
+  },
+  "login": {
+    "title": "Anmelden",
+    "localDescription": "Lokale Entwicklung: Verwende den Code {code}. Es wird keine E-Mail gesendet.",
+    "codeDescription": "Gib den Code ein, den wir dir per E-Mail gesendet haben.",
+    "emailDescription": "Gib deine E-Mail-Adresse ein, um einen Anmeldecode zu erhalten.",
+    "email": "E-Mail",
+    "rememberEmail": "E-Mail-Adresse merken",
+    "localCodeHint": "Gib {code} ein, um dich als {email} anzumelden.",
+    "codeSentHint": "Wir haben einen 6-stelligen Code an {email} gesendet. Gib ihn unten ein oder klicke auf den Link in der E-Mail.",
+    "code": "Code",
+    "verify": "Bestätigen",
+    "submit": "Anmelden",
+    "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "codeRequired": "Bitte gib den Code ein.",
+    "invalidCode": "Ungültiger oder abgelaufener Code.",
+    "codeExpired": "Der Code ist abgelaufen. Bitte fordere einen neuen an.",
+    "tooManyAttempts": "Zu viele Versuche. Bitte fordere einen neuen Code an.",
+    "incorrectCode": "Falscher Code.",
+    "invalidLink": "Ungültiger Link.",
+    "linkUsed": "Dieser Link ist ungültig oder wurde bereits verwendet.",
+    "linkExpired": "Dieser Link ist abgelaufen. Bitte fordere einen neuen Code an.",
+    "backToLogin": "Zurück zur Anmeldung",
+    "tooManyRequests": "Zu viele Anmeldeanfragen. Bitte warte einige Minuten und versuche es erneut."
+  },
+  "setup": {
+    "title": "Richte deine Gemeinde ein",
+    "description": "Lege deine erste Gemeinde und einen Administrator an, um loszulegen.",
+    "wardName": "Name der Gemeinde",
+    "wardNamePlaceholder": "Gemeinde Musterstadt",
+    "wardLanguage": "Sprache der Gemeinde",
+    "sacramentStart": "Beginn des Abendmahlsgottesdienstes",
+    "sacramentStartDescription": "Ortszeit der Gemeinde. Erinnerungen an zugewiesene Aufgaben werden jeden Sonntag eine Stunde vorher per E-Mail verschickt.",
+    "userName": "Dein Name",
+    "userNamePlaceholder": "Erika Mustermann",
+    "userEmail": "Deine E-Mail-Adresse",
+    "submit": "Erstellen",
+    "alreadyCompleted": "Die Einrichtung wurde bereits abgeschlossen.",
+    "allFieldsRequired": "Alle Felder sind Pflichtfelder.",
+    "invalidWardLanguage": "Bitte wähle eine unterstützte Sprache für die Gemeinde.",
+    "invalidTimeZone": "Bitte wähle eine gültige IANA-Zeitzone.",
+    "invalidStartTime": "Bitte gib eine gültige Anfangszeit für den Abendmahlsgottesdienst ein.",
+    "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "setupToken": "Einrichtungstoken",
+    "invalidSetupToken": "Ungültiges Einrichtungstoken.",
+    "lockedTitle": "Einrichtung gesperrt",
+    "lockedDescription": "Setze die Umgebungsvariable SETUP_TOKEN auf ein Geheimnis mit mindestens 16 Zeichen und starte Wardly neu, um fortzufahren."
+  },
+  "session": {
+    "expiredTitle": "Deine Sitzung ist abgelaufen",
+    "changedTitle": "Dein Konto hat sich geändert",
+    "expiredDescription": "Melde dich in einem anderen Tab an, kehre dann hierher zurück und versuche deine Änderung erneut. Deine ungespeicherten Eingaben bleiben in diesem Tab erhalten.",
+    "changedDescription": "Melde dich mit dem ursprünglichen Konto und der ursprünglichen Gemeinde an, um fortzufahren. Deine ungespeicherten Eingaben bleiben in diesem Tab erhalten.",
+    "checking": "Wird geprüft …",
+    "checkLogin": "Anmeldung prüfen",
+    "switchAccount": "Konto in neuem Tab wechseln",
+    "logInNewTab": "In neuem Tab anmelden",
+    "stillSignedOut": "Du bist noch abgemeldet. Melde dich an und prüfe dann erneut.",
+    "accessDenied": "Zugriff verweigert. Dein Konto hat keine Berechtigung.",
+    "loggedIn": "Du bist angemeldet. Bitte versuche deine Änderung erneut.",
+    "checkFailed": "Die Anmeldung konnte nicht geprüft werden. Prüfe deine Verbindung und versuche es erneut.",
+    "forbidden": "Du hast keine Berechtigung für diese Aktion.",
+    "sessionChangedError": "Dein Konto oder deine Gemeinde hat sich geändert. Melde dich mit dem ursprünglichen Konto an, um es erneut zu versuchen.",
+    "expiredError": "Deine Sitzung ist abgelaufen. Melde dich an und versuche deine Änderung dann erneut.",
+    "completeTitle": "Du bist angemeldet",
+    "completeDescription": "Kehre zu deinem ursprünglichen Tab zurück und versuche deine Änderung erneut. Du kannst diesen Tab schliessen."
+  },
+  "assignee": {
+    "none": "Niemand zugewiesen",
+    "unassigned": "Nicht zugewiesen",
+    "searchPlaceholder": "Benutzer suchen …",
+    "searchLabel": "Benutzer suchen",
+    "empty": "Keine Benutzer gefunden."
+  },
+  "admin": {
+    "ward": {
+      "title": "Gemeindeeinstellungen",
+      "wardName": "Name der Gemeinde",
+      "contentLocale": "Inhaltssprache der Gemeinde",
+      "contentLocaleDescription": "Wird für Lieder, den Ablauf des Abendmahlsgottesdienstes und Berufungsbezeichnungen verwendet. Jeder Benutzer wählt seine App-Sprache selbst im Profil.",
+      "sacramentStart": "Beginn des Abendmahlsgottesdienstes",
+      "sacramentStartDescription": "Ortszeit der Gemeinde. Erinnerungen an zugewiesene Aufgaben werden jeden Sonntag eine Stunde vorher per E-Mail verschickt.",
+      "save": "Einstellungen speichern",
+      "saving": "Wird gespeichert …",
+      "saved": "Gemeindeeinstellungen gespeichert.",
+      "saveError": "Die Gemeindeeinstellungen konnten nicht gespeichert werden. Bitte versuche es erneut.",
+      "nameRequired": "Bitte gib einen Gemeindenamen ein.",
+      "invalidWardLanguage": "Bitte wähle eine unterstützte Sprache für die Gemeinde.",
+      "invalidTimeZone": "Bitte wähle eine gültige IANA-Zeitzone.",
+      "invalidStartTime": "Bitte gib eine gültige Anfangszeit für den Abendmahlsgottesdienst ein."
+    },
+    "users": {
+      "title": "Benutzerverwaltung",
+      "count": "{count, plural, one {# Benutzer in deiner Gemeinde.} other {# Benutzer in deiner Gemeinde.}}",
+      "empty": "Noch keine Benutzer.",
+      "name": "Name",
+      "email": "E-Mail",
+      "you": "du",
+      "add": "Benutzer hinzufügen",
+      "adding": "Wird hinzugefügt…",
+      "added": "Benutzer hinzugefügt.",
+      "addDescription": "Füge deiner Gemeinde einen neuen Benutzer hinzu. Er kann sich mit einem Code anmelden, der an seine E-Mail-Adresse gesendet wird.",
+      "namePlaceholder": "Max Muster",
+      "emailPlaceholder": "max@example.com",
+      "saveError": "Die Änderungen konnten nicht gespeichert werden.",
+      "removeLabel": "{name} entfernen",
+      "removeTitle": "{name} entfernen?",
+      "removeDescription": "Alles, was diesem Benutzer zugewiesen ist (z. B. Aufgaben), wird dem unten gewählten Benutzer neu zugewiesen. Dies kann nicht rückgängig gemacht werden.",
+      "reassignTo": "Neu zuweisen an",
+      "selectUser": "Benutzer auswählen",
+      "reassignRequired": "Bitte wähle einen Benutzer, dem die Aufgaben neu zugewiesen werden.",
+      "remove": "Benutzer entfernen",
+      "removing": "Wird entfernt…",
+      "removed": "{name} entfernt.",
+      "fieldsRequired": "E-Mail und Name sind erforderlich.",
+      "emailTaken": "Ein Benutzer mit dieser E-Mail-Adresse existiert bereits.",
+      "cannotRemoveSelf": "Du kannst dich nicht selbst entfernen.",
+      "differentReassign": "Wähle einen anderen Benutzer, dem die Aufgaben neu zugewiesen werden.",
+      "userNotFound": "Benutzer wurde in deiner Gemeinde nicht gefunden.",
+      "reassignNotFound": "Der Benutzer für die Neuzuweisung wurde in deiner Gemeinde nicht gefunden.",
+      "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein."
+    },
+    "sync": {
+      "title": "Mitglieder aus LCR synchronisieren",
+      "description": "Importiere die Mitgliederliste deiner Gemeinde aus Leader and Clerk Resources.",
+      "step1": "Öffne die <link>LCR-Mitgliederliste</link> (öffnet sich in einem neuen Tab). Lösche Suche und Filter und warte, bis die vollständige Mitgliederliste geladen ist.",
+      "step2": "Öffne die Entwicklertools → Konsole (Weitere Tools → Entwicklertools → Konsole).",
+      "step3": "Wenn Chrome das Einfügen blockiert, prüfe das Skript und folge den Anweisungen der Konsole, um das Einfügen zu erlauben.",
+      "step4": "Klicke unten auf <strong>{button}</strong>, um das JavaScript-Snippet in deine Zwischenablage zu kopieren.",
+      "step5": "Füge das Skript in die Konsole ein und drücke die Eingabetaste. Es liest die geladene Mitgliederliste und kopiert den Export in deine Zwischenablage.",
+      "step6": "Prüfe, ob «{exported}» der vollständigen Anzahl im Verzeichnis entspricht und ob die Konsole «{copied}» meldet.",
+      "step7": "Füge das kopierte JSON in das Textfeld unten ein.",
+      "englishSite": "Verwende die englische LCR-Seite (<code>{param}</code>).",
+      "fallbackHelp": "Wenn das automatische Kopieren nicht verfügbar ist, führe <code>{command}</code> in der Konsole aus. Stimmt die Anzahl nicht, lösche die Filter, lade das Verzeichnis neu, warte, bis es geladen ist, und füge das Skript erneut ein. Liefert LCR keine E-Mail-Adressen, bleiben die vorhandenen E-Mail-Adressen in Wardly erhalten.",
+      "jsonLabel": "Füge das kopierte JSON-Array hier ein",
+      "sync": "Synchronisieren",
+      "syncing": "Wird synchronisiert…",
+      "copyScript": "Skript kopieren",
+      "copied": "Kopiert!",
+      "previewError": "Die Vorschau der Synchronisierung konnte nicht erstellt werden.",
+      "commitError": "Die Synchronisierung konnte nicht übernommen werden.",
+      "newMembers": "Neue Mitglieder",
+      "noNewMembers": "Keine neuen Mitglieder.",
+      "movedOut": "Weggezogen",
+      "noMovedOut": "Keine weggezogenen Mitglieder.",
+      "updated": "Aktualisiert",
+      "noUpdates": "Keine Aktualisierungen.",
+      "returning": "Zurückgekehrt · Tags entfernt",
+      "unchanged": "Unverändert",
+      "confirm": "Bestätigen",
+      "committing": "Wird übernommen…",
+      "addedCount": "{count, plural, one {# hinzugefügt} other {# hinzugefügt}}",
+      "movedCount": "{count, plural, one {# weggezogen} other {# weggezogen}}",
+      "updatedCount": "{count, plural, one {# aktualisiert} other {# aktualisiert}}",
+      "syncAgain": "Erneut synchronisieren",
+      "born": "geb. {date}",
+      "noFieldChanges": "Keine Feldänderungen.",
+      "fieldChange": "<mono>{field}</mono>: {from} → {to}",
+      "yes": "ja",
+      "no": "nein",
+      "gender": {
+        "m": "m",
+        "f": "w"
+      },
+      "fields": {
+        "external_uuid": "LCR-ID",
+        "first_name": "Vorname",
+        "last_name": "Nachname",
+        "gender": "Geschlecht",
+        "birth_date": "Geburtsdatum",
+        "email": "E-Mail",
+        "is_baptized": "Getauft",
+        "external_household_uuid": "Haushalts-ID",
+        "external_household_role": "Rolle im Haushalt"
+      },
+      "errors": {
+        "tooLarge": "Die Eingabe überschreitet das Limit von {megabytes} MB.",
+        "invalidJson": "Ungültiges JSON. Kopiere das Array aus der Konsole.",
+        "notArray": "Erwartet wurde ein JSON-Array mit Mitgliedsobjekten.",
+        "empty": "Die Mitgliederliste darf nicht leer sein.",
+        "tooManyRows": "Die Eingabe überschreitet das Limit von {max} Zeilen.",
+        "row": "Zeile {row}: {message}",
+        "rowNotObject": "Objekt erwartet.",
+        "externalUuidRequired": "externalUuid ist erforderlich. Exportiere die Mitgliederliste erneut aus LCR.",
+        "duplicateExternalUuid": "externalUuid ist doppelt vorhanden.",
+        "namesRequired": "firstName und lastName müssen als Text angegeben werden.",
+        "stringOrNull": "{field} muss ein Text oder null sein oder weggelassen werden, um den Wert zu behalten.",
+        "isBaptizedInvalid": "isBaptized muss ein boolescher Wert oder null sein oder weggelassen werden.",
+        "genderInvalid": "gender muss m oder f sein (male/female werden ebenfalls akzeptiert).",
+        "invalidList": "Ungültige Mitgliederliste.",
+        "invalidPlan": "Ungültiger Synchronisierungsplan.",
+        "invalidIds": "Ungültige oder doppelte Mitglieds-IDs im Synchronisierungsplan.",
+        "memberChanged": "Mitglied wurde geändert oder ist nicht verfügbar. Zeige die Vorschau der Synchronisierung erneut an.",
+        "memberIdentityChanged": "Die Identität des Mitglieds wurde geändert oder ist nicht verfügbar. Zeige die Vorschau der Synchronisierung erneut an."
+      }
+    }
+  },
+  "timeZone": {
+    "label": "Zeitzone der Gemeinde",
+    "placeholder": "Zeitzone auswählen…",
+    "searchPlaceholder": "Zeitzonen suchen…",
+    "empty": "Keine Zeitzonen gefunden.",
+    "detected": "Von deinem Gerät erkannt. Wähle die Zeitzone der Gemeinde, falls sie abweicht."
+  },
+  "members": {
+    "title": "Mitglieder",
+    "shownOfTotal": "{total, plural, one {{shown}/# insgesamt in deiner Gemeinde.} other {{shown}/# insgesamt in deiner Gemeinde.}}",
+    "filters": {
+      "name": "Nach Name filtern",
+      "namePlaceholder": "Mitglieder suchen…",
+      "membership": "Mitgliedschaft",
+      "current": "Aktuelle Mitglieder",
+      "moved": "Weggezogen",
+      "all": "Alle Mitglieder",
+      "includeTags": "Tags einschliessen (alle)",
+      "excludeTags": "Tags ausschliessen"
+    },
+    "empty": "Keine passenden Mitglieder.",
+    "selectAllShownLabel": "Alle angezeigten Mitglieder auswählen",
+    "selectAllShown": "Alle angezeigten auswählen",
+    "shownCount": "{count, plural, one {# Mitglied.} other {# Mitglieder.}}",
+    "columns": {
+      "name": "Name",
+      "gender": "Geschlecht",
+      "birthDate": "Geburtsdatum",
+      "tags": "Tags"
+    },
+    "gender": {
+      "m": "m",
+      "f": "w"
+    },
+    "selectMember": "{name} auswählen",
+    "headOfHousehold": "Haushaltsvorstand:",
+    "householdLabel": "Haushalt {name}",
+    "memberTags": {
+      "movedOut": "Weggezogen",
+      "movedOutTitle": "Weggezogen – wird von der Mitgliedersynchronisierung verwaltet",
+      "movedOutSummary": "Weggezogen (von der Synchronisierung verwaltet)",
+      "editFor": "Tags für {name} bearbeiten",
+      "saveFailed": "Die Tags konnten nicht gespeichert werden. Deine Änderung wurde zurückgesetzt."
+    },
+    "tagOptions": {
+      "search": "Tags suchen",
+      "searchPlaceholder": "Tags suchen…",
+      "noMatches": "Keine passenden Tags.",
+      "noTags": "Erstelle Tags unter «Tags verwalten»."
+    },
+    "bulk": {
+      "region": "Ausgewählte Mitglieder",
+      "selected": "{count, plural, one {# ausgewählt} other {# ausgewählt}}",
+      "add": "Tags hinzufügen",
+      "remove": "Tags entfernen",
+      "clear": "Auswahl aufheben",
+      "noTags": "Erstelle zuerst Tags unter «Tags verwalten».",
+      "addDescription": "{count, plural, one {Füge die gewählten Tags dem ausgewählten Mitglied hinzu. Andere Tags bleiben unverändert.} other {Füge die gewählten Tags # ausgewählten Mitgliedern hinzu. Andere Tags bleiben unverändert.}}",
+      "removeDescription": "{count, plural, one {Entferne die gewählten Tags vom ausgewählten Mitglied. Andere Tags bleiben unverändert.} other {Entferne die gewählten Tags von # ausgewählten Mitgliedern. Andere Tags bleiben unverändert.}}",
+      "choose": "Tags wählen",
+      "tooMany": "Wähle höchstens 50 Tags auf einmal.",
+      "applying": "Wird angewendet…",
+      "apply": "{count, plural, one {Auf # Mitglied anwenden} other {Auf # Mitglieder anwenden}}",
+      "added": "{count, plural, one {Tags zu # Mitglied hinzugefügt.} other {Tags zu # Mitgliedern hinzugefügt.}}",
+      "removed": "{count, plural, one {Tags von # Mitglied entfernt.} other {Tags von # Mitgliedern entfernt.}}",
+      "failed": "Die Tag-Änderung konnte nicht bestätigt werden. Deine Auswahl bleibt erhalten; versuche es erneut oder lade die Seite neu, um die aktuellen Tags zu prüfen."
+    },
+    "tagEditor": {
+      "updated": "Tag aktualisiert.",
+      "created": "Tag erstellt.",
+      "saveFailed": "Der Tag konnte nicht gespeichert werden.",
+      "name": "Name",
+      "color": "Farbe",
+      "colors": {
+        "gray": "Grau",
+        "blue": "Blau",
+        "green": "Grün",
+        "amber": "Bernstein",
+        "purple": "Lila",
+        "rose": "Rosa"
+      },
+      "excludeByDefault": "Standardmässig ausschliessen",
+      "excludeDescription": "Mitglieder mit diesem Tag werden im Verzeichnis standardmässig ausgeblendet. In Mitgliederauswahlen bleiben sie unten auffindbar.",
+      "preview": "Vorschau",
+      "namePlaceholder": "Tag-Name",
+      "saving": "Wird gespeichert…",
+      "save": "Tag speichern"
+    },
+    "tagManager": {
+      "manage": "Tags verwalten",
+      "deleteTitle": "Tag löschen?",
+      "create": "Tag erstellen",
+      "editTitle": "Tag bearbeiten",
+      "deleteDescription": "{count, plural, one {«{name}» löschen und von # Mitglied entfernen? Mitglieder werden nicht gelöscht.} other {«{name}» löschen und von # Mitgliedern entfernen? Mitglieder werden nicht gelöscht.}}",
+      "description": "Tags werden mit allen in deiner Gemeinde geteilt.",
+      "deleted": "Tag gelöscht.",
+      "deleteFailed": "Der Tag konnte nicht gelöscht werden. Lade die Seite neu und versuche es erneut.",
+      "deleting": "Wird gelöscht…",
+      "delete": "Tag löschen",
+      "empty": "Noch keine Tags. Erstelle deinen ersten Tag, um Mitglieder zu kennzeichnen.",
+      "memberCount": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
+      "excludedByDefault": "Standardmässig ausgeschlossen",
+      "editLabel": "{name} bearbeiten",
+      "deleteLabel": "{name} löschen"
+    },
+    "errors": {
+      "invalidTagId": "Ungültige Tag-ID.",
+      "invalidExclusion": "Ungültige Ausschlusseinstellung.",
+      "tagUnavailable": "Der Tag ist nicht verfügbar. Lade die Liste neu.",
+      "duplicateName": "Ein Tag mit diesem Namen existiert bereits.",
+      "invalidAssignment": "Ungültige Tag-Zuweisung.",
+      "memberOrTagUnavailable": "Mitglied oder Tag ist nicht verfügbar. Lade die Liste neu.",
+      "invalidSelection": "Ungültige Auswahl.",
+      "invalidOperation": "Ungültiger Vorgang.",
+      "someUnavailable": "Einige Mitglieder oder Tags sind nicht verfügbar. Lade die Liste neu.",
+      "invalidTag": "Ungültiger Tag.",
+      "nameLength": "Tag-Namen müssen 1–40 Zeichen enthalten.",
+      "invalidColor": "Wähle eine gültige Farbe."
+    }
+  },
+  "callings": {
+    "title": "Berufungen",
+    "summary": "{assigned, plural, one {# aktuelle Besetzung} other {# aktuelle Besetzungen}} · {vacancies, plural, one {# unbesetzt} other {# unbesetzt}}",
+    "importPdf": "PDF importieren",
+    "newVariant": "Neue Variante",
+    "emptyTitle": "Beginne mit den aktuellen Berufungen der Gemeinde",
+    "emptyDescription": "Importiere das PDF «Organisationen und Berufungen» aus LCR. Du kannst auch jetzt eine Variante anlegen und ihr Berufungen hinzufügen. Alle Varianten verwenden dieselben aktuellen Berufungen.",
+    "plans": "Berufungspläne",
+    "current": "Aktuell",
+    "vacant": "Unbesetzt",
+    "unknownMember": "Unbekanntes Mitglied",
+    "memo": "Notiz",
+    "pray": "Beten",
+    "ageRange": "{min}–{max} J.",
+    "status": {
+      "call": "Berufen",
+      "release": "Entlassen",
+      "conflict": "Konflikt",
+      "fulfilled": "Erledigt"
+    },
+    "toast": {
+      "variantDeleted": "Variante gelöscht.",
+      "imported": "Aktuelle Berufungen für alle Varianten aktualisiert.",
+      "taskCreated": "Aufgabe erstellt.",
+      "saveFailed": "Speichern fehlgeschlagen. Lade neu und prüfe die neuesten Berufungen, bevor du es erneut versuchst."
+    },
+    "board": {
+      "region": "Organigramm",
+      "deleteVariant": "Variante löschen",
+      "deleteVariantNamed": "«{name}» löschen",
+      "members": "Mitglieder",
+      "changes": "{count, plural, other {Änderungen · #}}",
+      "conflicts": "{count, plural, one {# Konflikt} other {# Konflikte}}",
+      "addCalling": "Berufung hinzufügen",
+      "tenure": "Dienstzeit",
+      "tenureShort": "Unter 2 J.",
+      "tenureMedium": "2 bis <5 J.",
+      "tenureLong": "5+ J.",
+      "memberList": "Mitgliederliste",
+      "wardMembers": "Mitglieder der Gemeinde",
+      "searchDirectory": "Durchsuche das Mitgliederverzeichnis der Gemeinde.",
+      "deleteTitle": "«{name}» löschen?",
+      "deleteDescription": "Damit werden die Variante, ihre geplanten Änderungen und ihre Notizen für alle in der Gemeinde dauerhaft entfernt. Aktuelle Berufungen, andere Varianten und verknüpfte Aufgaben bleiben unverändert."
+    },
+    "chart": {
+      "search": "Organigramm durchsuchen",
+      "searchPlaceholder": "Berufung/Mitglied suchen",
+      "hideVacancies": "Unbesetzte ausblenden",
+      "changesOnly": "Nur Änderungen",
+      "jumpTo": "Springe zu",
+      "jumpToOrganisation": "Zur Organisation springen",
+      "scrollLeft": "Nach links scrollen",
+      "scrollRight": "Nach rechts scrollen",
+      "region": "Berufungsübersicht",
+      "noChanges": "Diese Variante hat noch keine Änderungen.",
+      "noMatches": "Keine passenden Berufungen.",
+      "startPlan": "Beginne diesen Plan mit «Berufung hinzufügen».",
+      "importFirst": "Importiere einen Bericht, um das Organigramm zu sehen.",
+      "addIn": "Berufung in {organisation} hinzufügen"
+    },
+    "row": {
+      "followsBishop": "Folgt dem Bischof",
+      "sustainedOn": "Bestätigt am {date}",
+      "tenureMonths": "{months, plural, other {# M.}}",
+      "tenureYears": "{years, plural, other {# J.}} {months, plural, other {# M.}}"
+    },
+    "members": {
+      "title": "Mitglieder",
+      "showAll": "Alle Mitglieder anzeigen",
+      "createVariant": "Lege eine Variante an, um Änderungen zu planen.",
+      "chooseReplacement": "Wähle einen Nachfolger für {name} oder plane nur eine Entlassung.",
+      "chooseEligible": "Wähle ein geeignetes Mitglied.",
+      "selectCalling": "Wähle eine Berufung, um die Mitglieder zu filtern.",
+      "agesFor": "Alter für {year}.",
+      "verify": "Prüfe bei Bedarf Ordinierung und Gruppenzugehörigkeit.",
+      "search": "Mitglieder suchen",
+      "noMatches": "Keine passenden Mitglieder",
+      "groups": {
+        "available": "Ohne Berufung",
+        "serving": "Bereits berufen",
+        "hidden": "Ausgeblendet"
+      },
+      "ageUnknown": "Alter unbekannt",
+      "age": "{age, plural, other {# J.}}",
+      "releaseOnly": "Nur Entlassung planen",
+      "replace": "Ersetzen",
+      "replaceWith": "Durch {name} ersetzen",
+      "planCall": "Berufung planen",
+      "planCallFor": "Berufung für {name} planen"
+    },
+    "add": {
+      "title": "Berufung hinzufügen",
+      "description": "Wähle, wohin die Berufung gehört, und dann ein Mitglied.",
+      "organisation": "Organisation",
+      "quorumOptional": "Kollegium (optional)",
+      "classOptional": "Klasse (optional)",
+      "subgroupOptional": "Untergruppe (optional)",
+      "organisationLevel": "Ebene der Organisation",
+      "calling": "Berufung",
+      "callingType": "Art der Berufung",
+      "fromList": "Aus der Liste",
+      "customTitle": "Eigener Titel",
+      "customPlaceholder": "Eigenen Titel eingeben",
+      "choose": "Berufung wählen",
+      "search": "Berufungen suchen",
+      "chooseMember": "Mitglied wählen"
+    },
+    "edit": {
+      "callTitle": "{name} berufen",
+      "releaseTitle": "{name} entlassen",
+      "resetQuestion": "Diese Änderung und ihre Notiz aus der Variante entfernen? Andere Änderungen und bestehende Aufgaben bleiben erhalten.",
+      "confirmReset": "Zurücksetzen bestätigen",
+      "taskHint": "Wenn diese Aufgabe als erledigt markiert wird, wird «Aktuell» für die Gemeinde aktualisiert und diese Änderung aus der Variante entfernt.",
+      "responsible": "Verantwortlich",
+      "chooseUser": "Benutzer der Gemeinde wählen",
+      "taskNote": "Notiz zur Aufgabe (optional)",
+      "back": "Zurück",
+      "createTask": "Aufgabe erstellen",
+      "conflict": "Konflikt. Diese Änderung passt nicht zu den aktuellen Besetzungen oder zum Mitglied. Prüfe das Organigramm, bevor du sie zurücksetzt.",
+      "fulfilled": "Die aktuellen Berufungen enthalten diese Änderung bereits.",
+      "viewTask": "Aufgabe anzeigen · {status} · {assignee}",
+      "unassigned": "Nicht zugewiesen",
+      "changes": "Änderungen",
+      "reset": "Änderung zurücksetzen"
+    },
+    "variant": {
+      "title": "Neue Variante",
+      "description": "Probiere Änderungen aus, ohne die aktuellen Berufungen zu ändern. Alle Benutzer der Gemeinde sehen diesen Plan.",
+      "name": "Name der Variante",
+      "year": "Planungsjahr",
+      "yearHint": "Wähle das nächste Jahr, um Jugendliche einzubeziehen, die im Januar in eine neue Gruppe wechseln.",
+      "startFrom": "Ausgehend von",
+      "currentCallings": "Aktuelle Berufungen",
+      "copyHint": "Übernimmt Vorschläge und Notizen. Bestehende Aufgaben bleiben bei der ursprünglichen Variante.",
+      "create": "Variante erstellen"
+    },
+    "import": {
+      "title": "Aktuelle Berufungen importieren",
+      "reviewTitle": "Änderungen prüfen",
+      "matchTitle": "Mitglieder zuordnen",
+      "target": "Bericht für <strong>{unit}</strong> · Import in <strong>{ward}</strong>",
+      "description": "Verwende den englischen oder deutschen Bericht «Organisationen und Berufungen». Das PDF bleibt in deinem Browser.",
+      "stepOpen": "<link>Öffne Organisationen in LCR</link> und wähle <strong>Drucken</strong>.",
+      "stepSelect": "Wähle deine Einheit und aktiviere <strong>Berufungen</strong>. Mitglieder ist optional. Wardly verwendet dein vorhandenes Mitgliederverzeichnis.",
+      "stepSave": "Speichere alle Seiten als PDF und wähle die Datei unten aus.",
+      "file": "LCR-Bericht",
+      "reading": "Berufungen werden gelesen…",
+      "tooLarge": "Wähle einen LCR-Bericht unter 10 MB. Exportiere eventuell nur die Berufungen.",
+      "noFilledCallings": "Keine besetzten Berufungen gefunden. Drucke die gesamte Einheit und füge die Berufungen hinzu.",
+      "unreadable": "Dieses PDF konnte nicht gelesen werden. Exportiere den vollständigen Bericht aus LCR.",
+      "malformed": "Seite {page} ist unvollständig oder nicht lesbar. {reason} Exportiere den vollständigen Bericht «Organisationen und Berufungen» aus LCR.",
+      "errors": {
+        "notPdf": "Wähle ein PDF des Berichts «Organisationen und Berufungen», das aus LCR exportiert wurde.",
+        "incomplete": "Der PDF-Download ist unvollständig. Exportiere den Bericht erneut aus LCR.",
+        "wrongReport": "Wähle einen englischen oder deutschen Bericht «Organisationen und Berufungen» aus LCR.",
+        "passwordProtected": "Das PDF ist passwortgeschützt. Exportiere einen nicht geschützten Bericht aus LCR.",
+        "noRows": "Der Bericht enthält keine Berufungen. Schliesse beim Export aus LCR die Berufungen ein.",
+        "languageChanged": "Titel oder Sprache des Berichts haben sich geändert.",
+        "unitChanged": "Die Kopfzeile der Gemeinde oder des Zweigs fehlt oder hat sich geändert.",
+        "pageNumbers": "Die gedruckten Seitenzahlen fehlen oder sind nicht in der richtigen Reihenfolge.",
+        "countWithoutTable": "Zu einer gedruckten Anzahl fehlt die Tabelle.",
+        "countMismatch": "Eine Berufungstabelle stimmt nicht mit ihrer gedruckten Anzahl überein.",
+        "missingCount": "Bei einer Berufungstabelle fehlt die gedruckte Anzahl.",
+        "incompleteHeader": "Im Kopf einer Berufungstabelle fehlen die Organisation oder eine erforderliche Spalte.",
+        "missingTitleOrName": "Ein Berufungstitel oder Name fehlt.",
+        "invalidSustained": "Eine Berufung hat ein ungültiges Bestätigungsdatum.",
+        "unreadable": "Das PDF konnte nicht gelesen werden."
+      },
+      "stale": "Die Berufungen wurden während der Prüfung geändert. Öffne den Import erneut, um die neuesten Besetzungen zu vergleichen.",
+      "backToMatches": "Zurück zur Zuordnung",
+      "saving": "Wird gespeichert…",
+      "noChanges": "Keine Änderungen",
+      "confirmOverwrite": "Überschreiben bestätigen",
+      "confirmImport": "Import bestätigen",
+      "matchSummary": "{positions, plural, one {# Position} other {# Positionen}} · {assigned, plural, other {# zugeordnet}} · {unresolved, plural, other {# offen}} · {skipped, plural, other {# übersprungen}}",
+      "matchOne": "Ordne vor dem Speichern mindestens ein Mitglied zu.",
+      "chooseAnother": "Andere Datei wählen"
+    },
+    "importChanges": {
+      "summary": "{added, plural, other {# hinzugefügt}} · {removed, plural, other {# entfernt}} · {unchanged, plural, other {# unverändert}} · {skipped, plural, other {# übersprungen}}",
+      "add": "Hinzufügen",
+      "remove": "Entfernen",
+      "conflicts": "Prüfe nach dem Import die Konflikte in {variants}.",
+      "note": "Prüfe die Einheit oben. Mit der Bestätigung wird die aktuelle Besetzung für alle Varianten ersetzt. Übersprungene Zeilen werden ausgelassen. Geplante Änderungen und Aufgaben bleiben erhalten."
+    },
+    "match": {
+      "search": "Bericht durchsuchen",
+      "searchPlaceholder": "Namen oder Berufungen suchen",
+      "noMatches": "Keine passenden Zeilen im Bericht.",
+      "skipped": "Übersprungen",
+      "needsMatch": "Zuordnung fehlt",
+      "done": "Fertig",
+      "match": "Zuordnen",
+      "edit": "Bearbeiten",
+      "member": "Mitglied der Gemeinde",
+      "chooseMember": "Mitglied wählen",
+      "calling": "Berufung",
+      "include": "Zeile einbeziehen",
+      "skip": "Zeile überspringen"
+    },
+    "review": {
+      "title": "Änderungen prüfen",
+      "description": "Wähle ein Mitglied, um Notizen zu prüfen, eine Aufgabe zu erstellen oder eine Änderung zurückzusetzen.",
+      "empty": "Wähle eine Berufung im Organigramm, um eine Berufung oder Entlassung zu planen.",
+      "calls": "{count, plural, other {Berufungen · #}}",
+      "releases": "{count, plural, other {Entlassungen · #}}"
+    },
+    "errors": {
+      "invalidText": "Ungültiger oder zu langer Text.",
+      "selectOrganisation": "Wähle eine Organisation.",
+      "invalidQuorum": "Ungültiges Kollegium.",
+      "unknownCalling": "Unbekannte Berufung.",
+      "enterTitle": "Gib einen Berufungstitel ein.",
+      "quorumOrGroup": "Wähle ein Kollegium oder eine Gruppe.",
+      "organisationLevelPosition": "Diese Position gehört zur Organisation.",
+      "changeBishop": "Ändere den Bischof stattdessen in der Bischofschaft.",
+      "invalidList": "Ungültige Berufungsliste.",
+      "duplicateLeadership": "Der Bericht enthält eine Führungsposition doppelt. Prüfe die gewählte Einheit.",
+      "matchEachPerson": "Ordne jede Person einem aktuellen Mitglied der Gemeinde zu.",
+      "vacancySustained": "Eine unbesetzte Berufung kann kein Bestätigungsdatum haben.",
+      "invalidSustained": "Ungültiges Bestätigungsdatum. Prüfe das PDF.",
+      "matchOne": "Ordne mindestens ein aktuelles Mitglied zu, bevor du die Berufungen ersetzt.",
+      "planNotFound": "Plan nicht gefunden. Lade neu und versuche es erneut.",
+      "chooseYear": "Wähle dieses oder nächstes Jahr.",
+      "uniqueName": "Wähle einen eindeutigen Plannamen.",
+      "resetPersonChange": "Setze zuerst die bestehende Änderung für diese Person zurück.",
+      "singleHolder": "Wähle genau einen aktuellen Inhaber.",
+      "invalidChange": "Ungültige Änderung.",
+      "listedOrCustom": "Wähle eine Berufung aus der Liste oder gib einen eigenen Titel in dieser Organisation oder einer ihrer Gruppen ein.",
+      "eligibleMember": "Wähle ein geeignetes aktuelles Mitglied der Gemeinde.",
+      "alreadyHolds": "Dieses Mitglied hat die Berufung bereits.",
+      "resetProposedCall": "Setze zuerst die bestehende vorgeschlagene Berufung für diese Position zurück.",
+      "releaseHolder": "Entlasse zuerst den aktuellen Inhaber.",
+      "changeNotFound": "Änderung nicht gefunden. Lade neu und versuche es erneut.",
+      "hasTask": "Für diese Änderung gibt es bereits eine Aufgabe.",
+      "invalidReview": "Ungültiger Prüfstatus.",
+      "chooseResponsible": "Wähle einen verantwortlichen Benutzer der Gemeinde.",
+      "reviewFirst": "Prüfe diese Änderung zuerst anhand der aktuellen Besetzung.",
+      "movedOut": "Diese Person ist weggezogen.",
+      "invalidRevision": "Ungültige Planversion.",
+      "staleRevision": "Jemand anderes hat die Berufungen geändert. Lade neu, um die neuesten Änderungen zu prüfen.",
+      "unknownAction": "Unbekannte Planaktion."
+    }
+  },
+  "tasks": {
+    "view": {
+      "title": "Aufgaben",
+      "groupByType": "Nach Aufgabentyp gruppieren",
+      "compactRows": "Zu kompakten Zeilen wechseln",
+      "settingsLabel": "Aufgabeneinstellungen",
+      "settings": "Einstellungen",
+      "noTypesTitle": "Keine Aufgabentypen aktiviert",
+      "noTypesDescription": "Aktiviere einen Aufgabentyp, bevor du Aufgaben hinzufügst."
+    },
+    "list": {
+      "actionFailed": "Aktion fehlgeschlagen.",
+      "reload": "Neu laden",
+      "activeTasks": "Aktive Aufgaben",
+      "noVisibleTasks": "Keine sichtbaren Aufgaben.",
+      "noTasks": "Noch keine Aufgaben.",
+      "columns": {
+        "task": "Aufgabe",
+        "status": "Status",
+        "assignee": "Zuständig",
+        "due": "Fällig"
+      }
+    },
+    "filters": {
+      "label": "Aufgabenfilter",
+      "all": "Alle",
+      "mine": "Meine",
+      "byType": "Nach Typ filtern",
+      "searchTypes": "Typen suchen…",
+      "noTypes": "Keine Typen gefunden.",
+      "allTypes": "Alle Typen"
+    },
+    "row": {
+      "edit": "{name} bearbeiten",
+      "firstConferral": "Erstmalige Übertragung",
+      "untitled": "Ohne Titel",
+      "unstar": "Markierung entfernen",
+      "star": "Aufgabe für mich markieren",
+      "starName": "{name} markieren",
+      "starFailed": "Markierung konnte nicht gespeichert werden.",
+      "changeAssignee": "Zuständigkeit ändern",
+      "assignUser": "Benutzer zuweisen"
+    },
+    "dates": {
+      "due": "Fällig {date}",
+      "overdue": "Überfällig {date}",
+      "hiddenUntil": "Ausgeblendet bis {date}"
+    },
+    "actions": {
+      "label": "Aufgabenaktionen",
+      "reopen": "Wieder öffnen",
+      "deleteTitle": "Diese Aufgabe löschen?",
+      "deleteDescription": "Das kann nicht rückgängig gemacht werden.",
+      "deleteFailed": "Aufgabe konnte nicht gelöscht werden.",
+      "reload": "Neu laden"
+    },
+    "statePicker": {
+      "change": "Status ändern",
+      "search": "Status suchen…",
+      "empty": "Keine Status gefunden.",
+      "groups": {
+        "not_started": "Nicht begonnen",
+        "active": "Aktiv",
+        "closed": "Abgeschlossen"
+      }
+    },
+    "typeBadge": {
+      "unknown": "Unbekannter Aufgabentyp"
+    },
+    "add": {
+      "label": "Aufgabe hinzufügen",
+      "title": "Aufgabe hinzufügen (N)"
+    },
+    "groups": {
+      "starred": "Markiert"
+    },
+    "footer": {
+      "hidden": "Ausgeblendet",
+      "past": "Vergangene Aufgaben",
+      "hiddenTasks": "Ausgeblendete Aufgaben"
+    },
+    "quorumScripts": {
+      "button": "{quorum}: Bestätigungstext ({count, plural, other {#}})",
+      "description": "Aktualisiere nach der Bestätigung jede Berufung unter Aufgaben.",
+      "quorums": {
+        "deacons": "Diakonskollegium",
+        "teachers": "Lehrerkollegium",
+        "priests": "Priesterkollegium",
+        "elders": "Ältestenkollegium"
+      }
+    },
+    "newTask": {
+      "title": "Aufgabe hinzufügen",
+      "description": "Wähle im letzten Schritt eine zuständige Person, um die Aufgabe hinzuzufügen.",
+      "added": "Aufgabe hinzugefügt.",
+      "adding": "Aufgabe wird hinzugefügt…",
+      "back": "Zurück",
+      "next": "Weiter",
+      "useTitleOnly": "Nur Titel verwenden",
+      "titleLabel": "Titel",
+      "titleOptional": "Titel (optional)",
+      "titlePlaceholder": "Aufgabentitel",
+      "noMatches": "Keine Treffer gefunden.",
+      "excluded": "Standardmässig ausgeschlossen",
+      "steps": {
+        "type": "Aufgabentyp",
+        "typeSearch": "Aufgabentypen suchen…",
+        "member": "Mitglied",
+        "memberSearch": "Mitglieder suchen…",
+        "enterName": "Name manuell eingeben",
+        "skipMember": "Mitglied überspringen",
+        "assignee": "Zuständig",
+        "assigneeSearch": "Benutzer suchen…",
+        "leaveUnassigned": "Nicht zuweisen"
+      },
+      "errors": {
+        "detailsBeforeSave": "Vervollständige die Aufgabendetails vor dem Speichern.",
+        "titleOrMember": "Gib einen Titel ein oder wähle ein Mitglied.",
+        "createFailed": "Aufgabe konnte nicht erstellt werden. Bitte versuche es erneut.",
+        "titleOrBack": "Gib einen Titel ein oder geh zurück, um ein Mitglied zu wählen.",
+        "detailsToContinue": "Vervollständige die Aufgabendetails, um fortzufahren.",
+        "memberName": "Gib den Namen des Mitglieds ein."
+      }
+    },
+    "edit": {
+      "title": "Aufgabe bearbeiten",
+      "member": "Mitglied",
+      "selectMember": "Mitglied auswählen",
+      "searchMembers": "Mitglieder suchen…",
+      "noMembers": "Keine Mitglieder gefunden.",
+      "noMember": "Kein Mitglied",
+      "name": "Name",
+      "titleLabel": "Titel",
+      "addDetails": "Details hinzufügen",
+      "status": "Status",
+      "assignee": "Zuständig",
+      "selectAssignee": "Zuständige Person auswählen",
+      "owner": "Verantwortlich",
+      "selectOwner": "Verantwortliche Person auswählen",
+      "noOwner": "Niemand verantwortlich",
+      "description": "Beschreibung",
+      "visibleOn": "Sichtbar ab {date}.",
+      "visibleNow": "Jetzt sichtbar.",
+      "saving": "Wird gespeichert…",
+      "savedWithoutDetails": "{kind, select, priesthood_aaronic {Diese Aufgabe wurde ohne Ordinierungsdetails gespeichert.} calling {Diese Aufgabe wurde ohne Berufungsdetails gespeichert.} calling_release {Diese Aufgabe wurde ohne Entlassungsdetails gespeichert.} member_welcome {Diese Aufgabe wurde ohne Details zur Begrüssung gespeichert.} other {Diese Aufgabe wurde ohne Aufgabendetails gespeichert.}}",
+      "errors": {
+        "chooseMember": "Wähle ein Mitglied.",
+        "detailsBeforeSave": "Vervollständige die Aufgabendetails vor dem Speichern.",
+        "memberName": "Gib den Namen des Mitglieds ein.",
+        "saveFailed": "Aufgabe konnte nicht gespeichert werden."
+      }
+    },
+    "dateFields": {
+      "dueDate": "Fälligkeitsdatum",
+      "hideUntil": "Ausblenden bis",
+      "clear": "Leeren",
+      "clearDueDate": "Fälligkeitsdatum leeren",
+      "clearHideUntil": "Ausblenddatum leeren",
+      "hidePlaceholder": "JJJJ-MM-TT oder 5d, 2w, 1m",
+      "hideHelp": "Gib ein Datum (JJJJ-MM-TT) oder Tage, Wochen oder Monate ab heute in der Zeitzone der Gemeinde ein (d = Tage, w = Wochen, m = Monate).",
+      "hideBlank": "Leer lassen, damit die Aufgabe sichtbar bleibt.",
+      "errors": {
+        "notDate": "{field} muss ein Datum sein.",
+        "invalidDate": "{field} muss ein gültiges Datum im Format JJJJ-MM-TT sein.",
+        "positiveAmount": "Verwende eine positive Anzahl Tage, Wochen oder Monate, z. B. 5d, 2w oder 1m."
+      }
+    },
+    "details": {
+      "select": "Auswählen…",
+      "welcomeReason": "Grund der Begrüssung",
+      "name": "Name",
+      "welcomeReasons": {
+        "moved_in": "In die Gemeinde gezogen",
+        "recent_convert": "Neubekehrt"
+      },
+      "offices": {
+        "deacon": "Diakon",
+        "teacher": "Lehrer",
+        "priest": "Priester"
+      },
+      "calling": {
+        "organisation": "Organisation",
+        "quorum": "Kollegium",
+        "noQuorum": "Kein bestimmtes Kollegium",
+        "role": "Aufgabe",
+        "noRole": "Keine vordefinierte Aufgabe",
+        "ageGroup": "Altersgruppe",
+        "noAgeGroup": "Keine bestimmte Altersgruppe",
+        "title": "Bezeichnung der Berufung",
+        "titlePlaceholder": "Bezeichnung eingeben (optional)",
+        "sustainWard": "Im Abendmahlsgottesdienst bestätigen.",
+        "sustainAgeGroup": "In der Altersgruppe bestätigen.",
+        "sustainQuorum": "{quorum, select, deacons {Im Diakonskollegium bestätigen.} teachers {Im Lehrerkollegium bestätigen.} priests {Im Priesterkollegium bestätigen.} other {Im Ältestenkollegium bestätigen.}}"
+      },
+      "aaronic": {
+        "year": "Jahr der Ordinierung",
+        "noBirthDate": "Kein Geburtsdatum hinterlegt. Wähle das Amt.",
+        "turnsAge": "Wird {year} {age} Jahre alt.",
+        "enterYear": "Gib eine vierstellige Jahreszahl ein.",
+        "eligibleFrom": "Kann ab Januar {year} zum Diakon ordiniert werden.",
+        "office": "Amt",
+        "deaconNote": "Das Aaronische Priestertum übertragen und zum Diakon ordinieren.",
+        "firstConferral": "Erstmalige Übertragung",
+        "conferYes": "Ja, übertragen und ordinieren",
+        "conferNo": "Nein, nur ordinieren"
+      }
+    },
+    "settings": {
+      "title": "Aufgabeneinstellungen",
+      "back": "Zurück zu den Aufgaben",
+      "actionFailed": "Aktion fehlgeschlagen.",
+      "reload": "Neu laden",
+      "taskTypes": "Aufgabentypen",
+      "noDbTypes": "Es wurden keine Aufgabentypen in der Datenbank konfiguriert.",
+      "automatic": "Automatisch",
+      "states": "Status",
+      "noStates": "Für diese Gemeinde sind keine Status konfiguriert.",
+      "typeUpdated": "Aufgabentyp aktualisiert.",
+      "stateUpdated": "Status aktualisiert.",
+      "closed": "(abgeschlossen)",
+      "owner": "Verantwortlich",
+      "keepAssignee": "Aktuelle Zuständigkeit beibehalten",
+      "keepCurrent": "Beibehalten",
+      "callingSustain": "Bestätigung",
+      "name": "Name",
+      "duration": "Dauer (Min.)",
+      "workflowNotes": {
+        "calling": "Der Schritt «Bekanntgabe» gilt für Jugendführer, die in ihrem Kollegium oder ihrer Altersgruppe bestätigt werden.",
+        "priesthood_aaronic": "Der Schritt «Ordinierung» umfasst die Übertragung, wenn die Aufgabe eine erstmalige Übertragung erfasst.",
+        "member_welcome": "Die Vorbereitung hängt davon ab, ob das Mitglied zugezogen ist oder sich kürzlich der Kirche angeschlossen hat."
+      },
+      "calling": {
+        "title": "Berufung",
+        "legend": "Bestätigung der Kollegiumsführung im Aaronischen Priestertum",
+        "note": "Geplante Berufungen und solche nach der Bestätigung behalten ihren aktuellen Ablauf.",
+        "updated": "Einstellung zur Bestätigung aktualisiert.",
+        "saveFailed": "Die Einstellung konnte nicht gespeichert werden.",
+        "choices": {
+          "quorum": {
+            "title": "Im jeweiligen Kollegium (Standard)",
+            "description": "Die Berufung später im Abendmahlsgottesdienst bekanntgeben."
+          },
+          "ward": {
+            "title": "Im Abendmahlsgottesdienst",
+            "description": "Mit der Gemeinde oder dem Zweig bestätigen. Keine separate Bekanntgabe."
+          }
+        }
+      }
+    },
+    "errors": {
+      "planChanged": "Die Aufgabe passt nicht mehr zum Plan. Prüfe Mitglied und Berufung unter Berufungen.",
+      "rosterChanged": "Die Besetzung hat sich geändert. Prüfe den Konflikt unter Berufungen, bevor du diese Aufgabe abschliesst.",
+      "releaseFirst": "Schliesse zuerst die Entlassung der aktuellen Person ab, bevor du diese Berufung abschliesst.",
+      "reviewRelease": "Prüfe die Entlassung unter Berufungen, bevor du diese Aufgabe abschliesst.",
+      "callingsUnchanged": "Aufgabe abgeschlossen. Die aktuellen Berufungen bleiben unverändert, weil Mitglied oder Position unklar war.",
+      "taskNotFound": "Aufgabe nicht gefunden.",
+      "invalidStar": "Die Markierung ist ungültig. Lade die Seite neu und versuche es noch einmal.",
+      "typeNotCreatable": "Aufgabentypen können nicht in den Einstellungen erstellt werden.",
+      "stateNotFound": "Aufgabenstatus nicht gefunden.",
+      "invalidAssignmentPolicy": "Ungültige Zuweisungsregel.",
+      "invalidAssignee": "Ungültige zuständige Person."
+    }
+  },
+  "taskDefaults": {
+    "todo": {
+      "name": "Aufgabe",
+      "states": {
+        "todo": "Offen",
+        "done": "Erledigt"
+      }
+    },
+    "temple_recommend": {
+      "name": "Tempelschein",
+      "states": {
+        "todo": "Interview",
+        "organize_stake": "Pfahl organisieren",
+        "stake_interview": "Pfahlinterview",
+        "print_handout": "Handzettel drucken",
+        "done": "Erledigt"
+      }
+    },
+    "temple_recommend_limited": {
+      "name": "Tempelschein (eingeschränkt)",
+      "states": {
+        "todo": "Interview",
+        "print_handout": "Handzettel drucken",
+        "done": "Erledigt"
+      }
+    },
+    "temple_endowment_living": {
+      "name": "Endowment (Lebende)",
+      "states": {
+        "todo": "Interview mit dem Bischof",
+        "submit_to_stake": "An den Pfahl senden",
+        "stake_interview": "Pfahlinterview",
+        "submitted_to_temple": "An den Tempel übermittelt",
+        "done": "Erledigt"
+      }
+    },
+    "temple_sealing_living": {
+      "name": "Siegelung im Tempel (Lebende)",
+      "states": {
+        "todo": "Interview mit dem Bischof",
+        "submit_to_stake": "An den Pfahl senden",
+        "stake_interview": "Pfahlinterview",
+        "submitted_to_temple": "An den Tempel übermittelt",
+        "done": "Erledigt"
+      }
+    },
+    "patriarchal_blessing_recommend": {
+      "name": "Empfehlung für den patriarchalischen Segen",
+      "states": {
+        "todo": "Interview mit dem Bischof",
+        "submit_in_system": "Im System einreichen",
+        "patriarchal_blessing": "Patriarchalischer Segen",
+        "done": "Erledigt"
+      }
+    },
+    "child_baptism": {
+      "name": "Taufe eines Kindes",
+      "states": {
+        "todo": "Interview",
+        "baptism_confirmation": "Taufe und Konfirmierung",
+        "in_front_of_ward": "Vor der Gemeinde",
+        "record": "In LCR erfassen",
+        "certificate": "Urkunde",
+        "done": "Erledigt"
+      }
+    },
+    "child_naming_blessing": {
+      "name": "Namensgebung und Kindessegnung",
+      "states": {
+        "todo": "Kinderdatenblatt vorbereiten",
+        "blessing": "Segnung",
+        "create_membership_record": "Mitgliedsschein anlegen",
+        "done": "Erledigt"
+      }
+    },
+    "missionary_recommendation": {
+      "name": "Missionarsempfehlung",
+      "states": {
+        "todo": "Vorbereitung des Bewerbers",
+        "bishop_interview": "Interview mit dem Bischof",
+        "submit_to_stake": "An den Pfahl senden",
+        "stake_interview": "Pfahlinterview",
+        "confirm_submitted_by_stake": "Einreichung durch den Pfahl bestätigen",
+        "done": "Erledigt"
+      }
+    },
+    "youth_interview": {
+      "name": "Jugendinterview",
+      "states": {
+        "todo": "Interview",
+        "done": "Erledigt"
+      }
+    },
+    "calling": {
+      "name": "Berufung",
+      "states": {
+        "todo": "Mit der Organisation abklären",
+        "talk_to_person": "Mit der Person sprechen",
+        "sustain": "Vor der Gemeinde bestätigen",
+        "set_apart": "Einsetzen",
+        "record": "In LCR erfassen",
+        "announce": "Im Abendmahlsgottesdienst bekanntgeben",
+        "done": "Erledigt",
+        "sustain_age_group": "In der Altersgruppe bestätigen",
+        "sustain_deacons_quorum": "Im Diakonskollegium bestätigen",
+        "sustain_teachers_quorum": "Im Lehrerkollegium bestätigen",
+        "sustain_priests_quorum": "Im Priesterkollegium bestätigen",
+        "sustain_elders_quorum": "Im Ältestenkollegium bestätigen"
+      }
+    },
+    "calling_release": {
+      "name": "Entlassung",
+      "states": {
+        "todo": "Mit der Organisation abklären",
+        "talk_to_person": "Mit der Person sprechen",
+        "in_front_of_ward": "Vor der Gemeinde",
+        "record": "In LCR erfassen",
+        "done": "Erledigt"
+      }
+    },
+    "member_welcome": {
+      "name": "Mitglied begrüssen",
+      "states": {
+        "todo": "Begrüssung vorbereiten",
+        "welcome": "Im Abendmahlsgottesdienst begrüssen",
+        "done": "Erledigt",
+        "todo_moved_in": "Mitgliedsschein anfordern",
+        "todo_recent_convert": "Taufe und Konfirmierung prüfen"
+      }
+    },
+    "priesthood_aaronic": {
+      "name": "Aaronisches Priestertum",
+      "states": {
+        "todo": "Interview",
+        "sustain": "Bestätigen",
+        "confer_ordain": "(Übertragen und) Ordinieren",
+        "record": "In LCR erfassen",
+        "done": "Erledigt",
+        "sustain_sacrament_meeting": "Im Abendmahlsgottesdienst bestätigen",
+        "confer_ordain_first": "Übertragen und ordinieren",
+        "ordain": "Ordinieren",
+        "in_front_of_ward": "Frühere Bekanntgabe prüfen"
+      }
+    },
+    "priesthood_melchizedek": {
+      "name": "Melchisedekisches Priestertum",
+      "states": {
+        "todo": "Interview",
+        "stake_interview": "Pfahlinterview",
+        "sustain": "Auf der Pfahlkonferenz bestätigen",
+        "confer_ordain": "Übertragen und ordinieren",
+        "report": "Ordinierung an den Pfahl melden",
+        "done": "Erledigt"
+      }
+    },
+    "check_in": {
+      "name": "Check-in",
+      "states": {
+        "todo": "Offen",
+        "done": "Erledigt"
+      }
+    }
+  },
+  "leadershipMeetings": {
+    "errors": {
+      "notFound": "Dieser Eintrag existiert nicht mehr. Lade die Seite neu.",
+      "invalidDate": "Wähle ein gültiges Datum zwischen 2000 und 2100.",
+      "wholeNumberRange": "Gib eine ganze Zahl zwischen {min} und {max} ein.",
+      "invalidInput": "Ungültige Eingabe.",
+      "textTooLong": "Gib Text mit höchstens {max} Zeichen ein.",
+      "invalidOrdinal": "Wähle den ersten bis fünften oder den letzten.",
+      "unsupportedRecurrenceVersion": "Nicht unterstützte Version der Wiederholung.",
+      "unknownRecurrence": "Unbekannte Wiederholung.",
+      "dateRangeTooLarge": "Der Zeitraum ist zu gross.",
+      "instructionsTooLong": "Die Anleitung darf höchstens {max} Zeichen lang sein.",
+      "assigneeNotInWard": "Zuständige Person in dieser Gemeinde nicht gefunden.",
+      "onlyPendingAssigned": "Nur offene Punkte können zugewiesen werden.",
+      "invalidAssignment": "Wähle eine gültige Zuweisung.",
+      "invalidRequestId": "Ungültige Anfragekennung.",
+      "suggestionAlreadyScheduled": "Dieser Vorschlag ist bereits geplant. Stelle seinen entfernten Punkt unter «Vorgeschlagene Tagesordnung» wieder her oder bearbeite den bestehenden Tagesordnungspunkt, um seine Wiederholung zu ändern.",
+      "onlyPendingEdited": "Nur offene Punkte können bearbeitet werden.",
+      "chooseEditScope": "Wähle den Umfang der Änderung.",
+      "invalidStartTime": "Wähle eine gültige Startzeit.",
+      "chooseWeekdaySchedule": "Wähle einen wöchentlichen oder monatlichen Wochentagsplan.",
+      "scheduleOrdinalRange": "Sitzungspläne verwenden den ersten bis vierten oder den letzten Wochentag, damit jeder Zeitraum eine Sitzung hat.",
+      "scheduleStartWithinYear": "Lass den Plan innerhalb des nächsten Jahres beginnen.",
+      "unknownMeetingType": "Unbekannte Sitzungsart.",
+      "onlyPlannedStart": "Nur geplante Sitzungen können beginnen.",
+      "meetingReadOnly": "Diese Sitzung ist schreibgeschützt.",
+      "closeInsteadOfCancel": "Schliesse eine begonnene Sitzung ab, statt sie abzusagen.",
+      "unknownMeetingOperation": "Unbekannter Sitzungsvorgang.",
+      "chooseUnfinishedHandling": "Wähle, was mit offenen Punkten geschehen soll.",
+      "onlyUnstartedReschedule": "Nur nicht begonnene Sitzungen können verschoben werden.",
+      "chooseFutureDate": "Wähle heute oder ein künftiges Datum.",
+      "meetingDateTaken": "An diesem Datum gibt es bereits eine Sitzung.",
+      "discussionNotesTooLong": "Besprechungsnotizen dürfen höchstens 4000 Zeichen lang sein.",
+      "discussionNotesConflict": "Die Besprechungsnotizen wurden in einem anderen Fenster geändert. Kopiere deinen Entwurf, verwirf die Änderungen und öffne diesen Punkt erneut, um die neuesten Notizen zu sehen.",
+      "discussionNotesConflictClose": "Die Besprechungsnotizen wurden in einem anderen Fenster geändert. Kopiere deinen Entwurf, schliesse diesen Punkt und öffne ihn erneut, um die neuesten Notizen zu sehen.",
+      "agendaChangedFutureOrder": "Die Tagesordnung hat sich geändert. Lade neu, bevor du ihre künftige Reihenfolge speicherst.",
+      "futureOrderTooFew": "Wähle mindestens zwei wiederkehrende Punkte, um ihre künftige Reihenfolge zu speichern.",
+      "invalidOutcome": "Ungültiges Ergebnis für den Tagesordnungspunkt.",
+      "decisionTooLong": "Die Entscheidung darf höchstens 4000 Zeichen lang sein.",
+      "alreadyResolved": "Dieser Punkt wurde bereits abgeschlossen. Lade die Tagesordnung neu.",
+      "chooseRemovalScope": "Wähle, woraus entfernt werden soll.",
+      "onlyPendingRemoved": "Nur offene Punkte können entfernt werden.",
+      "onlyRemovedRestored": "Nur ein entferntes Vorkommen kann wiederhergestellt werden. Abgeschlossene Besprechungen bleiben im Verlauf.",
+      "taskNotFound": "Aufgabe nicht gefunden.",
+      "agendaChangedReorder": "Die Tagesordnung hat sich geändert. Lade neu, bevor du die Reihenfolge änderst.",
+      "invalidDirection": "Ungültige Richtung.",
+      "taskTypeUnavailable": "Aktiviere zuerst in den Aufgabeneinstellungen den Aufgabentyp «Aufgabe» mit Titel und Anfangsstatus.",
+      "assigneeNotFound": "Zuständige Person nicht gefunden.",
+      "unknownMeetingAction": "Unbekannte Sitzungsaktion.",
+      "seriesNotFound": "Sitzungsreihe nicht gefunden.",
+      "meetingNotFound": "Sitzung nicht gefunden.",
+      "itemNotFound": "Tagesordnungspunkt nicht gefunden.",
+      "discussionNotVisible": "Diese Besprechung ist nicht mehr sichtbar.",
+      "scheduleFutureMeetingFirst": "Plane eine künftige Sitzung, bevor du diesen Punkt verschiebst.",
+      "requestIdReused": "Ungültige Anfragekennung: Diese Kennung wurde für einen anderen Vorschlagsbefehl verwendet.",
+      "suggestionUnavailable": "Dieser Vorschlag ist für diese Sitzung nicht verfügbar.",
+      "inconsistentTopics": "Diese Besprechung hat widersprüchliche Themenverknüpfungen. Lade die Tagesordnung neu.",
+      "sharedNotesTooLong": "Gemeinsame Notizen dürfen höchstens 4000 Zeichen lang sein.",
+      "topicNotFound": "Besprechungsthema nicht gefunden.",
+      "sharedNotesConflict": "Die gemeinsamen Notizen wurden in einem anderen Fenster geändert. Kopiere deinen Entwurf, verwirf die Änderungen und öffne diesen Punkt erneut, um die neuesten Notizen zu sehen."
+    },
+    "titles": {
+      "bishopric": "Bischofschaft",
+      "branchPresidency": "Zweigpräsidentschaft",
+      "wardCouncil": "Gemeinderat",
+      "branchCouncil": "Zweigrat"
+    },
+    "view": {
+      "saveError": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
+      "muteAlarm": "Alarm stummschalten",
+      "unmuteAlarm": "Alarm einschalten",
+      "rescheduleMeeting": "Sitzung verschieben",
+      "cancelMeeting": "Sitzung absagen",
+      "closeMeeting": "Sitzung abschliessen",
+      "meetingSchedule": "Sitzungsplan",
+      "chooseSchedule": "Sitzungsplan festlegen",
+      "meetingAndHistory": "Sitzung und Verlauf",
+      "meetingOption": "{date} · {time} · {status}",
+      "noMeetings": "In den nächsten drei Monaten sind keine Sitzungen geplant. Prüfe deinen Plan unter «Sitzungsplan».",
+      "suggestedAgenda": "Vorgeschlagene Tagesordnung",
+      "addRecurring": "Wiederkehrenden Punkt hinzufügen",
+      "noDiscussions": "Keine erfassten Besprechungen.",
+      "emptyAgenda": "Füge ein Thema hinzu, um deine Tagesordnung zu beginnen.",
+      "futureOrderSaved": "Reihenfolge der wiederkehrenden Punkte für künftige geplante Sitzungen gespeichert. Einmalige Punkte und der Verlauf behalten ihre Plätze.",
+      "saveFutureOrder": "Diese Reihenfolge für künftige Sitzungen verwenden",
+      "planned": "<strong>{minutes} Min.</strong> geplant",
+      "remaining": "<strong>{minutes} Min.</strong> verbleibend",
+      "finishAround": "Ende gegen {time}"
+    },
+    "minutes": "{minutes} Min.",
+    "outcome": {
+      "pending": "Offen",
+      "done": "Erledigt",
+      "continued": "Fortgesetzt",
+      "deferred": "Verschoben",
+      "skipped": "Übersprungen",
+      "removed": "Entfernt"
+    },
+    "rule": {
+      "once": "Einmalig",
+      "everyMeeting": "Jede Sitzung",
+      "weeks": "{interval, plural, one {Jede Woche} other {Alle # Wochen}}, {weekday}",
+      "months": "{interval, plural, one {Jeden Monat} other {Alle # Monate}} am {day}.",
+      "ordinal": "{interval, plural, one {Jeden Monat} other {Alle # Monate}} am {ordinal, select, first {ersten} second {zweiten} third {dritten} fourth {vierten} fifth {fünften} other {letzten}} {weekdayKey, select, other {{weekday}}}",
+      "annual": "Jährlich am {date}"
+    },
+    "item": {
+      "reorder": "{title} verschieben. Verwende die Pfeiltasten nach oben und unten.",
+      "markDone": "{title} als erledigt markieren",
+      "discuss": "{title} besprechen",
+      "overdue": "Überfällig",
+      "tasks": "{count, plural, one {# Folgeaufgabe für {title}} other {# Folgeaufgaben für {title}}}",
+      "changeAssignee": "Zuständigkeit für {title} ändern",
+      "assignUser": "Benutzer für {title} zuweisen",
+      "assignedTo": "Zugewiesen an {name}",
+      "open": "{title} öffnen",
+      "start": "{title} starten"
+    },
+    "editor": {
+      "editTitle": "Tagesordnungspunkt bearbeiten",
+      "addTitle": "Tagesordnungspunkt hinzufügen",
+      "description": "Richte die Besprechung auf eine Entscheidung oder einen nächsten Schritt aus.",
+      "saving": "Wird gespeichert…",
+      "save": "Punkt speichern",
+      "topic": "Thema oder Frage",
+      "instructions": "Anleitung (Markdown)",
+      "plannedMinutes": "Geplante Minuten",
+      "editScope": "Umfang der Änderung",
+      "editThis": "Nur dieses Vorkommen bearbeiten",
+      "editSeries": "Wiederkehrende Reihe bearbeiten",
+      "anchorDate": "Erstes Fälligkeitsdatum / Beginn der Wiederholung",
+      "assignedTo": "Zugewiesen an",
+      "defaultAssignee": "Standardmässig zuständig",
+      "unassigned": "Nicht zugewiesen",
+      "placementHelp": "Fällige Punkte kommen in die letzte geplante Sitzung am oder vor ihrem Fälligkeitsdatum. Verpasste Punkte kommen in die nächste verfügbare Sitzung.",
+      "previewAssigned": "Fällig {due} · Sitzung {meeting}",
+      "previewUnassigned": "Fällig {due} · Sitzung wird bei Planung zugewiesen"
+    },
+    "recurrence": {
+      "kinds": {
+        "once": "Einmalig",
+        "everyMeeting": "Jede Sitzung",
+        "weeks": "Alle N Wochen",
+        "months": "Tag im Monat",
+        "ordinal": "Wochentag im Monat",
+        "annual": "Jährlich"
+      },
+      "pattern": "Sitzungsrhythmus",
+      "repeat": "Wiederholen",
+      "intervalWeeks": "Alle wie viele Wochen?",
+      "intervalMonths": "Alle wie viele Monate?",
+      "weekday": "Wochentag",
+      "whichWeek": "Welche Woche?",
+      "ordinalOption": "{ordinal, select, first {Erste} second {Zweite} third {Dritte} fourth {Vierte} fifth {Fünfte} other {Letzte}}",
+      "month": "Monat (1–12)",
+      "day": "Tag im Monat",
+      "dayHint": "Kürzere Monate verwenden ihren letzten Tag. Der 29. Februar wird in Nicht-Schaltjahren zum 28. Februar."
+    },
+    "assignment": {
+      "unassigned": "Nicht zugewiesen",
+      "assignedToValue": "Zugewiesen an: {name}",
+      "assignedTo": "Zugewiesen an",
+      "useDefault": "Standard verwenden ({name})",
+      "useRecurringDefault": "Standard der Wiederholung verwenden ({name})",
+      "thisDiscussionOnly": "Änderungen gelten nur für diese Besprechung."
+    },
+    "help": {
+      "label": "Anleitung zur Besprechung",
+      "title": "Anleitung",
+      "empty": "Noch keine Anleitung. Füge sie in der Einrichtung hinzu."
+    },
+    "notes": {
+      "meetingLabel": "Notizen dieser Sitzung",
+      "meetingPlaceholder": "Entscheidungen und Notizen aus dieser Sitzung…",
+      "meetingHint": "Notizen nur für diese Sitzung.",
+      "label": "Besprechungsnotizen",
+      "thisMeeting": "Diese Sitzung",
+      "shared": "Gemeinsame Notizen",
+      "sharedPlaceholder": "Halte nützliche Hintergründe für künftige Sitzungen fest…",
+      "sharedHint": "Aktuelle Notizen, die in jeder Sitzung zu diesem Thema geteilt werden. Sie sind keine historischen Momentaufnahmen.",
+      "saving": "Wird gespeichert…",
+      "unsaved": "Ungespeicherte Notizen",
+      "saved": "Notizen gespeichert"
+    },
+    "dialog": {
+      "notesNotSaved": "Deine Notizen wurden nicht gespeichert. Lass dieses Fenster offen und prüfe den Fehler oben.",
+      "finishFailed": "Die Besprechung konnte nicht abgeschlossen werden. Deine Notizen sind noch da.",
+      "historical": "Frühere Besprechung",
+      "tasks": "Folgeaufgaben",
+      "tasksWithCount": "{count, plural, one {Folgeaufgaben (#)} other {Folgeaufgaben (#)}}",
+      "createOrLink": "Aufgabe erstellen oder verknüpfen",
+      "memberTask": "Mitgliederaufgabe",
+      "taskCompleted": "Erledigt",
+      "taskOpen": "Offen",
+      "hideSetup": "Einrichtung ausblenden",
+      "editSetup": "Einrichtung bearbeiten",
+      "saveSetup": "Einrichtung speichern",
+      "saveClose": "Speichern & schliessen",
+      "discard": "Änderungen verwerfen",
+      "done": "Erledigt",
+      "continue": "In nächster Sitzung fortsetzen",
+      "move": "In nächste Sitzung verschieben",
+      "skip": "Vorkommen überspringen"
+    },
+    "tasksForm": {
+      "mode": "Aufgabe",
+      "create": "Folgeaufgabe erstellen",
+      "link": "Bestehende Aufgabe verknüpfen",
+      "action": "Zu erledigender Schritt",
+      "assignedTo": "Zugewiesen an",
+      "unassigned": "Nicht zugewiesen",
+      "existing": "Bestehende offene Aufgabe",
+      "untitled": "Aufgabe ohne Titel",
+      "saving": "Wird gespeichert…",
+      "save": "Aufgabe speichern"
+    },
+    "timer": {
+      "remaining": "Verbleibende Besprechungszeit",
+      "timeUp": "Die Zeit ist um. Verlängere oder beende die Besprechung.",
+      "pause": "Pausieren",
+      "resume": "Fortsetzen",
+      "start": "Starten",
+      "extendLabel": "{minutes, plural, one {Um # Minute verlängern} other {Um # Minuten verlängern}}",
+      "extend": "+{minutes} Min.",
+      "mute": "Alarm stummschalten",
+      "unmute": "Alarm einschalten",
+      "testSound": "Ton testen"
+    },
+    "previous": {
+      "title": "Notizen früherer Sitzungen",
+      "loadError": "Frühere Notizen konnten nicht geladen werden.",
+      "empty": "Keine Notizen früherer Sitzungen zu diesem Thema.",
+      "loading": "Frühere Notizen werden geladen…",
+      "retry": "Frühere Notizen erneut laden",
+      "more": "Weitere Notizen laden"
+    },
+    "quickAdd": {
+      "titleLabel": "Titel des Tagesordnungspunkts",
+      "placeholder": "Tagesordnungspunkt hinzufügen",
+      "minutesLabel": "Geplante Minuten",
+      "minutesUnit": "Min.",
+      "add": "Hinzufügen",
+      "addItem": "Punkt hinzufügen"
+    },
+    "controls": {
+      "reschedule": "Sitzung verschieben",
+      "close": "Sitzung abschliessen",
+      "cancel": "Sitzung absagen",
+      "rescheduleDescription": "Ändert nur diese Sitzung. Ihre Tagesordnung bleibt erhalten.",
+      "closeDescription": "Abgeschlossene Punkte bleiben im Verlauf. Wähle, was mit offenen Besprechungen geschehen soll.",
+      "date": "Datum der Sitzung",
+      "startTime": "Beginn",
+      "unfinished": "Offene Punkte",
+      "defer": "In nächste Sitzung verschieben",
+      "skip": "Diese Vorkommen überspringen",
+      "saving": "Wird gespeichert…"
+    },
+    "removal": {
+      "remove": "Punkt entfernen",
+      "scope": "Punkt entfernen aus",
+      "thisMeeting": "Nur dieser Sitzung",
+      "future": "Dieser und künftigen Sitzungen",
+      "futureHint": "Beendet diesen wiederkehrenden Punkt und entfernt seine offenen Besprechungen aus dieser und künftigen Sitzungen. Frühere Besprechungen, Notizen und Aufgaben bleiben erhalten.",
+      "thisHint": "Entfernt dieses Vorkommen. Künftige Wiederholungen, Besprechungsverlauf, Notizen und Aufgaben bleiben erhalten.",
+      "confirm": "Entfernen bestätigen",
+      "keep": "Punkt behalten"
+    },
+    "schedule": {
+      "title": "Sitzungsplan",
+      "setupTitle": "{kind, select, bishopric {Sitzungen der Bischofschaft einrichten} branchPresidency {Sitzungen der Zweigpräsidentschaft einrichten} branchCouncil {Sitzungen des Zweigrats einrichten} other {Sitzungen des Gemeinderats einrichten}}",
+      "description": "Datum und Uhrzeit verwenden {timeZone}. Beim Öffnen dieser Seite werden die nächsten drei Kalendermonate automatisch vorbereitet. Änderungen betreffen nicht begonnene Sitzungen in diesem Zeitraum; später gespeicherte Sitzungen bleiben erhalten. Einzelne Absagen bleiben Ausnahmen. Behalte das Startdatum des Plans bei, um das aktuelle Wiederholungsmuster beizubehalten.",
+      "starts": "Plan beginnt am",
+      "startTime": "Beginn",
+      "saving": "Wird gespeichert…",
+      "save": "Plan speichern"
+    },
+    "sound": {
+      "alarmUnavailable": "Der Alarmton ist nicht verfügbar. Aktiviere ihn mit «Ton testen».",
+      "unavailable": "Ton ist nicht verfügbar.",
+      "unsupported": "Dieser Browser unterstützt keinen Alarmton.",
+      "blocked": "Der Ton ist blockiert. Aktiviere ihn mit «Ton testen».",
+      "enableFailed": "Ton konnte nicht aktiviert werden.",
+      "playFailed": "Ton konnte nicht abgespielt werden."
+    },
+    "suggestions": {
+      "adding": "Wird hinzugefügt…",
+      "itemAdded": "Tagesordnungspunkt hinzugefügt.",
+      "agendaAdded": "Vorgeschlagene Tagesordnung hinzugefügt.",
+      "addFailed": "Hinzufügen fehlgeschlagen. Versuche es erneut, um dieselbe Anfrage abzuschliessen.",
+      "title": "Vorgeschlagene Tagesordnung",
+      "description": "Verwende diesen vorgeschlagenen Plan oder wähle einzelne Punkte aus. Passe jeden Plan nach Bedarf an; monatliche und jährliche Themen erscheinen nur, wenn sie geplant sind, nicht in jeder Sitzung.",
+      "addAll": "Gesamte Tagesordnung hinzufügen",
+      "about": "Über {title}",
+      "activeItem": "Dein Punkt «{title}» verwendet {rule}.",
+      "restoreHint": "Beim Hinzufügen werden seine gespeicherten Änderungen und sein Plan wiederhergestellt.",
+      "editHint": "Bearbeite seine Einrichtung in der Tagesordnung.",
+      "alreadyScheduledHint": "Bereits geplant.",
+      "add": "{title} hinzufügen",
+      "restore": "Gespeicherten Punkt wiederherstellen",
+      "alreadyScheduled": "Bereits geplant",
+      "addItem": "Punkt hinzufügen"
+    },
+    "meetingStatus": "{status, select, planned {Geplant} active {Läuft} closed {Abgeschlossen} cancelled {Abgesagt} other {{status}}}",
+    "catalog": {
+      "instructions": "{detail}\n\n{frequency, select, handbook {Häufigkeit laut Handbuch} other {Empfohlener Rhythmus}}: {rule} – bearbeite den Zeitplan, um festzulegen, in welchen Sitzungen dieses Thema erscheint.\n\n[Allgemeines Handbuch {reference}]({url})",
+      "items": {
+        "prayer": {
+          "title": "Gebet",
+          "detail": "Bitte jemanden, ein Gebet zu sprechen. Sitzungen können mit einem Gebet beginnen und enden."
+        },
+        "spiritual-thought": {
+          "title": "Geistiger Gedanke",
+          "detail": "Teile einen kurzen Gedanken aus dem Evangelium, um euch auf die gemeinsame Beratung vorzubereiten."
+        },
+        "assignments": {
+          "title": "Frühere Beschlüsse und Aufträge",
+          "detail": "Besprecht den Fortschritt und räumt Hindernisse bei zugewiesenen Aufgaben aus dem Weg."
+        },
+        "upcoming-sundays": {
+          "title": "Kommende Sonntage",
+          "detail": "Stimmt die kommenden Sonntagsversammlungen, den Unterricht und die Aufgaben der Organisationen ab."
+        },
+        "youth": {
+          "title": "Kinder und Jugendliche",
+          "detail": "Erkennt, wer Unterstützung braucht, und besprecht die Vorbereitung auf heilige Handlungen und auf eine Mission."
+        },
+        "council-youth": {
+          "title": "Kinder, Jugendliche und Lernen im Evangelium",
+          "detail": "Stimmt die Unterstützung über alle Organisationen hinweg ab und befasst euch mit Unterrichtsanliegen, bei denen der ganze Rat helfen kann."
+        },
+        "people": {
+          "title": "Einzelne und Familien, die abgestimmte Hilfe brauchen",
+          "detail": "Legt den nächsten Schritt und eine verantwortliche Person fest. Vermeidet vertrauliche Einzelheiten aus Beratungsgesprächen."
+        },
+        "callings": {
+          "title": "Berufungen",
+          "detail": "Beratet über nötige Berufungen und Entlassungen und vergebt Folgeaufgaben."
+        },
+        "ordinances": {
+          "title": "Heilige Handlungen",
+          "detail": "Besprecht die Vorbereitung auf heilige Handlungen und vergebt nötige Folgeaufgaben. Behaltet vertrauliche Einzelheiten aus Beratungsgesprächen für euch."
+        },
+        "finance": {
+          "title": "Monatliche Finanzprüfung bestätigen",
+          "detail": "Der Bischof und der Sekretär prüfen die Abrechnungen monatlich. Besprecht hier Ausnahmen; diese Tagesordnung ersetzt ihre Prüfung nicht. Der 15. ist ein vorgeschlagenes Datum, das du ändern kannst."
+        },
+        "report": {
+          "title": "Vorbereitung des Quartalsberichts",
+          "detail": "Geht den Bericht vor dem Einreichen mit dem Sekretär durch. Wähle ein Datum, das früh genug liegt, um vor dem 15. nach jedem Quartal noch Korrekturen vorzunehmen."
+        },
+        "ministering": {
+          "title": "Nachbereitung der vierteljährlichen Besprechungen über das Betreuen",
+          "detail": "Plane die separaten vierteljährlichen Besprechungen mit dem Ältestenkollegiumspräsidenten und der FHV-Leiterin und fasse danach nach."
+        },
+        "budget": {
+          "title": "Vorbereitung des Jahresbudgets",
+          "detail": "Erstellt das Jahresbudget mit den Leitern der Organisationen und einigt euch auf Prioritäten und Mittel."
+        },
+        "annual-calendar": {
+          "title": "Vorbereitung des Jahreskalenders",
+          "detail": "Stimmt die Aktivitäten des kommenden Jahres mit den Leitern der Organisationen ab und verteilt die Vorbereitungsaufgaben."
+        },
+        "tithing": {
+          "title": "Vorbereitung der Zehntenerklärung",
+          "detail": "Bereitet die jährlichen Abläufe und Aufgaben vor."
+        },
+        "audit": {
+          "title": "Nachbereitung der Finanzprüfung",
+          "detail": "Bereitet die halbjährlichen Prüfungen vor und behebt Beanstandungen. Passe die vorgeschlagenen Daten vor Ort an."
+        },
+        "gospel": {
+          "title": "Das Evangelium verbreiten und die Mitglieder stärken",
+          "detail": "Stimmt die Unterstützung für Menschen ab, die belehrt werden, sowie für neue und zurückkehrende Mitglieder. Das Handbuch sieht regelmässige Besprechungen vor; wöchentlich ist ein Vorschlag."
+        },
+        "temple": {
+          "title": "Plan für Tempel und Familiengeschichte",
+          "detail": "Berichtet über den Fortschritt, erkennt, wo Unterstützung nötig ist, und aktualisiert die Massnahmen."
+        },
+        "self-reliance": {
+          "title": "Eigenständigkeit, Dienst und Vorsorge",
+          "detail": "Stimmt Hilfe bei Arbeit, Ausbildung und praktischen Anliegen über die Organisationen hinweg ab."
+        },
+        "priorities": {
+          "title": "Örtliche Prioritäten und Gemeindepläne überprüfen",
+          "detail": "Nutzt hilfreiche Erkenntnisse aus Berichten und Bedürfnisse aus dem Betreuen, um die Unterstützung anzupassen. Konzentriert euch auf Anliegen, die gemeinsame Anstrengung erfordern."
+        },
+        "presentation": {
+          "title": "Vorbereitung der PV-Darbietung",
+          "detail": "Stimmt mit der PV-Leitung eine jährliche Darbietung ab und verteilt die Vorbereitung. Wähle das Datum vor Ort."
+        },
+        "conference": {
+          "title": "Vorbereitung der Gemeinde- oder Zweigkonferenz",
+          "detail": "Bereitet euch mit den Führungsverantwortlichen des Pfahles vor und passe dieses vorgeschlagene Datum an den Konferenzplan an."
+        },
+        "annual-plans": {
+          "title": "Pläne und wichtige Aktivitäten erneuern",
+          "detail": "Stimmt die Prioritäten und die Vorbereitung für das kommende Jahr ab."
+        }
+      }
+    }
+  },
+  "sundayMeetings": {
+    "items": {
+      "hymn": "Lied",
+      "prayer": "Gebet",
+      "talk": "Ansprache",
+      "sacrament_blessing": "Segnung des Abendmahls",
+      "sacrament_passing": "Austeilen des Abendmahls",
+      "musical_number": "Musikalische Darbietung",
+      "primary_presentation": "PV-Darbietung",
+      "sustain": "Bestätigung",
+      "calling_release": "Entlassung aus einer Berufung",
+      "priesthood_aaronic_inform": "Information zum Aaronischen Priestertum",
+      "child_naming_blessing": "Namensgebung und Kindessegnung",
+      "member_welcome": "Begrüssung eines Mitglieds",
+      "convert_confirmation": "Konfirmierung eines Neubekehrten",
+      "announcement": "Bekanntmachung",
+      "ward_business": "Gemeindeangelegenheiten",
+      "custom_program": "Eigener Programmpunkt",
+      "transition": "Überleitung",
+      "conductor_text": "Text für die Leitung",
+      "leader": "Leitung",
+      "organist": "Organist",
+      "music_conductor": "Musikleitung",
+      "visitor": "Besucher",
+      "presiding": "Vorsitz"
+    },
+    "sections": {
+      "participants": "Beteiligte",
+      "opening": "Eröffnung",
+      "business": "Gemeindeangelegenheiten",
+      "sacrament": "Abendmahl",
+      "program": "Programm",
+      "closing": "Abschluss"
+    },
+    "slots": {
+      "opening_hymn": "Anfangslied",
+      "opening_prayer": "Anfangsgebet",
+      "sacrament_hymn": "Abendmahlslied",
+      "sacrament_blessing": "Segnung des Abendmahls",
+      "sacrament_passing": "Austeilen des Abendmahls",
+      "interlude": "Zwischenlied",
+      "primary_presentation": "PV-Darbietung",
+      "closing_hymn": "Schlusslied",
+      "closing_prayer": "Schlussgebet"
+    },
+    "meetingTypes": {
+      "sacrament": "Abendmahlsgottesdienst",
+      "fast_testimony": "Fast- und Zeugnisgottesdienst",
+      "ward_conference": "Gemeindekonferenz",
+      "childrens_sacrament_presentation": "PV-Programm im Abendmahlsgottesdienst",
+      "stake_conference": "Pfahlkonferenz",
+      "general_conference": "Generalkonferenz"
+    },
+    "welcomeReasons": {
+      "moved_in": "Zugezogen",
+      "recent_convert": "Neubekehrt"
+    },
+    "editors": {
+      "speaker": "Redner",
+      "talkTopic": "Thema der Ansprache",
+      "itemDetails": "Details zum Punkt",
+      "addTopic": "Thema hinzufügen",
+      "addDetails": "Details hinzufügen",
+      "editDetails": "Details bearbeiten",
+      "updateFailed": "Der Tagesordnungspunkt konnte nicht aktualisiert werden.",
+      "editLabel": "{label} bearbeiten: {value}"
+    },
+    "itemActions": {
+      "reorderFailed": "Die Tagesordnung konnte nicht neu sortiert werden.",
+      "recordWelcomeFailed": "Die Begrüssung konnte nicht erfasst werden.",
+      "markWelcomed": "Als begrüsst markieren",
+      "removeTask": "Aufgabe von diesem Sonntag entfernen",
+      "removeTaskFailed": "Die Aufgabe konnte nicht entfernt werden.",
+      "moveTaskNext": "Aufgabe auf nächsten Sonntag verschieben",
+      "moveTaskNextTitle": "Aufgabe auf den nächsten lokalen Sonntag verschieben",
+      "moveTaskFailed": "Die Aufgabe konnte nicht verschoben werden.",
+      "moveEarlier": "Tagesordnungspunkt nach oben verschieben",
+      "moveLater": "Tagesordnungspunkt nach unten verschieben",
+      "more": "Weitere Aktionen für den Tagesordnungspunkt",
+      "moveToSection": "In Abschnitt verschieben",
+      "delete": "Tagesordnungspunkt löschen",
+      "deleteFailed": "Der Tagesordnungspunkt konnte nicht gelöscht werden."
+    },
+    "hymns": {
+      "musicalNumber": "Musikalische Darbietung",
+      "addHymn": "+ Lied hinzufügen",
+      "updateFailed": "Das Lied konnte nicht aktualisiert werden.",
+      "editMusicalNumberLabel": "Musikalische Darbietung bearbeiten: {label}",
+      "selectHymnLabel": "Lied auswählen: {label}",
+      "selectHymn": "Lied auswählen",
+      "description": "Gib eine Liednummer ein. Drücke Enter, um sie auszuwählen.",
+      "descriptionWithMusical": "Gib eine Liednummer ein. Drücke Enter, um sie auszuwählen. Oder gib Details zur musikalischen Darbietung und die Namen der Mitwirkenden ein. Wähle den letzten Vorschlag, um deinen Text als musikalische Darbietung zu speichern.",
+      "inputLabel": "Liednummer",
+      "inputLabelWithMusical": "Liednummer oder musikalische Darbietung",
+      "placeholder": "Liednummer eingeben…",
+      "placeholderWithMusical": "Liednummer oder Details zur Darbietung…",
+      "listLabel": "Lieder",
+      "titleUnavailable": "Lied {number} — Titel nicht verfügbar",
+      "enterToAddMusical": "Enter, um eine musikalische Darbietung hinzuzufügen",
+      "empty": "Gib eine ganze Liednummer von 1 bis 9999 ein.",
+      "emptyWithMusical": "Gib eine Liednummer oder Details zur musikalischen Darbietung ein.",
+      "lastSung": "Zuletzt gesungen: {date}",
+      "neverSung": "Zuletzt gesungen: nie erfasst",
+      "clear": "Leeren",
+      "saving": "Wird gespeichert…",
+      "addMusicalNumber": "Musikalische Darbietung hinzufügen"
+    },
+    "people": {
+      "updateFailed": "{label} konnte nicht aktualisiert werden.",
+      "add": "{label} hinzufügen",
+      "edit": "{label} bearbeiten: {name}",
+      "remove": "{name} entfernen ({label})",
+      "description": "Suche Mitglieder oder gib einen Namen ein. Drücke Enter, um die Person hinzuzufügen.",
+      "nameLabel": "Name ({label})",
+      "placeholder": "Mitglieder suchen oder Namen eingeben…",
+      "listLabel": "Personen",
+      "excluded": "Standardmässig ausgeschlossen",
+      "enterToAddNonMember": "Enter, um eine Person ohne Mitgliedsdaten hinzuzufügen",
+      "empty": "Gib einen Namen ein, um eine Person hinzuzufügen.",
+      "history": "Zuletzt: {last} · Nächstes Mal: {next}",
+      "never": "Nie",
+      "none": "Keins",
+      "adding": "Wird hinzugefügt…",
+      "addPerson": "Person hinzufügen"
+    },
+    "historyCard": {
+      "title": "Auftragsverlauf",
+      "description": "Mitglieder, deren letzte Ansprache oder letztes Gebet am längsten zurückliegt oder die noch keins hatten, erscheinen zuerst.",
+      "past": "Ansprache: {talk} | Gebet: {prayer}",
+      "upcoming": "Geplant: {date}",
+      "never": "Nie",
+      "none": "Keins"
+    },
+    "leading": {
+      "transition": "Überleitung in der Tagesordnung",
+      "welcomed": "Begrüsst",
+      "tooYoung": "Dieses Mitglied ist im geplanten Jahr zu jung für das gewählte Amt. Prüfe vor der Bestätigung das Amt und das Ordinierungsjahr unter Aufgaben.",
+      "hymnNumber": "Lied {number}",
+      "noHymn": "Kein Lied ausgewählt",
+      "previousSunday": "Vorheriger Sonntag",
+      "nextSunday": "Nächster Sonntag",
+      "leadingMode": "Leitungsmodus",
+      "noLocalAgenda": "Keine lokale Tagesordnung",
+      "noLocalAgendaDescription": "{type} wird nur mit Datum und Art erfasst.",
+      "chooseLeader": "Wähle eine Leitung für die Versammlung",
+      "chooseLeaderDescription": "Eine lokale Versammlung braucht eine Leitung, bevor sie geleitet werden kann.",
+      "agenda": "Tagesordnung",
+      "meetingContext": "Rahmen der Versammlung",
+      "meetingLeader": "Leitung der Versammlung"
+    },
+    "addItem": {
+      "failed": "Der Tagesordnungspunkt konnte nicht hinzugefügt werden.",
+      "title": "Punkt hinzufügen: {section}",
+      "type": "Art des Punkts",
+      "hymnNumber": "Liednummer",
+      "details": "Details",
+      "musicalPlaceholder": "Details zur musikalischen Darbietung und Namen der Mitwirkenden",
+      "detailsPlaceholder": "Optionale Details",
+      "submit": "Punkt hinzufügen"
+    },
+    "script": {
+      "editMode": "Bearbeitungsmodus",
+      "showDetailed": "Ausführlichen Lesetext anzeigen",
+      "showNotes": "Kurze Notizen anzeigen"
+    },
+    "history": {
+      "title": "Auftragsverlauf",
+      "description": "Letzter Auftrag, älteste zuerst. Enthält künftige Einplanungen. Nur aktuelle Mitglieder. Mitglieder mit einem Tag «Standardmässig ausschliessen» sind ausgeblendet.",
+      "member": "Mitglied",
+      "allMembers": "Alle Mitglieder",
+      "search": "Mitglieder suchen",
+      "searchPlaceholder": "Mitglieder suchen…",
+      "noMembers": "Keine Mitglieder gefunden.",
+      "includeNever": "Mitglieder ohne erfassten Auftrag in jede Liste aufnehmen",
+      "prayers": "Gebete",
+      "talks": "Ansprachen",
+      "prayersCount": "{count, plural, one {Gebete (#)} other {Gebete (#)}}",
+      "talksCount": "{count, plural, one {Ansprachen (#)} other {Ansprachen (#)}}",
+      "upcoming": "Geplant",
+      "neverRecorded": "Nie erfasst",
+      "emptyTitle": "Keine Mitglieder anzuzeigen",
+      "emptyAll": "Keine infrage kommenden aktuellen Mitglieder.",
+      "emptyPrayers": "Keine infrage kommenden Mitglieder mit erfassten Gebeten.",
+      "emptyTalks": "Keine infrage kommenden Mitglieder mit erfassten Ansprachen."
+    },
+    "reload": "Neu laden",
+    "businessTasks": {
+      "available": "{count, plural, one {Verfügbare Aufgaben (#)} other {Verfügbare Aufgaben (#)}}",
+      "empty": "Keine verfügbaren Aufgaben für diese Versammlung.",
+      "listLabel": "Verfügbare Aufgaben für Gemeindeangelegenheiten",
+      "movesFrom": "Wird vom {date} hierher verschoben",
+      "addLabel": "Aufgabe hinzufügen: {name}",
+      "addFailed": "Die Aufgabe konnte nicht hinzugefügt werden.",
+      "add": "Hinzufügen"
+    },
+    "carryForward": {
+      "moved": "Verschoben auf {date}.",
+      "failed": "Der Punkt konnte nicht übertragen werden.",
+      "label": "Übertragen",
+      "title": "Diesen Punkt übertragen?",
+      "description": "Der Punkt, die verknüpfte Aufgabe und die zugehörigen Personen werden in den nächsten passenden lokalen Abendmahlsgottesdienst verschoben.",
+      "submit": "Punkt verschieben"
+    },
+    "information": {
+      "saveFailed": "Die Informationen konnten nicht gespeichert werden.",
+      "add": "Informationen hinzufügen",
+      "label": "Informationen zur Versammlung am {date}"
+    },
+    "settings": {
+      "failed": "Die Einstellungen der Gemeinde konnten nicht aktualisiert werden.",
+      "button": "Einstellungen",
+      "title": "Einstellungen des Abendmahlsgottesdienstes",
+      "contentLocale": "Inhaltssprache der Gemeinde",
+      "contentLocaleDescription": "Sprachcode (zum Beispiel en oder de-CH) für Lieder und den Leitungstext. Deine eigene Oberflächensprache stellst du in deinem Profil ein.",
+      "timeZone": "Zeitzone der Gemeinde"
+    },
+    "typePicker": {
+      "triggerLabel": "Versammlungsart am {date}: {type}",
+      "label": "Versammlungsart",
+      "search": "Versammlungsarten suchen",
+      "searchPlaceholder": "Versammlungsarten suchen…",
+      "empty": "Keine passenden Versammlungsarten."
+    },
+    "schedule": {
+      "title": "Abendmahlsgottesdienst",
+      "range": "{start} bis {end}",
+      "earlier": "Früher",
+      "later": "Später",
+      "upcomingShort": "Nächste Versammlung",
+      "upcoming": "Nächste Versammlung öffnen",
+      "emptyTitle": "Noch keine Abendmahlsgottesdienste",
+      "emptyDescription": "Beginne den gespeicherten Plan mit dem aktuellen oder nächsten Sonntag der Gemeinde.",
+      "startFailed": "Der Sonntagsplan konnte nicht gestartet werden.",
+      "addCurrent": "Aktuellen Sonntag hinzufügen",
+      "keyboardHelp": "Bewege dich mit den Pfeiltasten. Tippe, um einen Eintrag zu beginnen, oder drücke Enter, um die ausgewählte Zelle zu bearbeiten.",
+      "columns": {
+        "date": "Datum",
+        "type": "Art",
+        "leading": "Leitung",
+        "organists": "Organist(en)",
+        "conductors": "Musikleitung",
+        "openingHymn": "Anfangslied",
+        "sacramentHymn": "Abendmahlslied",
+        "interludeHymn": "Zwischenlied",
+        "closingHymn": "Schlusslied",
+        "information": "Informationen",
+        "openingPrayer": "Anfangsgebet",
+        "closingPrayer": "Schlussgebet",
+        "speaker": "Redner {number}"
+      },
+      "addBefore": "Sonntag vor der frühesten Versammlung hinzufügen",
+      "addAfter": "Sonntag nach der letzten Versammlung hinzufügen",
+      "extendFailed": "Der Sonntagsplan konnte nicht erweitert werden.",
+      "addSunday": "Sonntag hinzufügen",
+      "gridLabel": "Plan der Abendmahlsgottesdienste",
+      "typeFailed": "Die Versammlungsart konnte nicht aktualisiert werden.",
+      "leaderLabel": "Leitung der Versammlung"
+    },
+    "participantRole": {
+      "label": "Rolle (optional)",
+      "edit": "Rolle bearbeiten",
+      "add": "Rolle hinzufügen"
+    },
+    "errors": {
+      "adjacentConductorText": "Zwei Texte für die Leitung dürfen nicht direkt aufeinanderfolgen.",
+      "blessingMax": "Das Abendmahl können höchstens zwei Personen segnen.",
+      "cannotCarryForward": "Dieser Tagesordnungspunkt kann nicht übertragen werden.",
+      "cannotMoveThere": "Dieser Eintrag kann nicht an diese Position verschoben werden.",
+      "clearAgendaBeforeConference": "Leere die lokale Tagesordnung, bevor du zu einer Konferenz wechselst.",
+      "clearSlotInsteadOfDelete": "Leere den Standardeintrag, statt ihn zu löschen.",
+      "conferenceNoAgenda": "Konferenzen haben keine lokale Tagesordnung.",
+      "conferenceNoInformation": "Konferenzen haben keine lokalen Informationen zur Versammlung.",
+      "contentLocaleInvalid": "Die Inhaltssprache muss ein gültiger BCP-47-Sprachcode sein.",
+      "contentLocaleRequired": "Die Inhaltssprache ist erforderlich.",
+      "hymnNumberRange": "Die Liednummer muss eine ganze Zahl zwischen 1 und {max} sein.",
+      "informationTooLong": "Die Informationen zur Versammlung dürfen höchstens {max} Zeichen lang sein.",
+      "invalidDate": "Das Datum ist kein gültiges Kalenderdatum.",
+      "invalidDateFormat": "Das Datum muss das Format YYYY-MM-DD haben.",
+      "invalidItem": "Ungültiger Tagesordnungspunkt.",
+      "invalidMeetingType": "Ungültige Versammlungsart.",
+      "invalidMove": "Ungültige Verschiebung in der Tagesordnung.",
+      "invalidRange": "Der Beginn des Planzeitraums muss vor seinem Ende liegen.",
+      "invalidSlot": "Ungültiger Standardeintrag.",
+      "invalidTimeZone": "Die Zeitzone der Gemeinde muss eine gültige IANA-Zeitzone sein.",
+      "itemInvalidSection": "Der Tagesordnungspunkt hat einen ungültigen Abschnitt.",
+      "itemInvalidType": "Der Tagesordnungspunkt hat eine ungültige Art.",
+      "itemNotAllowedInSection": "Diese Art von Punkt kann nicht zum gewählten Abschnitt hinzugefügt werden.",
+      "itemNotFound": "Tagesordnungspunkt nicht gefunden.",
+      "itemTextTooLong": "Der Text des Punkts darf höchstens {max} Zeichen lang sein.",
+      "leaderExists": "Diese Versammlung hat bereits eine Leitung.",
+      "meetingInvalidType": "Die Versammlung hat eine ungültige Art.",
+      "meetingNotFound": "Abendmahlsgottesdienst nicht gefunden.",
+      "memberNotInWard": "Das gewählte Mitglied gehört nicht zu dieser Gemeinde.",
+      "memberOrName": "Wähle entweder ein Mitglied der Gemeinde oder gib einen Namen als Freitext ein.",
+      "nameTooLong": "Der Name im Freitext darf höchstens {max} Zeichen lang sein.",
+      "noLaterMeeting": "Es wurde kein späterer lokaler Abendmahlsgottesdienst gefunden.",
+      "noUpcomingMeeting": "Es wurde kein bevorstehender lokaler Abendmahlsgottesdienst gefunden.",
+      "notFound": "Dieser Eintrag existiert nicht mehr. Lade die Seite neu.",
+      "notSunday": "Ein Abendmahlsgottesdienst muss auf einen Sonntag fallen.",
+      "nothingToExtend": "Es gibt keinen gespeicherten Abendmahlsgottesdienst, der erweitert werden kann.",
+      "participantSection": "Rollen von Beteiligten gehören in den Abschnitt «Beteiligte».",
+      "positionNotInSection": "Die gewählte Position gehört nicht zu diesem Abschnitt.",
+      "presidingExists": "Diese Versammlung hat bereits eine präsidierende Autorität.",
+      "scheduleAlreadyPersisted": "Der Sonntagsplan enthält bereits eine gespeicherte Versammlung.",
+      "selectPerson": "Wähle eine Person aus.",
+      "selectSacramentAssignment": "Wähle eine Aufgabe beim Abendmahl aus.",
+      "selectTasks": "Wähle mindestens eine Aufgabe aus.",
+      "selectWelcomeTask": "Wähle eine verknüpfte Begrüssungsaufgabe aus.",
+      "slotKeepsType": "Ein Standardeintrag muss seine Art behalten.",
+      "slotNotAvailable": "Dieser Standardeintrag ist für diese Versammlungsart nicht verfügbar.",
+      "slotRequired": "Ein Schlüssel für den Standardeintrag ist erforderlich.",
+      "taskAlreadyOnAgenda": "Diese Aufgabe steht bereits auf der Tagesordnung der Versammlung.",
+      "taskAlreadyOnTargetAgenda": "Diese Aufgabe steht bereits auf der Tagesordnung dieser Versammlung.",
+      "taskInvalidItemType": "Der Aufgabenstatus hat eine ungültige Art von Tagesordnungspunkt.",
+      "taskItemFromSuggestion": "Punkte zu Aufgaben müssen über eine vorgeschlagene Aufgabe hinzugefügt werden.",
+      "taskItemKeepsType": "Ein mit einer Aufgabe verknüpfter Punkt muss seine Art behalten.",
+      "taskNotFound": "Aufgabe in dieser Gemeinde nicht gefunden.",
+      "taskNotSuggested": "Die Aufgabe wird derzeit nicht für einen Abendmahlsgottesdienst vorgeschlagen.",
+      "transitionEmpty": "Eine Überleitung darf keinen Text, keine Person und keine Metadaten enthalten.",
+      "wardNotFound": "Gemeinde nicht gefunden.",
+      "welcomeMoved": "Diese Begrüssung wurde auf einen anderen Sonntag verschoben. Lade die Tagesordnung neu.",
+      "welcomeNotReady": "Diese Aufgabe ist nicht mehr bereit für eine Begrüssung.",
+      "welcomeReasonMissing": "Lege zuerst unter Aufgaben den Grund für die Begrüssung fest.",
+      "welcomeRecorded": "Diese Begrüssung ist bereits erfasst."
+    }
+  },
+  "emails": {
+    "login": {
+      "subject": "Dein Wardly-Anmeldecode",
+      "greeting": "Hallo {name},",
+      "codeIntro": "Melde dich mit diesem Code bei Wardly an:",
+      "linkIntro": "Oder klicke auf diesen Link, um dich direkt anzumelden:",
+      "expiry": "{minutes, plural, one {Code und Link laufen in # Minute ab.} other {Code und Link laufen in # Minuten ab.}}",
+      "ignore": "Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren."
+    },
+    "taskDigest": {
+      "subject": "Deine Sonntagsaufgaben — {ward} — {date}",
+      "heading": "Deine Sonntagsaufgaben",
+      "schedule": "Sonntag, {date} · {time} ({timeZone})",
+      "intro": "{ward} — Sonntag, {date}. Der Abendmahlsgottesdienst beginnt um {time} ({timeZone}).",
+      "greeting": "Hallo {name},",
+      "summary": "{count, plural, one {Du hast # offene Aufgabe.} other {Du hast # offene Aufgaben.}}",
+      "meetingStart": "Der Abendmahlsgottesdienst beginnt um {time}.",
+      "viewTasks": "Aufgaben anzeigen",
+      "viewTasksText": "Aufgaben anzeigen: {url}",
+      "due": "Fällig: {date}",
+      "type": "Typ: {type}",
+      "status": "Status: {state} ({progress})",
+      "progress": "{percent} %",
+      "assignedTo": "Zugewiesen an {name}",
+      "unassigned": "Nicht zugewiesen",
+      "footer": "Die Aufgaben sind nach Thema gruppiert, in jeder Gruppe mit dem grössten Fortschritt zuerst.",
+      "groups": {
+        "temple": "Tempel",
+        "priesthood": "Priestertum",
+        "callings": "Berufungen",
+        "interviews": "Interviews und Empfehlungen",
+        "children": "Kinder und heilige Handlungen",
+        "other": "Weitere Aufgaben"
+      }
+    }
+  }
+}

@@ -4,6 +4,8 @@ import { DiscussionHelp } from "./discussion-help";
 import { DiscussionNotes } from "./discussion-notes";
 import { PreviousMeetingNotes } from "./previous-meeting-notes";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { outcomeKey } from "./outcome-key";
 import Link from "next/link";
 import { ChevronDown, ChevronUp, Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -52,6 +54,7 @@ export function DiscussionDialog({
   onClose: () => void;
   saveError: string;
 }) {
+  const t = useTranslations("leadershipMeetings");
   const [meetingDraft, setMeetingDraft] = useState<NoteDraft>(() => ({
     value: item.decision, saved: item.decision, received: item.decision,
   }));
@@ -96,9 +99,7 @@ export function DiscussionDialog({
       if (sharedNotes !== savedSharedNotes)
         setSharedDraft((current) => acknowledgeNoteDraft(current, sharedNotes));
     } else
-      setError(
-        "Your notes have not been saved. Keep this dialog open and review the error above.",
-      );
+      setError(t("dialog.notesNotSaved"));
     return saved;
   }
   async function close() {
@@ -118,9 +119,7 @@ export function DiscussionDialog({
     )
       onClose();
     else
-      setError(
-        "The discussion could not be finished. Your notes are still here.",
-      );
+      setError(t("dialog.finishFailed"));
   }
   return (
     <Dialog
@@ -141,9 +140,13 @@ export function DiscussionDialog({
             <DiscussionHelp instructions={item.instructions} />
           </div>
           <DialogDescription>
-            {item.durationMinutes} min
-            {item.outcome !== "pending" ? ` · ${item.outcome}` : ""}
-            {readOnly ? " · Historical discussion" : ""}
+            {[
+              t("minutes", { minutes: item.durationMinutes }),
+              item.outcome !== "pending" ? t(`outcome.${outcomeKey(item.outcome)}`) : null,
+              readOnly ? t("dialog.historical") : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
           </DialogDescription>
         </DialogHeader>
         {editableSetup && (
@@ -182,7 +185,9 @@ export function DiscussionDialog({
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-medium">
-                Follow-up tasks{item.tasks.length > 0 ? ` (${item.tasks.length})` : ""}
+                {item.tasks.length > 0
+                  ? t("dialog.tasksWithCount", { count: item.tasks.length })
+                  : t("dialog.tasks")}
               </h2>
               {item.canAddTasks && (
                 <Button
@@ -196,7 +201,7 @@ export function DiscussionDialog({
                   ) : (
                     <ChevronDown data-icon="inline-start" />
                   )}
-                  Create or link task
+                  {t("dialog.createOrLink")}
                 </Button>
               )}
             </div>
@@ -208,10 +213,10 @@ export function DiscussionDialog({
                     className="flex items-start justify-between gap-3 text-sm"
                   >
                     <Link href="/tasks" className="text-primary underline">
-                      {task.title}
+                      {task.title ?? t("dialog.memberTask")}
                     </Link>
                     <span className="shrink-0 text-muted-foreground">
-                      {task.completed ? "Completed" : "Open"}
+                      {task.completed ? t("dialog.taskCompleted") : t("dialog.taskOpen")}
                     </span>
                   </li>
                 ))}
@@ -238,7 +243,7 @@ export function DiscussionDialog({
                 onClick={() => setSetupOpen(!setupOpen)}
               >
                 <Settings2 data-icon="inline-start" />
-                {setupOpen ? "Hide setup" : "Edit setup"}
+                {setupOpen ? t("dialog.hideSetup") : t("dialog.editSetup")}
               </Button>
               {setupOpen && (
                 <form
@@ -264,7 +269,7 @@ export function DiscussionDialog({
                       data={data}
                     />
                     <Button type="submit" disabled={pending}>
-                      Save setup
+                      {t("dialog.saveSetup")}
                     </Button>
                   </FieldSet>
                 </form>
@@ -272,24 +277,24 @@ export function DiscussionDialog({
             </div>
             <Separator />
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" disabled={pending} onClick={() => void close()}>Save &amp; close</Button>
-              {dirty && <Button variant="ghost" disabled={pending} onClick={onClose}>Discard changes</Button>}
+              <Button variant="outline" disabled={pending} onClick={() => void close()}>{t("dialog.saveClose")}</Button>
+              {dirty && <Button variant="ghost" disabled={pending} onClick={onClose}>{t("dialog.discard")}</Button>}
               <Button disabled={pending} onClick={() => void outcome("done")}>
-                Done
+                {t("dialog.done")}
               </Button>
               <Button
                 variant="outline"
                 disabled={pending}
                 onClick={() => void outcome("continued")}
               >
-                Continue next meeting
+                {t("dialog.continue")}
               </Button>
               <Button
                 variant="outline"
                 disabled={pending}
                 onClick={() => void outcome("deferred")}
               >
-                Move to next meeting
+                {t("dialog.move")}
               </Button>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -299,7 +304,7 @@ export function DiscussionDialog({
                 disabled={pending}
                 onClick={() => void outcome("skipped")}
               >
-                Skip occurrence
+                {t("dialog.skip")}
               </Button>
               <RemovalChoice
                 repeating={item.repeating}
@@ -317,12 +322,12 @@ export function DiscussionDialog({
         )}
         {!editableSetup && (
           <Button variant="outline" disabled={pending} onClick={() => void close()}>
-            Save &amp; close
+            {t("dialog.saveClose")}
           </Button>
         )}
         {dirty && !editableSetup && (
           <Button variant="ghost" className="self-start" disabled={pending} onClick={onClose}>
-            Discard changes
+            {t("dialog.discard")}
           </Button>
         )}
       </DialogContent>

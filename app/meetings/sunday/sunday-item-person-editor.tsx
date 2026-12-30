@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import type {
   SundayMeetingItem,
   SundayMeetingMemberHistory,
@@ -29,6 +30,7 @@ export function SundayItemPersonEditor({
   const { execute: updateSundayAgendaItem } = useAppMutation(
     updateSundayAgendaItemAction,
   );
+  const t = useTranslations("sundayMeetings");
 
   return (
     <SundayPeoplePicker
@@ -43,7 +45,7 @@ export function SundayItemPersonEditor({
             : 1
       }
       members={members}
-      label={personTitle(item.type)}
+      label={personTitle(item.type, t)}
       roleWithHistory={PERSON_EDITORS[item.type]?.history ?? null}
       onAdd={(person) =>
         isSacramentRole(item.type)

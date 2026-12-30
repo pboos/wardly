@@ -6,6 +6,7 @@ import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
 import { isHymnLocale } from "@/lib/hymns/locales";
 import { isIanaTimeZone, isMeetingTime } from "@/lib/tasks/reminder-schedule";
+import { getServerTranslator } from "@/lib/i18n/server-translator";
 
 export async function updateWardSettings(
   identity: SessionIdentity | null,
@@ -18,21 +19,19 @@ export async function updateWardSettings(
       const contentLocale = formData.get("contentLocale");
       const timeZone = formData.get("timeZone");
       const startTime = formData.get("sacramentStartTime");
+      const t = await getServerTranslator("admin.ward");
 
       if (typeof name !== "string" || !name.trim()) {
-        return { ok: false, error: "Please enter a ward name." };
+        return { ok: false, error: t("nameRequired") };
       }
       if (!isHymnLocale(contentLocale)) {
-        return { ok: false, error: "Please select a supported ward language." };
+        return { ok: false, error: t("invalidWardLanguage") };
       }
       if (!isIanaTimeZone(timeZone)) {
-        return { ok: false, error: "Please select a valid IANA time zone." };
+        return { ok: false, error: t("invalidTimeZone") };
       }
       if (!isMeetingTime(startTime)) {
-        return {
-          ok: false,
-          error: "Please enter a valid sacrament meeting start time.",
-        };
+        return { ok: false, error: t("invalidStartTime") };
       }
 
       await prisma.ward.update({

@@ -11,6 +11,8 @@ import {
 } from "./types.ts";
 import { assertTimeZone } from "./calendar.ts";
 import { hasAdjacentConductorText } from "./order.ts";
+import type { SundayMeetingErrorKey, SundayMeetingErrorValues } from "./error.ts";
+import { sundayMeetingError } from "./error-messages.ts";
 
 /**
  * Internal validation and access helpers shared by the meeting and item
@@ -29,27 +31,30 @@ export type SortableItem = {
   slot: string | null;
 };
 
-export function fail(message: string): never {
-  throw new Error(message);
+export function fail(
+  key: SundayMeetingErrorKey,
+  values?: SundayMeetingErrorValues,
+): never {
+  throw sundayMeetingError(key, values);
 }
 
 export function asMeetingType(value: string): SundayMeetingType {
   if (!isSundayMeetingType(value)) {
-    return fail("Meeting has an invalid type.");
+    return fail("meetingInvalidType");
   }
   return value;
 }
 
 export function asItemType(value: string): SundayMeetingItemType {
   if (!isSundayMeetingItemType(value)) {
-    return fail("Agenda item has an invalid type.");
+    return fail("itemInvalidType");
   }
   return value;
 }
 
 export function asSection(value: string): SundayMeetingSection {
   if (!isSundayMeetingSection(value)) {
-    return fail("Agenda item has an invalid section.");
+    return fail("itemInvalidSection");
   }
   return value;
 }
@@ -65,15 +70,21 @@ export function trimmedOrNull(value: string | null | undefined): string | null {
   return trimmed ? trimmed : null;
 }
 
+/** Error keys of the capped text fields; each message takes `{max}`. */
+export type CappedTextErrorKey = Extract<
+  SundayMeetingErrorKey,
+  "itemTextTooLong" | "informationTooLong" | "nameTooLong"
+>;
+
 /** Trimmed value that also enforces a maximum length with a clear error. */
 export function trimmedOrNullCapped(
   value: string | null | undefined,
   maxLength: number,
-  label: string,
+  errorKey: CappedTextErrorKey,
 ): string | null {
   const trimmed = trimmedOrNull(value);
   if (trimmed && trimmed.length > maxLength) {
-    return fail(`${label} must be at most ${maxLength} characters.`);
+    return fail(errorKey, { max: maxLength });
   }
   return trimmed;
 }
@@ -118,10 +129,10 @@ export function resolvePersonInput(
   const personName = trimmedOrNullCapped(
     person.personName,
     MAX_PERSON_NAME_LENGTH,
-    "Free-text name",
+    "nameTooLong",
   );
   if (memberId && personName) {
-    fail("Choose either a ward member or a free-text name.");
+    fail("memberOrName");
   }
   return { memberId, personName };
 }
@@ -139,9 +150,7 @@ export function assertHymnNumber(metadata: SundayItemMetadata | null): void {
     hymnNumber <= 0 ||
     hymnNumber > MAX_HYMN_NUMBER
   ) {
-    fail(
-      `Hymn number must be a whole number between 1 and ${MAX_HYMN_NUMBER}.`,
-    );
+    fail("hymnNumberRange", { max: MAX_HYMN_NUMBER });
   }
 }
 
@@ -169,7 +178,7 @@ export function assertTransitionEmpty(
     type === "transition" &&
     (content || metadata !== null || person.memberId || person.personName)
   ) {
-    fail("A transition cannot contain text, a person, or metadata.");
+    fail("transitionEmpty");
   }
 }
 
@@ -177,7 +186,7 @@ export function assertNoAdjacentConductorText(
   items: readonly SortableItem[],
 ): void {
   if (hasAdjacentConductorText(items)) {
-    fail("Two conductor-text items cannot be adjacent.");
+    fail("adjacentConductorText");
   }
 }
 
@@ -197,11 +206,7 @@ export async function assertSinglePersonItemType(
     select: { id: true },
   });
   if (existing) {
-    fail(
-      type === "leader"
-        ? "This meeting already has a leader."
-        : "This meeting already has a presiding authority.",
-    );
+    fail(type === "leader" ? "leaderExists" : "presidingExists");
   }
 }
 
@@ -215,7 +220,7 @@ export async function requirePersonMember(
     select: { id: true },
   });
   if (!member) {
-    fail("Selected member does not belong to this ward.");
+    fail("memberNotInWard");
   }
 }
 
@@ -228,7 +233,7 @@ export async function requireWard(
     select: { id: true, time_zone: true },
   });
   if (!ward) {
-    fail("Ward not found.");
+    fail("wardNotFound");
   }
   assertTimeZone(ward.time_zone);
   return ward;
@@ -243,7 +248,7 @@ export async function requireMeeting(
     where: { id: meetingId, ward_id: wardId },
   });
   if (!meeting) {
-    fail("Sunday meeting not found.");
+    fail("meetingNotFound");
   }
   return meeting;
 }
@@ -258,7 +263,7 @@ export async function requireItem(
     include: { sunday_meeting: true },
   });
   if (!item) {
-    fail("Agenda item not found.");
+    fail("itemNotFound");
   }
   return item;
 }

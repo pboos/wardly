@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 export function MemberTitleCell({
   title,
   showTitle,
@@ -8,6 +9,7 @@ export function MemberTitleCell({
   showTitle: boolean;
   memberName: string | null;
 }) {
+  const t = useTranslations("tasks.row");
   const hasTitle = showTitle && title;
   const hasMember = !!memberName;
 
@@ -25,5 +27,5 @@ export function MemberTitleCell({
   if (hasMember) {
     return <span className="break-words text-sm font-medium">{memberName}</span>;
   }
-  return <span className="break-words text-sm text-muted-foreground">Untitled</span>;
+  return <span className="break-words text-sm text-muted-foreground">{t("untitled")}</span>;
 }

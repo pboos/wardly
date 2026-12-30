@@ -1,3 +1,4 @@
+import { leadershipError } from "./error-messages";
 import { topicId } from "./topics";
 import { updateDefaultAssignment, wardAssignee } from "./assignment";
 import { SUGGESTIONS, canonicalSuggestionKey } from "./suggestions";
@@ -25,9 +26,7 @@ export function parseAgenda(value: AgendaInput): AgendaInput {
     (typeof value.instructions !== "string" ||
       value.instructions.length > MAX_INSTRUCTIONS_LENGTH)
   )
-    throw new Error(
-      `Instructions must be at most ${MAX_INSTRUCTIONS_LENGTH} characters.`,
-    );
+    throw leadershipError("instructionsTooLong", { max: MAX_INSTRUCTIONS_LENGTH });
   return {
     ...(value.instructions !== undefined
       ? { instructions: value.instructions }
@@ -63,7 +62,7 @@ export async function addAgenda(
   });
   if (existing) {
     if (existing.series_id !== meeting.series_id)
-      throw new Error("Invalid request identifier.");
+      throw leadershipError("invalidRequestId");
     return;
   }
   if (input.suggestionKey) {
@@ -75,9 +74,7 @@ export async function addAgenda(
         (s) => s.key === key,
       )
     )
-      throw new Error(
-        "This suggestion is already scheduled. Restore its removed item from Suggested items, or edit the existing agenda item to change its recurrence.",
-      );
+      throw leadershipError("suggestionAlreadyScheduled");
   }
   const topic = await db.meeting_agenda_topic.create({
     data: { series_id: meeting.series_id },
@@ -160,10 +157,10 @@ export async function editAgenda(
 ) {
   const item = await itemForWard(db, wardId, itemId);
   if (item.outcome !== "pending")
-    throw new Error("Only pending items can be edited.");
+    throw leadershipError("onlyPendingEdited");
   const input = parseAgenda(raw);
   if (scope !== "this" && scope !== "future")
-    throw new Error("Choose an edit scope.");
+    throw leadershipError("chooseEditScope");
   const template =
     item.occurrences.find((o) => !o.occurrence.template.archived)?.occurrence
       .template ?? item.occurrences[0]?.occurrence.template;
@@ -306,7 +303,7 @@ export function requestUuid(value: unknown): string {
       value,
     )
   )
-    throw new Error("Invalid request identifier.");
+    throw leadershipError("invalidRequestId");
   return value;
 }
 

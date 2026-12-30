@@ -1,0 +1,1813 @@
+{
+  "common": {
+    "save": "Salva",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "close": "Chiudi",
+    "loading": "Caricamento…",
+    "retry": "Riprova",
+    "saved": "Salvato",
+    "error": "Si è verificato un errore."
+  },
+  "metadata": {
+    "title": "Wardly",
+    "description": "L’assistente per ogni rione o ramo."
+  },
+  "languageSelector": {
+    "label": "{code} – Lingua: {language}",
+    "menuLabel": "Lingua"
+  },
+  "profile": {
+    "title": "Profilo",
+    "description": "Il tuo nome, la lingua e il formato della data.",
+    "name": "Nome",
+    "language": "Lingua",
+    "dateFormat": "Formato data",
+    "dateFormatAuto": "Automatico (dalla lingua)",
+    "patternDay": "GG",
+    "patternMonth": "MM",
+    "patternYear": "AAAA",
+    "timeZoneNote": "Date e orari usano sempre il fuso orario del rione ({timeZone}).",
+    "save": "Salva profilo",
+    "saving": "Salvataggio…",
+    "saved": "Profilo salvato.",
+    "saveError": "Impossibile salvare il profilo. Riprova.",
+    "fillIn": "Compila il tuo profilo.",
+    "nameRequired": "Inserisci il tuo nome.",
+    "nameTooLong": "Il nome non può superare {max} caratteri.",
+    "unsupportedLanguage": "Seleziona una lingua supportata.",
+    "unsupportedDateFormat": "Seleziona un formato data supportato."
+  },
+  "nav": {
+    "mainNavigation": "Navigazione principale",
+    "menu": "Menu",
+    "members": "Membri",
+    "callings": "Chiamate",
+    "tasks": "Attività",
+    "meetings": "Riunioni",
+    "sunday": "Domenica",
+    "bishopric": "Vescovato",
+    "wardCouncil": "Consiglio di rione",
+    "admin": "Amministrazione",
+    "users": "Utenti",
+    "wardSettings": "Impostazioni del rione",
+    "sync": "Sincronizzazione",
+    "accountMenu": "Menu account di {name}",
+    "logOut": "Esci"
+  },
+  "home": {
+    "greeting": "Ciao, {name}",
+    "welcome": "Benvenuto in Wardly",
+    "tagline": "Questo è Wardly, l’assistente per ogni rione o ramo."
+  },
+  "login": {
+    "title": "Accedi",
+    "localDescription": "Sviluppo locale: usa il codice {code}. Non viene inviata nessuna email.",
+    "codeDescription": "Inserisci il codice che ti abbiamo inviato via email.",
+    "emailDescription": "Inserisci la tua email per ricevere un codice di accesso.",
+    "email": "Email",
+    "rememberEmail": "Ricorda email",
+    "localCodeHint": "Inserisci {code} per accedere come {email}.",
+    "codeSentHint": "Abbiamo inviato un codice di 6 caratteri a {email}. Inseriscilo qui sotto o fai clic sul link nell’email.",
+    "code": "Codice",
+    "verify": "Verifica",
+    "submit": "Accedi",
+    "invalidEmail": "Inserisci un indirizzo email valido.",
+    "codeRequired": "Inserisci il codice.",
+    "invalidCode": "Codice non valido o scaduto.",
+    "codeExpired": "Il codice è scaduto. Richiedine uno nuovo.",
+    "tooManyAttempts": "Troppi tentativi. Richiedi un nuovo codice.",
+    "incorrectCode": "Codice errato.",
+    "invalidLink": "Link non valido.",
+    "linkUsed": "Questo link non è valido o è già stato usato.",
+    "linkExpired": "Questo link è scaduto. Richiedi un nuovo codice.",
+    "backToLogin": "Torna all’accesso",
+    "tooManyRequests": "Troppe richieste di accesso. Attendi qualche minuto e riprova."
+  },
+  "setup": {
+    "title": "Configura il tuo rione",
+    "description": "Crea il tuo primo rione e un utente amministratore per iniziare.",
+    "wardName": "Nome del rione",
+    "wardNamePlaceholder": "Rione di Roma",
+    "wardLanguage": "Lingua del rione",
+    "sacramentStart": "Inizio della riunione sacramentale",
+    "sacramentStartDescription": "Ora locale del rione. I promemoria delle attività assegnate vengono inviati via email ogni domenica un’ora prima.",
+    "userName": "Il tuo nome",
+    "userNamePlaceholder": "Maria Rossi",
+    "userEmail": "La tua email",
+    "submit": "Crea",
+    "alreadyCompleted": "La configurazione è già stata completata.",
+    "allFieldsRequired": "Tutti i campi sono obbligatori.",
+    "invalidWardLanguage": "Seleziona una lingua del rione supportata.",
+    "invalidTimeZone": "Seleziona un fuso orario IANA valido.",
+    "invalidStartTime": "Inserisci un orario di inizio valido per la riunione sacramentale.",
+    "invalidEmail": "Inserisci un indirizzo email valido.",
+    "setupToken": "Token di configurazione",
+    "invalidSetupToken": "Token di configurazione non valido.",
+    "lockedTitle": "Configurazione bloccata",
+    "lockedDescription": "Imposta la variabile d’ambiente SETUP_TOKEN con un segreto di almeno 16 caratteri e riavvia Wardly per continuare."
+  },
+  "session": {
+    "expiredTitle": "La tua sessione è scaduta",
+    "changedTitle": "Il tuo account è cambiato",
+    "expiredDescription": "Accedi in un’altra scheda, poi torna qui e riprova la modifica. I dati non salvati restano in questa scheda.",
+    "changedDescription": "Accedi con l’account e il rione originali per continuare. I dati non salvati restano in questa scheda.",
+    "checking": "Verifica in corso…",
+    "checkLogin": "Verifica accesso",
+    "switchAccount": "Cambia account in una nuova scheda",
+    "logInNewTab": "Accedi in una nuova scheda",
+    "stillSignedOut": "Non hai ancora effettuato l’accesso. Accedi, poi verifica di nuovo.",
+    "accessDenied": "Accesso negato. Il tuo account non ha l’autorizzazione.",
+    "loggedIn": "Hai effettuato l’accesso. Riprova la modifica.",
+    "checkFailed": "Impossibile verificare l’accesso. Controlla la connessione e riprova.",
+    "forbidden": "Non hai l’autorizzazione per eseguire questa azione.",
+    "sessionChangedError": "Il tuo account o il tuo rione è cambiato. Accedi con l’account originale per riprovare.",
+    "expiredError": "La tua sessione è scaduta. Accedi, poi riprova la modifica.",
+    "completeTitle": "Hai effettuato l’accesso",
+    "completeDescription": "Torna alla scheda originale e riprova la modifica. Puoi chiudere questa scheda."
+  },
+  "assignee": {
+    "none": "Nessun assegnatario",
+    "unassigned": "Non assegnato",
+    "searchPlaceholder": "Cerca utenti…",
+    "searchLabel": "Cerca utenti",
+    "empty": "Nessun utente trovato."
+  },
+  "admin": {
+    "ward": {
+      "title": "Impostazioni del rione",
+      "wardName": "Nome del rione",
+      "contentLocale": "Lingua dei contenuti del rione",
+      "contentLocaleDescription": "Usata per gli inni, lo svolgimento della riunione sacramentale e i titoli delle chiamate. Ogni utente sceglie la propria lingua dell’app nel profilo.",
+      "sacramentStart": "Inizio della riunione sacramentale",
+      "sacramentStartDescription": "Ora locale del rione. I promemoria delle attività assegnate vengono inviati via email ogni domenica un’ora prima.",
+      "save": "Salva impostazioni",
+      "saving": "Salvataggio…",
+      "saved": "Impostazioni del rione salvate.",
+      "saveError": "Impossibile salvare le impostazioni del rione. Riprova.",
+      "nameRequired": "Inserisci un nome per il rione.",
+      "invalidWardLanguage": "Seleziona una lingua del rione supportata.",
+      "invalidTimeZone": "Seleziona un fuso orario IANA valido.",
+      "invalidStartTime": "Inserisci un orario di inizio valido per la riunione sacramentale."
+    },
+    "users": {
+      "title": "Gestione utenti",
+      "count": "{count, plural, one {# utente nel tuo rione.} other {# utenti nel tuo rione.}}",
+      "empty": "Ancora nessun utente.",
+      "name": "Nome",
+      "email": "Email",
+      "you": "tu",
+      "add": "Aggiungi utente",
+      "adding": "Aggiunta…",
+      "added": "Utente aggiunto.",
+      "addDescription": "Aggiungi un nuovo utente al tuo rione. Potrà accedere con un codice inviato alla sua email.",
+      "namePlaceholder": "Maria Rossi",
+      "emailPlaceholder": "maria@example.com",
+      "saveError": "Impossibile salvare le modifiche.",
+      "removeLabel": "Rimuovi {name}",
+      "removeTitle": "Rimuovere {name}?",
+      "removeDescription": "Tutto ciò che è assegnato a questo utente (ad es. le attività) verrà riassegnato all’utente scelto qui sotto. L’operazione non può essere annullata.",
+      "reassignTo": "Riassegna a",
+      "selectUser": "Seleziona un utente",
+      "reassignRequired": "Seleziona un utente a cui riassegnare le attività.",
+      "remove": "Rimuovi utente",
+      "removing": "Rimozione…",
+      "removed": "{name} rimosso.",
+      "fieldsRequired": "Email e nome sono obbligatori.",
+      "emailTaken": "Esiste già un utente con questa email.",
+      "cannotRemoveSelf": "Non puoi rimuovere te stesso.",
+      "differentReassign": "Seleziona un altro utente a cui riassegnare le attività.",
+      "userNotFound": "Utente non trovato nel tuo rione.",
+      "reassignNotFound": "Destinatario della riassegnazione non trovato nel tuo rione.",
+      "invalidEmail": "Inserisci un indirizzo email valido."
+    },
+    "sync": {
+      "title": "Sincronizza i membri da LCR",
+      "description": "Importa l’elenco dei membri del tuo rione da Leader and Clerk Resources.",
+      "step1": "Apri l’<link>elenco dei membri LCR</link> (si apre in una nuova scheda). Cancella ricerca e filtri e attendi che l’elenco completo sia caricato.",
+      "step2": "Apri Strumenti per sviluppatori → Console (Altri strumenti → Strumenti per sviluppatori → Console).",
+      "step3": "Se Chrome blocca l’incolla, controlla lo script e segui le istruzioni della console per abilitarlo.",
+      "step4": "Fai clic su <strong>{button}</strong> qui sotto per copiare lo snippet JavaScript negli appunti.",
+      "step5": "Incolla lo script nella console e premi Invio. Legge l’elenco dei membri caricato e copia l’esportazione negli appunti.",
+      "step6": "Verifica che “{exported}” corrisponda al numero totale della rubrica e che la console indichi “{copied}”.",
+      "step7": "Incolla il JSON copiato nell’area di testo qui sotto.",
+      "englishSite": "Usa il sito LCR in inglese (<code>{param}</code>).",
+      "fallbackHelp": "Se la copia automatica non è disponibile, esegui <code>{command}</code> nella console. Se il numero non è corretto, cancella i filtri, ricarica la rubrica, attendi il caricamento e incolla di nuovo lo script. Se LCR non fornisce indirizzi email, quelli già presenti in Wardly vengono mantenuti.",
+      "jsonLabel": "Incolla qui l’array JSON copiato",
+      "sync": "Sincronizza",
+      "syncing": "Sincronizzazione…",
+      "copyScript": "Copia script",
+      "copied": "Copiato!",
+      "previewError": "Impossibile mostrare l’anteprima della sincronizzazione.",
+      "commitError": "Impossibile applicare la sincronizzazione.",
+      "newMembers": "Nuovi membri",
+      "noNewMembers": "Nessun nuovo membro.",
+      "movedOut": "Trasferiti",
+      "noMovedOut": "Nessun membro trasferito.",
+      "updated": "Aggiornati",
+      "noUpdates": "Nessun aggiornamento.",
+      "returning": "Di ritorno · etichette rimosse",
+      "unchanged": "Invariati",
+      "confirm": "Conferma",
+      "committing": "Applicazione…",
+      "addedCount": "{count, plural, one {# aggiunto} other {# aggiunti}}",
+      "movedCount": "{count, plural, one {# trasferito} other {# trasferiti}}",
+      "updatedCount": "{count, plural, one {# aggiornato} other {# aggiornati}}",
+      "syncAgain": "Sincronizza di nuovo",
+      "born": "nato/a il {date}",
+      "noFieldChanges": "Nessun campo modificato.",
+      "fieldChange": "<mono>{field}</mono>: {from} → {to}",
+      "yes": "sì",
+      "no": "no",
+      "gender": {
+        "m": "M",
+        "f": "F"
+      },
+      "fields": {
+        "external_uuid": "ID LCR",
+        "first_name": "Nome",
+        "last_name": "Cognome",
+        "gender": "Sesso",
+        "birth_date": "Data di nascita",
+        "email": "Email",
+        "is_baptized": "Battezzato/a",
+        "external_household_uuid": "ID famiglia",
+        "external_household_role": "Ruolo in famiglia"
+      },
+      "errors": {
+        "tooLarge": "I dati superano il limite di {megabytes} MB.",
+        "invalidJson": "JSON non valido. Copia l’array dalla console.",
+        "notArray": "È previsto un array JSON di oggetti membro.",
+        "empty": "L’elenco dei membri non può essere vuoto.",
+        "tooManyRows": "I dati superano il limite di {max} righe.",
+        "row": "Riga {row}: {message}",
+        "rowNotObject": "è previsto un oggetto.",
+        "externalUuidRequired": "externalUuid è obbligatorio. Esporta di nuovo l’elenco dei membri da LCR.",
+        "duplicateExternalUuid": "externalUuid duplicato.",
+        "namesRequired": "firstName e lastName devono essere stringhe.",
+        "stringOrNull": "{field} deve essere una stringa o null, oppure omesso per mantenere il valore.",
+        "isBaptizedInvalid": "isBaptized deve essere un booleano o null, oppure omesso.",
+        "genderInvalid": "gender deve essere m o f (sono accettati anche male/female).",
+        "invalidList": "Elenco dei membri non valido.",
+        "invalidPlan": "Piano di sincronizzazione non valido.",
+        "invalidIds": "ID dei membri non validi o duplicati nel piano di sincronizzazione.",
+        "memberChanged": "Il membro è stato modificato o non è disponibile. Mostra di nuovo l’anteprima della sincronizzazione.",
+        "memberIdentityChanged": "L’identità del membro è cambiata o non è disponibile. Mostra di nuovo l’anteprima della sincronizzazione."
+      }
+    }
+  },
+  "timeZone": {
+    "label": "Fuso orario del rione",
+    "placeholder": "Seleziona un fuso orario…",
+    "searchPlaceholder": "Cerca fusi orari…",
+    "empty": "Nessun fuso orario trovato.",
+    "detected": "Rilevato dal tuo dispositivo. Scegli il fuso orario del rione se è diverso."
+  },
+  "members": {
+    "title": "Membri",
+    "shownOfTotal": "{total, plural, one {{shown}/# in totale nel tuo rione.} other {{shown}/# in totale nel tuo rione.}}",
+    "filters": {
+      "name": "Filtra per nome",
+      "namePlaceholder": "Cerca membri…",
+      "membership": "Appartenenza",
+      "current": "Membri attuali",
+      "moved": "Trasferiti",
+      "all": "Tutti i membri",
+      "includeTags": "Includi tag (tutti)",
+      "excludeTags": "Escludi tag"
+    },
+    "empty": "Nessun membro corrispondente.",
+    "selectAllShownLabel": "Seleziona tutti i membri visualizzati",
+    "selectAllShown": "Seleziona tutti",
+    "shownCount": "{count, plural, one {# membro.} other {# membri.}}",
+    "columns": {
+      "name": "Nome",
+      "gender": "Sesso",
+      "birthDate": "Data di nascita",
+      "tags": "Tag"
+    },
+    "gender": {
+      "m": "M",
+      "f": "F"
+    },
+    "selectMember": "Seleziona {name}",
+    "headOfHousehold": "Capofamiglia:",
+    "householdLabel": "Famiglia {name}",
+    "memberTags": {
+      "movedOut": "Trasferito",
+      "movedOutTitle": "Trasferito — gestito dalla sincronizzazione dei membri",
+      "movedOutSummary": "Trasferito (gestito dalla sincronizzazione)",
+      "editFor": "Modifica i tag di {name}",
+      "saveFailed": "Impossibile salvare i tag. La modifica è stata annullata."
+    },
+    "tagOptions": {
+      "search": "Cerca tag",
+      "searchPlaceholder": "Cerca tag…",
+      "noMatches": "Nessun tag corrispondente.",
+      "noTags": "Crea i tag in «Gestisci tag»."
+    },
+    "bulk": {
+      "region": "Membri selezionati",
+      "selected": "{count, plural, one {# selezionato} other {# selezionati}}",
+      "add": "Aggiungi tag",
+      "remove": "Rimuovi tag",
+      "clear": "Deseleziona",
+      "noTags": "Crea prima i tag in «Gestisci tag».",
+      "addDescription": "{count, plural, one {Aggiungi i tag scelti a # membro selezionato. Gli altri tag restano invariati.} other {Aggiungi i tag scelti a # membri selezionati. Gli altri tag restano invariati.}}",
+      "removeDescription": "{count, plural, one {Rimuovi i tag scelti da # membro selezionato. Gli altri tag restano invariati.} other {Rimuovi i tag scelti da # membri selezionati. Gli altri tag restano invariati.}}",
+      "choose": "Scegli i tag",
+      "tooMany": "Scegli al massimo 50 tag alla volta.",
+      "applying": "Applicazione…",
+      "apply": "{count, plural, one {Applica a # membro} other {Applica a # membri}}",
+      "added": "{count, plural, one {Tag aggiunti a # membro.} other {Tag aggiunti a # membri.}}",
+      "removed": "{count, plural, one {Tag rimossi da # membro.} other {Tag rimossi da # membri.}}",
+      "failed": "Impossibile confermare l’aggiornamento dei tag. La selezione è stata mantenuta; riprova o ricarica la pagina per controllare i tag attuali."
+    },
+    "tagEditor": {
+      "updated": "Tag aggiornato.",
+      "created": "Tag creato.",
+      "saveFailed": "Impossibile salvare il tag.",
+      "name": "Nome",
+      "color": "Colore",
+      "colors": {
+        "gray": "Grigio",
+        "blue": "Blu",
+        "green": "Verde",
+        "amber": "Ambra",
+        "purple": "Viola",
+        "rose": "Rosa"
+      },
+      "excludeByDefault": "Escludi per impostazione predefinita",
+      "excludeDescription": "Nascondi per impostazione predefinita nell’elenco i membri con questo tag. Restano comunque ricercabili in fondo ai selettori dei membri.",
+      "preview": "Anteprima",
+      "namePlaceholder": "Nome del tag",
+      "saving": "Salvataggio…",
+      "save": "Salva tag"
+    },
+    "tagManager": {
+      "manage": "Gestisci tag",
+      "deleteTitle": "Eliminare il tag?",
+      "create": "Crea tag",
+      "editTitle": "Modifica tag",
+      "deleteDescription": "{count, plural, one {Eliminare «{name}» e rimuoverlo da # membro? I membri non verranno eliminati.} other {Eliminare «{name}» e rimuoverlo da # membri? I membri non verranno eliminati.}}",
+      "description": "I tag sono condivisi con tutti gli utenti del tuo rione.",
+      "deleted": "Tag eliminato.",
+      "deleteFailed": "Impossibile eliminare il tag. Ricarica la pagina e riprova.",
+      "deleting": "Eliminazione…",
+      "delete": "Elimina tag",
+      "empty": "Nessun tag. Crea il tuo primo tag per contrassegnare i membri.",
+      "memberCount": "{count, plural, one {# membro} other {# membri}}",
+      "excludedByDefault": "Escluso per impostazione predefinita",
+      "editLabel": "Modifica {name}",
+      "deleteLabel": "Elimina {name}"
+    },
+    "errors": {
+      "invalidTagId": "ID tag non valido.",
+      "invalidExclusion": "Impostazione di esclusione non valida.",
+      "tagUnavailable": "Il tag non è disponibile. Ricarica l’elenco.",
+      "duplicateName": "Esiste già un tag con questo nome.",
+      "invalidAssignment": "Assegnazione del tag non valida.",
+      "memberOrTagUnavailable": "Il membro o il tag non è disponibile. Ricarica l’elenco.",
+      "invalidSelection": "Selezione non valida.",
+      "invalidOperation": "Operazione non valida.",
+      "someUnavailable": "Alcuni membri o tag non sono disponibili. Ricarica l’elenco.",
+      "invalidTag": "Tag non valido.",
+      "nameLength": "I nomi dei tag devono contenere da 1 a 40 caratteri.",
+      "invalidColor": "Scegli un colore valido."
+    }
+  },
+  "callings": {
+    "title": "Chiamate",
+    "summary": "{assigned, plural, one {# chiamata attuale} other {# chiamate attuali}} · {vacancies, plural, one {# posto vacante} other {# posti vacanti}}",
+    "importPdf": "Importa PDF",
+    "newVariant": "Nuova variante",
+    "emptyTitle": "Inizia con le chiamate attuali del rione",
+    "emptyDescription": "Importa il PDF “Organizzazioni e chiamate” da LCR. Puoi anche creare subito una variante e aggiungervi delle chiamate. Tutte le varianti usano le stesse chiamate attuali.",
+    "plans": "Piani delle chiamate",
+    "current": "Attuale",
+    "vacant": "Vacante",
+    "unknownMember": "Membro sconosciuto",
+    "memo": "Nota",
+    "pray": "Pregare",
+    "ageRange": "{min}–{max} anni",
+    "status": {
+      "call": "Chiamata",
+      "release": "Rilascio",
+      "conflict": "Conflitto",
+      "fulfilled": "Completato"
+    },
+    "toast": {
+      "variantDeleted": "Variante eliminata.",
+      "imported": "Chiamate attuali aggiornate per tutte le varianti.",
+      "taskCreated": "Attività creata.",
+      "saveFailed": "Salvataggio non riuscito. Aggiorna la pagina per controllare le chiamate più recenti prima di riprovare."
+    },
+    "board": {
+      "region": "Organigramma",
+      "deleteVariant": "Elimina variante",
+      "deleteVariantNamed": "Elimina “{name}”",
+      "members": "Membri",
+      "changes": "{count, plural, other {Modifiche · #}}",
+      "conflicts": "{count, plural, other {# in conflitto}}",
+      "addCalling": "Aggiungi chiamata",
+      "tenure": "Durata del servizio",
+      "tenureShort": "Meno di 2 anni",
+      "tenureMedium": "Da 2 a <5 anni",
+      "tenureLong": "5+ anni",
+      "memberList": "Elenco dei membri",
+      "wardMembers": "Membri del rione",
+      "searchDirectory": "Cerca nell’elenco dei membri del rione.",
+      "deleteTitle": "Eliminare “{name}”?",
+      "deleteDescription": "Questa azione rimuove definitivamente la variante, le modifiche pianificate e le note per tutti nel rione. Le chiamate attuali, le altre varianti e le attività collegate restano invariate."
+    },
+    "chart": {
+      "search": "Cerca nell’organigramma",
+      "searchPlaceholder": "Chiamata o membro",
+      "hideVacancies": "Nascondi posti vacanti",
+      "changesOnly": "Solo modifiche",
+      "jumpTo": "Vai a",
+      "jumpToOrganisation": "Vai all’organizzazione",
+      "scrollLeft": "Scorri a sinistra",
+      "scrollRight": "Scorri a destra",
+      "region": "Schema delle chiamate",
+      "noChanges": "Nessuna modifica in questa variante.",
+      "noMatches": "Nessuna chiamata corrispondente.",
+      "startPlan": "Usa “Aggiungi chiamata” per iniziare questo piano.",
+      "importFirst": "Importa un rapporto per vedere l’organigramma.",
+      "addIn": "Aggiungi chiamata in {organisation}"
+    },
+    "row": {
+      "followsBishop": "Segue il vescovo",
+      "sustainedOn": "Sostenuto il {date}",
+      "tenureMonths": "{months, plural, other {# m}}",
+      "tenureYears": "{years, plural, other {# a}} {months, plural, other {# m}}"
+    },
+    "members": {
+      "title": "Membri",
+      "showAll": "Mostra tutti i membri",
+      "createVariant": "Crea una variante per pianificare le modifiche.",
+      "chooseReplacement": "Scegli chi sostituirà {name} oppure pianifica solo il rilascio.",
+      "chooseEligible": "Scegli un membro idoneo.",
+      "selectCalling": "Seleziona una chiamata per filtrare i membri.",
+      "agesFor": "Età calcolate per il {year}.",
+      "verify": "Verifica l’ordinazione e l’appartenenza al gruppo dove richiesto.",
+      "search": "Cerca membri",
+      "noMatches": "Nessun membro corrispondente",
+      "groups": {
+        "available": "Senza chiamata",
+        "serving": "Già in servizio",
+        "hidden": "Nascosti"
+      },
+      "ageUnknown": "Età sconosciuta",
+      "age": "{age, plural, one {# anno} other {# anni}}",
+      "releaseOnly": "Pianifica solo il rilascio",
+      "replace": "Sostituisci",
+      "replaceWith": "Sostituisci con {name}",
+      "planCall": "Pianifica chiamata",
+      "planCallFor": "Pianifica la chiamata di {name}"
+    },
+    "add": {
+      "title": "Aggiungi chiamata",
+      "description": "Scegli dove si colloca la chiamata, poi seleziona un membro.",
+      "organisation": "Organizzazione",
+      "quorumOptional": "Quorum (facoltativo)",
+      "classOptional": "Classe (facoltativo)",
+      "subgroupOptional": "Sottogruppo (facoltativo)",
+      "organisationLevel": "Livello dell’organizzazione",
+      "calling": "Chiamata",
+      "callingType": "Tipo di chiamata",
+      "fromList": "Dall’elenco",
+      "customTitle": "Titolo personalizzato",
+      "customPlaceholder": "Inserisci un titolo personalizzato",
+      "choose": "Scegli una chiamata",
+      "search": "Cerca chiamate",
+      "chooseMember": "Scegli membro"
+    },
+    "edit": {
+      "callTitle": "Chiamare {name}",
+      "releaseTitle": "Rilasciare {name}",
+      "resetQuestion": "Rimuovere questa modifica e la sua nota dalla variante? Le altre modifiche e le attività esistenti restano.",
+      "confirmReset": "Conferma ripristino",
+      "taskHint": "Segnare questa attività come completata aggiorna “Attuale” per il rione e rimuove questa modifica dalla variante.",
+      "responsible": "Responsabile",
+      "chooseUser": "Scegli un utente del rione",
+      "taskNote": "Nota dell’attività (facoltativa)",
+      "back": "Indietro",
+      "createTask": "Crea attività",
+      "conflict": "Conflitto. Questa modifica non è applicabile alle chiamate attuali o al membro. Controlla l’organigramma prima di ripristinarla.",
+      "fulfilled": "Le chiamate attuali riflettono già questa modifica.",
+      "viewTask": "Vedi attività · {status} · {assignee}",
+      "unassigned": "Non assegnata",
+      "changes": "Modifiche",
+      "reset": "Ripristina modifica"
+    },
+    "variant": {
+      "title": "Nuova variante",
+      "description": "Prova delle modifiche senza aggiornare le chiamate attuali. Tutti gli utenti del rione possono vedere questo piano.",
+      "name": "Nome della variante",
+      "year": "Anno di pianificazione",
+      "yearHint": "Scegli l’anno prossimo per includere i giovani che a gennaio passano a un nuovo gruppo.",
+      "startFrom": "Parti da",
+      "currentCallings": "Chiamate attuali",
+      "copyHint": "Copia proposte e note. Le attività esistenti restano con la variante originale.",
+      "create": "Crea variante"
+    },
+    "import": {
+      "title": "Importa chiamate attuali",
+      "reviewTitle": "Controlla le modifiche",
+      "matchTitle": "Abbina i membri del rione",
+      "target": "Rapporto per <strong>{unit}</strong> · Importa in <strong>{ward}</strong>",
+      "description": "Usa il rapporto “Organizzazioni e chiamate” in inglese o tedesco. Il PDF resta nel tuo browser.",
+      "stepOpen": "<link>Apri Organizzazioni in LCR</link> e seleziona <strong>Stampa</strong>.",
+      "stepSelect": "Seleziona la tua unità e spunta <strong>Chiamate</strong>. Membri è facoltativo. Wardly usa l’elenco dei membri esistente.",
+      "stepSave": "Salva tutte le pagine come PDF e scegli il file qui sotto.",
+      "file": "Rapporto LCR",
+      "reading": "Lettura delle chiamate…",
+      "tooLarge": "Scegli un rapporto LCR inferiore a 10 MB. Prova a esportare solo le chiamate.",
+      "noFilledCallings": "Nessuna chiamata assegnata trovata. Stampa l’intera unità includendo le chiamate.",
+      "unreadable": "Impossibile leggere questo PDF. Esporta il rapporto completo da LCR.",
+      "malformed": "La pagina {page} è incompleta o illeggibile. {reason} Esporta il rapporto “Organizzazioni e chiamate” completo da LCR.",
+      "errors": {
+        "notPdf": "Scegli un PDF del rapporto “Organizzazioni e chiamate” esportato da LCR.",
+        "incomplete": "Il download del PDF è incompleto. Esporta di nuovo il rapporto da LCR.",
+        "wrongReport": "Scegli un rapporto “Organizzazioni e chiamate” di LCR in inglese o tedesco.",
+        "passwordProtected": "Il PDF è protetto da password. Esporta da LCR un rapporto non protetto.",
+        "noRows": "Il rapporto non contiene chiamate. Includi le chiamate quando esporti il rapporto da LCR.",
+        "languageChanged": "Il titolo o la lingua del rapporto sono cambiati.",
+        "unitChanged": "L’intestazione del rione o del ramo manca o è cambiata.",
+        "pageNumbers": "I numeri di pagina stampati mancano o non sono in ordine.",
+        "countWithoutTable": "A un totale stampato manca la tabella.",
+        "countMismatch": "Una tabella delle chiamate non corrisponde al totale stampato.",
+        "missingCount": "A una tabella delle chiamate manca il totale stampato.",
+        "incompleteHeader": "Nell’intestazione di una tabella delle chiamate mancano l’organizzazione o una colonna richiesta.",
+        "missingTitleOrName": "Manca il titolo o il nome di una chiamata.",
+        "invalidSustained": "Una chiamata ha una data di sostegno non valida.",
+        "unreadable": "Non è stato possibile leggere il PDF."
+      },
+      "stale": "Le chiamate sono cambiate durante il controllo. Riapri l’importazione per confrontare le assegnazioni più recenti.",
+      "backToMatches": "Torna agli abbinamenti",
+      "saving": "Salvataggio…",
+      "noChanges": "Nessuna modifica",
+      "confirmOverwrite": "Conferma sovrascrittura",
+      "confirmImport": "Conferma importazione",
+      "matchSummary": "{positions, plural, one {# posizione} other {# posizioni}} · {assigned, plural, one {# abbinata} other {# abbinate}} · {unresolved, plural, one {# da risolvere} other {# da risolvere}} · {skipped, plural, one {# saltata} other {# saltate}}",
+      "matchOne": "Abbina almeno un membro prima di salvare.",
+      "chooseAnother": "Scegli un altro file"
+    },
+    "importChanges": {
+      "summary": "{added, plural, one {# aggiunta} other {# aggiunte}} · {removed, plural, one {# rimossa} other {# rimosse}} · {unchanged, plural, one {# invariata} other {# invariate}} · {skipped, plural, one {# saltata} other {# saltate}}",
+      "add": "Aggiungi",
+      "remove": "Rimuovi",
+      "conflicts": "Dopo l’importazione controlla i conflitti in {variants}.",
+      "note": "Controlla l’unità indicata sopra. La conferma sostituisce l’elenco attuale per tutte le varianti. Le righe saltate vengono omesse. Le modifiche pianificate e le attività restano."
+    },
+    "match": {
+      "search": "Cerca nel rapporto",
+      "searchPlaceholder": "Cerca nomi o chiamate",
+      "noMatches": "Nessuna riga corrispondente nel rapporto.",
+      "skipped": "Saltata",
+      "needsMatch": "Da abbinare",
+      "done": "Fatto",
+      "match": "Abbina",
+      "edit": "Modifica",
+      "member": "Membro del rione",
+      "chooseMember": "Scegli un membro",
+      "calling": "Chiamata",
+      "include": "Includi riga",
+      "skip": "Salta questa riga"
+    },
+    "review": {
+      "title": "Controlla le modifiche",
+      "description": "Seleziona un membro per controllare le note, creare un’attività o ripristinare una modifica.",
+      "empty": "Seleziona una chiamata nell’organigramma per pianificare una chiamata o un rilascio.",
+      "calls": "{count, plural, other {Chiamate · #}}",
+      "releases": "{count, plural, other {Rilasci · #}}"
+    },
+    "errors": {
+      "invalidText": "Testo non valido o troppo lungo.",
+      "selectOrganisation": "Seleziona un’organizzazione.",
+      "invalidQuorum": "Quorum non valido.",
+      "unknownCalling": "Chiamata sconosciuta.",
+      "enterTitle": "Inserisci un titolo per la chiamata.",
+      "quorumOrGroup": "Scegli un quorum o un gruppo.",
+      "organisationLevelPosition": "Questa posizione appartiene all’organizzazione.",
+      "changeBishop": "Modifica invece il vescovo nel vescovato.",
+      "invalidList": "Elenco delle chiamate non valido.",
+      "duplicateLeadership": "Il rapporto elenca due volte una posizione di dirigenza. Controlla l’unità selezionata.",
+      "matchEachPerson": "Abbina ogni persona a un membro attuale del rione.",
+      "vacancySustained": "Un posto vacante non può avere una data di sostegno.",
+      "invalidSustained": "Data di sostegno non valida. Controlla il PDF.",
+      "matchOne": "Abbina almeno un membro attuale prima di sostituire le chiamate.",
+      "planNotFound": "Piano non trovato. Aggiorna e riprova.",
+      "chooseYear": "Scegli quest’anno o l’anno prossimo.",
+      "uniqueName": "Scegli un nome di piano univoco.",
+      "resetPersonChange": "Ripristina prima la modifica esistente per questa persona.",
+      "singleHolder": "Seleziona un solo titolare attuale.",
+      "invalidChange": "Modifica non valida.",
+      "listedOrCustom": "Scegli una chiamata dall’elenco o inserisci un titolo personalizzato in questa organizzazione o in uno dei suoi gruppi.",
+      "eligibleMember": "Scegli un membro attuale idoneo del rione.",
+      "alreadyHolds": "Questo membro ha già la chiamata.",
+      "resetProposedCall": "Ripristina prima la chiamata proposta esistente per questa posizione.",
+      "releaseHolder": "Rilascia prima il titolare attuale.",
+      "changeNotFound": "Modifica non trovata. Aggiorna e riprova.",
+      "hasTask": "Questa modifica ha già un’attività.",
+      "invalidReview": "Stato di controllo non valido.",
+      "chooseResponsible": "Scegli un utente del rione responsabile.",
+      "reviewFirst": "Controlla prima questa modifica rispetto alle chiamate attuali.",
+      "movedOut": "Questa persona si è trasferita.",
+      "invalidRevision": "Versione del piano non valida.",
+      "staleRevision": "Un altro dirigente ha aggiornato le chiamate. Aggiorna per controllare le modifiche più recenti.",
+      "unknownAction": "Azione del piano sconosciuta."
+    }
+  },
+  "tasks": {
+    "view": {
+      "title": "Attività",
+      "groupByType": "Raggruppa per tipo di attività",
+      "compactRows": "Passa alle righe compatte",
+      "settingsLabel": "Impostazioni attività",
+      "settings": "Impostazioni",
+      "noTypesTitle": "Nessun tipo di attività è attivo",
+      "noTypesDescription": "Attiva un tipo di attività prima di aggiungere attività."
+    },
+    "list": {
+      "actionFailed": "Azione non riuscita.",
+      "reload": "Ricarica",
+      "activeTasks": "Attività attive",
+      "noVisibleTasks": "Nessuna attività visibile.",
+      "noTasks": "Ancora nessuna attività.",
+      "columns": {
+        "task": "Attività",
+        "status": "Stato",
+        "assignee": "Assegnatario",
+        "due": "Scadenza"
+      }
+    },
+    "filters": {
+      "label": "Filtri attività",
+      "all": "Tutte",
+      "mine": "Mie",
+      "byType": "Filtra per tipo",
+      "searchTypes": "Cerca tipi…",
+      "noTypes": "Nessun tipo trovato.",
+      "allTypes": "Tutti i tipi"
+    },
+    "row": {
+      "edit": "Modifica {name}",
+      "firstConferral": "Primo conferimento",
+      "untitled": "Senza titolo",
+      "unstar": "Rimuovi stella",
+      "star": "Aggiungi stella per me",
+      "starName": "Aggiungi stella a {name}",
+      "starFailed": "Impossibile salvare la stella.",
+      "changeAssignee": "Cambia assegnatario",
+      "assignUser": "Assegna utente"
+    },
+    "dates": {
+      "due": "Scadenza {date}",
+      "overdue": "Scaduta {date}",
+      "hiddenUntil": "Nascosta fino al {date}"
+    },
+    "actions": {
+      "label": "Azioni attività",
+      "reopen": "Riapri",
+      "deleteTitle": "Eliminare questa attività?",
+      "deleteDescription": "L’operazione non può essere annullata.",
+      "deleteFailed": "Impossibile eliminare l’attività.",
+      "reload": "Ricarica"
+    },
+    "statePicker": {
+      "change": "Cambia stato",
+      "search": "Cerca stati…",
+      "empty": "Nessuno stato trovato.",
+      "groups": {
+        "not_started": "Non iniziato",
+        "active": "In corso",
+        "closed": "Chiuso"
+      }
+    },
+    "typeBadge": {
+      "unknown": "Tipo di attività sconosciuto"
+    },
+    "add": {
+      "label": "Aggiungi attività",
+      "title": "Aggiungi attività (N)"
+    },
+    "groups": {
+      "starred": "Con stella"
+    },
+    "footer": {
+      "hidden": "Nascoste",
+      "past": "Attività passate",
+      "hiddenTasks": "Attività nascoste"
+    },
+    "quorumScripts": {
+      "button": "{quorum}: testo di sostegno ({count, plural, other {#}})",
+      "description": "Dopo il voto, aggiorna ogni chiamata in Attività.",
+      "quorums": {
+        "deacons": "Quorum dei diaconi",
+        "teachers": "Quorum degli insegnanti",
+        "priests": "Quorum dei sacerdoti",
+        "elders": "Quorum degli anziani"
+      }
+    },
+    "newTask": {
+      "title": "Aggiungi attività",
+      "description": "Scegli un assegnatario nell’ultimo passaggio per aggiungere l’attività.",
+      "added": "Attività aggiunta.",
+      "adding": "Aggiunta attività…",
+      "back": "Indietro",
+      "next": "Avanti",
+      "useTitleOnly": "Usa solo il titolo",
+      "titleLabel": "Titolo",
+      "titleOptional": "Titolo (facoltativo)",
+      "titlePlaceholder": "Titolo dell’attività",
+      "noMatches": "Nessun risultato.",
+      "excluded": "Escluso per impostazione predefinita",
+      "steps": {
+        "type": "Tipo di attività",
+        "typeSearch": "Cerca tipi di attività…",
+        "member": "Membro",
+        "memberSearch": "Cerca membri…",
+        "enterName": "Inserisci il nome manualmente",
+        "skipMember": "Salta membro",
+        "assignee": "Assegnatario",
+        "assigneeSearch": "Cerca utenti…",
+        "leaveUnassigned": "Lascia senza assegnatario"
+      },
+      "errors": {
+        "detailsBeforeSave": "Completa i dettagli dell’attività prima di salvare.",
+        "titleOrMember": "Inserisci un titolo o scegli un membro.",
+        "createFailed": "Impossibile creare l’attività. Riprova.",
+        "titleOrBack": "Inserisci un titolo o torna indietro per scegliere un membro.",
+        "detailsToContinue": "Completa i dettagli dell’attività per continuare.",
+        "memberName": "Inserisci il nome del membro."
+      }
+    },
+    "edit": {
+      "title": "Modifica attività",
+      "member": "Membro",
+      "selectMember": "Seleziona membro",
+      "searchMembers": "Cerca membri…",
+      "noMembers": "Nessun membro trovato.",
+      "noMember": "Nessun membro",
+      "name": "Nome",
+      "titleLabel": "Titolo",
+      "addDetails": "Aggiungi dettagli",
+      "status": "Stato",
+      "assignee": "Assegnatario",
+      "selectAssignee": "Seleziona assegnatario",
+      "owner": "Proprietario",
+      "selectOwner": "Seleziona proprietario",
+      "noOwner": "Nessun proprietario",
+      "description": "Descrizione",
+      "visibleOn": "Visibile dal {date}.",
+      "visibleNow": "Visibile ora.",
+      "saving": "Salvataggio…",
+      "savedWithoutDetails": "{kind, select, priesthood_aaronic {Questa attività è stata salvata senza dettagli sull’ordinazione.} calling {Questa attività è stata salvata senza dettagli sulla chiamata.} calling_release {Questa attività è stata salvata senza dettagli sul rilascio.} member_welcome {Questa attività è stata salvata senza dettagli sull’accoglienza.} other {Questa attività è stata salvata senza dettagli.}}",
+      "errors": {
+        "chooseMember": "Scegli un membro.",
+        "detailsBeforeSave": "Completa i dettagli dell’attività prima di salvare.",
+        "memberName": "Inserisci il nome del membro.",
+        "saveFailed": "Impossibile salvare l’attività."
+      }
+    },
+    "dateFields": {
+      "dueDate": "Data di scadenza",
+      "hideUntil": "Nascondi fino al",
+      "clear": "Cancella",
+      "clearDueDate": "Cancella data di scadenza",
+      "clearHideUntil": "Cancella data di visibilità",
+      "hidePlaceholder": "AAAA-MM-GG o 5d, 2w, 1m",
+      "hideHelp": "Inserisci una data (AAAA-MM-GG) o giorni, settimane o mesi da oggi nel fuso orario del rione (d = giorni, w = settimane, m = mesi).",
+      "hideBlank": "Lascia vuoto per mantenere visibile l’attività.",
+      "errors": {
+        "notDate": "{field} deve essere una data.",
+        "invalidDate": "{field} deve essere una data valida nel formato AAAA-MM-GG.",
+        "positiveAmount": "Usa un numero positivo di giorni, settimane o mesi, ad esempio 5d, 2w o 1m."
+      }
+    },
+    "details": {
+      "select": "Seleziona…",
+      "welcomeReason": "Motivo dell’accoglienza",
+      "name": "Nome",
+      "welcomeReasons": {
+        "moved_in": "Trasferito nel rione",
+        "recent_convert": "Nuovo convertito"
+      },
+      "offices": {
+        "deacon": "Diacono",
+        "teacher": "Insegnante",
+        "priest": "Sacerdote"
+      },
+      "calling": {
+        "organisation": "Organizzazione",
+        "quorum": "Quorum",
+        "noQuorum": "Nessun quorum specifico",
+        "role": "Ruolo",
+        "noRole": "Nessun ruolo predefinito",
+        "ageGroup": "Gruppo di età",
+        "noAgeGroup": "Nessun gruppo di età specifico",
+        "title": "Titolo della chiamata",
+        "titlePlaceholder": "Inserisci un titolo (facoltativo)",
+        "sustainWard": "Sostenere alla riunione sacramentale.",
+        "sustainAgeGroup": "Sostenere nel gruppo di età.",
+        "sustainQuorum": "{quorum, select, deacons {Sostenere nel quorum dei diaconi.} teachers {Sostenere nel quorum degli insegnanti.} priests {Sostenere nel quorum dei sacerdoti.} other {Sostenere nel quorum degli anziani.}}"
+      },
+      "aaronic": {
+        "year": "Anno dell’ordinazione",
+        "noBirthDate": "Nessuna data di nascita registrata. Seleziona l’ufficio.",
+        "turnsAge": "Compie {age} anni nel {year}.",
+        "enterYear": "Inserisci un anno di quattro cifre.",
+        "eligibleFrom": "Può essere ordinato diacono da gennaio {year}.",
+        "office": "Ufficio",
+        "deaconNote": "Conferire il Sacerdozio di Aaronne e ordinare diacono.",
+        "firstConferral": "Primo conferimento",
+        "conferYes": "Sì, conferire e ordinare",
+        "conferNo": "No, solo ordinare"
+      }
+    },
+    "settings": {
+      "title": "Impostazioni attività",
+      "back": "Torna alle attività",
+      "actionFailed": "Azione non riuscita.",
+      "reload": "Ricarica",
+      "taskTypes": "Tipi di attività",
+      "noDbTypes": "Nessun tipo di attività è configurato nel database.",
+      "automatic": "Automatico",
+      "states": "Stati",
+      "noStates": "Nessuno stato è configurato per questo rione.",
+      "typeUpdated": "Tipo di attività aggiornato.",
+      "stateUpdated": "Stato aggiornato.",
+      "closed": "(chiuso)",
+      "owner": "Proprietario",
+      "keepAssignee": "Mantieni l’assegnatario attuale",
+      "keepCurrent": "Mantieni attuale",
+      "callingSustain": "Sostegno",
+      "name": "Nome",
+      "duration": "Durata (min)",
+      "workflowNotes": {
+        "calling": "Il passaggio dell’annuncio si applica ai dirigenti dei giovani sostenuti nel loro quorum o gruppo di età.",
+        "priesthood_aaronic": "Il passaggio dell’ordinazione include il conferimento quando l’attività indica un primo conferimento.",
+        "member_welcome": "La preparazione dipende dal fatto che il membro si sia trasferito o si sia unito di recente alla Chiesa."
+      },
+      "calling": {
+        "title": "Chiamata",
+        "legend": "Sostegno dei dirigenti dei quorum del Sacerdozio di Aaronne",
+        "note": "Le chiamate pianificate e quelle oltre il sostegno mantengono il flusso attuale.",
+        "updated": "Impostazione del sostegno aggiornata.",
+        "saveFailed": "Impossibile salvare l’impostazione.",
+        "choices": {
+          "quorum": {
+            "title": "Nel rispettivo quorum (predefinito)",
+            "description": "Annunciare la chiamata più tardi alla riunione sacramentale."
+          },
+          "ward": {
+            "title": "Alla riunione sacramentale",
+            "description": "Sostenere con il rione o ramo. Nessun annuncio separato."
+          }
+        }
+      }
+    },
+    "errors": {
+      "planChanged": "L’attività non corrisponde più al piano. Controlla il membro e la chiamata in Chiamate.",
+      "rosterChanged": "Le assegnazioni sono cambiate. Esamina il conflitto in Chiamate prima di completare questa attività.",
+      "releaseFirst": "Completa il rilascio della persona attuale prima di completare questa chiamata.",
+      "reviewRelease": "Esamina il rilascio in Chiamate prima di completare questa attività.",
+      "callingsUnchanged": "Attività completata. Le chiamate attuali non sono state modificate perché il membro o la posizione non erano chiari.",
+      "taskNotFound": "Attività non trovata.",
+      "invalidStar": "La stella dell’attività non è valida. Ricarica la pagina e riprova.",
+      "typeNotCreatable": "I tipi di attività non possono essere creati dalle impostazioni.",
+      "stateNotFound": "Stato dell’attività non trovato.",
+      "invalidAssignmentPolicy": "Regola di assegnazione non valida.",
+      "invalidAssignee": "Assegnatario non valido."
+    }
+  },
+  "taskDefaults": {
+    "todo": {
+      "name": "Attività",
+      "states": {
+        "todo": "Da fare",
+        "done": "Fatto"
+      }
+    },
+    "temple_recommend": {
+      "name": "Raccomandazione per il tempio",
+      "states": {
+        "todo": "Colloquio",
+        "organize_stake": "Organizzare con il palo",
+        "stake_interview": "Colloquio con il palo",
+        "print_handout": "Stampare il promemoria",
+        "done": "Fatto"
+      }
+    },
+    "temple_recommend_limited": {
+      "name": "Raccomandazione per il tempio (uso limitato)",
+      "states": {
+        "todo": "Colloquio",
+        "print_handout": "Stampare il promemoria",
+        "done": "Fatto"
+      }
+    },
+    "temple_endowment_living": {
+      "name": "Investitura al tempio (viventi)",
+      "states": {
+        "todo": "Colloquio con il vescovo",
+        "submit_to_stake": "Inviare al palo",
+        "stake_interview": "Colloquio con il palo",
+        "submitted_to_temple": "Inviato al tempio",
+        "done": "Fatto"
+      }
+    },
+    "temple_sealing_living": {
+      "name": "Suggellamento al tempio (viventi)",
+      "states": {
+        "todo": "Colloquio con il vescovo",
+        "submit_to_stake": "Inviare al palo",
+        "stake_interview": "Colloquio con il palo",
+        "submitted_to_temple": "Inviato al tempio",
+        "done": "Fatto"
+      }
+    },
+    "patriarchal_blessing_recommend": {
+      "name": "Raccomandazione per la benedizione patriarcale",
+      "states": {
+        "todo": "Colloquio con il vescovo",
+        "submit_in_system": "Inviare nel sistema",
+        "patriarchal_blessing": "Benedizione patriarcale",
+        "done": "Fatto"
+      }
+    },
+    "child_baptism": {
+      "name": "Battesimo di un bambino",
+      "states": {
+        "todo": "Colloquio",
+        "baptism_confirmation": "Battesimo e confermazione",
+        "in_front_of_ward": "Davanti al rione",
+        "record": "Registrare in LCR",
+        "certificate": "Certificato",
+        "done": "Fatto"
+      }
+    },
+    "child_naming_blessing": {
+      "name": "Imposizione del nome e benedizione di un bambino",
+      "states": {
+        "todo": "Preparare il modulo del bambino",
+        "blessing": "Benedizione",
+        "create_membership_record": "Creare il certificato di appartenenza",
+        "done": "Fatto"
+      }
+    },
+    "missionary_recommendation": {
+      "name": "Raccomandazione missionaria",
+      "states": {
+        "todo": "Preparazione del candidato",
+        "bishop_interview": "Colloquio con il vescovo",
+        "submit_to_stake": "Inviare al palo",
+        "stake_interview": "Colloquio con il palo",
+        "confirm_submitted_by_stake": "Confermare l’invio da parte del palo",
+        "done": "Fatto"
+      }
+    },
+    "youth_interview": {
+      "name": "Colloquio con un giovane",
+      "states": {
+        "todo": "Colloquio",
+        "done": "Fatto"
+      }
+    },
+    "calling": {
+      "name": "Chiamata",
+      "states": {
+        "todo": "Verificare con l’organizzazione",
+        "talk_to_person": "Parlare con la persona",
+        "sustain": "Sostenere davanti al rione",
+        "set_apart": "Mettere a parte",
+        "record": "Registrare in LCR",
+        "announce": "Annunciare alla riunione sacramentale",
+        "done": "Fatto",
+        "sustain_age_group": "Sostenere nel gruppo di età",
+        "sustain_deacons_quorum": "Sostenere nel quorum dei diaconi",
+        "sustain_teachers_quorum": "Sostenere nel quorum degli insegnanti",
+        "sustain_priests_quorum": "Sostenere nel quorum dei sacerdoti",
+        "sustain_elders_quorum": "Sostenere nel quorum degli anziani"
+      }
+    },
+    "calling_release": {
+      "name": "Rilascio",
+      "states": {
+        "todo": "Verificare con l’organizzazione",
+        "talk_to_person": "Parlare con la persona",
+        "in_front_of_ward": "Davanti al rione",
+        "record": "Registrare in LCR",
+        "done": "Fatto"
+      }
+    },
+    "member_welcome": {
+      "name": "Accogliere un membro",
+      "states": {
+        "todo": "Preparare l’accoglienza",
+        "welcome": "Accogliere alla riunione sacramentale",
+        "done": "Fatto",
+        "todo_moved_in": "Ottenere il certificato di appartenenza",
+        "todo_recent_convert": "Verificare battesimo e confermazione"
+      }
+    },
+    "priesthood_aaronic": {
+      "name": "Sacerdozio di Aaronne",
+      "states": {
+        "todo": "Colloquio",
+        "sustain": "Sostenere",
+        "confer_ordain": "(Conferire e) ordinare",
+        "record": "Registrare in LCR",
+        "done": "Fatto",
+        "sustain_sacrament_meeting": "Sostenere alla riunione sacramentale",
+        "confer_ordain_first": "Conferire e ordinare",
+        "ordain": "Ordinare",
+        "in_front_of_ward": "Verificare l’annuncio precedente"
+      }
+    },
+    "priesthood_melchizedek": {
+      "name": "Sacerdozio di Melchisedec",
+      "states": {
+        "todo": "Colloquio",
+        "stake_interview": "Colloquio con il palo",
+        "sustain": "Sostenere alla conferenza di palo",
+        "confer_ordain": "Conferire e ordinare",
+        "report": "Comunicare l’ordinazione al palo",
+        "done": "Fatto"
+      }
+    },
+    "check_in": {
+      "name": "Aggiornamento",
+      "states": {
+        "todo": "Da fare",
+        "done": "Fatto"
+      }
+    }
+  },
+  "leadershipMeetings": {
+    "errors": {
+      "notFound": "Questo elemento non esiste più. Ricarica la pagina.",
+      "invalidDate": "Scegli una data valida tra il 2000 e il 2100.",
+      "wholeNumberRange": "Inserisci un numero intero tra {min} e {max}.",
+      "invalidInput": "Dati non validi.",
+      "textTooLong": "Inserisci un testo di massimo {max} caratteri.",
+      "invalidOrdinal": "Scegli dal primo al quinto, oppure l’ultimo.",
+      "unsupportedRecurrenceVersion": "Versione di ricorrenza non supportata.",
+      "unknownRecurrence": "Ricorrenza sconosciuta.",
+      "dateRangeTooLarge": "L’intervallo di date è troppo ampio.",
+      "instructionsTooLong": "Le istruzioni possono contenere al massimo {max} caratteri.",
+      "assigneeNotInWard": "Responsabile non trovato in questo rione.",
+      "onlyPendingAssigned": "Solo i punti aperti possono essere assegnati.",
+      "invalidAssignment": "Scegli un’assegnazione valida.",
+      "invalidRequestId": "Identificativo della richiesta non valido.",
+      "suggestionAlreadyScheduled": "Questo suggerimento è già programmato. Ripristina il punto rimosso da Ordine del giorno suggerito oppure modifica il punto esistente per cambiarne la ricorrenza.",
+      "onlyPendingEdited": "Solo i punti aperti possono essere modificati.",
+      "chooseEditScope": "Scegli l’ambito della modifica.",
+      "invalidStartTime": "Scegli un’ora di inizio valida.",
+      "chooseWeekdaySchedule": "Scegli un calendario settimanale o mensile per giorno della settimana.",
+      "scheduleOrdinalRange": "I calendari delle riunioni usano dal primo al quarto, oppure l’ultimo giorno della settimana, così che ogni periodo abbia una riunione.",
+      "scheduleStartWithinYear": "Fai iniziare il calendario entro il prossimo anno.",
+      "unknownMeetingType": "Tipo di riunione sconosciuto.",
+      "onlyPlannedStart": "Solo le riunioni in programma possono iniziare.",
+      "meetingReadOnly": "Questa riunione è di sola lettura.",
+      "closeInsteadOfCancel": "Chiudi una riunione iniziata invece di annullarla.",
+      "unknownMeetingOperation": "Operazione sulla riunione sconosciuta.",
+      "chooseUnfinishedHandling": "Scegli cosa fare dei punti non conclusi.",
+      "onlyUnstartedReschedule": "Solo le riunioni non iniziate possono essere riprogrammate.",
+      "chooseFutureDate": "Scegli oggi o una data futura.",
+      "meetingDateTaken": "Esiste già una riunione in quella data.",
+      "discussionNotesTooLong": "Le note della discussione possono contenere al massimo 4000 caratteri.",
+      "discussionNotesConflict": "Le note della discussione sono cambiate in un’altra finestra. Copia la bozza, annulla le modifiche e riapri questo punto per vedere le note più recenti.",
+      "discussionNotesConflictClose": "Le note della discussione sono cambiate in un’altra finestra. Copia la bozza, chiudi e riapri questo punto per vedere le note più recenti.",
+      "agendaChangedFutureOrder": "L’ordine del giorno è cambiato. Ricarica prima di salvarne l’ordine futuro.",
+      "futureOrderTooFew": "Scegli almeno due punti ricorrenti per salvarne l’ordine futuro.",
+      "invalidOutcome": "Esito del punto non valido.",
+      "decisionTooLong": "La decisione può contenere al massimo 4000 caratteri.",
+      "alreadyResolved": "Questo punto è già stato concluso. Ricarica l’ordine del giorno.",
+      "chooseRemovalScope": "Scegli l’ambito della rimozione.",
+      "onlyPendingRemoved": "Solo i punti aperti possono essere rimossi.",
+      "onlyRemovedRestored": "Solo un’occorrenza rimossa può essere ripristinata. Le discussioni concluse restano nella cronologia.",
+      "taskNotFound": "Attività non trovata.",
+      "agendaChangedReorder": "L’ordine del giorno è cambiato. Ricarica prima di riordinare.",
+      "invalidDirection": "Direzione non valida.",
+      "taskTypeUnavailable": "Attiva prima il tipo Attività con un titolo e uno stato iniziale nelle impostazioni delle attività.",
+      "assigneeNotFound": "Responsabile non trovato.",
+      "unknownMeetingAction": "Azione sulla riunione sconosciuta.",
+      "seriesNotFound": "Serie di riunioni non trovata.",
+      "meetingNotFound": "Riunione non trovata.",
+      "itemNotFound": "Punto all’ordine del giorno non trovato.",
+      "discussionNotVisible": "Questa discussione non è più visibile.",
+      "scheduleFutureMeetingFirst": "Programma una riunione futura prima di spostare questo punto.",
+      "requestIdReused": "Identificativo della richiesta non valido: questo identificativo è stato usato per un altro comando di suggerimento.",
+      "suggestionUnavailable": "Suggerimento non disponibile per questa riunione.",
+      "inconsistentTopics": "Questa discussione ha collegamenti agli argomenti incoerenti. Ricarica l’ordine del giorno.",
+      "sharedNotesTooLong": "Le note condivise possono contenere al massimo 4000 caratteri.",
+      "topicNotFound": "Argomento della discussione non trovato.",
+      "sharedNotesConflict": "Le note condivise sono cambiate in un’altra finestra. Copia la bozza, annulla le modifiche e riapri questo punto per vedere le note più recenti."
+    },
+    "titles": {
+      "bishopric": "Vescovato",
+      "branchPresidency": "Presidenza del ramo",
+      "wardCouncil": "Consiglio di rione",
+      "branchCouncil": "Consiglio di ramo"
+    },
+    "view": {
+      "saveError": "Impossibile salvare. Riprova.",
+      "muteAlarm": "Disattiva allarme",
+      "unmuteAlarm": "Riattiva allarme",
+      "rescheduleMeeting": "Riprogramma riunione",
+      "cancelMeeting": "Annulla riunione",
+      "closeMeeting": "Chiudi riunione",
+      "meetingSchedule": "Calendario delle riunioni",
+      "chooseSchedule": "Scegli il calendario delle riunioni",
+      "meetingAndHistory": "Riunione e cronologia",
+      "meetingOption": "{date} · {time} · {status}",
+      "noMeetings": "Nessuna riunione è in programma nei prossimi tre mesi. Usa Calendario delle riunioni per controllare il calendario.",
+      "suggestedAgenda": "Ordine del giorno suggerito",
+      "addRecurring": "Aggiungi punto ricorrente",
+      "noDiscussions": "Nessuna discussione registrata.",
+      "emptyAgenda": "Aggiungi un argomento per iniziare l’ordine del giorno.",
+      "futureOrderSaved": "Ordine dei punti ricorrenti salvato per le prossime riunioni in programma. I punti singoli e la cronologia mantengono la loro posizione.",
+      "saveFutureOrder": "Usa questo ordine per le prossime riunioni",
+      "planned": "<strong>{minutes} min</strong> previsti",
+      "remaining": "<strong>{minutes} min</strong> rimanenti",
+      "finishAround": "Fine verso le {time}"
+    },
+    "minutes": "{minutes} min",
+    "outcome": {
+      "pending": "Aperto",
+      "done": "Completato",
+      "continued": "Proseguito",
+      "deferred": "Spostato",
+      "skipped": "Saltato",
+      "removed": "Rimosso"
+    },
+    "rule": {
+      "once": "Una volta",
+      "everyMeeting": "Ogni riunione",
+      "weeks": "{interval, plural, one {Ogni settimana} other {Ogni # settimane}}, {weekday}",
+      "months": "{interval, plural, one {Ogni mese} other {Ogni # mesi}}, il giorno {day}",
+      "ordinal": "{interval, plural, one {Ogni mese} other {Ogni # mesi}}, {weekdayKey, select, sunday {{ordinal, select, first {la prima} second {la seconda} third {la terza} fourth {la quarta} fifth {la quinta} other {l’ultima}}} other {{ordinal, select, first {il primo} second {il secondo} third {il terzo} fourth {il quarto} fifth {il quinto} other {l’ultimo}}}} {weekday}",
+      "annual": "Ogni anno, il {date}"
+    },
+    "item": {
+      "reorder": "Riordina {title}. Usa i tasti freccia su e giù.",
+      "markDone": "Segna {title} come completato",
+      "discuss": "Discuti {title}",
+      "overdue": "Scaduto",
+      "tasks": "{count, plural, one {# attività di follow-up per {title}} other {# attività di follow-up per {title}}}",
+      "changeAssignee": "Cambia responsabile di {title}",
+      "assignUser": "Assegna un utente a {title}",
+      "assignedTo": "Assegnato a {name}",
+      "open": "Apri {title}",
+      "start": "Avvia {title}"
+    },
+    "editor": {
+      "editTitle": "Modifica punto all’ordine del giorno",
+      "addTitle": "Aggiungi punto all’ordine del giorno",
+      "description": "Mantieni la discussione concentrata su una decisione o un’azione successiva.",
+      "saving": "Salvataggio…",
+      "save": "Salva punto",
+      "topic": "Argomento o domanda",
+      "instructions": "Istruzioni (Markdown)",
+      "plannedMinutes": "Minuti previsti",
+      "editScope": "Ambito della modifica",
+      "editThis": "Modifica questa occorrenza",
+      "editSeries": "Modifica la serie ricorrente",
+      "anchorDate": "Prima scadenza / inizio della ricorrenza",
+      "assignedTo": "Assegnato a",
+      "defaultAssignee": "Responsabile predefinito",
+      "unassigned": "Non assegnato",
+      "placementHelp": "I punti in scadenza vanno all’ultima riunione in programma entro la loro data di scadenza. I punti mancati vanno alla prossima riunione disponibile.",
+      "previewAssigned": "Scadenza {due} · riunione {meeting}",
+      "previewUnassigned": "Scadenza {due} · riunione assegnata quando programmata"
+    },
+    "recurrence": {
+      "kinds": {
+        "once": "Una volta",
+        "everyMeeting": "Ogni riunione",
+        "weeks": "Ogni N settimane",
+        "months": "Giorno del mese",
+        "ordinal": "Giorno della settimana del mese",
+        "annual": "Ogni anno"
+      },
+      "pattern": "Cadenza delle riunioni",
+      "repeat": "Ripeti",
+      "intervalWeeks": "Ogni quante settimane?",
+      "intervalMonths": "Ogni quanti mesi?",
+      "weekday": "Giorno della settimana",
+      "whichWeek": "Quale settimana?",
+      "ordinalOption": "{ordinal, select, first {Primo} second {Secondo} third {Terzo} fourth {Quarto} fifth {Quinto} other {Ultimo}}",
+      "month": "Mese (1–12)",
+      "day": "Giorno del mese",
+      "dayHint": "I mesi più brevi usano il loro ultimo giorno. Il 29 febbraio diventa il 28 febbraio negli anni non bisestili."
+    },
+    "assignment": {
+      "unassigned": "Non assegnato",
+      "assignedToValue": "Assegnato a: {name}",
+      "assignedTo": "Assegnato a",
+      "useDefault": "Usa predefinito ({name})",
+      "useRecurringDefault": "Usa predefinito della ricorrenza ({name})",
+      "thisDiscussionOnly": "Le modifiche valgono solo per questa discussione."
+    },
+    "help": {
+      "label": "Istruzioni della discussione",
+      "title": "Istruzioni",
+      "empty": "Ancora nessuna istruzione. Aggiungile nella configurazione."
+    },
+    "notes": {
+      "meetingLabel": "Note di questa riunione",
+      "meetingPlaceholder": "Decisioni e note di questa riunione…",
+      "meetingHint": "Note solo per questa riunione.",
+      "label": "Note della discussione",
+      "thisMeeting": "Questa riunione",
+      "shared": "Note condivise",
+      "sharedPlaceholder": "Conserva informazioni utili per le prossime riunioni…",
+      "sharedHint": "Note attuali condivise tra tutte le riunioni su questo argomento. Non sono istantanee storiche.",
+      "saving": "Salvataggio…",
+      "unsaved": "Note non salvate",
+      "saved": "Note salvate"
+    },
+    "dialog": {
+      "notesNotSaved": "Le tue note non sono state salvate. Tieni aperta questa finestra e controlla l’errore sopra.",
+      "finishFailed": "Non è stato possibile concludere la discussione. Le tue note sono ancora qui.",
+      "historical": "Discussione passata",
+      "tasks": "Attività di follow-up",
+      "tasksWithCount": "{count, plural, one {Attività di follow-up (#)} other {Attività di follow-up (#)}}",
+      "createOrLink": "Crea o collega attività",
+      "memberTask": "Attività del membro",
+      "taskCompleted": "Completata",
+      "taskOpen": "Aperta",
+      "hideSetup": "Nascondi configurazione",
+      "editSetup": "Modifica configurazione",
+      "saveSetup": "Salva configurazione",
+      "saveClose": "Salva e chiudi",
+      "discard": "Annulla modifiche",
+      "done": "Completato",
+      "continue": "Prosegui nella prossima riunione",
+      "move": "Sposta alla prossima riunione",
+      "skip": "Salta occorrenza"
+    },
+    "tasksForm": {
+      "mode": "Attività",
+      "create": "Crea attività di follow-up",
+      "link": "Collega attività esistente",
+      "action": "Azione da svolgere",
+      "assignedTo": "Assegnato a",
+      "unassigned": "Non assegnato",
+      "existing": "Attività aperta esistente",
+      "untitled": "Attività senza titolo",
+      "saving": "Salvataggio…",
+      "save": "Salva collegamento"
+    },
+    "timer": {
+      "remaining": "Tempo di discussione rimanente",
+      "timeUp": "Il tempo è scaduto. Prolunga o concludi la discussione.",
+      "pause": "Pausa",
+      "resume": "Riprendi",
+      "start": "Avvia",
+      "extendLabel": "{minutes, plural, one {Prolunga di # minuto} other {Prolunga di # minuti}}",
+      "extend": "+{minutes} min",
+      "mute": "Disattiva allarme",
+      "unmute": "Riattiva allarme",
+      "testSound": "Prova suono"
+    },
+    "previous": {
+      "title": "Note delle riunioni precedenti",
+      "loadError": "Impossibile caricare le note precedenti.",
+      "empty": "Nessuna nota di riunioni precedenti per questo argomento.",
+      "loading": "Caricamento delle note precedenti…",
+      "retry": "Ricarica le note precedenti",
+      "more": "Carica altre note"
+    },
+    "quickAdd": {
+      "titleLabel": "Titolo del punto all’ordine del giorno",
+      "placeholder": "Aggiungi punto all’ordine del giorno",
+      "minutesLabel": "Minuti previsti",
+      "minutesUnit": "min",
+      "add": "Aggiungi",
+      "addItem": "Aggiungi punto"
+    },
+    "controls": {
+      "reschedule": "Riprogramma riunione",
+      "close": "Chiudi riunione",
+      "cancel": "Annulla riunione",
+      "rescheduleDescription": "Modifica solo questa riunione. Il suo ordine del giorno viene mantenuto.",
+      "closeDescription": "I punti conclusi restano nella cronologia. Scegli cosa fare delle discussioni non concluse.",
+      "date": "Data della riunione",
+      "startTime": "Ora di inizio",
+      "unfinished": "Punti non conclusi",
+      "defer": "Sposta alla prossima riunione",
+      "skip": "Salta queste occorrenze",
+      "saving": "Salvataggio…"
+    },
+    "removal": {
+      "remove": "Rimuovi punto",
+      "scope": "Rimuovi il punto da",
+      "thisMeeting": "Solo questa riunione",
+      "future": "Questa e le prossime riunioni",
+      "futureHint": "Interrompe questo punto ricorrente e rimuove le sue discussioni in sospeso da questa e dalle prossime riunioni. Discussioni passate, note e attività vengono mantenute.",
+      "thisHint": "Rimuove questa occorrenza. Le occorrenze future, la cronologia delle discussioni, le note e le attività vengono mantenute.",
+      "confirm": "Conferma rimozione",
+      "keep": "Mantieni punto"
+    },
+    "schedule": {
+      "title": "Calendario delle riunioni",
+      "setupTitle": "{kind, select, bishopric {Configura le riunioni del vescovato} branchPresidency {Configura le riunioni della presidenza del ramo} branchCouncil {Configura le riunioni del consiglio di ramo} other {Configura le riunioni del consiglio di rione}}",
+      "description": "Date e orari usano {timeZone}. L’apertura di questa pagina prepara automaticamente i prossimi tre mesi di calendario. Le modifiche riguardano le riunioni non iniziate in quel periodo; le riunioni salvate successive vengono mantenute. Le singole cancellazioni restano eccezioni. Mantieni la data di inizio del calendario per conservare l’attuale schema di ricorrenza.",
+      "starts": "Inizio del calendario",
+      "startTime": "Ora di inizio",
+      "saving": "Salvataggio…",
+      "save": "Salva calendario"
+    },
+    "sound": {
+      "alarmUnavailable": "Il suono dell’allarme non è disponibile. Usa Prova suono per attivarlo.",
+      "unavailable": "Il suono non è disponibile.",
+      "unsupported": "Questo browser non supporta il suono dell’allarme.",
+      "blocked": "Il suono è bloccato. Usa Prova suono per attivarlo.",
+      "enableFailed": "Impossibile attivare il suono.",
+      "playFailed": "Impossibile riprodurre il suono."
+    },
+    "suggestions": {
+      "adding": "Aggiunta…",
+      "itemAdded": "Punto all’ordine del giorno aggiunto.",
+      "agendaAdded": "Ordine del giorno suggerito aggiunto.",
+      "addFailed": "Impossibile aggiungere. Riprova per completare la stessa richiesta.",
+      "title": "Ordine del giorno suggerito",
+      "description": "Usa questo calendario suggerito o seleziona singoli punti. Adatta ogni calendario secondo necessità; gli argomenti mensili e annuali compaiono solo quando programmati, non a ogni riunione.",
+      "addAll": "Aggiungi l’intero ordine del giorno",
+      "about": "Informazioni su {title}",
+      "activeItem": "Il tuo punto “{title}” usa {rule}.",
+      "restoreHint": "L’aggiunta ripristina le modifiche e il calendario salvati.",
+      "editHint": "Modifica la sua configurazione nell’ordine del giorno.",
+      "alreadyScheduledHint": "Già programmato.",
+      "add": "Aggiungi {title}",
+      "restore": "Ripristina punto salvato",
+      "alreadyScheduled": "Già programmato",
+      "addItem": "Aggiungi punto"
+    },
+    "meetingStatus": "{status, select, planned {In programma} active {In corso} closed {Chiusa} cancelled {Annullata} other {{status}}}",
+    "catalog": {
+      "instructions": "{detail}\n\n{frequency, select, handbook {Frequenza indicata nel manuale} other {Cadenza suggerita}}: {rule}. Modifica il calendario per stabilire in quali riunioni compare questo argomento.\n\n[Manuale generale {reference}]({url})",
+      "items": {
+        "prayer": {
+          "title": "Preghiera",
+          "detail": "Invita qualcuno a offrire una preghiera. Le riunioni possono iniziare e terminare con una preghiera."
+        },
+        "spiritual-thought": {
+          "title": "Pensiero spirituale",
+          "detail": "Condividi un breve pensiero sul Vangelo per prepararvi a consigliarvi insieme."
+        },
+        "assignments": {
+          "title": "Decisioni e incarichi precedenti",
+          "detail": "Verificate i progressi e sbloccate il lavoro assegnato."
+        },
+        "upcoming-sundays": {
+          "title": "Prossime domeniche",
+          "detail": "Coordinate le prossime riunioni domenicali, l’insegnamento e le responsabilità delle organizzazioni."
+        },
+        "youth": {
+          "title": "Bambini e giovani",
+          "detail": "Individuate chi ha bisogno di sostegno, la preparazione alle ordinanze e la preparazione missionaria."
+        },
+        "council-youth": {
+          "title": "Bambini, giovani e apprendimento del Vangelo",
+          "detail": "Coordinate il sostegno tra le organizzazioni e affrontate le esigenze di insegnamento che traggono beneficio dall’intero consiglio."
+        },
+        "people": {
+          "title": "Persone e famiglie che hanno bisogno di un aiuto coordinato",
+          "detail": "Scegliete la prossima azione e un responsabile. Evitate i dettagli riservati dei colloqui."
+        },
+        "callings": {
+          "title": "Chiamate",
+          "detail": "Consigliatevi sulle chiamate e sui rilasci necessari e assegnate le azioni successive."
+        },
+        "ordinances": {
+          "title": "Ordinanze",
+          "detail": "Verificate la preparazione alle ordinanze e assegnate le azioni successive necessarie. Mantenete riservati i dettagli dei colloqui."
+        },
+        "finance": {
+          "title": "Confermare la verifica finanziaria mensile",
+          "detail": "Il vescovo e l’archivista esaminano gli estratti conto ogni mese. Discutete qui le eccezioni; questo ordine del giorno non sostituisce la loro verifica. Il 15 è una data suggerita modificabile."
+        },
+        "report": {
+          "title": "Preparazione del rapporto trimestrale",
+          "detail": "Esaminatelo con l’archivista prima dell’invio. Scegli una data abbastanza anticipata da consentire correzioni prima del 15 successivo a ogni trimestre."
+        },
+        "ministering": {
+          "title": "Seguito del coordinamento trimestrale del ministero",
+          "detail": "Organizza le riunioni trimestrali separate con il presidente del quorum degli anziani e la presidentessa della Società di Soccorso e dai loro seguito."
+        },
+        "budget": {
+          "title": "Preparazione del bilancio annuale",
+          "detail": "Preparate il bilancio annuale con i dirigenti delle organizzazioni e concordate priorità e risorse."
+        },
+        "annual-calendar": {
+          "title": "Preparazione del calendario annuale",
+          "detail": "Coordinate le attività del prossimo anno con i dirigenti delle organizzazioni e assegnate le responsabilità di preparazione."
+        },
+        "tithing": {
+          "title": "Organizzazione della dichiarazione della decima",
+          "detail": "Preparate l’organizzazione e gli incarichi annuali."
+        },
+        "audit": {
+          "title": "Seguito della revisione finanziaria",
+          "detail": "Preparatevi alle revisioni semestrali e risolvete le correzioni. Adatta localmente le date suggerite."
+        },
+        "gospel": {
+          "title": "Condividere il Vangelo e rafforzare i membri",
+          "detail": "Coordinate il sostegno alle persone che ricevono le lezioni e ai membri nuovi o che ritornano. Il manuale prevede discussioni regolari; la cadenza settimanale è un suggerimento."
+        },
+        "temple": {
+          "title": "Piano per il tempio e la storia familiare",
+          "detail": "Riferite i progressi, individuate il sostegno necessario e aggiornate le azioni."
+        },
+        "self-reliance": {
+          "title": "Autosufficienza, servizio e preparazione",
+          "detail": "Coordinate l’aiuto per lavoro, istruzione e sostegno pratico tra le organizzazioni."
+        },
+        "priorities": {
+          "title": "Rivedere le priorità locali e i piani del rione",
+          "detail": "Usate le informazioni utili dei rapporti e le esigenze del ministero per adattare il sostegno. Concentratevi sulle questioni che richiedono un impegno comune."
+        },
+        "presentation": {
+          "title": "Preparazione della presentazione della Primaria",
+          "detail": "Coordinate una presentazione annuale con la presidenza della Primaria e assegnate la preparazione. Scegli la data localmente."
+        },
+        "conference": {
+          "title": "Preparazione della conferenza di rione o di ramo",
+          "detail": "Preparatevi con i dirigenti del palo e adatta questa data suggerita al calendario della conferenza."
+        },
+        "annual-plans": {
+          "title": "Aggiornare i piani e le attività principali",
+          "detail": "Coordinate le priorità e la preparazione per il prossimo anno."
+        }
+      }
+    }
+  },
+  "sundayMeetings": {
+    "items": {
+      "hymn": "Inno",
+      "prayer": "Preghiera",
+      "talk": "Discorso",
+      "sacrament_blessing": "Benedizione del sacramento",
+      "sacrament_passing": "Distribuzione del sacramento",
+      "musical_number": "Numero musicale",
+      "primary_presentation": "Presentazione della Primaria",
+      "sustain": "Sostegno",
+      "calling_release": "Rilascio da una chiamata",
+      "priesthood_aaronic_inform": "Informazione sul Sacerdozio di Aaronne",
+      "child_naming_blessing": "Attribuzione del nome e benedizione di un bambino",
+      "member_welcome": "Benvenuto a un membro",
+      "convert_confirmation": "Confermazione di un convertito",
+      "announcement": "Annuncio",
+      "ward_business": "Affari del rione",
+      "custom_program": "Punto del programma personalizzato",
+      "transition": "Transizione",
+      "conductor_text": "Testo per chi dirige",
+      "leader": "Dirige",
+      "organist": "Organista",
+      "music_conductor": "Direzione musicale",
+      "visitor": "Visitatore",
+      "presiding": "Presiede"
+    },
+    "sections": {
+      "participants": "Partecipanti",
+      "opening": "Apertura",
+      "business": "Affari del rione",
+      "sacrament": "Sacramento",
+      "program": "Programma",
+      "closing": "Chiusura"
+    },
+    "slots": {
+      "opening_hymn": "Inno d’apertura",
+      "opening_prayer": "Preghiera d’apertura",
+      "sacrament_hymn": "Inno sacramentale",
+      "sacrament_blessing": "Benedizione del sacramento",
+      "sacrament_passing": "Distribuzione del sacramento",
+      "interlude": "Inno intermedio",
+      "primary_presentation": "Presentazione della Primaria",
+      "closing_hymn": "Inno di chiusura",
+      "closing_prayer": "Preghiera di chiusura"
+    },
+    "meetingTypes": {
+      "sacrament": "Riunione sacramentale",
+      "fast_testimony": "Digiuno e testimonianza",
+      "ward_conference": "Conferenza di rione",
+      "childrens_sacrament_presentation": "Presentazione dei bambini alla riunione sacramentale",
+      "stake_conference": "Conferenza di palo",
+      "general_conference": "Conferenza generale"
+    },
+    "welcomeReasons": {
+      "moved_in": "Trasferito nel rione",
+      "recent_convert": "Nuovo convertito"
+    },
+    "editors": {
+      "speaker": "Oratore",
+      "talkTopic": "Argomento del discorso",
+      "itemDetails": "Dettagli del punto",
+      "addTopic": "Aggiungi argomento",
+      "addDetails": "Aggiungi dettagli",
+      "editDetails": "Modifica dettagli",
+      "updateFailed": "Impossibile aggiornare il punto all’ordine del giorno.",
+      "editLabel": "Modifica {label}: {value}"
+    },
+    "itemActions": {
+      "reorderFailed": "Impossibile riordinare l’ordine del giorno.",
+      "recordWelcomeFailed": "Impossibile registrare il benvenuto.",
+      "markWelcomed": "Segna come accolto",
+      "removeTask": "Rimuovi l’attività da questa domenica",
+      "removeTaskFailed": "Impossibile rimuovere l’attività.",
+      "moveTaskNext": "Sposta l’attività alla domenica successiva",
+      "moveTaskNextTitle": "Sposta l’attività alla prossima domenica locale",
+      "moveTaskFailed": "Impossibile spostare l’attività.",
+      "moveEarlier": "Sposta su il punto all’ordine del giorno",
+      "moveLater": "Sposta giù il punto all’ordine del giorno",
+      "more": "Altre azioni sul punto all’ordine del giorno",
+      "moveToSection": "Sposta nella sezione",
+      "delete": "Elimina il punto all’ordine del giorno",
+      "deleteFailed": "Impossibile eliminare il punto all’ordine del giorno."
+    },
+    "hymns": {
+      "musicalNumber": "Numero musicale",
+      "addHymn": "+ Aggiungi inno",
+      "updateFailed": "Impossibile aggiornare l’inno.",
+      "editMusicalNumberLabel": "Modifica numero musicale: {label}",
+      "selectHymnLabel": "Scegli inno: {label}",
+      "selectHymn": "Scegli inno",
+      "description": "Inserisci il numero di un inno. Premi Invio per sceglierlo.",
+      "descriptionWithMusical": "Inserisci il numero di un inno. Premi Invio per sceglierlo. Oppure scrivi i dettagli del numero musicale e i nomi degli esecutori. Scegli l’ultimo suggerimento per salvare il testo come numero musicale.",
+      "inputLabel": "Numero dell’inno",
+      "inputLabelWithMusical": "Numero dell’inno o numero musicale",
+      "placeholder": "Inserisci il numero dell’inno…",
+      "placeholderWithMusical": "Numero dell’inno o dettagli del numero musicale…",
+      "listLabel": "Inni",
+      "titleUnavailable": "Inno {number} — titolo non disponibile",
+      "enterToAddMusical": "Invio per aggiungere un numero musicale",
+      "empty": "Inserisci un numero di inno intero da 1 a 9999.",
+      "emptyWithMusical": "Inserisci il numero di un inno o i dettagli di un numero musicale.",
+      "lastSung": "Ultima volta cantato: {date}",
+      "neverSung": "Ultima volta cantato: mai registrato",
+      "clear": "Cancella",
+      "saving": "Salvataggio…",
+      "addMusicalNumber": "Aggiungi numero musicale"
+    },
+    "people": {
+      "updateFailed": "Impossibile aggiornare {label}.",
+      "add": "Aggiungi: {label}",
+      "edit": "Modifica {label}: {name}",
+      "remove": "Rimuovi {name} ({label})",
+      "description": "Cerca membri o scrivi un nome. Premi Invio per aggiungere.",
+      "nameLabel": "Nome ({label})",
+      "placeholder": "Cerca membri o inserisci un nome…",
+      "listLabel": "Persone",
+      "excluded": "Escluso per impostazione predefinita",
+      "enterToAddNonMember": "Invio per aggiungere una persona non membro",
+      "empty": "Scrivi un nome per aggiungere una persona.",
+      "history": "Ultima volta: {last} · Prossima volta: {next}",
+      "never": "Mai",
+      "none": "Nessuna",
+      "adding": "Aggiunta in corso…",
+      "addPerson": "Aggiungi persona"
+    },
+    "historyCard": {
+      "title": "Cronologia degli incarichi",
+      "description": "I membri con l’ultimo discorso o l’ultima preghiera più lontani nel tempo, o che non ne hanno mai avuti, compaiono per primi.",
+      "past": "Discorso: {talk} | Preghiera: {prayer}",
+      "upcoming": "In programma: {date}",
+      "never": "Mai",
+      "none": "Nessuno"
+    },
+    "leading": {
+      "transition": "Transizione dell’ordine del giorno",
+      "welcomed": "Accolto",
+      "tooYoung": "Questo membro è troppo giovane per l’ufficio scelto nell’anno previsto. Controlla l’ufficio e l’anno di ordinazione in Attività prima del voto.",
+      "hymnNumber": "Inno {number}",
+      "noHymn": "Nessun inno scelto",
+      "previousSunday": "Domenica precedente",
+      "nextSunday": "Domenica successiva",
+      "leadingMode": "Modalità di conduzione",
+      "noLocalAgenda": "Nessun ordine del giorno locale",
+      "noLocalAgendaDescription": "{type} viene registrata solo con data e tipo.",
+      "chooseLeader": "Scegli chi dirige la riunione",
+      "chooseLeaderDescription": "Una riunione locale ha bisogno di una persona che la diriga prima di essere pronta.",
+      "agenda": "Ordine del giorno",
+      "meetingContext": "Contesto della riunione",
+      "meetingLeader": "Chi dirige la riunione"
+    },
+    "addItem": {
+      "failed": "Impossibile aggiungere il punto all’ordine del giorno.",
+      "title": "Aggiungi punto: {section}",
+      "type": "Tipo di punto",
+      "hymnNumber": "Numero dell’inno",
+      "details": "Dettagli",
+      "musicalPlaceholder": "Dettagli del numero musicale e nomi degli esecutori",
+      "detailsPlaceholder": "Dettagli facoltativi",
+      "submit": "Aggiungi punto"
+    },
+    "script": {
+      "editMode": "Modalità modifica",
+      "showDetailed": "Mostra il testo dettagliato da leggere",
+      "showNotes": "Mostra note brevi"
+    },
+    "history": {
+      "title": "Cronologia degli incarichi",
+      "description": "Incarico più recente, dal più vecchio. Include gli incarichi futuri. Solo membri attuali. I membri con un tag Escludi per impostazione predefinita sono nascosti.",
+      "member": "Membro",
+      "allMembers": "Tutti i membri",
+      "search": "Cerca membri",
+      "searchPlaceholder": "Cerca membri…",
+      "noMembers": "Nessun membro trovato.",
+      "includeNever": "Includi in ogni elenco i membri senza incarichi registrati",
+      "prayers": "Preghiere",
+      "talks": "Discorsi",
+      "prayersCount": "{count, plural, one {Preghiere (#)} other {Preghiere (#)}}",
+      "talksCount": "{count, plural, one {Discorsi (#)} other {Discorsi (#)}}",
+      "upcoming": "In programma",
+      "neverRecorded": "Mai registrato",
+      "emptyTitle": "Nessun membro da mostrare",
+      "emptyAll": "Nessun membro attuale idoneo.",
+      "emptyPrayers": "Nessun membro idoneo ha preghiere registrate.",
+      "emptyTalks": "Nessun membro idoneo ha discorsi registrati."
+    },
+    "reload": "Ricarica",
+    "businessTasks": {
+      "available": "{count, plural, one {Attività disponibili (#)} other {Attività disponibili (#)}}",
+      "empty": "Nessuna attività disponibile per questa riunione.",
+      "listLabel": "Attività disponibili per gli affari del rione",
+      "movesFrom": "Spostata dal {date}",
+      "addLabel": "Aggiungi attività: {name}",
+      "addFailed": "Impossibile aggiungere l’attività.",
+      "add": "Aggiungi"
+    },
+    "carryForward": {
+      "moved": "Spostato al {date}.",
+      "failed": "Impossibile rinviare il punto.",
+      "label": "Rinvia",
+      "title": "Rinviare questo punto?",
+      "description": "Il punto, l’attività collegata e le persone associate verranno spostati alla prossima riunione sacramentale locale idonea.",
+      "submit": "Sposta punto"
+    },
+    "information": {
+      "saveFailed": "Impossibile salvare le informazioni.",
+      "add": "Aggiungi informazioni",
+      "label": "Informazioni sulla riunione del {date}"
+    },
+    "settings": {
+      "failed": "Impossibile aggiornare le impostazioni del rione.",
+      "button": "Impostazioni",
+      "title": "Impostazioni della riunione sacramentale",
+      "contentLocale": "Lingua dei contenuti del rione",
+      "contentLocaleDescription": "Codice della lingua (ad esempio en o it-CH) per gli inni e il testo di conduzione. La tua lingua dell’interfaccia si imposta nel tuo profilo.",
+      "timeZone": "Fuso orario del rione"
+    },
+    "typePicker": {
+      "triggerLabel": "Tipo di riunione del {date}: {type}",
+      "label": "Tipo di riunione",
+      "search": "Cerca tipi di riunione",
+      "searchPlaceholder": "Cerca tipi di riunione…",
+      "empty": "Nessun tipo di riunione corrispondente."
+    },
+    "schedule": {
+      "title": "Riunione sacramentale",
+      "range": "Dal {start} al {end}",
+      "earlier": "Precedenti",
+      "later": "Successive",
+      "upcomingShort": "Prossima riunione",
+      "upcoming": "Apri la prossima riunione",
+      "emptyTitle": "Ancora nessuna riunione sacramentale",
+      "emptyDescription": "Avvia il calendario salvato con la domenica attuale o la prossima del rione.",
+      "startFailed": "Impossibile avviare il calendario delle domeniche.",
+      "addCurrent": "Aggiungi la domenica attuale",
+      "keyboardHelp": "Usa i tasti freccia per spostarti. Scrivi per iniziare una voce oppure premi Invio per modificare la cella selezionata.",
+      "columns": {
+        "date": "Data",
+        "type": "Tipo",
+        "leading": "Dirige",
+        "organists": "Organista/i",
+        "conductors": "Direzione musicale",
+        "openingHymn": "Inno d’apertura",
+        "sacramentHymn": "Inno sacramentale",
+        "interludeHymn": "Inno intermedio",
+        "closingHymn": "Inno di chiusura",
+        "information": "Informazioni",
+        "openingPrayer": "Preghiera d’apertura",
+        "closingPrayer": "Preghiera di chiusura",
+        "speaker": "Oratore {number}"
+      },
+      "addBefore": "Aggiungi una domenica prima della prima riunione",
+      "addAfter": "Aggiungi una domenica dopo l’ultima riunione",
+      "extendFailed": "Impossibile estendere il calendario delle domeniche.",
+      "addSunday": "Aggiungi domenica",
+      "gridLabel": "Calendario delle riunioni sacramentali",
+      "typeFailed": "Impossibile aggiornare il tipo di riunione.",
+      "leaderLabel": "Chi dirige la riunione"
+    },
+    "participantRole": {
+      "label": "Ruolo (facoltativo)",
+      "edit": "Modifica ruolo",
+      "add": "Aggiungi ruolo"
+    },
+    "errors": {
+      "adjacentConductorText": "Due testi per chi dirige non possono essere consecutivi.",
+      "blessingMax": "La benedizione del sacramento ammette al massimo due persone.",
+      "cannotCarryForward": "Questo punto all’ordine del giorno non può essere rinviato.",
+      "cannotMoveThere": "Questa voce non può essere spostata in quella posizione.",
+      "clearAgendaBeforeConference": "Svuota l’ordine del giorno locale prima di passare a una conferenza.",
+      "clearSlotInsteadOfDelete": "Svuota la voce standard invece di eliminarla.",
+      "conferenceNoAgenda": "Le conferenze non hanno un ordine del giorno locale.",
+      "conferenceNoInformation": "Le conferenze non hanno informazioni locali sulla riunione.",
+      "contentLocaleInvalid": "La lingua dei contenuti deve essere un codice di lingua BCP 47 valido.",
+      "contentLocaleRequired": "La lingua dei contenuti è obbligatoria.",
+      "hymnNumberRange": "Il numero dell’inno deve essere un numero intero tra 1 e {max}.",
+      "informationTooLong": "Le informazioni sulla riunione possono contenere al massimo {max} caratteri.",
+      "invalidDate": "La data non è una data di calendario valida.",
+      "invalidDateFormat": "La data deve usare il formato YYYY-MM-DD.",
+      "invalidItem": "Punto all’ordine del giorno non valido.",
+      "invalidMeetingType": "Tipo di riunione non valido.",
+      "invalidMove": "Spostamento nell’ordine del giorno non valido.",
+      "invalidRange": "L’inizio del periodo del calendario deve precederne la fine.",
+      "invalidSlot": "Voce standard non valida.",
+      "invalidTimeZone": "Il fuso orario del rione deve essere un fuso orario IANA valido.",
+      "itemInvalidSection": "Il punto all’ordine del giorno ha una sezione non valida.",
+      "itemInvalidType": "Il punto all’ordine del giorno ha un tipo non valido.",
+      "itemNotAllowedInSection": "Questo tipo di punto non può essere aggiunto alla sezione scelta.",
+      "itemNotFound": "Punto all’ordine del giorno non trovato.",
+      "itemTextTooLong": "Il testo del punto può contenere al massimo {max} caratteri.",
+      "leaderExists": "Questa riunione ha già una persona che la dirige.",
+      "meetingInvalidType": "La riunione ha un tipo non valido.",
+      "meetingNotFound": "Riunione sacramentale non trovata.",
+      "memberNotInWard": "Il membro scelto non appartiene a questo rione.",
+      "memberOrName": "Scegli un membro del rione oppure un nome in testo libero.",
+      "nameTooLong": "Il nome in testo libero può contenere al massimo {max} caratteri.",
+      "noLaterMeeting": "Impossibile trovare una riunione sacramentale locale successiva.",
+      "noUpcomingMeeting": "Impossibile trovare una prossima riunione sacramentale locale.",
+      "notFound": "Questo elemento non esiste più. Ricarica la pagina.",
+      "notSunday": "La data di una riunione sacramentale deve cadere di domenica.",
+      "nothingToExtend": "Non c’è alcuna riunione sacramentale salvata da estendere.",
+      "participantSection": "I ruoli dei partecipanti vanno nella sezione Partecipanti.",
+      "positionNotInSection": "La posizione scelta non appartiene a questa sezione.",
+      "presidingExists": "Questa riunione ha già un’autorità che presiede.",
+      "scheduleAlreadyPersisted": "Il calendario delle domeniche contiene già una riunione salvata.",
+      "selectPerson": "Scegli una persona.",
+      "selectSacramentAssignment": "Scegli un incarico per il sacramento.",
+      "selectTasks": "Scegli almeno un’attività.",
+      "selectWelcomeTask": "Scegli un’attività di benvenuto collegata.",
+      "slotKeepsType": "Una voce standard deve mantenere il suo tipo di punto.",
+      "slotNotAvailable": "Questa voce standard non è disponibile per questo tipo di riunione.",
+      "slotRequired": "È obbligatoria una chiave di voce standard.",
+      "taskAlreadyOnAgenda": "Questa attività è già all’ordine del giorno della riunione.",
+      "taskAlreadyOnTargetAgenda": "Questa attività è già all’ordine del giorno di quella riunione.",
+      "taskInvalidItemType": "Lo stato dell’attività ha un tipo di punto della riunione sacramentale non valido.",
+      "taskItemFromSuggestion": "I punti collegati a un’attività devono essere aggiunti da un’attività suggerita.",
+      "taskItemKeepsType": "Un punto collegato a un’attività deve mantenere il suo tipo di presentazione.",
+      "taskNotFound": "Attività non trovata in questo rione.",
+      "taskNotSuggested": "L’attività non è attualmente suggerita per una riunione sacramentale.",
+      "transitionEmpty": "Una transizione non può contenere testo, persone o metadati.",
+      "wardNotFound": "Rione non trovato.",
+      "welcomeMoved": "Questo benvenuto è stato spostato a un’altra domenica. Ricarica l’ordine del giorno.",
+      "welcomeNotReady": "Questa attività non è più pronta per un benvenuto.",
+      "welcomeReasonMissing": "Imposta prima il motivo del benvenuto in Attività.",
+      "welcomeRecorded": "Questo benvenuto è già registrato."
+    }
+  },
+  "emails": {
+    "login": {
+      "subject": "Il tuo codice di accesso a Wardly",
+      "greeting": "Ciao {name},",
+      "codeIntro": "Usa questo codice per accedere a Wardly:",
+      "linkIntro": "Oppure fai clic su questo link per accedere direttamente:",
+      "expiry": "{minutes, plural, one {Il codice e il link scadono tra # minuto.} other {Il codice e il link scadono tra # minuti.}}",
+      "ignore": "Se non hai richiesto l’accesso, puoi ignorare questa email."
+    },
+    "taskDigest": {
+      "subject": "Le tue attività della domenica — {ward} — {date}",
+      "heading": "Le tue attività della domenica",
+      "schedule": "Domenica {date} · {time} ({timeZone})",
+      "intro": "{ward} — domenica {date}. La riunione sacramentale inizia alle {time} ({timeZone}).",
+      "greeting": "Ciao {name},",
+      "summary": "{count, plural, one {Hai # attività non completata.} other {Hai # attività non completate.}}",
+      "meetingStart": "La riunione sacramentale inizia alle {time}.",
+      "viewTasks": "Visualizza attività",
+      "viewTasksText": "Visualizza attività: {url}",
+      "due": "Scadenza: {date}",
+      "type": "Tipo: {type}",
+      "status": "Stato: {state} ({progress})",
+      "progress": "{percent}%",
+      "assignedTo": "Assegnata a {name}",
+      "unassigned": "Non assegnata",
+      "footer": "Le attività sono raggruppate per argomento, con quelle più avanzate per prime in ogni gruppo.",
+      "groups": {
+        "temple": "Tempio",
+        "priesthood": "Sacerdozio",
+        "callings": "Chiamate",
+        "interviews": "Colloqui e raccomandazioni",
+        "children": "Bambini e ordinanze",
+        "other": "Altre attività"
+      }
+    }
+  }
+}

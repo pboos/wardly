@@ -4,15 +4,17 @@ import { revalidateMemberViews } from "@/lib/members/revalidate";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
+import { ActionError } from "@/lib/actions/action-error";
+import { getServerTranslator } from "@/lib/i18n/server-translator";
 
-function validateIds(value: unknown, limit: number): string[] {
+function validateIds(value: unknown, limit: number, message: string): string[] {
   if (
     !Array.isArray(value) ||
     !value.length ||
     value.length > limit ||
     value.some((id) => typeof id !== "string" || !id.trim() || id.length > 100)
   ) {
-    throw new Error("Invalid selection.");
+    throw new ActionError(message);
   }
   return [...new Set(value)];
 }
@@ -24,10 +26,11 @@ export async function bulkUpdateMemberTags(
   operation: "add" | "remove",
 ) {
   return authenticatedAction(identity, async (user) => {
-    const members = validateIds(memberIds, 2000);
-    const tags = validateIds(tagIds, 50);
+    const t = await getServerTranslator("members.errors");
+    const members = validateIds(memberIds, 2000, t("invalidSelection"));
+    const tags = validateIds(tagIds, 50, t("invalidSelection"));
     if (operation !== "add" && operation !== "remove")
-      throw new Error("Invalid operation.");
+      throw new ActionError(t("invalidOperation"));
 
     await prisma.$transaction(
       async (tx) => {
@@ -38,9 +41,7 @@ export async function bulkUpdateMemberTags(
           where: { id: { in: tags }, ward_id: user.ward_id },
         });
         if (memberCount !== members.length || tagCount !== tags.length) {
-          throw new Error(
-            "Some members or tags are unavailable. Reload the list.",
-          );
+          throw new ActionError(t("someUnavailable"));
         }
         // Bound SQL parameter counts while keeping every batch in one transaction.
         for (let offset = 0; offset < members.length; offset += 100) {

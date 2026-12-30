@@ -1,3 +1,4 @@
+import { LeadershipError } from "./error";
 export type CalendarRule =
   | { version: 1; kind: "once" }
   | { version: 1; kind: "every_meeting" }
@@ -21,7 +22,7 @@ export function dateString(value: unknown): string {
     value < "2000-01-01" ||
     value > "2100-12-31"
   )
-    throw new Error("Choose a valid date between 2000 and 2100.");
+    throw new LeadershipError("invalidDate", "Choose a valid date between 2000 and 2100.");
   return value;
 }
 export function integer(value: unknown, min: number, max: number): number {
@@ -31,27 +32,27 @@ export function integer(value: unknown, min: number, max: number): number {
     value < min ||
     value > max
   )
-    throw new Error(`Enter a whole number between ${min} and ${max}.`);
+    throw new LeadershipError("wholeNumberRange", `Enter a whole number between ${min} and ${max}.`, { min, max });
   return value;
 }
 export function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value))
-    throw new Error("Invalid input.");
+    throw new LeadershipError("invalidInput", "Invalid input.");
   return value as Record<string, unknown>;
 }
 export function text(value: unknown, max = 200): string {
   if (typeof value !== "string" || !value.trim() || value.trim().length > max)
-    throw new Error(`Enter text of at most ${max} characters.`);
+    throw new LeadershipError("textTooLong", `Enter text of at most ${max} characters.`, { max });
   return value.trim();
 }
 function ordinal(value: unknown): number {
   const n = integer(value, -1, 5);
-  if (n === 0) throw new Error("Choose first through fifth, or last.");
+  if (n === 0) throw new LeadershipError("invalidOrdinal", "Choose first through fifth, or last.");
   return n;
 }
 export function parseRule(value: unknown): CalendarRule {
   const r = object(value);
-  if (r.version !== 1) throw new Error("Unsupported recurrence version.");
+  if (r.version !== 1) throw new LeadershipError("unsupportedRecurrenceVersion", "Unsupported recurrence version.");
   switch (r.kind) {
     case "once":
     case "every_meeting":
@@ -86,7 +87,7 @@ export function parseRule(value: unknown): CalendarRule {
         day: integer(r.day, 1, 31),
       };
     default:
-      throw new Error("Unknown recurrence.");
+      throw new LeadershipError("unknownRecurrence", "Unknown recurrence.");
   }
 }
 export function addDays(date: string, days: number): string {
@@ -171,7 +172,7 @@ export function datesBetween(
   to: string,
 ): string[] {
   if (new Date(to).getTime() - new Date(from).getTime() > 366 * 12 * 86400000)
-    throw new Error("Date range is too large.");
+    throw new LeadershipError("dateRangeTooLarge", "Date range is too large.");
   const result: string[] = [];
   for (
     let date = from < anchor ? anchor : from;
@@ -193,29 +194,4 @@ export function assignMeeting(
   const before = available.filter((m) => m.date <= due).at(-1);
   if (before?.status === "planned") return before;
   return available.find((m) => m.date > due && m.status === "planned");
-}
-export function ruleLabel(rule: CalendarRule): string {
-  const weekdays = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
-  switch (rule.kind) {
-    case "once":
-      return "One-time";
-    case "every_meeting":
-      return "Every meeting";
-    case "weeks":
-      return `Every ${rule.interval} week(s), ${weekdays[rule.weekday]}`;
-    case "months":
-      return `Every ${rule.interval} month(s), day ${rule.day}`;
-    case "ordinal":
-      return `Every ${rule.interval} month(s), ${rule.ordinal === -1 ? "last" : rule.ordinal} ${weekdays[rule.weekday]}`;
-    case "annual":
-      return `Yearly, ${rule.month}/${rule.day}`;
-  }
 }

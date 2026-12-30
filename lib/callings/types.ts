@@ -1,3 +1,5 @@
+import type { TaskStateLabelType } from "@/lib/tasks/labels";
+
 export type PdfRow = {
   organisation: string;
   group: string;
@@ -37,7 +39,14 @@ export type Change = {
   replaced: boolean;
   pray: boolean;
   memo: string;
-  task: { id: string; status: string; assignee: string | null } | null;
+  task: {
+    id: string;
+    state: string;
+    /** Stored English label; render `taskStateLabel(labelType, state, t)` when `labelType` is set. */
+    status: string;
+    labelType: TaskStateLabelType | null;
+    assignee: string | null;
+  } | null;
 };
 export type Variant = { year: number; id: string; name: string; changes: Change[] };
 export type Board = {

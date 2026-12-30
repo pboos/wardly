@@ -1,4 +1,5 @@
 import "server-only";
+import { ActionError } from "@/lib/actions/action-error";
 import { getSessionUser } from "@/lib/auth/dal";
 import {
   sameIdentity,
@@ -20,5 +21,10 @@ export async function authenticatedAction<T>(
   if (!sameIdentity(expected, { userId: user.id, wardId: user.ward_id })) {
     return { ok: false, authError: "session_changed" };
   }
-  return { ok: true, data: await operation(user) };
+  try {
+    return { ok: true, data: await operation(user) };
+  } catch (error) {
+    if (error instanceof ActionError) return { ok: false, error: error.message };
+    throw error;
+  }
 }

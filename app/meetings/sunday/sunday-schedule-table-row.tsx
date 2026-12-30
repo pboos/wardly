@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
 import { ScheduleCell } from "./sunday-schedule-cell";
 import { TableRow } from "@/components/ui/table";
 import type {
@@ -20,7 +22,6 @@ import { MeetingPeopleCell } from "./sunday-meeting-people-cell";
 import { MeetingTypePicker } from "./sunday-meeting-type-picker";
 import { PrayerCell } from "./sunday-prayer-cell";
 import { SpeakerCell } from "./sunday-speaker-cell";
-import { formatDate } from "./sunday-schedule-format";
 
 /** One Sunday in the shared desktop and mobile planner. */
 export function ScheduleTableRow({
@@ -40,6 +41,8 @@ export function ScheduleTableRow({
     updateSundayMeetingTypeAction,
   );
 
+  const t = useTranslations("sundayMeetings.schedule");
+  const { calendar } = useFormatDate();
   const local = isLocalMeetingType(meeting.type);
   const displayState = getSundayScheduleDisplayState(
     meeting.type,
@@ -69,10 +72,7 @@ export function ScheduleTableRow({
           className="underline-offset-4 hover:underline"
           href={`/meetings/sunday/${meeting.date}`}
         >
-          <time dateTime={meeting.date}>
-            <span className="sm:hidden">{formatDate(meeting.date, true)}</span>
-            <span className="hidden sm:inline">{formatDate(meeting.date)}</span>
-          </time>
+          <time dateTime={meeting.date}>{calendar(meeting.date, "short")}</time>
         </Link>
       </ScheduleCell>
       <ScheduleCell>
@@ -81,7 +81,7 @@ export function ScheduleTableRow({
           onChange={(type) =>
             run(
               () => updateSundayMeetingType(meeting.id, type),
-              "Could not update meeting type.",
+              t("typeFailed"),
             )
           }
         />

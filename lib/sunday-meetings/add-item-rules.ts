@@ -31,6 +31,31 @@ export function canAddAgendaItem(
   return ADD_ITEM_SECTIONS[type]?.includes(section) ?? false;
 }
 
+const CONTENTLESS_ADD_ITEM_TYPES: readonly SundayMeetingItemType[] = [
+  "hymn",
+  "prayer",
+  "sacrament_blessing",
+  "sacrament_passing",
+  "transition",
+  "convert_confirmation",
+  "child_naming_blessing",
+];
+
+export function addItemSupportsContent(type: SundayMeetingItemType): boolean {
+  return !CONTENTLESS_ADD_ITEM_TYPES.includes(type);
+}
+
+/**
+ * Stored content for a new extra item. Empty drafts stay null so no UI-language
+ * label is persisted; displays and the leading script supply their own fallback.
+ */
+export function addItemContent(
+  type: SundayMeetingItemType,
+  draft: string,
+): string | null {
+  return addItemSupportsContent(type) ? draft.trim() || null : null;
+}
+
 export function addableAgendaItemTypes(section: SundayMeetingSection) {
   return SUNDAY_MEETING_ITEM_TYPES.filter((type) =>
     canAddAgendaItem(type, section),

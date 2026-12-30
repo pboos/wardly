@@ -1,5 +1,6 @@
 import type { SundayStandardSlot } from "./templates.ts";
 import type { TaskDetails, WelcomeDetails } from "@/lib/tasks/details";
+import type { TaskType } from "@/lib/tasks/types";
 
 export const SUNDAY_MEETING_TYPES = [
   "sacrament",
@@ -12,14 +13,6 @@ export const SUNDAY_MEETING_TYPES = [
 
 export type SundayMeetingType = (typeof SUNDAY_MEETING_TYPES)[number];
 
-export const SUNDAY_MEETING_TYPE_LABELS: Record<SundayMeetingType, string> = {
-  sacrament: "Sacrament",
-  fast_testimony: "Fast and Testimony",
-  ward_conference: "Ward Conference",
-  childrens_sacrament_presentation: "Children's Sacrament Meeting Presentation",
-  stake_conference: "Stake Conference",
-  general_conference: "General Conference",
-};
 
 export const LOCAL_SUNDAY_MEETING_TYPES = [
   "sacrament",
@@ -110,6 +103,8 @@ export type SundayMeetingTaskSummary = {
   state: string;
   typeLabel?: string;
   stateLabel?: string;
+  /** Resolved task type, so the UI can translate built-in type and state labels. */
+  labelType?: TaskType;
   id: string;
   title: string | null;
   description: string | null;
@@ -151,6 +146,9 @@ export type SundayMeeting = {
 export type SundayMeetingTaskCandidate = {
   typeLabel: string;
   stateLabel: string;
+  /** Resolved task type, so the UI can translate built-in type and state labels. */
+  labelType: TaskType;
+  state: string;
   scheduledMeeting: { id: string; date: string } | null;
   id: string;
   itemType: SundayMeetingTaskItemType;

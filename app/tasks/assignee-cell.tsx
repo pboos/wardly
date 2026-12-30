@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { UserAssignee } from "@/components/user-assignee";
 import type { Task } from "@/lib/tasks/types";
 export function AssigneeCell({
@@ -12,6 +13,7 @@ export function AssigneeCell({
   userItems: { value: string; label: string }[];
   onUpdate: (value: string | null) => void;
 }) {
+  const t = useTranslations("tasks.row");
   const name = task.assigned_user_id
     ? userItems.find((item) => item.value === task.assigned_user_id)?.label
       ?? task.assigned_user_name
@@ -24,7 +26,7 @@ export function AssigneeCell({
         value={task.assigned_user_id}
         name={name}
         onChange={onUpdate}
-        label={task.assigned_user_id ? "Change assignee" : "Assign user"}
+        label={task.assigned_user_id ? t("changeAssignee") : t("assignUser")}
         showNameOnDesktop={showName}
       />
     </div>

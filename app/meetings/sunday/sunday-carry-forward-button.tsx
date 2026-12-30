@@ -2,6 +2,8 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useFormatDate } from "@/components/use-format-date";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { IconPlayerSkipForward } from "@tabler/icons-react";
@@ -28,6 +30,9 @@ export function CarryForwardButton({
   );
 
   const router = useRouter();
+  const t = useTranslations("sundayMeetings.carryForward");
+  const tCommon = useTranslations("common");
+  const { calendar } = useFormatDate();
   const [pending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
 
@@ -36,13 +41,13 @@ export function CarryForwardButton({
       try {
         const result = await carrySundayAgendaItemForward(item.id);
         setOpen(false);
-        toast.success(`Moved to ${result.destinationDate}.`);
+        toast.success(t("moved", { date: calendar(result.destinationDate, "short") }));
         router.refresh();
       } catch (error) {
         toast.error(
           error instanceof Error
             ? error.message
-            : "Could not carry item forward.",
+            : t("failed"),
         );
       }
     });
@@ -54,8 +59,8 @@ export function CarryForwardButton({
         type="button"
         variant="ghost"
         size="icon-sm"
-        aria-label="Carry forward"
-        title="Carry forward"
+        aria-label={t("label")}
+        title={t("label")}
         disabled={disabled || pending}
         onClick={() => setOpen(true)}
       >
@@ -64,11 +69,10 @@ export function CarryForwardButton({
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Carry this item forward?</DialogTitle>
+            <DialogTitle>{t("title")}</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
-            The item, its linked task, and its people will move to the next
-            eligible local Sunday meeting.
+            {t("description")}
           </p>
           <DialogFooter>
             <Button
@@ -76,10 +80,10 @@ export function CarryForwardButton({
               variant="outline"
               onClick={() => setOpen(false)}
             >
-              Cancel
+              {tCommon("cancel")}
             </Button>
             <Button type="button" disabled={pending} onClick={move}>
-              Move item
+              {t("submit")}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { IconCheck, IconChevronRight, IconX } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
@@ -25,6 +26,9 @@ export function MemberPool({
   pending: boolean;
   submit: Run;
 }) {
+  const t = useTranslations("callings.members");
+  const tCallings = useTranslations("callings");
+  const unknown = tCallings("unknownMember");
   const [search, setSearch] = useState("");
   const listId = useId();
   const [expanded, setExpanded] = useState({ available: true, serving: true, hidden: false });
@@ -38,32 +42,32 @@ export function MemberPool({
     <>
       <div className="flex flex-col gap-1">
         <div className="flex items-start justify-between gap-2">
-          <h2 className="text-base font-semibold">{position ? positionLabel(position) : "Members"}</h2>
+          <h2 className="text-base font-semibold">{position ? positionLabel(position) : t("title")}</h2>
           {clear && position && (
-            <Button size="icon-sm" variant="ghost" aria-label="Show all members" onClick={clear}>
+            <Button size="icon-sm" variant="ghost" aria-label={t("showAll")} onClick={clear}>
               <IconX />
             </Button>
           )}
         </div>
         <p className="text-xs text-muted-foreground">
           {!variantId && position
-            ? "Create a variant to plan changes. "
+            ? t("createVariant")
             : incumbent
-              ? `Choose a replacement for ${fullName(incumbent)} or plan a release only.`
+              ? t("chooseReplacement", { name: fullName(incumbent, unknown) })
               : position
-                ? "Choose an eligible member."
-                : "Select a calling to filter members."}{" "}
-          Ages are for {year}. {position && "Verify ordination and group membership where required."}
+                ? t("chooseEligible")
+                : t("selectCalling")}{" "}
+          {t("agesFor", { year: String(year) })} {position && t("verify")}
         </p>
       </div>
       <Field>
         <FieldLabel htmlFor="member-search" className="sr-only">
-          Search members
+          {t("search")}
         </FieldLabel>
         <Input
           type="search"
           id="member-search"
-          placeholder="Search members"
+          placeholder={t("search")}
           value={search}
           onChange={(event) => {
             setSearch(event.target.value);
@@ -72,8 +76,8 @@ export function MemberPool({
         />
       </Field>
       <div className="min-h-20 flex-1 overflow-y-auto overscroll-contain">
-        {!groups.length && <p className="text-muted-foreground">No matching members</p>}
-        {groups.map(({ id, label, members }) => (
+        {!groups.length && <p className="text-muted-foreground">{t("noMatches")}</p>}
+        {groups.map(({ id, members }) => (
           <section key={id} className="mb-1 last:mb-0">
             <h3 className="sticky top-0 z-10 rounded-md bg-background">
               <Button
@@ -88,7 +92,7 @@ export function MemberPool({
                 }}
               >
                 <IconChevronRight aria-hidden className={expanded[id] ? "rotate-90" : ""} />
-                {label}
+                {t(`groups.${id}`)}
                 <span className="ml-auto tabular-nums">{members.length}</span>
               </Button>
             </h3>
@@ -100,7 +104,7 @@ export function MemberPool({
                   const content = (
                     <span className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-2 wrap-anywhere">
                       <span>
-                        {fullName(member)}
+                        {fullName(member, unknown)}
                         {member.excluded.map((tag) => (
                           <Badge key={tag} variant="outline" className="ml-1 max-w-full">
                             {tag}
@@ -109,7 +113,7 @@ export function MemberPool({
                       </span>
                       <span className="flex items-center gap-1 self-start text-xs leading-5 font-normal text-muted-foreground tabular-nums">
                         {chosen && <IconCheck className="size-4 text-foreground" />}
-                        {age === null ? "Age unknown" : `${age}y`}
+                        {age === null ? t("ageUnknown") : t("age", { age })}
                       </span>
                       {roles && (
                         <span className="col-span-full text-xs font-normal text-muted-foreground">
@@ -155,7 +159,7 @@ export function MemberPool({
                 })
               }
             >
-              Plan release only
+              {t("releaseOnly")}
             </Button>
           )}
           {(!incumbent || selected) && (
@@ -174,8 +178,9 @@ export function MemberPool({
                 })
               }
             >
-              {incumbent ? "Replace" : "Plan call"}
-              {selected && ` ${incumbent ? "with " : "for "}${fullName(selected)}`}
+              {selected
+                ? t(incumbent ? "replaceWith" : "planCallFor", { name: fullName(selected, unknown) })
+                : t(incumbent ? "replace" : "planCall")}
             </Button>
           )}
         </div>

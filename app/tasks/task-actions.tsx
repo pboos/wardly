@@ -18,6 +18,7 @@ import type { Task } from "@/lib/tasks/types";
 import { IconDots, IconEdit, IconTrash } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { deleteTask as deleteTaskAction } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
@@ -37,14 +38,16 @@ export function TaskActions({
   const router = useRouter();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [, start] = useTransition();
+  const t = useTranslations("tasks.actions");
+  const tCommon = useTranslations("common");
 
   function handleDelete() {
     start(async () => {
       try {
         await deleteTask(task.id);
       } catch (e) {
-        toast.error(e instanceof Error ? e.message : "Failed to delete task.", {
-          action: { label: "Reload", onClick: () => router.refresh() },
+        toast.error(e instanceof Error ? e.message : t("deleteFailed"), {
+          action: { label: t("reload"), onClick: () => router.refresh() },
         });
       }
     });
@@ -54,18 +57,18 @@ export function TaskActions({
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon-sm" aria-label="Task actions">
+          <Button variant="ghost" size="icon-sm" aria-label={t("label")}>
             <IconDots className="size-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={() => onEdit()}>
             <IconEdit className="size-4" />
-            Edit
+            {tCommon("edit")}
           </DropdownMenuItem>
           {past && (
             <DropdownMenuItem onSelect={() => onReopen()}>
-              Reopen
+              {t("reopen")}
             </DropdownMenuItem>
           )}
           <DropdownMenuItem
@@ -73,7 +76,7 @@ export function TaskActions({
             variant="destructive"
           >
             <IconTrash className="size-4" />
-            Delete
+            {tCommon("delete")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -81,12 +84,12 @@ export function TaskActions({
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete this task?</DialogTitle>
-            <DialogDescription>This cannot be undone.</DialogDescription>
+            <DialogTitle>{t("deleteTitle")}</DialogTitle>
+            <DialogDescription>{t("deleteDescription")}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmOpen(false)}>
-              Cancel
+              {tCommon("cancel")}
             </Button>
             <Button
               variant="destructive"
@@ -96,7 +99,7 @@ export function TaskActions({
               }}
             >
               <IconTrash className="size-4" />
-              Delete
+              {tCommon("delete")}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -1,18 +1,12 @@
 "use client";
 import { useId } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { CalendarRule } from "@/lib/leadership-meetings/calendar";
 import { ChoiceField } from "./choice-field";
-const weekdays = [
-  "Sunday",
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-].map((label, i) => ({ value: String(i), label }));
+import { weekdayName } from "./use-rule-label";
+const ORDINALS = { 1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", [-1]: "last" } as const;
 export function RecurrenceFields({
   value,
   onChange,
@@ -23,13 +17,19 @@ export function RecurrenceFields({
   scheduleOnly?: boolean;
 }) {
   const id = useId();
+  const t = useTranslations("leadershipMeetings.recurrence");
+  const locale = useLocale();
+  const weekdays = [0, 1, 2, 3, 4, 5, 6].map((day) => ({
+    value: String(day),
+    label: weekdayName(locale, day),
+  }));
   const options = [
-    { value: "once", label: "One-time" },
-    { value: "every_meeting", label: "Every meeting" },
-    { value: "weeks", label: "Every N weeks" },
-    { value: "months", label: "Day of the month" },
-    { value: "ordinal", label: "Weekday of the month" },
-    { value: "annual", label: "Annually" },
+    { value: "once", label: t("kinds.once") },
+    { value: "every_meeting", label: t("kinds.everyMeeting") },
+    { value: "weeks", label: t("kinds.weeks") },
+    { value: "months", label: t("kinds.months") },
+    { value: "ordinal", label: t("kinds.ordinal") },
+    { value: "annual", label: t("kinds.annual") },
   ].filter((o) => !scheduleOnly || ["weeks", "ordinal"].includes(o.value));
   function kindChanged(kind: string) {
     switch (kind) {
@@ -55,7 +55,7 @@ export function RecurrenceFields({
     <>
       <ChoiceField
         id={`${id}-kind`}
-        label={scheduleOnly ? "Meeting pattern" : "Repeat"}
+        label={scheduleOnly ? t("pattern") : t("repeat")}
         value={value.kind}
         onChange={kindChanged}
         options={options}
@@ -63,7 +63,7 @@ export function RecurrenceFields({
       {"interval" in value && (
         <Field>
           <FieldLabel htmlFor={`${id}-interval`}>
-            Every how many {value.kind === "weeks" ? "weeks" : "months"}?
+            {value.kind === "weeks" ? t("intervalWeeks") : t("intervalMonths")}
           </FieldLabel>
           <Input
             id={`${id}-interval`}
@@ -80,7 +80,7 @@ export function RecurrenceFields({
       {"weekday" in value && (
         <ChoiceField
           id={`${id}-weekday`}
-          label="Weekday"
+          label={t("weekday")}
           value={String(value.weekday)}
           onChange={(v) => onChange({ ...value, weekday: Number(v) })}
           options={weekdays}
@@ -89,20 +89,20 @@ export function RecurrenceFields({
       {value.kind === "ordinal" && (
         <ChoiceField
           id={`${id}-ordinal`}
-          label="Which week?"
+          label={t("whichWeek")}
           value={String(value.ordinal)}
           onChange={(v) => onChange({ ...value, ordinal: Number(v) })}
           options={(scheduleOnly ? [1, 2, 3, 4, -1] : [1, 2, 3, 4, 5, -1]).map(
             (n) => ({
               value: String(n),
-              label: n === -1 ? "Last" : String(n),
+              label: t("ordinalOption", { ordinal: ORDINALS[n as keyof typeof ORDINALS] }),
             }),
           )}
         />
       )}
       {value.kind === "annual" && (
         <Field>
-          <FieldLabel htmlFor={`${id}-month`}>Month (1–12)</FieldLabel>
+          <FieldLabel htmlFor={`${id}-month`}>{t("month")}</FieldLabel>
           <Input
             id={`${id}-month`}
             type="number"
@@ -117,7 +117,7 @@ export function RecurrenceFields({
       )}
       {"day" in value && (
         <Field>
-          <FieldLabel htmlFor={`${id}-day`}>Day of month</FieldLabel>
+          <FieldLabel htmlFor={`${id}-day`}>{t("day")}</FieldLabel>
           <Input
             id={`${id}-day`}
             type="number"
@@ -129,8 +129,7 @@ export function RecurrenceFields({
             }
           />
           <p className="text-sm text-muted-foreground">
-            Shorter months use their last day. February 29 uses February 28 in
-            non-leap years.
+            {t("dayHint")}
           </p>
         </Field>
       )}

@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -14,42 +15,43 @@ export function DiscussionNotes({
   onNotes: (value: string) => void;
   onSharedNotes: (value: string) => void;
 }) {
+  const t = useTranslations("leadershipMeetings.notes");
   const meetingField = (
     <Field>
-      <FieldLabel htmlFor="discussion-notes" className="sr-only">This meeting notes</FieldLabel>
+      <FieldLabel htmlFor="discussion-notes" className="sr-only">{t("meetingLabel")}</FieldLabel>
       <Textarea id="discussion-notes" disabled={pending} rows={5} maxLength={4000}
-        placeholder="Decisions and notes from this meeting…"
+        placeholder={t("meetingPlaceholder")}
         value={notes} onChange={(event) => onNotes(event.target.value)} />
-      <FieldDescription>Notes for this meeting only.</FieldDescription>
+      <FieldDescription>{t("meetingHint")}</FieldDescription>
     </Field>
   );
   return (
-    <section aria-label="Discussion notes" className="flex min-w-0 flex-col gap-2">
+    <section aria-label={t("label")} className="flex min-w-0 flex-col gap-2">
       {hasSharedNotes ? (
         <Tabs defaultValue="meeting" className="min-w-0 gap-3">
           <TabsList className="w-full sm:w-auto">
-            <TabsTrigger value="meeting">This meeting</TabsTrigger>
-            <TabsTrigger value="shared">Shared notes</TabsTrigger>
+            <TabsTrigger value="meeting">{t("thisMeeting")}</TabsTrigger>
+            <TabsTrigger value="shared">{t("shared")}</TabsTrigger>
           </TabsList>
           <TabsContent value="meeting">{meetingField}</TabsContent>
           <TabsContent value="shared">
             <Field>
-              <FieldLabel htmlFor="shared-discussion-notes" className="sr-only">Shared notes</FieldLabel>
+              <FieldLabel htmlFor="shared-discussion-notes" className="sr-only">{t("shared")}</FieldLabel>
               <Textarea id="shared-discussion-notes" disabled={pending} rows={5} maxLength={4000}
-                placeholder="Keep useful context for future meetings…"
+                placeholder={t("sharedPlaceholder")}
                 value={sharedNotes} onChange={(event) => onSharedNotes(event.target.value)} />
-              <FieldDescription>Current notes shared across every meeting of this topic. These are not historical snapshots.</FieldDescription>
+              <FieldDescription>{t("sharedHint")}</FieldDescription>
             </Field>
           </TabsContent>
         </Tabs>
       ) : (
         <div className="flex flex-col gap-3">
-          <h2 className="text-sm font-medium">This meeting</h2>
+          <h2 className="text-sm font-medium">{t("thisMeeting")}</h2>
           {meetingField}
         </div>
       )}
       <span role="status" className="text-xs text-muted-foreground">
-        {pending ? "Saving…" : dirty ? "Unsaved notes" : "Notes saved"}
+        {pending ? t("saving") : dirty ? t("unsaved") : t("saved")}
       </span>
     </section>
   );

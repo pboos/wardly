@@ -2,6 +2,7 @@
 
 import { useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { IconPlus } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
@@ -29,10 +30,13 @@ import type {
   SundayMeetingItemType,
   SundayMeetingSection,
 } from "@/lib/sunday-meetings/types";
-import { addableAgendaItemTypes } from "@/lib/sunday-meetings/add-item-rules";
+import {
+  addableAgendaItemTypes,
+  addItemContent,
+  addItemSupportsContent,
+} from "@/lib/sunday-meetings/add-item-rules";
 import { addSundayAgendaItem as addSundayAgendaItemAction } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
-import { ITEM_LABELS, SECTION_LABELS } from "./sunday-leading-labels";
 
 /** Adds an extra item to the section that opened the dialog. */
 export function AddAgendaItemDialog({
@@ -49,6 +53,9 @@ export function AddAgendaItemDialog({
   );
 
   const id = useId();
+  const t = useTranslations("sundayMeetings");
+  const tCommon = useTranslations("common");
+  const sectionLabel = t(`sections.${section}`);
   const itemTypes = addableAgendaItemTypes(section);
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -64,10 +71,7 @@ export function AddAgendaItemDialog({
         await addSundayAgendaItem(meeting.id, {
           type,
           section,
-          content: supportsContent
-            ? content.trim() ||
-              (type === "musical_number" ? "Musical number" : null)
-            : null,
+          content: addItemContent(type, content),
           // Only hymns carry a hymn number — never leak one entered while
           // an earlier type selection had the hymn field open.
           metadata:
@@ -81,21 +85,13 @@ export function AddAgendaItemDialog({
         router.refresh();
       } catch (error) {
         toast.error(
-          error instanceof Error ? error.message : "Could not add agenda item.",
+          error instanceof Error ? error.message : t("addItem.failed"),
         );
       }
     });
   }
 
-  const supportsContent = ![
-    "hymn",
-    "prayer",
-    "sacrament_blessing",
-    "sacrament_passing",
-    "transition",
-    "convert_confirmation",
-    "child_naming_blessing",
-  ].includes(type);
+  const supportsContent = addItemSupportsContent(type);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -106,18 +102,18 @@ export function AddAgendaItemDialog({
           size="icon"
           className="shrink-0"
           disabled={disabled || pending}
-          aria-label={`Add item to ${SECTION_LABELS[section]}`}
+          aria-label={t("addItem.title", { section: sectionLabel })}
         >
           <IconPlus />
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[calc(100svh-2rem)] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Add item to {SECTION_LABELS[section]}</DialogTitle>
+          <DialogTitle>{t("addItem.title", { section: sectionLabel })}</DialogTitle>
         </DialogHeader>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor={`${id}-type`}>Item type</FieldLabel>
+            <FieldLabel htmlFor={`${id}-type`}>{t("addItem.type")}</FieldLabel>
             <Select
               value={type}
               onValueChange={(value) => setType(value as SundayMeetingItemType)}
@@ -129,7 +125,7 @@ export function AddAgendaItemDialog({
                 <SelectGroup>
                   {itemTypes.map((value) => (
                     <SelectItem key={value} value={value}>
-                      {ITEM_LABELS[value]}
+                      {t(`items.${value}`)}
                     </SelectItem>
                   ))}
                 </SelectGroup>
@@ -138,7 +134,7 @@ export function AddAgendaItemDialog({
           </Field>
           {type === "hymn" && (
             <Field>
-              <FieldLabel>Hymn number</FieldLabel>
+              <FieldLabel>{t("addItem.hymnNumber")}</FieldLabel>
               <SundayHymnPicker
                 item={
                   hymnNumber
@@ -159,7 +155,7 @@ export function AddAgendaItemDialog({
           )}
           {supportsContent && (
             <Field>
-              <FieldLabel htmlFor={`${id}-content`}>Details</FieldLabel>
+              <FieldLabel htmlFor={`${id}-content`}>{t("addItem.details")}</FieldLabel>
               <Textarea
                 id={`${id}-content`}
                 rows={4}
@@ -167,8 +163,8 @@ export function AddAgendaItemDialog({
                 onChange={(event) => setContent(event.target.value)}
                 placeholder={
                   type === "musical_number"
-                    ? "Musical number details and performer names"
-                    : "Optional details"
+                    ? t("addItem.musicalPlaceholder")
+                    : t("addItem.detailsPlaceholder")
                 }
               />
             </Field>
@@ -180,10 +176,10 @@ export function AddAgendaItemDialog({
             variant="outline"
             onClick={() => setOpen(false)}
           >
-            Cancel
+            {tCommon("cancel")}
           </Button>
           <Button type="button" disabled={pending} onClick={save}>
-            Add item
+            {t("addItem.submit")}
           </Button>
         </DialogFooter>
       </DialogContent>

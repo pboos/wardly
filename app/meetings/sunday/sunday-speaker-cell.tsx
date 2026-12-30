@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type {
   SundayMeeting,
   SundayMeetingMemberHistory,
@@ -24,6 +25,7 @@ export function SpeakerCell({
   local: boolean;
   members: SundayMeetingMemberHistory[];
 }) {
+  const t = useTranslations("sundayMeetings.schedule.columns");
   const { execute: updateSundayAgendaItem } = useAppMutation(
     updateSundayAgendaItemAction,
   );
@@ -41,7 +43,7 @@ export function SpeakerCell({
     <SundayPeoplePicker
       items={talk?.personNameResolved ? [talk] : []}
       members={members}
-      label={`Speaker ${index + 1}`}
+      label={t("speaker", { number: index + 1 })}
       maxPeople={1}
       roleWithHistory="speaker"
       onAdd={(person) =>

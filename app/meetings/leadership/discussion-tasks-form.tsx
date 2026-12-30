@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Field, FieldSet, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ export function DiscussionTasksForm({
   pending: boolean;
   onSave: (command: MeetingCommand) => Promise<boolean>;
 }) {
+  const t = useTranslations("leadershipMeetings.tasksForm");
   const [mode, setMode] = useState("new"),
     [title, setTitle] = useState(""),
     [assignee, setAssignee] = useState("none"),
@@ -51,18 +53,18 @@ export function DiscussionTasksForm({
       <FieldSet disabled={pending}>
         <ChoiceField
           id="task-mode"
-          label="Task"
+          label={t("mode")}
           value={mode}
           onChange={setMode}
           options={[
-            { value: "new", label: "Create follow-up task" },
-            { value: "existing", label: "Link existing task" },
+            { value: "new", label: t("create") },
+            { value: "existing", label: t("link") },
           ]}
         />
         {mode === "new" ? (
           <>
             <Field>
-              <FieldLabel htmlFor="followup-title">Action to take</FieldLabel>
+              <FieldLabel htmlFor="followup-title">{t("action")}</FieldLabel>
               <Input
                 id="followup-title"
                 required
@@ -73,11 +75,11 @@ export function DiscussionTasksForm({
             </Field>
             <ChoiceField
               id="followup-assignee"
-              label="Assigned to"
+              label={t("assignedTo")}
               value={assignee}
               onChange={setAssignee}
               options={[
-                { value: "none", label: "Unassigned" },
+                { value: "none", label: t("unassigned") },
                 ...data.users.map((u) => ({ value: u.id, label: u.name })),
               ]}
             />
@@ -85,12 +87,12 @@ export function DiscussionTasksForm({
         ) : (
           <ChoiceField
             id="followup-existing"
-            label="Existing open task"
+            label={t("existing")}
             value={taskId}
             onChange={setTaskId}
-            options={data.tasks.map((t) => ({
-              value: t.id,
-              label: t.title || "Untitled task",
+            options={data.tasks.map((task) => ({
+              value: task.id,
+              label: task.title || t("untitled"),
             }))}
           />
         )}
@@ -98,7 +100,7 @@ export function DiscussionTasksForm({
           type="submit"
           disabled={pending || (mode === "existing" && !taskId)}
         >
-          {pending ? "Saving…" : "Save task link"}
+          {pending ? t("saving") : t("save")}
         </Button>
       </FieldSet>
     </form>

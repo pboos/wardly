@@ -1,8 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { ActionError } from "@/lib/actions/action-error";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
+import { getServerTranslator } from "@/lib/i18n/server-translator";
 import { prisma } from "@/lib/prisma";
 import { setAaronicSustaining } from "@/lib/tasks/aaronic-sustaining";
 import type { AaronicSustaining } from "@/lib/tasks/calling-details";
@@ -18,13 +20,14 @@ export async function updateTaskType(
 ) {
   return authenticatedAction(identity, async (user) => {
     const wardId = user.ward_id;
+    const t = await getServerTranslator("tasks.errors");
 
     await prisma.$transaction(async tx => {
       const existing = await tx.task_type.findUnique({
         where: { ward_id_type: { ward_id: wardId, type } },
       });
       if (!existing) {
-        throw new Error("Task types cannot be created from settings.");
+        throw new ActionError(t("typeNotCreatable"));
       }
 
       const name = input.name?.trim();
@@ -66,19 +69,20 @@ export async function updateStateAssignee(
 ) {
   return authenticatedAction(identity, async (user) => {
     const wardId = user.ward_id;
+    const t = await getServerTranslator("tasks.errors");
 
     const taskTypes = await loadTaskTypes(wardId);
     const typeDef = findTaskType(taskTypes, taskType);
     if (!typeDef || !findTaskState(typeDef, state)) {
-      throw new Error("Task state not found.");
+      throw new ActionError(t("stateNotFound"));
     }
 
     if (!assignment || !["keep", "owner", "user"].includes(assignment.kind)) {
-      throw new Error("Invalid assignment policy.");
+      throw new ActionError(t("invalidAssignmentPolicy"));
     }
     const userId = assignment.kind === "user" ? assignment.userId : null;
     if (assignment.kind === "user" && (typeof userId !== "string" || !userId)) {
-      throw new Error("Invalid assignee.");
+      throw new ActionError(t("invalidAssignee"));
     }
 
     if (userId) {
@@ -87,7 +91,7 @@ export async function updateStateAssignee(
         select: { ward_id: true },
       });
       if (!assignee || assignee.ward_id !== wardId) {
-        throw new Error("Invalid assignee.");
+        throw new ActionError(t("invalidAssignee"));
       }
     }
 

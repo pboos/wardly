@@ -1,7 +1,9 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { offices, organisations, quorums, type TaskDetails } from "@/lib/tasks/details";
+import { organisations, quorums, type TaskDetails } from "@/lib/tasks/details";
+import { taskTypeName } from "@/lib/tasks/labels";
 import type { Task, TaskType } from "@/lib/tasks/types";
 import { cn } from "@/lib/utils";
 import { AssigneeCell } from "./assignee-cell";
@@ -9,7 +11,6 @@ import { MemberTitleCell } from "./member-title-cell";
 import { StatePicker } from "./state-picker";
 import { TaskActions } from "./task-actions";
 import { TaskDates } from "./task-dates";
-import { welcomeReasons } from "./task-details-draft";
 import { TaskStarButton } from "./task-star-button";
 import { TaskTypeIcon } from "./task-type-icon";
 import styles from "./task-list.module.css";
@@ -33,7 +34,7 @@ type TaskRowProps = {
   ) => void;
 };
 
-function detailsSummary(details: TaskDetails | null) {
+function detailsSummary(details: TaskDetails | null, t: (key: string) => string) {
   if (!details) return null;
   if (details.kind === "calling") {
     const organisation = organisations.find((option) => option.value === details.organisation)?.label;
@@ -41,19 +42,21 @@ function detailsSummary(details: TaskDetails | null) {
     return [organisation, quorum, details.ageGroup].filter(Boolean).join(" · ");
   }
   if (details.kind === "priesthood_aaronic") {
-    const office = offices.find((option) => option.value === details.office)?.label;
-    return [office, details.ordinationYear, details.firstConferral ? "First conferral" : null].filter(Boolean).join(" · ");
+    return [t(`details.offices.${details.office}`), details.ordinationYear, details.firstConferral ? t("row.firstConferral") : null]
+      .filter(Boolean).join(" · ");
   }
-  return welcomeReasons.find((option) => option.value === details.reason)?.label;
+  return t(`details.welcomeReasons.${details.reason}`);
 }
 
 export function TaskRow({
   task, taskType, memberName, userItems, today, dimmed, past, grouped,
   onEdit, onReopen, onAssign, onChangeState,
 }: TaskRowProps) {
-  const taskName = memberName || task.title || taskType?.name || task.type;
-  const typeName = taskType?.name ?? task.type;
-  const summary = detailsSummary(task.details);
+  const t = useTranslations("tasks");
+  const tRoot = useTranslations();
+  const typeName = taskType ? taskTypeName(taskType, tRoot) : task.type;
+  const taskName = memberName || task.title || typeName;
+  const summary = detailsSummary(task.details, t);
   const status = taskType ? (
     <StatePicker
       typeDef={taskType}
@@ -81,7 +84,7 @@ export function TaskRow({
         type="button"
         variant="ghost"
         className={cn(styles.name, "h-auto min-h-6 min-w-0 justify-start gap-1.5 px-0 py-0.5 text-left whitespace-normal")}
-        aria-label={`Edit ${taskName}`}
+        aria-label={t("row.edit", { name: taskName })}
         title={typeName}
         onClick={onEdit}
       >

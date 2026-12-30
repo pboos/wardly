@@ -9,7 +9,18 @@ import { reconcileReleases } from "./reconcile";
 import { standaloneChange, type CallingTask } from "./standalone";
 import type { Change, Position } from "./types";
 
-export class CallingConflict extends Error {}
+/** Calling roster conflict. `key` selects the translated message under `tasks.errors`. */
+export class CallingConflict extends Error {
+  readonly key: "planChanged" | "rosterChanged" | "releaseFirst" | "reviewRelease";
+
+  constructor(key: "planChanged" | "rosterChanged" | "releaseFirst" | "reviewRelease", message: string) {
+    super(message);
+    this.key = key;
+  }
+}
+
+/** Notice key under `tasks.errors` for a completed task that left the callings unchanged. */
+export const CALLINGS_UNCHANGED_NOTICE = "callingsUnchanged" as const;
 
 export function taskFields(p: Position, language: "en" | "de") {
   const details: CallingDetails = {
@@ -49,11 +60,11 @@ export async function completeCalling(tx: Prisma.TransactionClient, task: Callin
   const variant = board.variants.find((v) => v.changes.some((c) => c.task?.id === task.id));
   const linked = variant?.changes.find((c) => c.task?.id === task.id);
   if (linked && !matchesPlan(task, linked))
-    throw new CallingConflict("The task no longer matches the plan. Check the member and calling in Callings.");
+    throw new CallingConflict("planChanged", "The task no longer matches the plan. Check the member and calling in Callings.");
 
   const change = linked ?? standaloneChange(board, task);
   if (!change) {
-    return { notice: "Task completed. Current callings stayed unchanged because the member or position was unclear." };
+    return { notice: CALLINGS_UNCHANGED_NOTICE };
   }
   const key = positionKey(change.position);
   const holders = board.current.filter((row) => row.memberId && positionKey(row.position) === key);
@@ -61,12 +72,12 @@ export async function completeCalling(tx: Prisma.TransactionClient, task: Callin
   const state = linked && variant ? status(board, variant, linked)
     : change.kind === "call" && alreadyHeld ? "fulfilled" : "pending";
   if (state === "conflict")
-    throw new CallingConflict("The roster has changed. Review the conflict in Callings before completing this task.");
+    throw new CallingConflict("rosterChanged", "The roster has changed. Review the conflict in Callings before completing this task.");
 
   if (state === "pending") {
     const { position, kind } = change;
     if (kind === "call" && singleton(position) && holders.length)
-      throw new CallingConflict("Complete the current holder’s release before completing this calling.");
+      throw new CallingConflict("releaseFirst", "Complete the current holder’s release before completing this calling.");
 
     const meeting = kind === "call" && await tx.sunday_meeting_item.findFirst({
       where: { task_id: task.id, type: "sustain", sunday_meeting: { ward_id: wardId, date: { lte: board.today } } },
@@ -85,7 +96,7 @@ export async function completeCalling(tx: Prisma.TransactionClient, task: Callin
     } else if (kind === "call") {
       await tx.current_calling.create({ data: { ward_id: wardId, position: JSON.stringify(position), ...data } });
     } else {
-      throw new CallingConflict("Review the release in Callings before completing this task.");
+      throw new CallingConflict("reviewRelease", "Review the release in Callings before completing this task.");
     }
     await reconcileReleases(tx, wardId, board, rows);
   }

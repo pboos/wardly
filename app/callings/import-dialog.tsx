@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { IconExternalLink } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +14,7 @@ import {
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { compareRoster, matchReport, matchedRows, type Match } from "@/lib/callings/import";
-import { readReport } from "@/lib/callings/pdf";
+import { CallingReportError, readReport } from "@/lib/callings/pdf";
 import type { Assignment, Board } from "@/lib/callings/types";
 import { MatchList } from "./match-list";
 import { ImportChanges } from "./import-changes";
@@ -29,6 +30,7 @@ export function ImportDialog({
   save: (rows: Assignment[]) => Promise<boolean>;
   close: () => void;
 }) {
+  const t = useTranslations("callings.import");
   const [reading, setReading] = useState(false);
   const [error, setError] = useState("");
   const [report, setReport] = useState<{ unit: string; matches: Match[]; revision: number }>();
@@ -46,15 +48,25 @@ export function ImportDialog({
     setReading(true);
     setError("");
     try {
-      if (file.size > 10 * 1024 * 1024)
-        throw new Error("Choose an LCR report under 10 MB. Try exporting Callings alone.");
+      if (file.size > 10 * 1024 * 1024) {
+        setError(t("tooLarge"));
+        return;
+      }
       const pdf = await readReport(new Uint8Array(await file.arrayBuffer()));
       const matches = matchReport(pdf, board.members);
-      if (!matches.some((m) => m.source.name))
-        throw new Error("No filled callings found. Print the entire unit and include Callings.");
+      if (!matches.some((m) => m.source.name)) {
+        setError(t("noFilledCallings"));
+        return;
+      }
       setReport({ unit: pdf.unit, matches, revision: board.revision });
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not read this PDF. Export the full report from LCR.");
+      setError(
+        !(e instanceof CallingReportError)
+          ? t("unreadable")
+          : e.page === undefined
+            ? t(`errors.${e.key}`)
+            : t("malformed", { page: e.page, reason: t(`errors.${e.key}`) }),
+      );
     } finally {
       setReading(false);
     }
@@ -68,15 +80,17 @@ export function ImportDialog({
       >
         <DialogHeader className="pr-6">
           <DialogTitle>
-            {!report ? "Import current callings" : review ? "Review changes" : "Match ward members"}
+            {!report ? t("title") : review ? t("reviewTitle") : t("matchTitle")}
           </DialogTitle>
           <DialogDescription>
             {report ? (
-              <>
-                Report for <strong>{report.unit}</strong> · Import into <strong>{board.ward}</strong>
-              </>
+              t.rich("target", {
+                unit: report.unit,
+                ward: board.ward,
+                strong: (chunks) => <strong>{chunks}</strong>,
+              })
             ) : (
-              "Use the English or German Organizations and Callings report. The PDF stays in your browser."
+              t("description")
             )}
           </DialogDescription>
         </DialogHeader>
@@ -84,24 +98,25 @@ export function ImportDialog({
           <>
             <ol className="flex list-decimal flex-col gap-2 pl-5">
               <li>
-                <a
-                  className="font-medium text-primary underline underline-offset-4"
-                  href="https://lcr.churchofjesuschrist.org/mlt/orgs?lang=eng"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open Organizations in LCR <IconExternalLink className="inline size-4" />
-                </a>{" "}
-                and select <strong>Print</strong>.
+                {t.rich("stepOpen", {
+                  link: (chunks) => (
+                    <a
+                      className="font-medium text-primary underline underline-offset-4"
+                      href="https://lcr.churchofjesuschrist.org/mlt/orgs?lang=eng"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {chunks} <IconExternalLink className="inline size-4" />
+                    </a>
+                  ),
+                  strong: (chunks) => <strong>{chunks}</strong>,
+                })}
               </li>
-              <li>
-                Select your unit and check <strong>Callings</strong>. Members is optional. Wardly uses your
-                existing member directory.
-              </li>
-              <li>Save all pages as a PDF and choose the file below.</li>
+              <li>{t.rich("stepSelect", { strong: (chunks) => <strong>{chunks}</strong> })}</li>
+              <li>{t("stepSave")}</li>
             </ol>
             <Field>
-              <FieldLabel htmlFor="report">LCR report</FieldLabel>
+              <FieldLabel htmlFor="report">{t("file")}</FieldLabel>
               <Input
                 id="report"
                 type="file"
@@ -114,7 +129,7 @@ export function ImportDialog({
                 }}
               />
             </Field>
-            {reading && <p role="status">Reading callings…</p>}
+            {reading && <p role="status">{t("reading")}</p>}
             {error && (
               <Alert variant="destructive">
                 <AlertDescription>{error}</AlertDescription>
@@ -124,7 +139,7 @@ export function ImportDialog({
         ) : stale ? (
           <Alert variant="destructive">
             <AlertDescription>
-              Callings changed during review. Reopen the import to compare the latest assignments.
+              {t("stale")}
             </AlertDescription>
           </Alert>
         ) : review ? (
@@ -132,23 +147,23 @@ export function ImportDialog({
             <ImportChanges diff={diff} board={board} rows={rows} skipped={skipped} />
             <DialogFooter>
               <Button variant="outline" disabled={pending} onClick={() => setReview(false)}>
-                Back to matches
+                {t("backToMatches")}
               </Button>
               <Button disabled={pending || !changed} onClick={() => save(rows)}>
                 {pending
-                  ? "Saving…"
+                  ? t("saving")
                   : !changed
-                    ? "No changes"
+                    ? t("noChanges")
                     : board.current.length
-                      ? "Confirm overwrite"
-                      : "Confirm import"}
+                      ? t("confirmOverwrite")
+                      : t("confirmImport")}
               </Button>
             </DialogFooter>
           </>
         ) : (
           <>
             <p className="text-sm" role="status">
-              {matches.length} positions · {assigned} matched · {unresolved} unresolved · {skipped} skipped
+              {t("matchSummary", { positions: matches.length, assigned, unresolved, skipped })}
             </p>
             <MatchList
               matches={matches}
@@ -157,13 +172,13 @@ export function ImportDialog({
                 setReport({ ...report, matches: matches.map((old, i) => (i === index ? match : old)) })
               }
             />
-            {!assigned && !unresolved && <p role="alert">Match at least one member before saving.</p>}
+            {!assigned && !unresolved && <p role="alert">{t("matchOne")}</p>}
             <DialogFooter>
               <Button variant="outline" onClick={() => setReport(undefined)}>
-                Choose another file
+                {t("chooseAnother")}
               </Button>
               <Button disabled={!!unresolved || !assigned} onClick={() => setReview(true)}>
-                Review changes
+                {t("reviewTitle")}
               </Button>
             </DialogFooter>
           </>

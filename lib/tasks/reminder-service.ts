@@ -1,5 +1,8 @@
+import { getEmailTranslator } from "@/lib/i18n/email-translator";
+import { emailLocale, isDateFormat } from "@/lib/i18n/locales";
 import { prisma } from "@/lib/prisma";
 import { parseTaskDetails, resolveTaskType } from "./details";
+import { taskStateLabel, taskTypeName, type Translator } from "./labels";
 import { loadTaskTypes } from "./loader";
 import { dueSunday } from "./reminder-schedule";
 import {
@@ -83,6 +86,9 @@ export async function sendDueTaskDigests(options: {
           );
           continue;
         }
+        const locale = emailLocale(user, ward);
+        // Task labels use dynamic keys, which the typed translator cannot express.
+        const t = (await getEmailTranslator(locale)) as unknown as Translator;
         await options.send({
           to: user.email,
           name: user.name,
@@ -91,6 +97,8 @@ export async function sendDueTaskDigests(options: {
           meetingTime: ward.sacrament_start_time!,
           timeZone: ward.time_zone,
           tasksUrl: url.href,
+          locale,
+          dateFormat: isDateFormat(user.date_format) ? user.date_format : "auto",
           tasks: tasks.map((task): DigestTask => {
             const base = taskTypes.find((type) => type.type === task.type);
             const type = base && resolveTaskType(base, parseTaskDetails(task.type, task.details));
@@ -109,8 +117,8 @@ export async function sendDueTaskDigests(options: {
               typeColor: type?.color ?? "#71717a",
               stateColor: state?.color ?? "#71717a",
               progress: state?.progress_percentage ?? 0,
-              type: type?.name ?? task.type,
-              state: state?.label ?? task.state,
+              type: type ? taskTypeName(type, t) : task.type,
+              state: type ? taskStateLabel(type, task.state, t) : task.state,
             };
           }),
         });

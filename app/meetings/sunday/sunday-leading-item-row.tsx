@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import {
   Card,
   CardAction,
@@ -17,7 +18,6 @@ import {
   type SundayMeetingSupportText,
 } from "@/lib/sunday-meetings/types";
 import type { SundayAgendaMove } from "@/lib/sunday-meetings/agenda";
-import { ITEM_LABELS, SLOT_LABELS } from "./sunday-leading-labels";
 import {
   PERSON_EDITORS,
   personTitle,
@@ -50,6 +50,7 @@ export function SundayLeadingItemRow({
   pending: boolean;
   run: SundayMutationRunner;
 }) {
+  const t = useTranslations("sundayMeetings");
   const actions = (
     <SundayItemActions
       item={item}
@@ -64,7 +65,7 @@ export function SundayLeadingItemRow({
     return (
       <li
         className="flex flex-wrap items-center gap-2 py-3"
-        aria-label="Agenda transition"
+        aria-label={t("leading.transition")}
       >
         <Separator className="flex-1" />
         {actions}
@@ -74,12 +75,12 @@ export function SundayLeadingItemRow({
   if (item.metadata?.welcomed) {
     return (
       <li className="flex min-w-0 flex-wrap items-center gap-2 rounded-md border px-3 py-1.5 text-sm">
-        <span className="font-medium">{ITEM_LABELS.member_welcome}</span>
-        <Badge variant="secondary">Welcomed</Badge>
+        <span className="font-medium">{t("items.member_welcome")}</span>
+        <Badge variant="secondary">{t("leading.welcomed")}</Badge>
         <span className="[overflow-wrap:anywhere]">{item.personNameResolved}</span>
         {item.metadata.welcomeReason && (
           <span className="text-muted-foreground">
-            {item.metadata.welcomeReason === "moved_in" ? "Moved in" : "Recent convert"}
+            {t(`welcomeReasons.${item.metadata.welcomeReason}`)}
           </span>
         )}
       </li>
@@ -91,8 +92,7 @@ export function SundayLeadingItemRow({
         {item.type === "sustain" && item.task.ordinationIneligible && (
           <Alert variant="destructive">
             <AlertDescription>
-              This member is too young for the selected office in the planned year.
-              Check the office and ordination year in Tasks before the vote.
+              {t("leading.tooYoung")}
             </AlertDescription>
           </Alert>
         )}
@@ -109,7 +109,7 @@ export function SundayLeadingItemRow({
           <SundayTaskText
             task={item.task}
             text={
-              contentLabel(item.type) ? (
+              contentLabel(item.type, t) ? (
                 <SundayItemContentEditor item={item} inline />
               ) : undefined
             }
@@ -146,16 +146,16 @@ export function SundayLeadingItemRow({
           <span aria-hidden="true">{emoji}</span>{" "}
         </>
       )}
-      {item.slot ? SLOT_LABELS[item.slot] : ITEM_LABELS[item.type]}
+      {item.slot ? t(`slots.${item.slot}`) : t(`items.${item.type}`)}
     </CardTitle>
   );
   const detail =
     item.type === "hymn"
       ? item.metadata?.hymnNumber
-        ? `Hymn ${item.metadata.hymnNumber}`
-        : "No hymn selected"
+        ? t("leading.hymnNumber", { number: String(item.metadata.hymnNumber) })
+        : t("leading.noHymn")
       : item.type === "musical_number"
-        ? [item.content || "Musical number", item.personNameResolved]
+        ? [item.content || t("items.musical_number"), item.personNameResolved]
             .filter(Boolean)
             .join(" — ")
         : item.content || null;
@@ -210,7 +210,7 @@ export function SundayLeadingItemRow({
           <CardContent>
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium">
-                {personTitle(item.type)}
+                {personTitle(item.type, t)}
               </span>
               <div className="flex flex-wrap gap-2">
                 <SundayItemPersonEditor item={item} members={members} />

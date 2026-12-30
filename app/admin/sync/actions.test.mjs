@@ -18,9 +18,14 @@ registerHooks({
     if (specifier === "@/lib/auth/dal") {
       return {
         shortCircuit: true,
-        url: 'data:text/javascript,export async function getSessionUser() { return { id: "test-user", ward_id: "sync-test-ward" }; }',
+        url: 'data:text/javascript,export async function getSessionUser() { return { id: "test-user", ward_id: "sync-test-ward", locale: globalThis.syncTestLocale ?? null }; }',
       };
     }
+    if (specifier === "next/headers")
+      return {
+        shortCircuit: true,
+        url: `data:text/javascript,${encodeURIComponent("export async function headers() { return new Headers(); } export async function cookies() { return { get() { return undefined; } }; }")}`,
+      };
     return nextResolve(specifier, context);
   },
 });
@@ -325,6 +330,22 @@ test("sync matches UUIDs, persists households, isolates wards, and preserves unk
       assert.ok("error" in (await preview({ ...incoming, externalUuid })));
     }
     assert.ok("error" in (await parseSync("[]")));
+    globalThis.syncTestLocale = "de";
+    try {
+      assert.deepEqual(await parseSync("[]"), {
+        error: "Die Mitgliederliste darf nicht leer sein.",
+      });
+      assert.deepEqual(await preview({ ...incoming, gender: "x" }), {
+        error:
+          "Zeile 1: gender muss m oder f sein (male/female werden ebenfalls akzeptiert).",
+      });
+      await assert.rejects(
+        commitSync(plan({ moves: ["missing-member"] })),
+        /Mitglied wurde geändert/,
+      );
+    } finally {
+      globalThis.syncTestLocale = null;
+    }
     assert.ok(
       "error" in (await parseSync(JSON.stringify([incoming, incoming]))),
     );

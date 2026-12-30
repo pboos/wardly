@@ -30,7 +30,14 @@ export const getSessionUser = cache(async () => {
       id: payload[CLAIM_USER_ID],
       session_version: payload[CLAIM_SESSION_VERSION],
     },
-    select: { id: true, email: true, name: true, ward_id: true },
+    select: {
+      id: true,
+      email: true,
+      name: true,
+      ward_id: true,
+      locale: true,
+      date_format: true,
+    },
   });
 });
 

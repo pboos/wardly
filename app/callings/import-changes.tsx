@@ -1,4 +1,6 @@
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { useFormatDate } from "@/components/use-format-date";
 import { positionLabel } from "@/lib/callings/catalog";
 import type { compareRoster } from "@/lib/callings/import";
 import { status, withRoster } from "@/lib/callings/projection";
@@ -16,26 +18,33 @@ export function ImportChanges({
   diff: ReturnType<typeof compareRoster>;
   skipped: number;
 }) {
+  const t = useTranslations("callings");
+  const { calendar } = useFormatDate();
   const members = new Map(board.members.map((m) => [m.id, m]));
   const next = withRoster(board, rows);
   const conflicts = next.variants.filter((v) => v.changes.some((c) => status(next, v, c) === "conflict"));
   return (
     <>
       <p>
-        {diff.added.length} added · {diff.removed.length} removed · {diff.unchanged} unchanged · {skipped} skipped
+        {t("importChanges.summary", {
+          added: diff.added.length,
+          removed: diff.removed.length,
+          unchanged: diff.unchanged,
+          skipped,
+        })}
       </p>
       <div className="min-h-24 divide-y overflow-y-auto overscroll-contain">
         {(["removed", "added"] as const).map((kind) =>
           diff[kind].map((row, i) => (
             <div className="flex items-center gap-3 py-2" key={kind + i}>
               <Badge variant="memberTag" data-color={kind === "added" ? "green" : "rose"}>
-                {kind === "added" ? "Add" : "Remove"}
+                {kind === "added" ? t("importChanges.add") : t("importChanges.remove")}
               </Badge>
               <div>
-                <p className="font-medium">{row.memberId ? fullName(members.get(row.memberId)) : "Vacant"}</p>
+                <p className="font-medium">{row.memberId ? fullName(members.get(row.memberId), t("unknownMember")) : t("vacant")}</p>
                 <p className="text-xs text-muted-foreground">
                   {positionLabel(row.position)}
-                  {row.sustained && " · " + row.sustained}
+                  {row.sustained && " · " + calendar(row.sustained)}
                 </p>
               </div>
             </div>
@@ -44,12 +53,11 @@ export function ImportChanges({
       </div>
       {conflicts.length > 0 && (
         <p className="text-destructive">
-          Review conflicts after import in {conflicts.map((v) => v.name).join(", ")}.
+          {t("importChanges.conflicts", { variants: conflicts.map((v) => v.name).join(", ") })}
         </p>
       )}
       <p className="text-sm text-muted-foreground">
-        Check the unit above. Confirming replaces the current roster for every variant. Skipped rows are omitted.
-        Planned changes and tasks remain.
+        {t("importChanges.note")}
       </p>
     </>
   );

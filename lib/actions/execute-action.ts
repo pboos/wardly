@@ -4,6 +4,7 @@ import type {
   SessionIdentity,
   SessionRecovery,
 } from "@/lib/auth/action-result";
+import { ActionError } from "./action-error";
 
 export type AppAction<Args extends unknown[], T> = (
   identity: SessionIdentity | null,
@@ -32,6 +33,7 @@ export async function executeAction<Args extends unknown[], T>(
 ): Promise<T> {
   const result = await action(session.identity, ...args);
   if (!result.ok) {
+    if ("error" in result) throw new ActionError(result.error);
     session.onFailure(result.authError);
     throw new AuthActionError(result.authError);
   }

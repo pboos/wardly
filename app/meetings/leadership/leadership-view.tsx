@@ -9,6 +9,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
@@ -30,6 +31,8 @@ import { MeetingControlsDialog } from "./meeting-controls-dialog";
 import { DiscussionDialog } from "./discussion-dialog";
 import { QuickAdd } from "./quick-add";
 import { useMeetingTimer } from "./use-meeting-timer";
+import { useClockTime } from "./use-clock-time";
+import { useFormatDate } from "@/components/use-format-date";
 type Modal =
   | {
       kind: "schedule" | "suggestions" | "close" | "cancel" | "reschedule";
@@ -39,6 +42,9 @@ export function LeadershipView({ data }: { data: LeadershipData }) {
   const router = useRouter(),
     mutation = useAppMutation(changeLeadershipMeeting),
     timer = useMeetingTimer();
+  const t = useTranslations("leadershipMeetings");
+  const formatDate = useFormatDate();
+  const clockTime = useClockTime();
   const [modal, setModal] = useState<Modal | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -74,7 +80,7 @@ export function LeadershipView({ data }: { data: LeadershipData }) {
       const message =
         cause instanceof Error
           ? cause.message
-          : "Unable to save. Please try again.";
+          : t("view.saveError");
       setError(message);
       toast.error(message);
       router.refresh();
@@ -121,23 +127,19 @@ export function LeadershipView({ data }: { data: LeadershipData }) {
       ? "/meetings/bishopric"
       : "/meetings/ward-council";
   const finish = timer.runningId
-    ? new Intl.DateTimeFormat(undefined, {
-        timeZone: data.timeZone,
-        hour: "2-digit",
-        minute: "2-digit",
-      }).format(new Date(timer.now + remainingMs))
+    ? clockTime(new Date(timer.now + remainingMs), data.timeZone)
     : null;
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-semibold">{data.title}</h1>
+        <h1 className="text-2xl font-semibold">{t(`titles.${data.titleKey}`)}</h1>
         <div className="flex items-center gap-1">
           <Button
             size="icon"
             variant="ghost"
             onClick={timer.toggleMuted}
-            aria-label={timer.muted ? "Unmute alarm" : "Mute alarm"}
-            title={timer.muted ? "Unmute alarm" : "Mute alarm"}
+            aria-label={timer.muted ? t("view.unmuteAlarm") : t("view.muteAlarm")}
+            title={timer.muted ? t("view.unmuteAlarm") : t("view.muteAlarm")}
             aria-pressed={timer.muted}
           >
             {timer.muted ? <VolumeX /> : <Volume2 />}
@@ -147,8 +149,8 @@ export function LeadershipView({ data }: { data: LeadershipData }) {
               <Button
                 size="icon"
                 variant="ghost"
-                aria-label="Reschedule meeting"
-                title="Reschedule meeting"
+                aria-label={t("view.rescheduleMeeting")}
+                title={t("view.rescheduleMeeting")}
                 disabled={mutation.isPending}
                 onClick={() => setModal({ kind: "reschedule" })}
               >
@@ -157,8 +159,8 @@ export function LeadershipView({ data }: { data: LeadershipData }) {
               <Button
                 size="icon"
                 variant="ghost"
-                aria-label="Cancel meeting"
-                title="Cancel meeting"
+                aria-label={t("view.cancelMeeting")}
+                title={t("view.cancelMeeting")}
                 disabled={mutation.isPending}
                 onClick={() => setModal({ kind: "cancel" })}
               >
@@ -170,8 +172,8 @@ export function LeadershipView({ data }: { data: LeadershipData }) {
             <Button
               size="icon"
               variant="ghost"
-              aria-label="Close meeting"
-              title="Close meeting"
+              aria-label={t("view.closeMeeting")}
+              title={t("view.closeMeeting")}
               disabled={mutation.isPending}
               onClick={() => setModal({ kind: "close" })}
             >
@@ -182,8 +184,8 @@ export function LeadershipView({ data }: { data: LeadershipData }) {
             <Button
               size="icon"
               variant="outline"
-              aria-label="Meeting schedule"
-              title="Meeting schedule"
+              aria-label={t("view.meetingSchedule")}
+              title={t("view.meetingSchedule")}
               onClick={() => setModal({ kind: "schedule" })}
             >
               <Settings />
@@ -201,27 +203,30 @@ export function LeadershipView({ data }: { data: LeadershipData }) {
           className="self-start"
           onClick={() => setModal({ kind: "schedule" })}
         >
-          Choose meeting schedule
+          {t("view.chooseSchedule")}
         </Button>
       )}
       {data.series && (
         <ChoiceField
           id="meeting-date"
-          label="Meeting and history"
+          label={t("view.meetingAndHistory")}
           value={meeting?.id ?? ""}
           onChange={(id) =>
             router.push(`${path}?meeting=${encodeURIComponent(id)}`)
           }
           options={data.meetings.map((row) => ({
             value: row.id,
-            label: `${row.date} · ${row.start_time} · ${row.status}`,
+            label: t("view.meetingOption", {
+              date: formatDate.calendar(row.date),
+              time: row.start_time,
+              status: t("meetingStatus", { status: row.status }),
+            }),
           }))}
         />
       )}
       {data.series && !meeting && (
         <p className="py-6 text-center text-sm text-muted-foreground">
-          No meetings are scheduled in the next three months. Use Meeting
-          schedule to review your schedule.
+          {t("view.noMeetings")}
         </p>
       )}
       {meeting && (
@@ -250,19 +255,17 @@ export function LeadershipView({ data }: { data: LeadershipData }) {
                   size="sm"
                   onClick={() => setModal({ kind: "suggestions" })}
                 >
-                  Suggested agenda
+                  {t("view.suggestedAgenda")}
                 </Button>
                 <Button variant="ghost" size="sm" onClick={() => add()}>
-                  Add recurring item
+                  {t("view.addRecurring")}
                 </Button>
               </div>
             </div>
           )}
           {!data.items.length && (
             <p className="py-6 text-center text-sm text-muted-foreground">
-              {readOnly
-                ? "No recorded discussions."
-                : "Add a topic to begin your agenda."}
+              {readOnly ? t("view.noDiscussions") : t("view.emptyAgenda")}
             </p>
           )}
           <div className="flex flex-col gap-2">
@@ -319,26 +322,26 @@ export function LeadershipView({ data }: { data: LeadershipData }) {
                       false,
                     )
                   )
-                    toast.success(
-                      "Recurring order saved for future planned meetings. One-time items and history keep their places.",
-                    );
+                    toast.success(t("view.futureOrderSaved"));
                 }}
               >
-                Use this order for future meetings
+                {t("view.saveFutureOrder")}
               </Button>
             )}
             <div className="ml-auto flex flex-wrap justify-end gap-x-5 gap-y-1 text-sm text-muted-foreground">
               <span>
-                <strong className="text-foreground">{planned} min</strong>{" "}
-                planned
+                {t.rich("view.planned", {
+                  minutes: planned,
+                  strong: (chunks) => <strong className="text-foreground">{chunks}</strong>,
+                })}
               </span>
               <span>
-                <strong className="text-foreground">
-                  {Math.ceil(remainingMs / 60000)} min
-                </strong>{" "}
-                remaining
+                {t.rich("view.remaining", {
+                  minutes: Math.ceil(remainingMs / 60000),
+                  strong: (chunks) => <strong className="text-foreground">{chunks}</strong>,
+                })}
               </span>
-              {finish && <span>Finish around {finish}</span>}
+              {finish && <span>{t("view.finishAround", { time: finish })}</span>}
             </div>
           </div>
         </>

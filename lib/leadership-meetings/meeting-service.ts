@@ -1,3 +1,4 @@
+import { leadershipError } from "./error-messages";
 import {
   addDays,
   dateString,
@@ -21,7 +22,7 @@ import { recordOutcome } from "./item-service";
 import type { MeetingKind } from "./types";
 export function timeString(value: unknown): string {
   if (typeof value !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value))
-    throw new Error("Choose a valid start time.");
+    throw leadershipError("invalidStartTime");
   return value;
 }
 export async function saveSchedule(
@@ -38,11 +39,9 @@ export async function saveSchedule(
   const anchor = dateString(input.anchorDate),
     rule = parseRule(input.schedule);
   if (!["weeks", "ordinal"].includes(rule.kind))
-    throw new Error("Choose a weekly or monthly weekday schedule.");
+    throw leadershipError("chooseWeekdaySchedule");
   if (rule.kind === "ordinal" && rule.ordinal === 5)
-    throw new Error(
-      "Meeting schedules use first through fourth, or last, weekdays so every interval has a meeting.",
-    );
+    throw leadershipError("scheduleOrdinalRange");
   const ward = await db.ward.findUniqueOrThrow({ where: { id: wardId } });
   const today = localToday(ward.time_zone);
   const previous =
@@ -54,7 +53,7 @@ export async function saveSchedule(
     (anchor < today && anchor !== previousAnchor) ||
     anchor > addDays(today, 366)
   )
-    throw new Error("Start the schedule within the next year.");
+    throw leadershipError("scheduleStartWithinYear");
   const data = {
     schedule: JSON.stringify({ anchor, rule }),
     start_time: timeString(input.startTime),
@@ -96,7 +95,7 @@ export async function saveSchedule(
     });
   } else {
     if (!["bishopric", "ward_council"].includes(target.kind))
-      throw new Error("Unknown meeting type.");
+      throw leadershipError("unknownMeetingType");
     series = await db.leadership_meeting_series.upsert({
       where: { ward_id_kind: { ward_id: wardId, kind: target.kind } },
       create: { ward_id: wardId, kind: target.kind, ...data },
@@ -205,7 +204,7 @@ export async function changeMeeting(
   if (operation === "start") {
     if (meeting.status === "active") return;
     if (meeting.status !== "planned")
-      throw new Error("Only planned meetings can start.");
+      throw leadershipError("onlyPlannedStart");
     await reconcile(db, meeting.series_id);
     await db.leadership_meeting.update({
       where: { id: meeting.id },
@@ -216,16 +215,16 @@ export async function changeMeeting(
   const status = operation === "cancel" ? "cancelled" : "closed";
   if (meeting.status === status) return;
   if (!["planned", "active"].includes(meeting.status))
-    throw new Error("This meeting is read-only.");
+    throw leadershipError("meetingReadOnly");
   if (operation === "cancel" && meeting.status !== "planned")
-    throw new Error("Close a started meeting instead of cancelling it.");
+    throw leadershipError("closeInsteadOfCancel");
   if (operation !== "close" && operation !== "cancel")
-    throw new Error("Unknown meeting operation.");
+    throw leadershipError("unknownMeetingOperation");
   const pending = await db.meeting_agenda_item.findMany({
     where: { meeting_id: meeting.id, outcome: "pending" },
   });
   if (pending.length && unfinished !== "skip" && unfinished !== "defer")
-    throw new Error("Choose what to do with unfinished items.");
+    throw leadershipError("chooseUnfinishedHandling");
   for (const item of pending)
     await recordOutcome(
       db,
@@ -249,10 +248,10 @@ export async function reschedule(
 ) {
   const meeting = await meetingForWard(db, wardId, text(meetingId));
   if (meeting.status !== "planned")
-    throw new Error("Only unstarted meetings can be rescheduled.");
+    throw leadershipError("onlyUnstartedReschedule");
   date = dateString(date);
   if (date < localToday(meeting.series.time_zone))
-    throw new Error("Choose today or a future date.");
+    throw leadershipError("chooseFutureDate");
   const collision = await db.leadership_meeting.findFirst({
     where: {
       series_id: meeting.series_id,
@@ -261,7 +260,7 @@ export async function reschedule(
       status: { in: ["planned", "active", "closed"] },
     },
   });
-  if (collision) throw new Error("A meeting already exists on that date.");
+  if (collision) throw leadershipError("meetingDateTaken");
   await db.leadership_meeting.update({
     where: { id: meeting.id },
     data: { date, start_time: timeString(startTime), updated_at: new Date() },

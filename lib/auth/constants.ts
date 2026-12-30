@@ -24,3 +24,7 @@ export const JWT_REFRESH_THRESHOLD_MS = 12 * 60 * 60 * 1000; // refresh if <12h 
 export const SESSION_COOKIE_MAX_AGE_S = 24 * 60 * 60; // 24h, matches JWT_LIFETIME
 // Sliding refresh never extends a session beyond this time after login.
 export const SESSION_MAX_LIFETIME_S = 30 * 24 * 60 * 60; // 30 days
+
+// --- UI language cookie (readable by the client; not a secret) ---
+export const LOCALE_COOKIE_NAME = "wardly_locale";
+export const LOCALE_COOKIE_MAX_AGE_SECONDS = 365 * 24 * 60 * 60; // 1 year

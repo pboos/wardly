@@ -5,7 +5,7 @@ Both dates use the ward's configured time zone for their day boundary.
 
 ## Due dates
 
-The list shows a concise due date on each dated row and omits the year for dates in the current ward year. Unfinished tasks with
+The list shows the due date on each dated row in the user's date format. Unfinished tasks with
 a due date before today show **Overdue** in the destructive theme color.
 A task due today is not overdue. Completed tasks retain their due date without
 an overdue warning. Due dates do not change the existing task sort order.

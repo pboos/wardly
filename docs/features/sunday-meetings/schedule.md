@@ -67,7 +67,7 @@ for the shared model and [agenda](agenda.md) for ordering and meeting-type trans
 - Ward settings store a validated content locale
   and time zone. Initial setup and [ward settings](../ward-settings/README.md) expose the time zone and sacrament start time;
   [task reminders](../tasks/reminders.md) use these every Sunday independently of
-  saved meetings and conference types. Schedule dates display in English; [leading mode](leading.md) uses the ward
+  saved meetings and conference types. Schedule dates display in the user's UI language; [leading mode](leading.md) uses the ward
   content language for its dates and spoken script.
 
 ## People picker

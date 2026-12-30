@@ -21,7 +21,16 @@ Conference Sundays send normally; no saved Sunday meeting is required.
   subsequent scheduler passes.
 - Emails include type/state labels, title, member name, description,
   and due date. Priority is currently omitted. HTML values are escaped; a plain-text version is also sent.
-  Email wording is currently English regardless of ward content language.
+- Each email uses the recipient's language: the profile language, else the ward
+  content language when it is a UI language, else English
+  ([`emailLocale`](../../../lib/i18n/locales.ts)). The scheduler has no request,
+  so the service and renderer build a translator with `createTranslator`
+  ([email translator](../../../lib/i18n/email-translator.ts)). Built-in task
+  types/states are translated via `taskTypeName`/`taskStateLabel`; ward-renamed
+  and custom labels stay as stored. Sunday and due dates use the recipient's
+  date format; the meeting time uses their clock style (12-hour only for `en`
+  with `auto`/`MM/dd/yyyy`). Wording lives in the `emails.taskDigest` messages;
+  HTML escapes each translated string together with its interpolated values.
 - “View tasks” opens `/tasks`, using `APP_URL` as the public origin.
   Normal authentication applies and preserves that destination through login.
   Mine filters active and displayed past tasks; past tasks still come from the
@@ -41,6 +50,7 @@ family, in this fixed order:
 | Children & ordinances        | Child baptism, naming and blessing                                               |
 | Other tasks                  | General, custom and unknown types                                                |
 
+Group headings are translated (`emails.taskDigest.groups.<key>`).
 Grouping uses stable type keys, so renamed ward defaults retain their family.
 Within each family, tasks sort by resolved lifecycle progress descending, then
 by type display name A–Z; equal ties retain newest-created-first order. Unknown
