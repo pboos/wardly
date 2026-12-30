@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { positionLabel } from "@/lib/callings/catalog";
+import { callingTaskStatus } from "@/lib/callings/task-status";
 import type { Board, Change, Run, Status } from "@/lib/callings/types";
 
 export function EditChange({
@@ -37,6 +38,7 @@ export function EditChange({
 }) {
   const t = useTranslations("callings");
   const tCommon = useTranslations("common");
+  const tRoot = useTranslations();
   const [mode, setMode] = useState<"details" | "task" | "reset">("details");
   const [memo, setMemo] = useState(change.memo);
   const [pray, setPray] = useState(change.pray);
@@ -143,7 +145,7 @@ export function EditChange({
           {task ? (
             <Button asChild variant="outline" className="h-auto min-h-9 whitespace-normal wrap-anywhere">
               <Link href={`/tasks?task=${encodeURIComponent(task.id)}`}>
-                {t("edit.viewTask", { status: task.status, assignee: task.assignee ?? t("edit.unassigned") })}{" "}
+                {t("edit.viewTask", { status: callingTaskStatus(task, tRoot), assignee: task.assignee ?? t("edit.unassigned") })}{" "}
                 <IconArrowRight data-icon="inline-end" />
               </Link>
             </Button>

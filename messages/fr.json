@@ -615,5 +615,425 @@
       "staleRevision": "Un autre dirigeant a modifié les appels. Actualisez pour voir les derniers changements.",
       "unknownAction": "Action de plan inconnue."
     }
+  },
+  "tasks": {
+    "view": {
+      "title": "Tâches",
+      "groupByType": "Regrouper par type de tâche",
+      "compactRows": "Passer aux lignes compactes",
+      "settingsLabel": "Paramètres des tâches",
+      "settings": "Paramètres",
+      "noTypesTitle": "Aucun type de tâche n’est activé",
+      "noTypesDescription": "Activez un type de tâche avant d’ajouter des tâches."
+    },
+    "list": {
+      "actionFailed": "L’action a échoué.",
+      "reload": "Recharger",
+      "activeTasks": "Tâches actives",
+      "noVisibleTasks": "Aucune tâche visible.",
+      "noTasks": "Aucune tâche pour l’instant.",
+      "columns": {
+        "task": "Tâche",
+        "status": "Statut",
+        "assignee": "Responsable",
+        "due": "Échéance"
+      }
+    },
+    "filters": {
+      "label": "Filtres des tâches",
+      "all": "Toutes",
+      "mine": "Les miennes",
+      "byType": "Filtrer par type",
+      "searchTypes": "Rechercher des types…",
+      "noTypes": "Aucun type trouvé.",
+      "allTypes": "Tous les types"
+    },
+    "row": {
+      "edit": "Modifier {name}",
+      "firstConferral": "Première conférence",
+      "untitled": "Sans titre",
+      "unstar": "Retirer l’étoile",
+      "star": "Marquer la tâche pour moi",
+      "starName": "Marquer {name}",
+      "starFailed": "Impossible d’enregistrer l’étoile.",
+      "changeAssignee": "Changer le responsable",
+      "assignUser": "Attribuer un utilisateur"
+    },
+    "dates": {
+      "due": "Échéance {date}",
+      "overdue": "En retard {date}",
+      "hiddenUntil": "Masquée jusqu’au {date}"
+    },
+    "actions": {
+      "label": "Actions de la tâche",
+      "reopen": "Rouvrir",
+      "deleteTitle": "Supprimer cette tâche ?",
+      "deleteDescription": "Cette action est irréversible.",
+      "deleteFailed": "Impossible de supprimer la tâche.",
+      "reload": "Recharger"
+    },
+    "statePicker": {
+      "change": "Changer le statut",
+      "search": "Rechercher des statuts…",
+      "empty": "Aucun statut trouvé.",
+      "groups": {
+        "not_started": "Non commencé",
+        "active": "En cours",
+        "closed": "Clôturé"
+      }
+    },
+    "typeBadge": {
+      "unknown": "Type de tâche inconnu"
+    },
+    "add": {
+      "label": "Ajouter une tâche",
+      "title": "Ajouter une tâche (N)"
+    },
+    "groups": {
+      "starred": "Favoris"
+    },
+    "footer": {
+      "hidden": "Masquées",
+      "past": "Tâches passées",
+      "hiddenTasks": "Tâches masquées"
+    },
+    "quorumScripts": {
+      "button": "{quorum} : texte de soutien ({count, plural, other {#}})",
+      "description": "Après le vote, mettez à jour chaque appel dans Tâches.",
+      "quorums": {
+        "deacons": "Collège des diacres",
+        "teachers": "Collège des instructeurs",
+        "priests": "Collège des prêtres",
+        "elders": "Collège des anciens"
+      }
+    },
+    "newTask": {
+      "title": "Ajouter une tâche",
+      "description": "Choisissez un responsable à la dernière étape pour ajouter la tâche.",
+      "added": "Tâche ajoutée.",
+      "adding": "Ajout de la tâche…",
+      "back": "Retour",
+      "next": "Suivant",
+      "useTitleOnly": "Utiliser seulement le titre",
+      "titleLabel": "Titre",
+      "titleOptional": "Titre (facultatif)",
+      "titlePlaceholder": "Titre de la tâche",
+      "noMatches": "Aucun résultat.",
+      "excluded": "Exclu par défaut",
+      "steps": {
+        "type": "Type de tâche",
+        "typeSearch": "Rechercher des types de tâche…",
+        "member": "Membre",
+        "memberSearch": "Rechercher des membres…",
+        "enterName": "Saisir le nom manuellement",
+        "skipMember": "Ignorer le membre",
+        "assignee": "Responsable",
+        "assigneeSearch": "Rechercher des utilisateurs…",
+        "leaveUnassigned": "Laisser sans responsable"
+      },
+      "errors": {
+        "detailsBeforeSave": "Complétez les détails de la tâche avant d’enregistrer.",
+        "titleOrMember": "Saisissez un titre ou choisissez un membre.",
+        "createFailed": "Impossible de créer la tâche. Veuillez réessayer.",
+        "titleOrBack": "Saisissez un titre ou revenez en arrière pour choisir un membre.",
+        "detailsToContinue": "Complétez les détails de la tâche pour continuer.",
+        "memberName": "Saisissez le nom du membre."
+      }
+    },
+    "edit": {
+      "title": "Modifier la tâche",
+      "member": "Membre",
+      "selectMember": "Sélectionner un membre",
+      "searchMembers": "Rechercher des membres…",
+      "noMembers": "Aucun membre trouvé.",
+      "noMember": "Aucun membre",
+      "name": "Nom",
+      "titleLabel": "Titre",
+      "addDetails": "Ajouter des détails",
+      "status": "Statut",
+      "assignee": "Responsable",
+      "selectAssignee": "Sélectionner un responsable",
+      "owner": "Propriétaire",
+      "selectOwner": "Sélectionner un propriétaire",
+      "noOwner": "Aucun propriétaire",
+      "description": "Description",
+      "visibleOn": "Visible le {date}.",
+      "visibleNow": "Visible maintenant.",
+      "saving": "Enregistrement…",
+      "savedWithoutDetails": "{kind, select, priesthood_aaronic {Cette tâche a été enregistrée sans détails d’ordination.} calling {Cette tâche a été enregistrée sans détails d’appel.} calling_release {Cette tâche a été enregistrée sans détails de relève.} member_welcome {Cette tâche a été enregistrée sans détails d’accueil.} other {Cette tâche a été enregistrée sans détails.}}",
+      "errors": {
+        "chooseMember": "Choisissez un membre.",
+        "detailsBeforeSave": "Complétez les détails de la tâche avant d’enregistrer.",
+        "memberName": "Saisissez le nom du membre.",
+        "saveFailed": "Impossible d’enregistrer la tâche."
+      }
+    },
+    "dateFields": {
+      "dueDate": "Date d’échéance",
+      "hideUntil": "Masquer jusqu’au",
+      "clear": "Effacer",
+      "clearDueDate": "Effacer la date d’échéance",
+      "clearHideUntil": "Effacer la date de masquage",
+      "hidePlaceholder": "AAAA-MM-JJ ou 5d, 2w, 1m",
+      "hideHelp": "Saisissez une date (AAAA-MM-JJ) ou un nombre de jours, semaines ou mois à partir d’aujourd’hui dans le fuseau horaire de la paroisse (d = jours, w = semaines, m = mois).",
+      "hideBlank": "Laissez vide pour garder la tâche visible.",
+      "errors": {
+        "notDate": "{field} doit être une date.",
+        "invalidDate": "{field} doit être une date valide au format AAAA-MM-JJ.",
+        "positiveAmount": "Utilisez un nombre positif de jours, semaines ou mois, par exemple 5d, 2w ou 1m."
+      }
+    },
+    "details": {
+      "select": "Sélectionner…",
+      "welcomeReason": "Motif de l’accueil",
+      "name": "Nom",
+      "welcomeReasons": {
+        "moved_in": "Arrivé dans la paroisse",
+        "recent_convert": "Nouveau converti"
+      },
+      "offices": {
+        "deacon": "Diacre",
+        "teacher": "Instructeur",
+        "priest": "Prêtre"
+      },
+      "calling": {
+        "organisation": "Organisation",
+        "quorum": "Collège",
+        "noQuorum": "Aucun collège particulier",
+        "role": "Rôle",
+        "noRole": "Aucun rôle prédéfini",
+        "ageGroup": "Groupe d’âge",
+        "noAgeGroup": "Aucun groupe d’âge particulier",
+        "title": "Intitulé de l’appel",
+        "titlePlaceholder": "Saisir un intitulé (facultatif)",
+        "sustainWard": "Soutenir à la réunion de Sainte-Cène.",
+        "sustainAgeGroup": "Soutenir dans le groupe d’âge.",
+        "sustainQuorum": "{quorum, select, deacons {Soutenir dans le collège des diacres.} teachers {Soutenir dans le collège des instructeurs.} priests {Soutenir dans le collège des prêtres.} other {Soutenir dans le collège des anciens.}}"
+      },
+      "aaronic": {
+        "year": "Année de l’ordination",
+        "noBirthDate": "Aucune date de naissance enregistrée. Sélectionnez l’office.",
+        "turnsAge": "Aura {age} ans en {year}.",
+        "enterYear": "Saisissez une année à quatre chiffres.",
+        "eligibleFrom": "Peut être ordonné diacre à partir de janvier {year}.",
+        "office": "Office",
+        "deaconNote": "Conférer la Prêtrise d’Aaron et ordonner diacre.",
+        "firstConferral": "Première conférence",
+        "conferYes": "Oui, conférer et ordonner",
+        "conferNo": "Non, ordonner seulement"
+      }
+    },
+    "settings": {
+      "title": "Paramètres des tâches",
+      "back": "Retour aux tâches",
+      "actionFailed": "L’action a échoué.",
+      "reload": "Recharger",
+      "taskTypes": "Types de tâche",
+      "noDbTypes": "Aucun type de tâche n’est configuré dans la base de données.",
+      "automatic": "Automatique",
+      "states": "Statuts",
+      "noStates": "Aucun statut n’est configuré pour cette paroisse.",
+      "typeUpdated": "Type de tâche mis à jour.",
+      "stateUpdated": "Statut mis à jour.",
+      "closed": "(clôturé)",
+      "owner": "Propriétaire",
+      "keepAssignee": "Garder le responsable actuel",
+      "keepCurrent": "Garder l’actuel",
+      "callingSustain": "Soutien",
+      "name": "Nom",
+      "duration": "Durée (min)",
+      "workflowNotes": {
+        "calling": "L’étape d’annonce s’applique aux dirigeants des jeunes soutenus dans leur collège ou leur groupe d’âge.",
+        "priesthood_aaronic": "L’étape d’ordination inclut la conférence lorsque la tâche indique une première conférence.",
+        "member_welcome": "La préparation dépend du fait que le membre a emménagé ou s’est récemment joint à l’Église."
+      },
+      "calling": {
+        "title": "Appel",
+        "legend": "Soutien des dirigeants des collèges de la Prêtrise d’Aaron",
+        "note": "Les appels planifiés et ceux qui ont passé l’étape de soutien gardent leur déroulement actuel.",
+        "updated": "Paramètre de soutien mis à jour.",
+        "saveFailed": "Impossible d’enregistrer le paramètre.",
+        "choices": {
+          "quorum": {
+            "title": "Dans le collège concerné (par défaut)",
+            "description": "Annoncer l’appel plus tard à la réunion de Sainte-Cène."
+          },
+          "ward": {
+            "title": "À la réunion de Sainte-Cène",
+            "description": "Soutenir avec la paroisse ou la branche. Pas d’annonce séparée."
+          }
+        }
+      }
+    },
+    "errors": {
+      "planChanged": "La tâche ne correspond plus au plan. Vérifiez le membre et l’appel dans Appels.",
+      "rosterChanged": "Les affectations ont changé. Examinez le conflit dans Appels avant de terminer cette tâche.",
+      "releaseFirst": "Terminez la relève de la personne actuelle avant de terminer cet appel.",
+      "reviewRelease": "Examinez la relève dans Appels avant de terminer cette tâche.",
+      "callingsUnchanged": "Tâche terminée. Les appels actuels n’ont pas été modifiés, car le membre ou le poste n’était pas clair."
+    }
+  },
+  "taskDefaults": {
+    "todo": {
+      "name": "Tâche",
+      "states": {
+        "todo": "À faire",
+        "done": "Terminé"
+      }
+    },
+    "temple_recommend": {
+      "name": "Recommandation à l’usage du temple",
+      "states": {
+        "todo": "Entretien",
+        "organize_stake": "Organiser avec le pieu",
+        "stake_interview": "Entretien au pieu",
+        "print_handout": "Imprimer le document",
+        "done": "Terminé"
+      }
+    },
+    "temple_recommend_limited": {
+      "name": "Recommandation à l’usage du temple (limitée)",
+      "states": {
+        "todo": "Entretien",
+        "print_handout": "Imprimer le document",
+        "done": "Terminé"
+      }
+    },
+    "temple_endowment_living": {
+      "name": "Dotation au temple (vivants)",
+      "states": {
+        "todo": "Entretien avec l’évêque",
+        "submit_to_stake": "Transmettre au pieu",
+        "stake_interview": "Entretien au pieu",
+        "submitted_to_temple": "Transmis au temple",
+        "done": "Terminé"
+      }
+    },
+    "temple_sealing_living": {
+      "name": "Scellement au temple (vivants)",
+      "states": {
+        "todo": "Entretien avec l’évêque",
+        "submit_to_stake": "Transmettre au pieu",
+        "stake_interview": "Entretien au pieu",
+        "submitted_to_temple": "Transmis au temple",
+        "done": "Terminé"
+      }
+    },
+    "patriarchal_blessing_recommend": {
+      "name": "Recommandation pour la bénédiction patriarcale",
+      "states": {
+        "todo": "Entretien avec l’évêque",
+        "submit_in_system": "Soumettre dans le système",
+        "patriarchal_blessing": "Bénédiction patriarcale",
+        "done": "Terminé"
+      }
+    },
+    "child_baptism": {
+      "name": "Baptême d’enfant",
+      "states": {
+        "todo": "Entretien",
+        "baptism_confirmation": "Baptême et confirmation",
+        "in_front_of_ward": "Devant la paroisse",
+        "record": "Enregistrer dans LCR",
+        "certificate": "Certificat",
+        "done": "Terminé"
+      }
+    },
+    "child_naming_blessing": {
+      "name": "Attribution d’un nom et bénédiction d’un enfant",
+      "states": {
+        "todo": "Préparer le formulaire de l’enfant",
+        "blessing": "Bénédiction",
+        "create_membership_record": "Créer le certificat de membre",
+        "done": "Terminé"
+      }
+    },
+    "missionary_recommendation": {
+      "name": "Recommandation missionnaire",
+      "states": {
+        "todo": "Préparation du candidat",
+        "bishop_interview": "Entretien avec l’évêque",
+        "submit_to_stake": "Transmettre au pieu",
+        "stake_interview": "Entretien au pieu",
+        "confirm_submitted_by_stake": "Confirmer l’envoi par le pieu",
+        "done": "Terminé"
+      }
+    },
+    "youth_interview": {
+      "name": "Entretien avec un jeune",
+      "states": {
+        "todo": "Entretien",
+        "done": "Terminé"
+      }
+    },
+    "calling": {
+      "name": "Appel",
+      "states": {
+        "todo": "Vérifier avec l’organisation",
+        "talk_to_person": "Parler à la personne",
+        "sustain": "Soutenir devant la paroisse",
+        "set_apart": "Mettre à part",
+        "record": "Enregistrer dans LCR",
+        "announce": "Annoncer à la réunion de Sainte-Cène",
+        "done": "Terminé",
+        "sustain_age_group": "Soutenir dans le groupe d’âge",
+        "sustain_deacons_quorum": "Soutenir dans le collège des diacres",
+        "sustain_teachers_quorum": "Soutenir dans le collège des instructeurs",
+        "sustain_priests_quorum": "Soutenir dans le collège des prêtres",
+        "sustain_elders_quorum": "Soutenir dans le collège des anciens"
+      }
+    },
+    "calling_release": {
+      "name": "Relève",
+      "states": {
+        "todo": "Vérifier avec l’organisation",
+        "talk_to_person": "Parler à la personne",
+        "in_front_of_ward": "Devant la paroisse",
+        "record": "Enregistrer dans LCR",
+        "done": "Terminé"
+      }
+    },
+    "member_welcome": {
+      "name": "Accueillir un membre",
+      "states": {
+        "todo": "Préparer l’accueil",
+        "welcome": "Accueillir à la réunion de Sainte-Cène",
+        "done": "Terminé",
+        "todo_moved_in": "Obtenir le certificat de membre",
+        "todo_recent_convert": "Vérifier le baptême et la confirmation"
+      }
+    },
+    "priesthood_aaronic": {
+      "name": "Prêtrise d’Aaron",
+      "states": {
+        "todo": "Entretien",
+        "sustain": "Soutenir",
+        "confer_ordain": "(Conférer et) ordonner",
+        "record": "Enregistrer dans LCR",
+        "done": "Terminé",
+        "sustain_sacrament_meeting": "Soutenir à la réunion de Sainte-Cène",
+        "confer_ordain_first": "Conférer et ordonner",
+        "ordain": "Ordonner",
+        "in_front_of_ward": "Vérifier l’annonce précédente"
+      }
+    },
+    "priesthood_melchizedek": {
+      "name": "Prêtrise de Melchisédek",
+      "states": {
+        "todo": "Entretien",
+        "stake_interview": "Entretien au pieu",
+        "sustain": "Soutenir à la conférence de pieu",
+        "confer_ordain": "Conférer et ordonner",
+        "report": "Signaler l’ordination au pieu",
+        "done": "Terminé"
+      }
+    },
+    "check_in": {
+      "name": "Point de suivi",
+      "states": {
+        "todo": "À faire",
+        "done": "Terminé"
+      }
+    }
   }
 }

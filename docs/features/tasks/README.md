@@ -177,6 +177,22 @@ the type filter, and settings. Group headings, pickers, details, and settings al
 show the type name. Symbols use semantic theme colors. The mapping is defined
 in code, with no icon setting or database change.
 
+## Translation
+
+The page, editor, quick entry, filters, dates and settings use the `tasks`
+[message namespace](../../../messages/en.json) in the user's UI language. Built-in
+type names and state labels live under `taskDefaults.<type>.name` and
+`taskDefaults.<type>.states.<key>`; [labels.ts](../../../lib/tasks/labels.ts)
+exposes `taskTypeName` and `taskStateLabel`, which take a root translator.
+Detail-dependent labels (quorum sustaining, first conferral, welcome reason,
+announcement) carry a `label_key`. Built-in states of ward overrides are
+translated too, but override and custom type names, custom states and states
+stored in the database keep their stored label. Dates use the user's date format.
+Hide-until errors throw `TaskDateError` with a key under `tasks.dateFields.errors`;
+calling conflicts on completion return keys under `tasks.errors`. Organisation,
+quorum option, role and age-group names, calling titles and the quorum sustaining
+script stay in the ward content language.
+
 ## Data and entry points
 
 - [Page](../../../app/tasks/page.tsx) loads ward tasks, members/users, and resolved

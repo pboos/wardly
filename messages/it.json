@@ -615,5 +615,425 @@
       "staleRevision": "Un altro dirigente ha aggiornato le chiamate. Aggiorna per controllare le modifiche più recenti.",
       "unknownAction": "Azione del piano sconosciuta."
     }
+  },
+  "tasks": {
+    "view": {
+      "title": "Attività",
+      "groupByType": "Raggruppa per tipo di attività",
+      "compactRows": "Passa alle righe compatte",
+      "settingsLabel": "Impostazioni attività",
+      "settings": "Impostazioni",
+      "noTypesTitle": "Nessun tipo di attività è attivo",
+      "noTypesDescription": "Attiva un tipo di attività prima di aggiungere attività."
+    },
+    "list": {
+      "actionFailed": "Azione non riuscita.",
+      "reload": "Ricarica",
+      "activeTasks": "Attività attive",
+      "noVisibleTasks": "Nessuna attività visibile.",
+      "noTasks": "Ancora nessuna attività.",
+      "columns": {
+        "task": "Attività",
+        "status": "Stato",
+        "assignee": "Assegnatario",
+        "due": "Scadenza"
+      }
+    },
+    "filters": {
+      "label": "Filtri attività",
+      "all": "Tutte",
+      "mine": "Mie",
+      "byType": "Filtra per tipo",
+      "searchTypes": "Cerca tipi…",
+      "noTypes": "Nessun tipo trovato.",
+      "allTypes": "Tutti i tipi"
+    },
+    "row": {
+      "edit": "Modifica {name}",
+      "firstConferral": "Primo conferimento",
+      "untitled": "Senza titolo",
+      "unstar": "Rimuovi stella",
+      "star": "Aggiungi stella per me",
+      "starName": "Aggiungi stella a {name}",
+      "starFailed": "Impossibile salvare la stella.",
+      "changeAssignee": "Cambia assegnatario",
+      "assignUser": "Assegna utente"
+    },
+    "dates": {
+      "due": "Scadenza {date}",
+      "overdue": "Scaduta {date}",
+      "hiddenUntil": "Nascosta fino al {date}"
+    },
+    "actions": {
+      "label": "Azioni attività",
+      "reopen": "Riapri",
+      "deleteTitle": "Eliminare questa attività?",
+      "deleteDescription": "L’operazione non può essere annullata.",
+      "deleteFailed": "Impossibile eliminare l’attività.",
+      "reload": "Ricarica"
+    },
+    "statePicker": {
+      "change": "Cambia stato",
+      "search": "Cerca stati…",
+      "empty": "Nessuno stato trovato.",
+      "groups": {
+        "not_started": "Non iniziato",
+        "active": "In corso",
+        "closed": "Chiuso"
+      }
+    },
+    "typeBadge": {
+      "unknown": "Tipo di attività sconosciuto"
+    },
+    "add": {
+      "label": "Aggiungi attività",
+      "title": "Aggiungi attività (N)"
+    },
+    "groups": {
+      "starred": "Con stella"
+    },
+    "footer": {
+      "hidden": "Nascoste",
+      "past": "Attività passate",
+      "hiddenTasks": "Attività nascoste"
+    },
+    "quorumScripts": {
+      "button": "{quorum}: testo di sostegno ({count, plural, other {#}})",
+      "description": "Dopo il voto, aggiorna ogni chiamata in Attività.",
+      "quorums": {
+        "deacons": "Quorum dei diaconi",
+        "teachers": "Quorum degli insegnanti",
+        "priests": "Quorum dei sacerdoti",
+        "elders": "Quorum degli anziani"
+      }
+    },
+    "newTask": {
+      "title": "Aggiungi attività",
+      "description": "Scegli un assegnatario nell’ultimo passaggio per aggiungere l’attività.",
+      "added": "Attività aggiunta.",
+      "adding": "Aggiunta attività…",
+      "back": "Indietro",
+      "next": "Avanti",
+      "useTitleOnly": "Usa solo il titolo",
+      "titleLabel": "Titolo",
+      "titleOptional": "Titolo (facoltativo)",
+      "titlePlaceholder": "Titolo dell’attività",
+      "noMatches": "Nessun risultato.",
+      "excluded": "Escluso per impostazione predefinita",
+      "steps": {
+        "type": "Tipo di attività",
+        "typeSearch": "Cerca tipi di attività…",
+        "member": "Membro",
+        "memberSearch": "Cerca membri…",
+        "enterName": "Inserisci il nome manualmente",
+        "skipMember": "Salta membro",
+        "assignee": "Assegnatario",
+        "assigneeSearch": "Cerca utenti…",
+        "leaveUnassigned": "Lascia senza assegnatario"
+      },
+      "errors": {
+        "detailsBeforeSave": "Completa i dettagli dell’attività prima di salvare.",
+        "titleOrMember": "Inserisci un titolo o scegli un membro.",
+        "createFailed": "Impossibile creare l’attività. Riprova.",
+        "titleOrBack": "Inserisci un titolo o torna indietro per scegliere un membro.",
+        "detailsToContinue": "Completa i dettagli dell’attività per continuare.",
+        "memberName": "Inserisci il nome del membro."
+      }
+    },
+    "edit": {
+      "title": "Modifica attività",
+      "member": "Membro",
+      "selectMember": "Seleziona membro",
+      "searchMembers": "Cerca membri…",
+      "noMembers": "Nessun membro trovato.",
+      "noMember": "Nessun membro",
+      "name": "Nome",
+      "titleLabel": "Titolo",
+      "addDetails": "Aggiungi dettagli",
+      "status": "Stato",
+      "assignee": "Assegnatario",
+      "selectAssignee": "Seleziona assegnatario",
+      "owner": "Proprietario",
+      "selectOwner": "Seleziona proprietario",
+      "noOwner": "Nessun proprietario",
+      "description": "Descrizione",
+      "visibleOn": "Visibile dal {date}.",
+      "visibleNow": "Visibile ora.",
+      "saving": "Salvataggio…",
+      "savedWithoutDetails": "{kind, select, priesthood_aaronic {Questa attività è stata salvata senza dettagli sull’ordinazione.} calling {Questa attività è stata salvata senza dettagli sulla chiamata.} calling_release {Questa attività è stata salvata senza dettagli sul rilascio.} member_welcome {Questa attività è stata salvata senza dettagli sull’accoglienza.} other {Questa attività è stata salvata senza dettagli.}}",
+      "errors": {
+        "chooseMember": "Scegli un membro.",
+        "detailsBeforeSave": "Completa i dettagli dell’attività prima di salvare.",
+        "memberName": "Inserisci il nome del membro.",
+        "saveFailed": "Impossibile salvare l’attività."
+      }
+    },
+    "dateFields": {
+      "dueDate": "Data di scadenza",
+      "hideUntil": "Nascondi fino al",
+      "clear": "Cancella",
+      "clearDueDate": "Cancella data di scadenza",
+      "clearHideUntil": "Cancella data di visibilità",
+      "hidePlaceholder": "AAAA-MM-GG o 5d, 2w, 1m",
+      "hideHelp": "Inserisci una data (AAAA-MM-GG) o giorni, settimane o mesi da oggi nel fuso orario del rione (d = giorni, w = settimane, m = mesi).",
+      "hideBlank": "Lascia vuoto per mantenere visibile l’attività.",
+      "errors": {
+        "notDate": "{field} deve essere una data.",
+        "invalidDate": "{field} deve essere una data valida nel formato AAAA-MM-GG.",
+        "positiveAmount": "Usa un numero positivo di giorni, settimane o mesi, ad esempio 5d, 2w o 1m."
+      }
+    },
+    "details": {
+      "select": "Seleziona…",
+      "welcomeReason": "Motivo dell’accoglienza",
+      "name": "Nome",
+      "welcomeReasons": {
+        "moved_in": "Trasferito nel rione",
+        "recent_convert": "Nuovo convertito"
+      },
+      "offices": {
+        "deacon": "Diacono",
+        "teacher": "Insegnante",
+        "priest": "Sacerdote"
+      },
+      "calling": {
+        "organisation": "Organizzazione",
+        "quorum": "Quorum",
+        "noQuorum": "Nessun quorum specifico",
+        "role": "Ruolo",
+        "noRole": "Nessun ruolo predefinito",
+        "ageGroup": "Gruppo di età",
+        "noAgeGroup": "Nessun gruppo di età specifico",
+        "title": "Titolo della chiamata",
+        "titlePlaceholder": "Inserisci un titolo (facoltativo)",
+        "sustainWard": "Sostenere alla riunione sacramentale.",
+        "sustainAgeGroup": "Sostenere nel gruppo di età.",
+        "sustainQuorum": "{quorum, select, deacons {Sostenere nel quorum dei diaconi.} teachers {Sostenere nel quorum degli insegnanti.} priests {Sostenere nel quorum dei sacerdoti.} other {Sostenere nel quorum degli anziani.}}"
+      },
+      "aaronic": {
+        "year": "Anno dell’ordinazione",
+        "noBirthDate": "Nessuna data di nascita registrata. Seleziona l’ufficio.",
+        "turnsAge": "Compie {age} anni nel {year}.",
+        "enterYear": "Inserisci un anno di quattro cifre.",
+        "eligibleFrom": "Può essere ordinato diacono da gennaio {year}.",
+        "office": "Ufficio",
+        "deaconNote": "Conferire il Sacerdozio di Aaronne e ordinare diacono.",
+        "firstConferral": "Primo conferimento",
+        "conferYes": "Sì, conferire e ordinare",
+        "conferNo": "No, solo ordinare"
+      }
+    },
+    "settings": {
+      "title": "Impostazioni attività",
+      "back": "Torna alle attività",
+      "actionFailed": "Azione non riuscita.",
+      "reload": "Ricarica",
+      "taskTypes": "Tipi di attività",
+      "noDbTypes": "Nessun tipo di attività è configurato nel database.",
+      "automatic": "Automatico",
+      "states": "Stati",
+      "noStates": "Nessuno stato è configurato per questo rione.",
+      "typeUpdated": "Tipo di attività aggiornato.",
+      "stateUpdated": "Stato aggiornato.",
+      "closed": "(chiuso)",
+      "owner": "Proprietario",
+      "keepAssignee": "Mantieni l’assegnatario attuale",
+      "keepCurrent": "Mantieni attuale",
+      "callingSustain": "Sostegno",
+      "name": "Nome",
+      "duration": "Durata (min)",
+      "workflowNotes": {
+        "calling": "Il passaggio dell’annuncio si applica ai dirigenti dei giovani sostenuti nel loro quorum o gruppo di età.",
+        "priesthood_aaronic": "Il passaggio dell’ordinazione include il conferimento quando l’attività indica un primo conferimento.",
+        "member_welcome": "La preparazione dipende dal fatto che il membro si sia trasferito o si sia unito di recente alla Chiesa."
+      },
+      "calling": {
+        "title": "Chiamata",
+        "legend": "Sostegno dei dirigenti dei quorum del Sacerdozio di Aaronne",
+        "note": "Le chiamate pianificate e quelle oltre il sostegno mantengono il flusso attuale.",
+        "updated": "Impostazione del sostegno aggiornata.",
+        "saveFailed": "Impossibile salvare l’impostazione.",
+        "choices": {
+          "quorum": {
+            "title": "Nel rispettivo quorum (predefinito)",
+            "description": "Annunciare la chiamata più tardi alla riunione sacramentale."
+          },
+          "ward": {
+            "title": "Alla riunione sacramentale",
+            "description": "Sostenere con il rione o ramo. Nessun annuncio separato."
+          }
+        }
+      }
+    },
+    "errors": {
+      "planChanged": "L’attività non corrisponde più al piano. Controlla il membro e la chiamata in Chiamate.",
+      "rosterChanged": "Le assegnazioni sono cambiate. Esamina il conflitto in Chiamate prima di completare questa attività.",
+      "releaseFirst": "Completa il rilascio della persona attuale prima di completare questa chiamata.",
+      "reviewRelease": "Esamina il rilascio in Chiamate prima di completare questa attività.",
+      "callingsUnchanged": "Attività completata. Le chiamate attuali non sono state modificate perché il membro o la posizione non erano chiari."
+    }
+  },
+  "taskDefaults": {
+    "todo": {
+      "name": "Attività",
+      "states": {
+        "todo": "Da fare",
+        "done": "Fatto"
+      }
+    },
+    "temple_recommend": {
+      "name": "Raccomandazione per il tempio",
+      "states": {
+        "todo": "Colloquio",
+        "organize_stake": "Organizzare con il palo",
+        "stake_interview": "Colloquio con il palo",
+        "print_handout": "Stampare il promemoria",
+        "done": "Fatto"
+      }
+    },
+    "temple_recommend_limited": {
+      "name": "Raccomandazione per il tempio (uso limitato)",
+      "states": {
+        "todo": "Colloquio",
+        "print_handout": "Stampare il promemoria",
+        "done": "Fatto"
+      }
+    },
+    "temple_endowment_living": {
+      "name": "Investitura al tempio (viventi)",
+      "states": {
+        "todo": "Colloquio con il vescovo",
+        "submit_to_stake": "Inviare al palo",
+        "stake_interview": "Colloquio con il palo",
+        "submitted_to_temple": "Inviato al tempio",
+        "done": "Fatto"
+      }
+    },
+    "temple_sealing_living": {
+      "name": "Suggellamento al tempio (viventi)",
+      "states": {
+        "todo": "Colloquio con il vescovo",
+        "submit_to_stake": "Inviare al palo",
+        "stake_interview": "Colloquio con il palo",
+        "submitted_to_temple": "Inviato al tempio",
+        "done": "Fatto"
+      }
+    },
+    "patriarchal_blessing_recommend": {
+      "name": "Raccomandazione per la benedizione patriarcale",
+      "states": {
+        "todo": "Colloquio con il vescovo",
+        "submit_in_system": "Inviare nel sistema",
+        "patriarchal_blessing": "Benedizione patriarcale",
+        "done": "Fatto"
+      }
+    },
+    "child_baptism": {
+      "name": "Battesimo di un bambino",
+      "states": {
+        "todo": "Colloquio",
+        "baptism_confirmation": "Battesimo e confermazione",
+        "in_front_of_ward": "Davanti al rione",
+        "record": "Registrare in LCR",
+        "certificate": "Certificato",
+        "done": "Fatto"
+      }
+    },
+    "child_naming_blessing": {
+      "name": "Imposizione del nome e benedizione di un bambino",
+      "states": {
+        "todo": "Preparare il modulo del bambino",
+        "blessing": "Benedizione",
+        "create_membership_record": "Creare il certificato di appartenenza",
+        "done": "Fatto"
+      }
+    },
+    "missionary_recommendation": {
+      "name": "Raccomandazione missionaria",
+      "states": {
+        "todo": "Preparazione del candidato",
+        "bishop_interview": "Colloquio con il vescovo",
+        "submit_to_stake": "Inviare al palo",
+        "stake_interview": "Colloquio con il palo",
+        "confirm_submitted_by_stake": "Confermare l’invio da parte del palo",
+        "done": "Fatto"
+      }
+    },
+    "youth_interview": {
+      "name": "Colloquio con un giovane",
+      "states": {
+        "todo": "Colloquio",
+        "done": "Fatto"
+      }
+    },
+    "calling": {
+      "name": "Chiamata",
+      "states": {
+        "todo": "Verificare con l’organizzazione",
+        "talk_to_person": "Parlare con la persona",
+        "sustain": "Sostenere davanti al rione",
+        "set_apart": "Mettere a parte",
+        "record": "Registrare in LCR",
+        "announce": "Annunciare alla riunione sacramentale",
+        "done": "Fatto",
+        "sustain_age_group": "Sostenere nel gruppo di età",
+        "sustain_deacons_quorum": "Sostenere nel quorum dei diaconi",
+        "sustain_teachers_quorum": "Sostenere nel quorum degli insegnanti",
+        "sustain_priests_quorum": "Sostenere nel quorum dei sacerdoti",
+        "sustain_elders_quorum": "Sostenere nel quorum degli anziani"
+      }
+    },
+    "calling_release": {
+      "name": "Rilascio",
+      "states": {
+        "todo": "Verificare con l’organizzazione",
+        "talk_to_person": "Parlare con la persona",
+        "in_front_of_ward": "Davanti al rione",
+        "record": "Registrare in LCR",
+        "done": "Fatto"
+      }
+    },
+    "member_welcome": {
+      "name": "Accogliere un membro",
+      "states": {
+        "todo": "Preparare l’accoglienza",
+        "welcome": "Accogliere alla riunione sacramentale",
+        "done": "Fatto",
+        "todo_moved_in": "Ottenere il certificato di appartenenza",
+        "todo_recent_convert": "Verificare battesimo e confermazione"
+      }
+    },
+    "priesthood_aaronic": {
+      "name": "Sacerdozio di Aaronne",
+      "states": {
+        "todo": "Colloquio",
+        "sustain": "Sostenere",
+        "confer_ordain": "(Conferire e) ordinare",
+        "record": "Registrare in LCR",
+        "done": "Fatto",
+        "sustain_sacrament_meeting": "Sostenere alla riunione sacramentale",
+        "confer_ordain_first": "Conferire e ordinare",
+        "ordain": "Ordinare",
+        "in_front_of_ward": "Verificare l’annuncio precedente"
+      }
+    },
+    "priesthood_melchizedek": {
+      "name": "Sacerdozio di Melchisedec",
+      "states": {
+        "todo": "Colloquio",
+        "stake_interview": "Colloquio con il palo",
+        "sustain": "Sostenere alla conferenza di palo",
+        "confer_ordain": "Conferire e ordinare",
+        "report": "Comunicare l’ordinazione al palo",
+        "done": "Fatto"
+      }
+    },
+    "check_in": {
+      "name": "Aggiornamento",
+      "states": {
+        "todo": "Da fare",
+        "done": "Fatto"
+      }
+    }
   }
 }

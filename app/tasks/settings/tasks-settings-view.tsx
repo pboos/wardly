@@ -2,6 +2,8 @@
 import type { TaskType, WardUser } from "@/lib/tasks/types";
 import { useRouter } from "next/navigation";
 import { useMemo, useTransition } from "react";
+import { useTranslations } from "next-intl";
+import { taskTypeName } from "@/lib/tasks/labels";
 import { toast } from "sonner";
 import { TaskTypeIcon } from "../task-type-icon";
 import {
@@ -25,6 +27,8 @@ export function TasksSettingsView({
   );
   const { execute: updateTaskType } = useAppMutation(updateTaskTypeAction);
 
+  const t = useTranslations("tasks.settings");
+  const tRoot = useTranslations();
   const router = useRouter();
   const [, start] = useTransition();
 
@@ -44,39 +48,39 @@ export function TasksSettingsView({
         await fn();
         toast.success(okMsg);
       } catch (e) {
-        toast.error(e instanceof Error ? e.message : "Action failed.", {
-          action: { label: "Reload", onClick: () => router.refresh() },
+        toast.error(e instanceof Error ? e.message : t("actionFailed"), {
+          action: { label: t("reload"), onClick: () => router.refresh() },
         });
       }
     });
   }
 
   // Show an assignment editor for every resolved lifecycle.
-  const typesWithStates = taskTypes.filter((t) => t.states.length > 0);
-  const calling = taskTypes.find(t => t.type === "calling");
+  const typesWithStates = taskTypes.filter((taskType) => taskType.states.length > 0);
+  const calling = taskTypes.find((taskType) => taskType.type === "calling");
 
   return (
     <div className="flex flex-col gap-8">
       {calling && <CallingSettings setting={calling.configuration.aaronicSustaining ?? "quorum"} />}
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium">Task types</h2>
+        <h2 className="text-lg font-medium">{t("taskTypes")}</h2>
         <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
           {dbTypes.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              No database-backed task types have been configured.
+              {t("noDbTypes")}
             </p>
           ) : (
             <ul className="flex flex-col gap-3">
-              {dbTypes.map((t) => (
+              {dbTypes.map((taskType) => (
                 <TaskTypeEditorRow
-                  key={t.type}
-                  type={t.type}
-                  name={t.name}
-                  durationMinutes={t.configuration.durationMinutes}
+                  key={taskType.type}
+                  type={taskType.type}
+                  name={taskType.name}
+                  durationMinutes={taskType.configuration.durationMinutes}
                   onSave={(name, durationMinutes) =>
                     run(
-                      () => updateTaskType(t.type, { name, durationMinutes }),
-                      "Task type updated.",
+                      () => updateTaskType(taskType.type, { name, durationMinutes }),
+                      t("typeUpdated"),
                     )
                   }
                 />
@@ -85,16 +89,16 @@ export function TasksSettingsView({
           )}
           {defaultTypes.length > 0 && (
             <ul className="flex flex-col gap-1">
-              {defaultTypes.map((t) => (
+              {defaultTypes.map((taskType) => (
                 <li
-                  key={t.type}
+                  key={taskType.type}
                   className="flex items-center justify-between gap-3 text-sm text-muted-foreground"
                 >
                   <span className="flex items-center gap-2">
-                    <TaskTypeIcon type={t.type} />
-                    {t.name}
+                    <TaskTypeIcon type={taskType.type} />
+                    {taskTypeName(taskType, tRoot)}
                   </span>
-                  <span>Automatic</span>
+                  <span>{t("automatic")}</span>
                 </li>
               ))}
             </ul>
@@ -103,22 +107,22 @@ export function TasksSettingsView({
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium">States</h2>
+        <h2 className="text-lg font-medium">{t("states")}</h2>
         {typesWithStates.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No states are configured for this ward.
+            {t("noStates")}
           </p>
         ) : (
           <div className="flex flex-col gap-4">
-            {typesWithStates.map((t) => (
+            {typesWithStates.map((taskType) => (
               <StatesCard
-                key={t.type}
-                typeDef={t}
+                key={taskType.type}
+                typeDef={taskType}
                 userItems={userItems}
                 onSave={(taskType, state, userId) =>
                   run(
                     () => updateStateAssignee(taskType, state, userId),
-                    "State updated.",
+                    t("stateUpdated"),
                   )
                 }
               />

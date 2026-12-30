@@ -19,12 +19,9 @@ import { findTaskState } from "@/lib/tasks/utils";
 import { cn } from "@/lib/utils";
 import { IconCheck } from "@tabler/icons-react";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { taskStateLabel } from "@/lib/tasks/labels";
 import { TaskStateIcon } from "./status-progress-icon";
-const STATE_GROUP_LABELS: Record<StateGroup, string> = {
-  not_started: "Not started",
-  active: "Active",
-  closed: "Closed",
-};
 const STATE_GROUP_ORDER: StateGroup[] = ["not_started", "active", "closed"];
 export function StatePicker({
   id,
@@ -51,7 +48,9 @@ export function StatePicker({
 }) {
   const [open, setOpen] = useState(false);
   const current = findTaskState(typeDef, value);
-  const currentLabel = current?.label ?? value;
+  const t = useTranslations("tasks.statePicker");
+  const tRoot = useTranslations();
+  const currentLabel = taskStateLabel(typeDef, value, tRoot);
 
   const grouped: Record<StateGroup, TaskState[]> = {
     not_started: [],
@@ -71,7 +70,7 @@ export function StatePicker({
           variant={buttonVariant}
           size="sm"
           className={cn("w-full justify-start gap-2 font-normal", buttonClassName)}
-          aria-label="Change status"
+          aria-label={t("change")}
           aria-description={currentLabel}
           title={currentLabel}
         >
@@ -81,15 +80,15 @@ export function StatePicker({
       </PopoverTrigger>
       <PopoverContent className="w-56 p-0" align={align}>
         <Command>
-          <CommandInput placeholder="Search states…" />
+          <CommandInput placeholder={t("search")} />
           <CommandList>
-            <CommandEmpty>No states found.</CommandEmpty>
+            <CommandEmpty>{t("empty")}</CommandEmpty>
             {STATE_GROUP_ORDER.filter((g) => grouped[g].length > 0).map((g) => (
-              <CommandGroup key={g} heading={STATE_GROUP_LABELS[g]}>
+              <CommandGroup key={g} heading={t(`groups.${g}`)}>
                 {grouped[g].map((s) => (
                   <CommandItem
                     key={s.state}
-                    value={s.label}
+                    value={taskStateLabel(typeDef, s.state, tRoot)}
                     onSelect={() => {
                       onSelect(
                         s.state,
@@ -102,7 +101,7 @@ export function StatePicker({
                     className="gap-2"
                   >
                     <TaskStateIcon stateDef={s} size={16} />
-                    <span>{s.label}</span>
+                    <span>{taskStateLabel(typeDef, s.state, tRoot)}</span>
                     <IconCheck
                       className={cn(
                         "ml-auto",

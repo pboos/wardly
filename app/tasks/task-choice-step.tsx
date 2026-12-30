@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/command";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { groupedMemberChoices, type MemberChoice } from "@/lib/members/choices";
 import { MemberChoiceLabel } from "@/components/member-choice-label";
 import { TaskTypeIcon } from "./task-type-icon";
@@ -18,17 +19,20 @@ export type TaskChoice = MemberChoice & { type?: string };
 
 export function TaskChoiceStep({
   label,
+  searchPlaceholder,
   items,
   onChoose,
   disabled,
   optionalLabel,
 }: {
   label: string;
+  searchPlaceholder: string;
   items: TaskChoice[];
   onChoose: (value: string | null) => void;
   disabled: boolean;
   optionalLabel?: string;
 }) {
+  const t = useTranslations("tasks.newTask");
   const [search, setSearch] = useState("");
   const memberChoices = items.some((item) => item.exclusionTags !== undefined);
   const groups = memberChoices
@@ -62,11 +66,11 @@ export function TaskChoiceStep({
           autoFocus
           value={search}
           onValueChange={setSearch}
-          placeholder={`Search ${label.toLowerCase()}…`}
+          placeholder={searchPlaceholder}
           disabled={disabled}
         />
         <CommandList className="max-h-[min(16rem,35dvh)]">
-          <CommandEmpty>No matches found.</CommandEmpty>
+          <CommandEmpty>{t("noMatches")}</CommandEmpty>
           <CommandGroup>
             {optionalLabel && !search.trim() && (
               <CommandItem
@@ -91,7 +95,7 @@ export function TaskChoiceStep({
             ))}
           </CommandGroup>
           {!!groups.excluded.length && (
-            <CommandGroup heading="Excluded by default">
+            <CommandGroup heading={t("excluded")}>
               {groups.excluded.map((item) => (
                 <CommandItem
                   key={item.value}

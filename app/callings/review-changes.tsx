@@ -4,10 +4,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { positionLabel } from "@/lib/callings/catalog";
+import { callingTaskStatus } from "@/lib/callings/task-status";
 import { fullName, type BoardView } from "./board-view";
 
 export function ReviewChanges({ data, edit }: { data: BoardView; edit: (id: string) => void }) {
   const t = useTranslations("callings");
+  const tRoot = useTranslations();
   return (
     <>
       <DialogHeader className="pr-7">
@@ -54,7 +56,7 @@ export function ReviewChanges({ data, edit }: { data: BoardView; edit: (id: stri
                         {state === "conflict" ? t("status.conflict") : t("status.fulfilled")}
                       </Badge>
                     )}
-                    {change.task && <span className="w-full wrap-anywhere">{change.task.status}</span>}
+                    {change.task && <span className="w-full wrap-anywhere">{callingTaskStatus(change.task, tRoot)}</span>}
                   </span>
                 </Button>
               ))}

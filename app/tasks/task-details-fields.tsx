@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "next-intl";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { welcomeReasons, type TaskDetailsDraft } from "./task-details-draft";
@@ -28,6 +29,7 @@ export function TaskDetailsFields({
   autoFocus?: boolean;
 }) {
   const nameId = useId();
+  const t = useTranslations("tasks.details");
   if (draft.kind === "calling") {
     return <CallingDetailsFields release={release} draft={draft} title={title} onChange={onChange} onTitleChange={onTitleChange} autoFocus={autoFocus} />;
   }
@@ -37,15 +39,15 @@ export function TaskDetailsFields({
   return (
     <FieldGroup className="gap-4">
       <TaskDetailSelect
-        label="Welcome reason"
+        label={t("welcomeReason")}
         value={draft.reason}
-        options={welcomeReasons}
+        options={welcomeReasons.map((reason) => ({ ...reason, label: t(`welcomeReasons.${reason.value}`) }))}
         autoFocus={autoFocus}
         onChange={(reason) => onChange({ ...draft, reason })}
       />
       {!memberId && (
         <Field className="gap-1.5">
-          <FieldLabel htmlFor={nameId}>Name</FieldLabel>
+          <FieldLabel htmlFor={nameId}>{t("name")}</FieldLabel>
           <Input id={nameId} className="min-h-11" value={title} onChange={(event) => onTitleChange(event.target.value)} />
         </Field>
       )}

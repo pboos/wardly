@@ -615,5 +615,425 @@
       "staleRevision": "Jemand anderes hat die Berufungen geändert. Lade neu, um die neuesten Änderungen zu prüfen.",
       "unknownAction": "Unbekannte Planaktion."
     }
+  },
+  "tasks": {
+    "view": {
+      "title": "Aufgaben",
+      "groupByType": "Nach Aufgabentyp gruppieren",
+      "compactRows": "Zu kompakten Zeilen wechseln",
+      "settingsLabel": "Aufgabeneinstellungen",
+      "settings": "Einstellungen",
+      "noTypesTitle": "Keine Aufgabentypen aktiviert",
+      "noTypesDescription": "Aktiviere einen Aufgabentyp, bevor du Aufgaben hinzufügst."
+    },
+    "list": {
+      "actionFailed": "Aktion fehlgeschlagen.",
+      "reload": "Neu laden",
+      "activeTasks": "Aktive Aufgaben",
+      "noVisibleTasks": "Keine sichtbaren Aufgaben.",
+      "noTasks": "Noch keine Aufgaben.",
+      "columns": {
+        "task": "Aufgabe",
+        "status": "Status",
+        "assignee": "Zuständig",
+        "due": "Fällig"
+      }
+    },
+    "filters": {
+      "label": "Aufgabenfilter",
+      "all": "Alle",
+      "mine": "Meine",
+      "byType": "Nach Typ filtern",
+      "searchTypes": "Typen suchen…",
+      "noTypes": "Keine Typen gefunden.",
+      "allTypes": "Alle Typen"
+    },
+    "row": {
+      "edit": "{name} bearbeiten",
+      "firstConferral": "Erstmalige Übertragung",
+      "untitled": "Ohne Titel",
+      "unstar": "Markierung entfernen",
+      "star": "Aufgabe für mich markieren",
+      "starName": "{name} markieren",
+      "starFailed": "Markierung konnte nicht gespeichert werden.",
+      "changeAssignee": "Zuständigkeit ändern",
+      "assignUser": "Benutzer zuweisen"
+    },
+    "dates": {
+      "due": "Fällig {date}",
+      "overdue": "Überfällig {date}",
+      "hiddenUntil": "Ausgeblendet bis {date}"
+    },
+    "actions": {
+      "label": "Aufgabenaktionen",
+      "reopen": "Wieder öffnen",
+      "deleteTitle": "Diese Aufgabe löschen?",
+      "deleteDescription": "Das kann nicht rückgängig gemacht werden.",
+      "deleteFailed": "Aufgabe konnte nicht gelöscht werden.",
+      "reload": "Neu laden"
+    },
+    "statePicker": {
+      "change": "Status ändern",
+      "search": "Status suchen…",
+      "empty": "Keine Status gefunden.",
+      "groups": {
+        "not_started": "Nicht begonnen",
+        "active": "Aktiv",
+        "closed": "Abgeschlossen"
+      }
+    },
+    "typeBadge": {
+      "unknown": "Unbekannter Aufgabentyp"
+    },
+    "add": {
+      "label": "Aufgabe hinzufügen",
+      "title": "Aufgabe hinzufügen (N)"
+    },
+    "groups": {
+      "starred": "Markiert"
+    },
+    "footer": {
+      "hidden": "Ausgeblendet",
+      "past": "Vergangene Aufgaben",
+      "hiddenTasks": "Ausgeblendete Aufgaben"
+    },
+    "quorumScripts": {
+      "button": "{quorum}: Bestätigungstext ({count, plural, other {#}})",
+      "description": "Aktualisiere nach der Abstimmung jede Berufung unter Aufgaben.",
+      "quorums": {
+        "deacons": "Diakonskollegium",
+        "teachers": "Lehrerkollegium",
+        "priests": "Priesterkollegium",
+        "elders": "Ältestenkollegium"
+      }
+    },
+    "newTask": {
+      "title": "Aufgabe hinzufügen",
+      "description": "Wähle im letzten Schritt eine zuständige Person, um die Aufgabe hinzuzufügen.",
+      "added": "Aufgabe hinzugefügt.",
+      "adding": "Aufgabe wird hinzugefügt…",
+      "back": "Zurück",
+      "next": "Weiter",
+      "useTitleOnly": "Nur Titel verwenden",
+      "titleLabel": "Titel",
+      "titleOptional": "Titel (optional)",
+      "titlePlaceholder": "Aufgabentitel",
+      "noMatches": "Keine Treffer gefunden.",
+      "excluded": "Standardmäßig ausgeschlossen",
+      "steps": {
+        "type": "Aufgabentyp",
+        "typeSearch": "Aufgabentypen suchen…",
+        "member": "Mitglied",
+        "memberSearch": "Mitglieder suchen…",
+        "enterName": "Name manuell eingeben",
+        "skipMember": "Mitglied überspringen",
+        "assignee": "Zuständig",
+        "assigneeSearch": "Benutzer suchen…",
+        "leaveUnassigned": "Nicht zuweisen"
+      },
+      "errors": {
+        "detailsBeforeSave": "Vervollständige die Aufgabendetails vor dem Speichern.",
+        "titleOrMember": "Gib einen Titel ein oder wähle ein Mitglied.",
+        "createFailed": "Aufgabe konnte nicht erstellt werden. Bitte versuche es erneut.",
+        "titleOrBack": "Gib einen Titel ein oder geh zurück, um ein Mitglied zu wählen.",
+        "detailsToContinue": "Vervollständige die Aufgabendetails, um fortzufahren.",
+        "memberName": "Gib den Namen des Mitglieds ein."
+      }
+    },
+    "edit": {
+      "title": "Aufgabe bearbeiten",
+      "member": "Mitglied",
+      "selectMember": "Mitglied auswählen",
+      "searchMembers": "Mitglieder suchen…",
+      "noMembers": "Keine Mitglieder gefunden.",
+      "noMember": "Kein Mitglied",
+      "name": "Name",
+      "titleLabel": "Titel",
+      "addDetails": "Details hinzufügen",
+      "status": "Status",
+      "assignee": "Zuständig",
+      "selectAssignee": "Zuständige Person auswählen",
+      "owner": "Verantwortlich",
+      "selectOwner": "Verantwortliche Person auswählen",
+      "noOwner": "Niemand verantwortlich",
+      "description": "Beschreibung",
+      "visibleOn": "Sichtbar ab {date}.",
+      "visibleNow": "Jetzt sichtbar.",
+      "saving": "Wird gespeichert…",
+      "savedWithoutDetails": "{kind, select, priesthood_aaronic {Diese Aufgabe wurde ohne Ordinierungsdetails gespeichert.} calling {Diese Aufgabe wurde ohne Berufungsdetails gespeichert.} calling_release {Diese Aufgabe wurde ohne Entlassungsdetails gespeichert.} member_welcome {Diese Aufgabe wurde ohne Details zur Begrüßung gespeichert.} other {Diese Aufgabe wurde ohne Aufgabendetails gespeichert.}}",
+      "errors": {
+        "chooseMember": "Wähle ein Mitglied.",
+        "detailsBeforeSave": "Vervollständige die Aufgabendetails vor dem Speichern.",
+        "memberName": "Gib den Namen des Mitglieds ein.",
+        "saveFailed": "Aufgabe konnte nicht gespeichert werden."
+      }
+    },
+    "dateFields": {
+      "dueDate": "Fälligkeitsdatum",
+      "hideUntil": "Ausblenden bis",
+      "clear": "Leeren",
+      "clearDueDate": "Fälligkeitsdatum leeren",
+      "clearHideUntil": "Ausblenddatum leeren",
+      "hidePlaceholder": "JJJJ-MM-TT oder 5d, 2w, 1m",
+      "hideHelp": "Gib ein Datum (JJJJ-MM-TT) oder Tage, Wochen oder Monate ab heute in der Zeitzone der Gemeinde ein (d = Tage, w = Wochen, m = Monate).",
+      "hideBlank": "Leer lassen, damit die Aufgabe sichtbar bleibt.",
+      "errors": {
+        "notDate": "{field} muss ein Datum sein.",
+        "invalidDate": "{field} muss ein gültiges Datum im Format JJJJ-MM-TT sein.",
+        "positiveAmount": "Verwende eine positive Anzahl Tage, Wochen oder Monate, z. B. 5d, 2w oder 1m."
+      }
+    },
+    "details": {
+      "select": "Auswählen…",
+      "welcomeReason": "Grund der Begrüßung",
+      "name": "Name",
+      "welcomeReasons": {
+        "moved_in": "In die Gemeinde gezogen",
+        "recent_convert": "Neubekehrt"
+      },
+      "offices": {
+        "deacon": "Diakon",
+        "teacher": "Lehrer",
+        "priest": "Priester"
+      },
+      "calling": {
+        "organisation": "Organisation",
+        "quorum": "Kollegium",
+        "noQuorum": "Kein bestimmtes Kollegium",
+        "role": "Aufgabe",
+        "noRole": "Keine vordefinierte Aufgabe",
+        "ageGroup": "Altersgruppe",
+        "noAgeGroup": "Keine bestimmte Altersgruppe",
+        "title": "Bezeichnung der Berufung",
+        "titlePlaceholder": "Bezeichnung eingeben (optional)",
+        "sustainWard": "In der Abendmahlsversammlung bestätigen.",
+        "sustainAgeGroup": "In der Altersgruppe bestätigen.",
+        "sustainQuorum": "{quorum, select, deacons {Im Diakonskollegium bestätigen.} teachers {Im Lehrerkollegium bestätigen.} priests {Im Priesterkollegium bestätigen.} other {Im Ältestenkollegium bestätigen.}}"
+      },
+      "aaronic": {
+        "year": "Jahr der Ordinierung",
+        "noBirthDate": "Kein Geburtsdatum hinterlegt. Wähle das Amt.",
+        "turnsAge": "Wird {year} {age} Jahre alt.",
+        "enterYear": "Gib eine vierstellige Jahreszahl ein.",
+        "eligibleFrom": "Kann ab Januar {year} zum Diakon ordiniert werden.",
+        "office": "Amt",
+        "deaconNote": "Das Aaronische Priestertum übertragen und zum Diakon ordinieren.",
+        "firstConferral": "Erstmalige Übertragung",
+        "conferYes": "Ja, übertragen und ordinieren",
+        "conferNo": "Nein, nur ordinieren"
+      }
+    },
+    "settings": {
+      "title": "Aufgabeneinstellungen",
+      "back": "Zurück zu den Aufgaben",
+      "actionFailed": "Aktion fehlgeschlagen.",
+      "reload": "Neu laden",
+      "taskTypes": "Aufgabentypen",
+      "noDbTypes": "Es wurden keine Aufgabentypen in der Datenbank konfiguriert.",
+      "automatic": "Automatisch",
+      "states": "Status",
+      "noStates": "Für diese Gemeinde sind keine Status konfiguriert.",
+      "typeUpdated": "Aufgabentyp aktualisiert.",
+      "stateUpdated": "Status aktualisiert.",
+      "closed": "(abgeschlossen)",
+      "owner": "Verantwortlich",
+      "keepAssignee": "Aktuelle Zuständigkeit beibehalten",
+      "keepCurrent": "Beibehalten",
+      "callingSustain": "Bestätigung",
+      "name": "Name",
+      "duration": "Dauer (Min.)",
+      "workflowNotes": {
+        "calling": "Der Schritt „Bekanntgabe“ gilt für Jugendführer, die in ihrem Kollegium oder ihrer Altersgruppe bestätigt werden.",
+        "priesthood_aaronic": "Der Schritt „Ordinierung“ umfasst die Übertragung, wenn die Aufgabe eine erstmalige Übertragung erfasst.",
+        "member_welcome": "Die Vorbereitung hängt davon ab, ob das Mitglied zugezogen ist oder sich kürzlich der Kirche angeschlossen hat."
+      },
+      "calling": {
+        "title": "Berufung",
+        "legend": "Bestätigung der Kollegiumsführung im Aaronischen Priestertum",
+        "note": "Geplante Berufungen und solche nach der Bestätigung behalten ihren aktuellen Ablauf.",
+        "updated": "Einstellung zur Bestätigung aktualisiert.",
+        "saveFailed": "Die Einstellung konnte nicht gespeichert werden.",
+        "choices": {
+          "quorum": {
+            "title": "Im jeweiligen Kollegium (Standard)",
+            "description": "Die Berufung später in der Abendmahlsversammlung bekanntgeben."
+          },
+          "ward": {
+            "title": "In der Abendmahlsversammlung",
+            "description": "Mit der Gemeinde oder dem Zweig bestätigen. Keine separate Bekanntgabe."
+          }
+        }
+      }
+    },
+    "errors": {
+      "planChanged": "Die Aufgabe passt nicht mehr zum Plan. Prüfe Mitglied und Berufung unter Berufungen.",
+      "rosterChanged": "Die Besetzung hat sich geändert. Prüfe den Konflikt unter Berufungen, bevor du diese Aufgabe abschließt.",
+      "releaseFirst": "Schließe zuerst die Entlassung der aktuellen Person ab, bevor du diese Berufung abschließt.",
+      "reviewRelease": "Prüfe die Entlassung unter Berufungen, bevor du diese Aufgabe abschließt.",
+      "callingsUnchanged": "Aufgabe abgeschlossen. Die aktuellen Berufungen bleiben unverändert, weil Mitglied oder Position unklar war."
+    }
+  },
+  "taskDefaults": {
+    "todo": {
+      "name": "Aufgabe",
+      "states": {
+        "todo": "Offen",
+        "done": "Erledigt"
+      }
+    },
+    "temple_recommend": {
+      "name": "Tempelempfehlungsschein",
+      "states": {
+        "todo": "Interview",
+        "organize_stake": "Pfahl organisieren",
+        "stake_interview": "Pfahlinterview",
+        "print_handout": "Handzettel drucken",
+        "done": "Erledigt"
+      }
+    },
+    "temple_recommend_limited": {
+      "name": "Tempelempfehlungsschein (eingeschränkt)",
+      "states": {
+        "todo": "Interview",
+        "print_handout": "Handzettel drucken",
+        "done": "Erledigt"
+      }
+    },
+    "temple_endowment_living": {
+      "name": "Tempelbegabung (Lebende)",
+      "states": {
+        "todo": "Interview mit dem Bischof",
+        "submit_to_stake": "An den Pfahl senden",
+        "stake_interview": "Pfahlinterview",
+        "submitted_to_temple": "An den Tempel übermittelt",
+        "done": "Erledigt"
+      }
+    },
+    "temple_sealing_living": {
+      "name": "Siegelung im Tempel (Lebende)",
+      "states": {
+        "todo": "Interview mit dem Bischof",
+        "submit_to_stake": "An den Pfahl senden",
+        "stake_interview": "Pfahlinterview",
+        "submitted_to_temple": "An den Tempel übermittelt",
+        "done": "Erledigt"
+      }
+    },
+    "patriarchal_blessing_recommend": {
+      "name": "Empfehlung für den Patriarchalischen Segen",
+      "states": {
+        "todo": "Interview mit dem Bischof",
+        "submit_in_system": "Im System einreichen",
+        "patriarchal_blessing": "Patriarchalischer Segen",
+        "done": "Erledigt"
+      }
+    },
+    "child_baptism": {
+      "name": "Kindertaufe",
+      "states": {
+        "todo": "Interview",
+        "baptism_confirmation": "Taufe und Konfirmierung",
+        "in_front_of_ward": "Vor der Gemeinde",
+        "record": "In LCR erfassen",
+        "certificate": "Urkunde",
+        "done": "Erledigt"
+      }
+    },
+    "child_naming_blessing": {
+      "name": "Namensgebung und Segnung eines Kindes",
+      "states": {
+        "todo": "Kinderdatenblatt vorbereiten",
+        "blessing": "Segnung",
+        "create_membership_record": "Mitgliedsschein anlegen",
+        "done": "Erledigt"
+      }
+    },
+    "missionary_recommendation": {
+      "name": "Missionarsempfehlung",
+      "states": {
+        "todo": "Vorbereitung des Bewerbers",
+        "bishop_interview": "Interview mit dem Bischof",
+        "submit_to_stake": "An den Pfahl senden",
+        "stake_interview": "Pfahlinterview",
+        "confirm_submitted_by_stake": "Einreichung durch den Pfahl bestätigen",
+        "done": "Erledigt"
+      }
+    },
+    "youth_interview": {
+      "name": "Jugendinterview",
+      "states": {
+        "todo": "Interview",
+        "done": "Erledigt"
+      }
+    },
+    "calling": {
+      "name": "Berufung",
+      "states": {
+        "todo": "Mit der Organisation abklären",
+        "talk_to_person": "Mit der Person sprechen",
+        "sustain": "Vor der Gemeinde bestätigen",
+        "set_apart": "Einsetzen",
+        "record": "In LCR erfassen",
+        "announce": "In der Abendmahlsversammlung bekanntgeben",
+        "done": "Erledigt",
+        "sustain_age_group": "In der Altersgruppe bestätigen",
+        "sustain_deacons_quorum": "Im Diakonskollegium bestätigen",
+        "sustain_teachers_quorum": "Im Lehrerkollegium bestätigen",
+        "sustain_priests_quorum": "Im Priesterkollegium bestätigen",
+        "sustain_elders_quorum": "Im Ältestenkollegium bestätigen"
+      }
+    },
+    "calling_release": {
+      "name": "Entlassung",
+      "states": {
+        "todo": "Mit der Organisation abklären",
+        "talk_to_person": "Mit der Person sprechen",
+        "in_front_of_ward": "Vor der Gemeinde",
+        "record": "In LCR erfassen",
+        "done": "Erledigt"
+      }
+    },
+    "member_welcome": {
+      "name": "Mitglied begrüßen",
+      "states": {
+        "todo": "Begrüßung vorbereiten",
+        "welcome": "In der Abendmahlsversammlung begrüßen",
+        "done": "Erledigt",
+        "todo_moved_in": "Mitgliedsschein anfordern",
+        "todo_recent_convert": "Taufe und Konfirmierung prüfen"
+      }
+    },
+    "priesthood_aaronic": {
+      "name": "Aaronisches Priestertum",
+      "states": {
+        "todo": "Interview",
+        "sustain": "Bestätigen",
+        "confer_ordain": "(Übertragen und) Ordinieren",
+        "record": "In LCR erfassen",
+        "done": "Erledigt",
+        "sustain_sacrament_meeting": "In der Abendmahlsversammlung bestätigen",
+        "confer_ordain_first": "Übertragen und ordinieren",
+        "ordain": "Ordinieren",
+        "in_front_of_ward": "Frühere Bekanntgabe prüfen"
+      }
+    },
+    "priesthood_melchizedek": {
+      "name": "Melchisedekisches Priestertum",
+      "states": {
+        "todo": "Interview",
+        "stake_interview": "Pfahlinterview",
+        "sustain": "Auf der Pfahlkonferenz bestätigen",
+        "confer_ordain": "Übertragen und ordinieren",
+        "report": "Ordinierung an den Pfahl melden",
+        "done": "Erledigt"
+      }
+    },
+    "check_in": {
+      "name": "Check-in",
+      "states": {
+        "todo": "Offen",
+        "done": "Erledigt"
+      }
+    }
   }
 }

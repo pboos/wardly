@@ -2,6 +2,7 @@
 
 import { useTransition } from "react";
 import { IconStar, IconStarFilled } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
@@ -20,7 +21,8 @@ export function TaskStarButton({
 }) {
   const { execute, isPending } = useAppMutation(setTaskStarred);
   const [isRefreshing, startTransition] = useTransition();
-  const label = starred ? "Unstar task" : "Star task for me";
+  const t = useTranslations("tasks.row");
+  const label = starred ? t("unstar") : t("star");
   const Icon = starred ? IconStarFilled : IconStar;
 
   return (
@@ -29,7 +31,7 @@ export function TaskStarButton({
       type="button"
       variant="ghost"
       size="icon-sm"
-      aria-label={`Star ${taskName}`}
+      aria-label={t("starName", { name: taskName })}
       title={label}
       aria-pressed={starred}
       disabled={isPending || isRefreshing}
@@ -40,7 +42,7 @@ export function TaskStarButton({
             await execute(taskId, !starred);
           } catch (error) {
             toast.error(
-              error instanceof Error ? error.message : "Failed to save star.",
+              error instanceof Error ? error.message : t("starFailed"),
             );
           }
         });

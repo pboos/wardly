@@ -113,7 +113,7 @@ message key, which the [action](../../../app/callings/actions.ts) translates via
 `CallingReportError` with a key and page number, which the import dialog
 translates via `callings.import.errors`. Calling titles, organisation and group
 names, and member names are ward content and are never translated. Task states
-shown on a change come from Tasks.
+shown on a change come from Tasks and use the same [built-in label translation](../tasks/README.md#translation).
 
 ## Implementation and verification
 

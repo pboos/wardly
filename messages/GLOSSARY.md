@@ -45,5 +45,19 @@ follows the ward content language, not this table. Native speakers should review
 | organisation (ward unit) | Organisation | organisation | organizzazione | organización | organização |
 | organisation chart | Organigramm | organigramme | organigramma | organigrama | organograma |
 | tenure (time in calling) | Dienstzeit | ancienneté | durata del servizio | tiempo de servicio | tempo de serviço |
+| task (Wardly) | Aufgabe | tâche | attività | tarea | tarefa |
+| interview | Interview | entretien | colloquio | entrevista | entrevista |
+| stake interview | Pfahlinterview | entretien au pieu | colloquio con il palo | entrevista de estaca | entrevista da estaca |
+| endowment | Begabung | dotation | investitura | investidura | investidura |
+| sealing | Siegelung | scellement | suggellamento | sellamiento | selamento |
+| patriarchal blessing | Patriarchalischer Segen | bénédiction patriarcale | benedizione patriarcale | bendición patriarcal | bênção patriarcal |
+| confirmation | Konfirmierung | confirmation | confermazione | confirmación | confirmação |
+| membership record | Mitgliedsschein | certificat de membre | certificato di appartenenza | registro de miembro | registro de membro |
+| confer (priesthood) | übertragen | conférer | conferire | conferir | conferir |
+| ordain | ordinieren | ordonner | ordinare | ordenar | ordenar |
+| Aaronic Priesthood | Aaronisches Priestertum | Prêtrise d’Aaron | Sacerdozio di Aaronne | Sacerdocio Aarónico | Sacerdócio Aarônico |
+| Melchizedek Priesthood | Melchisedekisches Priestertum | Prêtrise de Melchisédek | Sacerdozio di Melchisedec | Sacerdocio de Melquisedec | Sacerdócio de Melquisedeque |
+| deacon / teacher / priest | Diakon / Lehrer / Priester | diacre / instructeur / prêtre | diacono / insegnante / sacerdote | diácono / maestro / presbítero | diácono / mestre / sacerdote |
+| sustain (verb) | bestätigen | soutenir | sostenere | sostener | apoiar |
 
 Keep “LCR” (Leader and Clerk Resources) and JSON field names such as `externalUuid` untranslated.

@@ -615,5 +615,425 @@
       "staleRevision": "Another leader updated callings. Refresh to review the latest changes.",
       "unknownAction": "Unknown plan action."
     }
+  },
+  "tasks": {
+    "view": {
+      "title": "Tasks",
+      "groupByType": "Group by task type",
+      "compactRows": "Switch to compact rows",
+      "settingsLabel": "Task settings",
+      "settings": "Settings",
+      "noTypesTitle": "No task types are enabled",
+      "noTypesDescription": "Enable a task type before adding tasks."
+    },
+    "list": {
+      "actionFailed": "Action failed.",
+      "reload": "Reload",
+      "activeTasks": "Active tasks",
+      "noVisibleTasks": "No visible tasks.",
+      "noTasks": "No tasks yet.",
+      "columns": {
+        "task": "Task",
+        "status": "Status",
+        "assignee": "Assignee",
+        "due": "Due"
+      }
+    },
+    "filters": {
+      "label": "Task filters",
+      "all": "All",
+      "mine": "Mine",
+      "byType": "Filter by type",
+      "searchTypes": "Search types…",
+      "noTypes": "No types found.",
+      "allTypes": "All types"
+    },
+    "row": {
+      "edit": "Edit {name}",
+      "firstConferral": "First conferral",
+      "untitled": "Untitled",
+      "unstar": "Unstar task",
+      "star": "Star task for me",
+      "starName": "Star {name}",
+      "starFailed": "Failed to save star.",
+      "changeAssignee": "Change assignee",
+      "assignUser": "Assign user"
+    },
+    "dates": {
+      "due": "Due {date}",
+      "overdue": "Overdue {date}",
+      "hiddenUntil": "Hidden until {date}"
+    },
+    "actions": {
+      "label": "Task actions",
+      "reopen": "Reopen",
+      "deleteTitle": "Delete this task?",
+      "deleteDescription": "This cannot be undone.",
+      "deleteFailed": "Failed to delete task.",
+      "reload": "Reload"
+    },
+    "statePicker": {
+      "change": "Change status",
+      "search": "Search states…",
+      "empty": "No states found.",
+      "groups": {
+        "not_started": "Not started",
+        "active": "Active",
+        "closed": "Closed"
+      }
+    },
+    "typeBadge": {
+      "unknown": "Unknown task type"
+    },
+    "add": {
+      "label": "Add task",
+      "title": "Add task (N)"
+    },
+    "groups": {
+      "starred": "Starred"
+    },
+    "footer": {
+      "hidden": "Hidden",
+      "past": "Past tasks",
+      "hiddenTasks": "Hidden tasks"
+    },
+    "quorumScripts": {
+      "button": "{quorum} sustaining script ({count, plural, other {#}})",
+      "description": "After the vote, update each calling in Tasks.",
+      "quorums": {
+        "deacons": "Deacons quorum",
+        "teachers": "Teachers quorum",
+        "priests": "Priests quorum",
+        "elders": "Elders quorum"
+      }
+    },
+    "newTask": {
+      "title": "Add task",
+      "description": "Select an assignee in the last step to add the task.",
+      "added": "Task added.",
+      "adding": "Adding task…",
+      "back": "Back",
+      "next": "Next",
+      "useTitleOnly": "Use title only",
+      "titleLabel": "Title",
+      "titleOptional": "Title (optional)",
+      "titlePlaceholder": "Task title",
+      "noMatches": "No matches found.",
+      "excluded": "Excluded by default",
+      "steps": {
+        "type": "Task type",
+        "typeSearch": "Search task types…",
+        "member": "Member",
+        "memberSearch": "Search members…",
+        "enterName": "Enter name manually",
+        "skipMember": "Skip member",
+        "assignee": "Assignee",
+        "assigneeSearch": "Search users…",
+        "leaveUnassigned": "Leave unassigned"
+      },
+      "errors": {
+        "detailsBeforeSave": "Complete the task details before saving.",
+        "titleOrMember": "Enter a title or choose a member.",
+        "createFailed": "Failed to create task. Please try again.",
+        "titleOrBack": "Enter a title or go back to choose a member.",
+        "detailsToContinue": "Complete the task details to continue.",
+        "memberName": "Enter the member’s name."
+      }
+    },
+    "edit": {
+      "title": "Edit task",
+      "member": "Member",
+      "selectMember": "Select member",
+      "searchMembers": "Search members…",
+      "noMembers": "No members found.",
+      "noMember": "No member",
+      "name": "Name",
+      "titleLabel": "Title",
+      "addDetails": "Add details",
+      "status": "Status",
+      "assignee": "Assignee",
+      "selectAssignee": "Select assignee",
+      "owner": "Owner",
+      "selectOwner": "Select owner",
+      "noOwner": "No owner",
+      "description": "Description",
+      "visibleOn": "Visible on {date}.",
+      "visibleNow": "Visible now.",
+      "saving": "Saving…",
+      "savedWithoutDetails": "{kind, select, priesthood_aaronic {This task was saved without ordination details.} calling {This task was saved without calling details.} calling_release {This task was saved without calling release details.} member_welcome {This task was saved without welcome member details.} other {This task was saved without task details.}}",
+      "errors": {
+        "chooseMember": "Choose a member.",
+        "detailsBeforeSave": "Complete the task details before saving.",
+        "memberName": "Enter the member’s name.",
+        "saveFailed": "Failed to save task."
+      }
+    },
+    "dateFields": {
+      "dueDate": "Due date",
+      "hideUntil": "Hide until",
+      "clear": "Clear",
+      "clearDueDate": "Clear due date",
+      "clearHideUntil": "Clear hide until date",
+      "hidePlaceholder": "YYYY-MM-DD or 5d, 2w, 1m",
+      "hideHelp": "Enter a date (YYYY-MM-DD) or days, weeks, or months from today in the ward’s time zone.",
+      "hideBlank": "Leave blank to keep the task visible.",
+      "errors": {
+        "notDate": "{field} must be a date.",
+        "invalidDate": "{field} must be a valid date in YYYY-MM-DD format.",
+        "positiveAmount": "Use a positive number of days, weeks, or months, such as 5d, 2w, or 1m."
+      }
+    },
+    "details": {
+      "select": "Select…",
+      "welcomeReason": "Welcome reason",
+      "name": "Name",
+      "welcomeReasons": {
+        "moved_in": "Moved into the ward",
+        "recent_convert": "Recent convert"
+      },
+      "offices": {
+        "deacon": "Deacon",
+        "teacher": "Teacher",
+        "priest": "Priest"
+      },
+      "calling": {
+        "organisation": "Organisation",
+        "quorum": "Quorum",
+        "noQuorum": "No specific quorum",
+        "role": "Role",
+        "noRole": "No preset role",
+        "ageGroup": "Age group",
+        "noAgeGroup": "No specific age group",
+        "title": "Calling title",
+        "titlePlaceholder": "Enter a title (optional)",
+        "sustainWard": "Sustain in sacrament meeting.",
+        "sustainAgeGroup": "Sustain in the age group.",
+        "sustainQuorum": "{quorum, select, deacons {Sustain in the Deacons quorum.} teachers {Sustain in the Teachers quorum.} priests {Sustain in the Priests quorum.} other {Sustain in the Elders quorum.}}"
+      },
+      "aaronic": {
+        "year": "Ordination year",
+        "noBirthDate": "No birth date on file. Select the office.",
+        "turnsAge": "Turns {age} in {year}.",
+        "enterYear": "Enter a four-digit year.",
+        "eligibleFrom": "Eligible for deacon from January {year}.",
+        "office": "Office",
+        "deaconNote": "Confer the Aaronic Priesthood and ordain as a deacon.",
+        "firstConferral": "First conferral",
+        "conferYes": "Yes, confer and ordain",
+        "conferNo": "No, ordain only"
+      }
+    },
+    "settings": {
+      "title": "Task settings",
+      "back": "Back to tasks",
+      "actionFailed": "Action failed.",
+      "reload": "Reload",
+      "taskTypes": "Task types",
+      "noDbTypes": "No database-backed task types have been configured.",
+      "automatic": "Automatic",
+      "states": "States",
+      "noStates": "No states are configured for this ward.",
+      "typeUpdated": "Task type updated.",
+      "stateUpdated": "State updated.",
+      "closed": "(closed)",
+      "owner": "Owner",
+      "keepAssignee": "Keep current assignee",
+      "keepCurrent": "Keep current",
+      "callingSustain": "Sustain",
+      "name": "Name",
+      "duration": "Duration (min)",
+      "workflowNotes": {
+        "calling": "The announcement step applies to youth leaders sustained in their quorum or age group.",
+        "priesthood_aaronic": "The ordination step includes conferral when the task records a first conferral.",
+        "member_welcome": "Preparation depends on whether the member moved in or recently joined the Church."
+      },
+      "calling": {
+        "title": "Calling",
+        "legend": "Aaronic Priesthood quorum leadership sustainings",
+        "note": "Scheduled callings and those past Sustain keep their current workflow.",
+        "updated": "Sustaining setting updated.",
+        "saveFailed": "Could not save the setting.",
+        "choices": {
+          "quorum": {
+            "title": "In the respective quorum (default)",
+            "description": "Announce the calling later in sacrament meeting."
+          },
+          "ward": {
+            "title": "In sacrament meeting",
+            "description": "Sustain with the ward or branch. Skip the separate announcement."
+          }
+        }
+      }
+    },
+    "errors": {
+      "planChanged": "The task no longer matches the plan. Check the member and calling in Callings.",
+      "rosterChanged": "The roster has changed. Review the conflict in Callings before completing this task.",
+      "releaseFirst": "Complete the current holder’s release before completing this calling.",
+      "reviewRelease": "Review the release in Callings before completing this task.",
+      "callingsUnchanged": "Task completed. Current callings stayed unchanged because the member or position was unclear."
+    }
+  },
+  "taskDefaults": {
+    "todo": {
+      "name": "Task",
+      "states": {
+        "todo": "To do",
+        "done": "Done"
+      }
+    },
+    "temple_recommend": {
+      "name": "Temple recommend",
+      "states": {
+        "todo": "Interview",
+        "organize_stake": "Organize stake",
+        "stake_interview": "Stake interview",
+        "print_handout": "Print handout",
+        "done": "Done"
+      }
+    },
+    "temple_recommend_limited": {
+      "name": "Temple recommend (limited)",
+      "states": {
+        "todo": "Interview",
+        "print_handout": "Print handout",
+        "done": "Done"
+      }
+    },
+    "temple_endowment_living": {
+      "name": "Temple endowment (living)",
+      "states": {
+        "todo": "Bishop interview",
+        "submit_to_stake": "Submit to stake",
+        "stake_interview": "Stake interview",
+        "submitted_to_temple": "Submitted to temple",
+        "done": "Done"
+      }
+    },
+    "temple_sealing_living": {
+      "name": "Temple sealing (living)",
+      "states": {
+        "todo": "Bishop interview",
+        "submit_to_stake": "Submit to stake",
+        "stake_interview": "Stake interview",
+        "submitted_to_temple": "Submitted to temple",
+        "done": "Done"
+      }
+    },
+    "patriarchal_blessing_recommend": {
+      "name": "Patriarchal blessing recommend",
+      "states": {
+        "todo": "Bishop interview",
+        "submit_in_system": "Submit in system",
+        "patriarchal_blessing": "Patriarchal blessing",
+        "done": "Done"
+      }
+    },
+    "child_baptism": {
+      "name": "Child baptism",
+      "states": {
+        "todo": "Interview",
+        "baptism_confirmation": "Baptism & confirmation",
+        "in_front_of_ward": "In front of ward",
+        "record": "Record in LCR",
+        "certificate": "Certificate",
+        "done": "Done"
+      }
+    },
+    "child_naming_blessing": {
+      "name": "Naming and blessing a child",
+      "states": {
+        "todo": "Prepare child record form",
+        "blessing": "Blessing",
+        "create_membership_record": "Create membership record",
+        "done": "Done"
+      }
+    },
+    "missionary_recommendation": {
+      "name": "Missionary recommendation",
+      "states": {
+        "todo": "Candidate preparation",
+        "bishop_interview": "Bishop interview",
+        "submit_to_stake": "Submit to stake",
+        "stake_interview": "Stake interview",
+        "confirm_submitted_by_stake": "Confirm submitted by stake",
+        "done": "Done"
+      }
+    },
+    "youth_interview": {
+      "name": "Youth interview",
+      "states": {
+        "todo": "Interview",
+        "done": "Done"
+      }
+    },
+    "calling": {
+      "name": "Calling",
+      "states": {
+        "todo": "Check with organisation",
+        "talk_to_person": "Talk to person",
+        "sustain": "Sustain in front of ward",
+        "set_apart": "Set apart",
+        "record": "Record in LCR",
+        "announce": "Announce in sacrament meeting",
+        "done": "Done",
+        "sustain_age_group": "Sustain in age group",
+        "sustain_deacons_quorum": "Sustain in deacons quorum",
+        "sustain_teachers_quorum": "Sustain in teachers quorum",
+        "sustain_priests_quorum": "Sustain in priests quorum",
+        "sustain_elders_quorum": "Sustain in elders quorum"
+      }
+    },
+    "calling_release": {
+      "name": "Calling Release",
+      "states": {
+        "todo": "Check with organisation",
+        "talk_to_person": "Talk to person",
+        "in_front_of_ward": "In front of ward",
+        "record": "Record in LCR",
+        "done": "Done"
+      }
+    },
+    "member_welcome": {
+      "name": "Welcome member",
+      "states": {
+        "todo": "Prepare welcome",
+        "welcome": "Welcome in sacrament meeting",
+        "done": "Done",
+        "todo_moved_in": "Obtain membership record",
+        "todo_recent_convert": "Verify baptism and confirmation"
+      }
+    },
+    "priesthood_aaronic": {
+      "name": "Aaronic Priesthood",
+      "states": {
+        "todo": "Interview",
+        "sustain": "Sustain",
+        "confer_ordain": "(Confer &) Ordain",
+        "record": "Record in LCR",
+        "done": "Done",
+        "sustain_sacrament_meeting": "Sustain in sacrament meeting",
+        "confer_ordain_first": "Confer & Ordain",
+        "ordain": "Ordain",
+        "in_front_of_ward": "Review previous announcement"
+      }
+    },
+    "priesthood_melchizedek": {
+      "name": "Melchizedek Priesthood",
+      "states": {
+        "todo": "Interview",
+        "stake_interview": "Stake interview",
+        "sustain": "Sustain at stake conference",
+        "confer_ordain": "Confer & Ordain",
+        "report": "Report ordination to stake",
+        "done": "Done"
+      }
+    },
+    "check_in": {
+      "name": "Check-in",
+      "states": {
+        "todo": "To do",
+        "done": "Done"
+      }
+    }
   }
 }

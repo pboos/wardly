@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { IconLayoutGrid, IconSettings } from "@tabler/icons-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -41,6 +42,7 @@ export function TasksView({
   initialFilter?: "all" | "mine";
 }) {
   const today = useWardToday(timeZone, initialToday);
+  const t = useTranslations("tasks.view");
   const enabledTaskTypes = taskTypes.filter((taskType) => taskType.enabled);
 
   const [filter, setFilter] = useState<string>(initialFilter);
@@ -70,23 +72,23 @@ export function TasksView({
     <TaskLanguage value={language}>
       <div className="-mt-4 flex flex-col gap-3 md:mt-0 md:gap-4">
         <header className="flex items-center justify-between gap-4">
-          <h1 className="text-2xl font-semibold tracking-tight">Tasks</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
           <div className="flex items-center gap-1">
             <Button
               type="button"
               size="icon"
               variant={grouped ? "secondary" : "ghost"}
-              aria-label="Group by task type"
+              aria-label={t("groupByType")}
               aria-pressed={grouped}
-              title={grouped ? "Switch to compact rows" : "Group by task type"}
+              title={grouped ? t("compactRows") : t("groupByType")}
               onClick={toggleGrouping}
             >
               <IconLayoutGrid />
             </Button>
             <Button variant="ghost" size="sm" asChild>
-              <Link href="/tasks/settings" aria-label="Task settings">
+              <Link href="/tasks/settings" aria-label={t("settingsLabel")}>
                 <IconSettings />
-                <span className="hidden sm:inline">Settings</span>
+                <span className="hidden sm:inline">{t("settings")}</span>
               </Link>
             </Button>
           </div>
@@ -106,9 +108,9 @@ export function TasksView({
         </div>
         {enabledTaskTypes.length === 0 && (
           <Alert>
-            <AlertTitle>No task types are enabled</AlertTitle>
+            <AlertTitle>{t("noTypesTitle")}</AlertTitle>
             <AlertDescription>
-              Enable a task type before adding tasks.
+              {t("noTypesDescription")}
             </AlertDescription>
           </Alert>
         )}

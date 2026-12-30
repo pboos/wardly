@@ -12,6 +12,8 @@ import { Input } from "@/components/ui/input";
 import type { TaskType, WardMember, WardUser } from "@/lib/tasks/types";
 import { withAaronicSustaining } from "@/lib/tasks/calling-details";
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { taskTypeName } from "@/lib/tasks/labels";
 import { toast } from "sonner";
 import { createTask as createTaskAction } from "./actions";
 import { useAppMutation } from "@/lib/actions/use-app-mutation";
@@ -44,6 +46,8 @@ export function NewTaskDialog({
   onPendingChange: (pending: boolean) => void;
 }) {
   const { execute: createTask } = useAppMutation(createTaskAction);
+  const t = useTranslations("tasks.newTask");
+  const tRoot = useTranslations();
 
   const [step, setStep] = useState<Step>("type");
   const [type, setType] = useState<TaskType | null>(null);
@@ -68,12 +72,12 @@ export function NewTaskDialog({
     if (saving.current || !type) return;
     const details = detailsDraft ? taskDetailsFromDraft(detailsDraft, birthYear) : null;
     if ((kind || detailsDraft) && !details) {
-      setError("Complete the task details before saving.");
+      setError(t("errors.detailsBeforeSave"));
       setStep("details");
       return;
     }
     if (!memberId && !titleValue) {
-      setError("Enter a title or choose a member.");
+      setError(t("errors.titleOrMember"));
       setStep(optionalMember ? afterMember : "member");
       return;
     }
@@ -89,13 +93,13 @@ export function NewTaskDialog({
         assignedUserId,
         details,
       });
-      toast.success("Task added.");
+      toast.success(t("added"));
       onCreated();
     } catch (e) {
       setError(
         e instanceof Error
           ? e.message
-          : "Failed to create task. Please try again.",
+          : t("errors.createFailed"),
       );
     } finally {
       saving.current = false;
@@ -106,7 +110,7 @@ export function NewTaskDialog({
 
   function nextTitle() {
     if (!memberId && !title.trim()) {
-      setError("Enter a title or go back to choose a member.");
+      setError(t("errors.titleOrBack"));
       return;
     }
     setError(null);
@@ -115,11 +119,11 @@ export function NewTaskDialog({
 
   function nextDetails() {
     if (!detailsDraft || !taskDetailsFromDraft(detailsDraft, birthYear)) {
-      setError("Complete the task details to continue.");
+      setError(t("errors.detailsToContinue"));
       return;
     }
     if (kind === "member_welcome" && !memberId && !titleValue) {
-      setError("Enter the member’s name.");
+      setError(t("errors.memberName"));
       return;
     }
     setError(null);
@@ -132,15 +136,15 @@ export function NewTaskDialog({
       showCloseButton={!pending}
     >
       <DialogHeader>
-        <DialogTitle>Add task</DialogTitle>
+        <DialogTitle>{t("title")}</DialogTitle>
         <DialogDescription>
-          Select an assignee in the last step to add the task.
+          {t("description")}
         </DialogDescription>
       </DialogHeader>
       {type && step !== "type" && (
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <TaskTypeIcon type={type.type} />
-          <span>{type.name}</span>
+          <span>{taskTypeName(type, tRoot)}</span>
           {member && (
             <span>
               · {member.first_name} {member.last_name}
@@ -153,15 +157,16 @@ export function NewTaskDialog({
         {step === "type" && (
           <TaskChoiceStep
             key="type"
-            label="Task type"
+            label={t("steps.type")}
+            searchPlaceholder={t("steps.typeSearch")}
             disabled={pending}
-            items={taskTypes.map((t) => ({
-              value: t.type,
-              label: t.name,
-              type: t.type,
+            items={taskTypes.map((taskType) => ({
+              value: taskType.type,
+              label: taskTypeName(taskType, tRoot),
+              type: taskType.type,
             }))}
             onChoose={(value) => {
-              const selected = taskTypes.find((t) => t.type === value);
+              const selected = taskTypes.find((taskType) => taskType.type === value);
               if (!selected) return;
               if (type?.type !== value) {
                 setDetailsDraft(null);
@@ -176,9 +181,10 @@ export function NewTaskDialog({
         {step === "member" && (
           <TaskChoiceStep
             key="member"
-            label="Member"
+            label={t("steps.member")}
+            searchPlaceholder={t("steps.memberSearch")}
             disabled={pending}
-            optionalLabel={kind === "member_welcome" ? "Enter name manually" : optionalMember ? "Skip member" : undefined}
+            optionalLabel={kind === "member_welcome" ? t("steps.enterName") : optionalMember ? t("steps.skipMember") : undefined}
             items={members.map((m) => ({
               value: m.id,
               label: `${m.first_name} ${m.last_name}`,
@@ -239,7 +245,7 @@ export function NewTaskDialog({
         {step === "title" && (
           <Field data-invalid={!!error}>
             <FieldLabel htmlFor="new-task-title">
-              Title{memberId ? " (optional)" : ""}
+              {memberId ? t("titleOptional") : t("titleLabel")}
             </FieldLabel>
             <Input
               id="new-task-title"
@@ -247,7 +253,7 @@ export function NewTaskDialog({
               value={title}
               aria-invalid={!!error}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Task title"
+              placeholder={t("titlePlaceholder")}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   e.preventDefault();
@@ -260,9 +266,10 @@ export function NewTaskDialog({
         {step === "assignee" && (
           <TaskChoiceStep
             key="assignee"
-            label="Assignee"
+            label={t("steps.assignee")}
+            searchPlaceholder={t("steps.assigneeSearch")}
             disabled={pending}
-            optionalLabel="Leave unassigned"
+            optionalLabel={t("steps.leaveUnassigned")}
             items={users.map((u) => ({ value: u.id, label: u.name }))}
             onChoose={(value) => void submit(value)}
           />
@@ -275,7 +282,7 @@ export function NewTaskDialog({
       )}
       {pending && (
         <p role="status" className="text-sm text-muted-foreground">
-          Adding task…
+          {t("adding")}
         </p>
       )}
       <DialogFooter>
@@ -290,21 +297,21 @@ export function NewTaskDialog({
               else setStep("member");
             }}
           >
-            Back
+            {t("back")}
           </Button>
         )}
-        {step === "title" && <Button onClick={nextTitle}>Next</Button>}
+        {step === "title" && <Button onClick={nextTitle}>{t("next")}</Button>}
         {step === "details" && release && showTitle && (
           <Button variant="ghost" onClick={() => {
             setDetailsDraft(null);
             setError(null);
             setStep("title");
           }}>
-            Use title only
+            {t("useTitleOnly")}
           </Button>
         )}
         {step === "details" && (
-          <Button type="submit" form="new-task-details-form">Next</Button>
+          <Button type="submit" form="new-task-details-form">{t("next")}</Button>
         )}
       </DialogFooter>
     </TaskDialogContent>

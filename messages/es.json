@@ -615,5 +615,425 @@
       "staleRevision": "Otro líder actualizó los llamamientos. Actualiza para revisar los cambios más recientes.",
       "unknownAction": "Acción del plan desconocida."
     }
+  },
+  "tasks": {
+    "view": {
+      "title": "Tareas",
+      "groupByType": "Agrupar por tipo de tarea",
+      "compactRows": "Cambiar a filas compactas",
+      "settingsLabel": "Configuración de tareas",
+      "settings": "Configuración",
+      "noTypesTitle": "No hay tipos de tarea activados",
+      "noTypesDescription": "Activa un tipo de tarea antes de agregar tareas."
+    },
+    "list": {
+      "actionFailed": "La acción falló.",
+      "reload": "Recargar",
+      "activeTasks": "Tareas activas",
+      "noVisibleTasks": "No hay tareas visibles.",
+      "noTasks": "Aún no hay tareas.",
+      "columns": {
+        "task": "Tarea",
+        "status": "Estado",
+        "assignee": "Responsable",
+        "due": "Vence"
+      }
+    },
+    "filters": {
+      "label": "Filtros de tareas",
+      "all": "Todas",
+      "mine": "Mías",
+      "byType": "Filtrar por tipo",
+      "searchTypes": "Buscar tipos…",
+      "noTypes": "No se encontraron tipos.",
+      "allTypes": "Todos los tipos"
+    },
+    "row": {
+      "edit": "Editar {name}",
+      "firstConferral": "Primera conferencia",
+      "untitled": "Sin título",
+      "unstar": "Quitar estrella",
+      "star": "Destacar tarea para mí",
+      "starName": "Destacar {name}",
+      "starFailed": "No se pudo guardar la estrella.",
+      "changeAssignee": "Cambiar responsable",
+      "assignUser": "Asignar usuario"
+    },
+    "dates": {
+      "due": "Vence {date}",
+      "overdue": "Vencida {date}",
+      "hiddenUntil": "Oculta hasta el {date}"
+    },
+    "actions": {
+      "label": "Acciones de la tarea",
+      "reopen": "Reabrir",
+      "deleteTitle": "¿Eliminar esta tarea?",
+      "deleteDescription": "Esto no se puede deshacer.",
+      "deleteFailed": "No se pudo eliminar la tarea.",
+      "reload": "Recargar"
+    },
+    "statePicker": {
+      "change": "Cambiar estado",
+      "search": "Buscar estados…",
+      "empty": "No se encontraron estados.",
+      "groups": {
+        "not_started": "Sin empezar",
+        "active": "En curso",
+        "closed": "Cerrado"
+      }
+    },
+    "typeBadge": {
+      "unknown": "Tipo de tarea desconocido"
+    },
+    "add": {
+      "label": "Agregar tarea",
+      "title": "Agregar tarea (N)"
+    },
+    "groups": {
+      "starred": "Destacadas"
+    },
+    "footer": {
+      "hidden": "Ocultas",
+      "past": "Tareas pasadas",
+      "hiddenTasks": "Tareas ocultas"
+    },
+    "quorumScripts": {
+      "button": "{quorum}: guion de sostenimiento ({count, plural, other {#}})",
+      "description": "Después de la votación, actualiza cada llamamiento en Tareas.",
+      "quorums": {
+        "deacons": "Cuórum de diáconos",
+        "teachers": "Cuórum de maestros",
+        "priests": "Cuórum de presbíteros",
+        "elders": "Cuórum de élderes"
+      }
+    },
+    "newTask": {
+      "title": "Agregar tarea",
+      "description": "Elige un responsable en el último paso para agregar la tarea.",
+      "added": "Tarea agregada.",
+      "adding": "Agregando tarea…",
+      "back": "Atrás",
+      "next": "Siguiente",
+      "useTitleOnly": "Usar solo el título",
+      "titleLabel": "Título",
+      "titleOptional": "Título (opcional)",
+      "titlePlaceholder": "Título de la tarea",
+      "noMatches": "No se encontraron coincidencias.",
+      "excluded": "Excluido de forma predeterminada",
+      "steps": {
+        "type": "Tipo de tarea",
+        "typeSearch": "Buscar tipos de tarea…",
+        "member": "Miembro",
+        "memberSearch": "Buscar miembros…",
+        "enterName": "Introducir el nombre manualmente",
+        "skipMember": "Omitir miembro",
+        "assignee": "Responsable",
+        "assigneeSearch": "Buscar usuarios…",
+        "leaveUnassigned": "Dejar sin asignar"
+      },
+      "errors": {
+        "detailsBeforeSave": "Completa los detalles de la tarea antes de guardar.",
+        "titleOrMember": "Introduce un título o elige un miembro.",
+        "createFailed": "No se pudo crear la tarea. Inténtalo de nuevo.",
+        "titleOrBack": "Introduce un título o vuelve atrás para elegir un miembro.",
+        "detailsToContinue": "Completa los detalles de la tarea para continuar.",
+        "memberName": "Introduce el nombre del miembro."
+      }
+    },
+    "edit": {
+      "title": "Editar tarea",
+      "member": "Miembro",
+      "selectMember": "Seleccionar miembro",
+      "searchMembers": "Buscar miembros…",
+      "noMembers": "No se encontraron miembros.",
+      "noMember": "Ningún miembro",
+      "name": "Nombre",
+      "titleLabel": "Título",
+      "addDetails": "Agregar detalles",
+      "status": "Estado",
+      "assignee": "Responsable",
+      "selectAssignee": "Seleccionar responsable",
+      "owner": "Propietario",
+      "selectOwner": "Seleccionar propietario",
+      "noOwner": "Sin propietario",
+      "description": "Descripción",
+      "visibleOn": "Visible el {date}.",
+      "visibleNow": "Visible ahora.",
+      "saving": "Guardando…",
+      "savedWithoutDetails": "{kind, select, priesthood_aaronic {Esta tarea se guardó sin detalles de ordenación.} calling {Esta tarea se guardó sin detalles del llamamiento.} calling_release {Esta tarea se guardó sin detalles del relevo.} member_welcome {Esta tarea se guardó sin detalles de bienvenida.} other {Esta tarea se guardó sin detalles.}}",
+      "errors": {
+        "chooseMember": "Elige un miembro.",
+        "detailsBeforeSave": "Completa los detalles de la tarea antes de guardar.",
+        "memberName": "Introduce el nombre del miembro.",
+        "saveFailed": "No se pudo guardar la tarea."
+      }
+    },
+    "dateFields": {
+      "dueDate": "Fecha de vencimiento",
+      "hideUntil": "Ocultar hasta",
+      "clear": "Borrar",
+      "clearDueDate": "Borrar fecha de vencimiento",
+      "clearHideUntil": "Borrar fecha de ocultación",
+      "hidePlaceholder": "AAAA-MM-DD o 5d, 2w, 1m",
+      "hideHelp": "Introduce una fecha (AAAA-MM-DD) o días, semanas o meses a partir de hoy en la zona horaria del barrio (d = días, w = semanas, m = meses).",
+      "hideBlank": "Déjalo en blanco para mantener la tarea visible.",
+      "errors": {
+        "notDate": "{field} debe ser una fecha.",
+        "invalidDate": "{field} debe ser una fecha válida con el formato AAAA-MM-DD.",
+        "positiveAmount": "Usa un número positivo de días, semanas o meses, como 5d, 2w o 1m."
+      }
+    },
+    "details": {
+      "select": "Seleccionar…",
+      "welcomeReason": "Motivo de la bienvenida",
+      "name": "Nombre",
+      "welcomeReasons": {
+        "moved_in": "Se mudó al barrio",
+        "recent_convert": "Converso reciente"
+      },
+      "offices": {
+        "deacon": "Diácono",
+        "teacher": "Maestro",
+        "priest": "Presbítero"
+      },
+      "calling": {
+        "organisation": "Organización",
+        "quorum": "Cuórum",
+        "noQuorum": "Ningún cuórum específico",
+        "role": "Función",
+        "noRole": "Ninguna función predefinida",
+        "ageGroup": "Grupo de edad",
+        "noAgeGroup": "Ningún grupo de edad específico",
+        "title": "Título del llamamiento",
+        "titlePlaceholder": "Introduce un título (opcional)",
+        "sustainWard": "Sostener en la reunión sacramental.",
+        "sustainAgeGroup": "Sostener en el grupo de edad.",
+        "sustainQuorum": "{quorum, select, deacons {Sostener en el cuórum de diáconos.} teachers {Sostener en el cuórum de maestros.} priests {Sostener en el cuórum de presbíteros.} other {Sostener en el cuórum de élderes.}}"
+      },
+      "aaronic": {
+        "year": "Año de la ordenación",
+        "noBirthDate": "No hay fecha de nacimiento registrada. Selecciona el oficio.",
+        "turnsAge": "Cumple {age} años en {year}.",
+        "enterYear": "Introduce un año de cuatro dígitos.",
+        "eligibleFrom": "Puede ser ordenado diácono a partir de enero de {year}.",
+        "office": "Oficio",
+        "deaconNote": "Conferir el Sacerdocio Aarónico y ordenar diácono.",
+        "firstConferral": "Primera conferencia",
+        "conferYes": "Sí, conferir y ordenar",
+        "conferNo": "No, solo ordenar"
+      }
+    },
+    "settings": {
+      "title": "Configuración de tareas",
+      "back": "Volver a las tareas",
+      "actionFailed": "La acción falló.",
+      "reload": "Recargar",
+      "taskTypes": "Tipos de tarea",
+      "noDbTypes": "No se han configurado tipos de tarea en la base de datos.",
+      "automatic": "Automático",
+      "states": "Estados",
+      "noStates": "No hay estados configurados para este barrio.",
+      "typeUpdated": "Tipo de tarea actualizado.",
+      "stateUpdated": "Estado actualizado.",
+      "closed": "(cerrado)",
+      "owner": "Propietario",
+      "keepAssignee": "Mantener el responsable actual",
+      "keepCurrent": "Mantener actual",
+      "callingSustain": "Sostenimiento",
+      "name": "Nombre",
+      "duration": "Duración (min)",
+      "workflowNotes": {
+        "calling": "El paso del anuncio se aplica a los líderes de los jóvenes sostenidos en su cuórum o grupo de edad.",
+        "priesthood_aaronic": "El paso de la ordenación incluye la conferencia cuando la tarea indica una primera conferencia.",
+        "member_welcome": "La preparación depende de si el miembro se mudó o se unió recientemente a la Iglesia."
+      },
+      "calling": {
+        "title": "Llamamiento",
+        "legend": "Sostenimiento de los líderes de cuórum del Sacerdocio Aarónico",
+        "note": "Los llamamientos programados y los que ya pasaron el sostenimiento mantienen su flujo actual.",
+        "updated": "Configuración de sostenimiento actualizada.",
+        "saveFailed": "No se pudo guardar la configuración.",
+        "choices": {
+          "quorum": {
+            "title": "En el cuórum correspondiente (predeterminado)",
+            "description": "Anunciar el llamamiento más tarde en la reunión sacramental."
+          },
+          "ward": {
+            "title": "En la reunión sacramental",
+            "description": "Sostener con el barrio o la rama. Sin anuncio por separado."
+          }
+        }
+      }
+    },
+    "errors": {
+      "planChanged": "La tarea ya no coincide con el plan. Revisa el miembro y el llamamiento en Llamamientos.",
+      "rosterChanged": "Las asignaciones cambiaron. Revisa el conflicto en Llamamientos antes de completar esta tarea.",
+      "releaseFirst": "Completa el relevo de la persona actual antes de completar este llamamiento.",
+      "reviewRelease": "Revisa el relevo en Llamamientos antes de completar esta tarea.",
+      "callingsUnchanged": "Tarea completada. Los llamamientos actuales no cambiaron porque el miembro o el puesto no estaban claros."
+    }
+  },
+  "taskDefaults": {
+    "todo": {
+      "name": "Tarea",
+      "states": {
+        "todo": "Pendiente",
+        "done": "Hecho"
+      }
+    },
+    "temple_recommend": {
+      "name": "Recomendación para el templo",
+      "states": {
+        "todo": "Entrevista",
+        "organize_stake": "Organizar con la estaca",
+        "stake_interview": "Entrevista de estaca",
+        "print_handout": "Imprimir el folleto",
+        "done": "Hecho"
+      }
+    },
+    "temple_recommend_limited": {
+      "name": "Recomendación para el templo (uso limitado)",
+      "states": {
+        "todo": "Entrevista",
+        "print_handout": "Imprimir el folleto",
+        "done": "Hecho"
+      }
+    },
+    "temple_endowment_living": {
+      "name": "Investidura en el templo (vivos)",
+      "states": {
+        "todo": "Entrevista con el obispo",
+        "submit_to_stake": "Enviar a la estaca",
+        "stake_interview": "Entrevista de estaca",
+        "submitted_to_temple": "Enviado al templo",
+        "done": "Hecho"
+      }
+    },
+    "temple_sealing_living": {
+      "name": "Sellamiento en el templo (vivos)",
+      "states": {
+        "todo": "Entrevista con el obispo",
+        "submit_to_stake": "Enviar a la estaca",
+        "stake_interview": "Entrevista de estaca",
+        "submitted_to_temple": "Enviado al templo",
+        "done": "Hecho"
+      }
+    },
+    "patriarchal_blessing_recommend": {
+      "name": "Recomendación para la bendición patriarcal",
+      "states": {
+        "todo": "Entrevista con el obispo",
+        "submit_in_system": "Enviar en el sistema",
+        "patriarchal_blessing": "Bendición patriarcal",
+        "done": "Hecho"
+      }
+    },
+    "child_baptism": {
+      "name": "Bautismo de niño",
+      "states": {
+        "todo": "Entrevista",
+        "baptism_confirmation": "Bautismo y confirmación",
+        "in_front_of_ward": "Ante el barrio",
+        "record": "Registrar en LCR",
+        "certificate": "Certificado",
+        "done": "Hecho"
+      }
+    },
+    "child_naming_blessing": {
+      "name": "Dar nombre y bendición a un niño",
+      "states": {
+        "todo": "Preparar el formulario del niño",
+        "blessing": "Bendición",
+        "create_membership_record": "Crear el registro de miembro",
+        "done": "Hecho"
+      }
+    },
+    "missionary_recommendation": {
+      "name": "Recomendación misional",
+      "states": {
+        "todo": "Preparación del candidato",
+        "bishop_interview": "Entrevista con el obispo",
+        "submit_to_stake": "Enviar a la estaca",
+        "stake_interview": "Entrevista de estaca",
+        "confirm_submitted_by_stake": "Confirmar el envío por la estaca",
+        "done": "Hecho"
+      }
+    },
+    "youth_interview": {
+      "name": "Entrevista de jóvenes",
+      "states": {
+        "todo": "Entrevista",
+        "done": "Hecho"
+      }
+    },
+    "calling": {
+      "name": "Llamamiento",
+      "states": {
+        "todo": "Consultar con la organización",
+        "talk_to_person": "Hablar con la persona",
+        "sustain": "Sostener ante el barrio",
+        "set_apart": "Apartar",
+        "record": "Registrar en LCR",
+        "announce": "Anunciar en la reunión sacramental",
+        "done": "Hecho",
+        "sustain_age_group": "Sostener en el grupo de edad",
+        "sustain_deacons_quorum": "Sostener en el cuórum de diáconos",
+        "sustain_teachers_quorum": "Sostener en el cuórum de maestros",
+        "sustain_priests_quorum": "Sostener en el cuórum de presbíteros",
+        "sustain_elders_quorum": "Sostener en el cuórum de élderes"
+      }
+    },
+    "calling_release": {
+      "name": "Relevo",
+      "states": {
+        "todo": "Consultar con la organización",
+        "talk_to_person": "Hablar con la persona",
+        "in_front_of_ward": "Ante el barrio",
+        "record": "Registrar en LCR",
+        "done": "Hecho"
+      }
+    },
+    "member_welcome": {
+      "name": "Dar la bienvenida a un miembro",
+      "states": {
+        "todo": "Preparar la bienvenida",
+        "welcome": "Dar la bienvenida en la reunión sacramental",
+        "done": "Hecho",
+        "todo_moved_in": "Obtener el registro de miembro",
+        "todo_recent_convert": "Verificar el bautismo y la confirmación"
+      }
+    },
+    "priesthood_aaronic": {
+      "name": "Sacerdocio Aarónico",
+      "states": {
+        "todo": "Entrevista",
+        "sustain": "Sostener",
+        "confer_ordain": "(Conferir y) ordenar",
+        "record": "Registrar en LCR",
+        "done": "Hecho",
+        "sustain_sacrament_meeting": "Sostener en la reunión sacramental",
+        "confer_ordain_first": "Conferir y ordenar",
+        "ordain": "Ordenar",
+        "in_front_of_ward": "Revisar el anuncio anterior"
+      }
+    },
+    "priesthood_melchizedek": {
+      "name": "Sacerdocio de Melquisedec",
+      "states": {
+        "todo": "Entrevista",
+        "stake_interview": "Entrevista de estaca",
+        "sustain": "Sostener en la conferencia de estaca",
+        "confer_ordain": "Conferir y ordenar",
+        "report": "Informar la ordenación a la estaca",
+        "done": "Hecho"
+      }
+    },
+    "check_in": {
+      "name": "Seguimiento",
+      "states": {
+        "todo": "Pendiente",
+        "done": "Hecho"
+      }
+    }
   }
 }

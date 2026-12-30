@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { positionLabel } from "@/lib/callings/catalog";
+import { callingTaskStatus } from "@/lib/callings/task-status";
 import { useFormatDate } from "@/components/use-format-date";
 import { cn } from "@/lib/utils";
 import { fullName, shortTitle, tenure, type BoardView, type Panel, type Row } from "./board-view";
@@ -21,6 +22,7 @@ export function CallingRow({
   open?: (panel: Panel) => void;
 }) {
   const t = useTranslations("callings");
+  const tRoot = useTranslations();
   const { calendar } = useFormatDate();
   const { position, memberId, change, sustained, mirrored } = row;
   const assignments = memberId ? data.serving.get(memberId) : null;
@@ -48,7 +50,7 @@ export function CallingRow({
           {release ? t("status.release") : t("status.call")}
           {row.state === "conflict" && <Badge variant="destructive">{t("status.conflict")}</Badge>}
           {row.state === "fulfilled" && <Badge variant="secondary">{t("status.fulfilled")}</Badge>}
-          {change.task && <span className="w-full text-right wrap-anywhere">{change.task.status}</span>}
+          {change.task && <span className="w-full text-right wrap-anywhere">{callingTaskStatus(change.task, tRoot)}</span>}
         </span>
       )}
       {age && !change && (

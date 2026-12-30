@@ -1,18 +1,16 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { Combobox } from "@/components/ui/combobox";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   OWNER_ASSIGNMENT_VALUE,
   type StateAssignment,
 } from "@/lib/tasks/assignment";
+import { taskStateLabel, taskTypeName } from "@/lib/tasks/labels";
 import type { TaskType } from "@/lib/tasks/types";
 import { TaskTypeIcon } from "../task-type-icon";
 
-const workflowNotes: Record<string, string> = {
-  calling: "The announcement step applies to youth leaders sustained in their quorum or age group.",
-  priesthood_aaronic: "The ordination step includes conferral when the task records a first conferral.",
-  member_welcome: "Preparation depends on whether the member moved in or recently joined the Church.",
-};
+const workflowNoteTypes = new Set(["calling", "priesthood_aaronic", "member_welcome"]);
 
 export function StatesCard({
   typeDef,
@@ -23,14 +21,17 @@ export function StatesCard({
   userItems: { value: string; label: string }[];
   onSave: (taskType: string, state: string, assignment: StateAssignment) => void;
 }) {
+  const t = useTranslations("tasks.settings");
+  const tRoot = useTranslations();
+  const tAssignee = useTranslations("assignee");
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <TaskTypeIcon type={typeDef.type} />
-          {typeDef.name}
+          {taskTypeName(typeDef, tRoot)}
         </CardTitle>
-        {workflowNotes[typeDef.type] && <CardDescription>{workflowNotes[typeDef.type]}</CardDescription>}
+        {workflowNoteTypes.has(typeDef.type) && <CardDescription>{t(`workflowNotes.${typeDef.type}`)}</CardDescription>}
       </CardHeader>
       <CardContent>
         <ul className="flex flex-col gap-2">
@@ -40,17 +41,18 @@ export function StatesCard({
               className="flex flex-col gap-2 sm:flex-row sm:items-center"
             >
               <span className="text-sm sm:w-64">
-                {typeDef.type === "calling" && s.state === "sustain" ? "Sustain" : s.label}
+                {typeDef.type === "calling" && s.state === "sustain"
+                  ? t("callingSustain") : taskStateLabel(typeDef, s.state, tRoot)}
                 {s.state_group === "closed" && (
                   <span className="ml-1.5 text-xs text-muted-foreground">
-                    (closed)
+                    {t("closed")}
                   </span>
                 )}
               </span>
               <div className="sm:w-56">
                 <Combobox
                   items={[
-                    { value: OWNER_ASSIGNMENT_VALUE, label: "Owner" },
+                    { value: OWNER_ASSIGNMENT_VALUE, label: t("owner") },
                     ...userItems,
                   ]}
                   value={s.assign_to_owner
@@ -62,11 +64,11 @@ export function StatesCard({
                         ? { kind: "owner" }
                         : { kind: "user", userId: value },
                   )}
-                  placeholder="Keep current assignee"
-                  searchPlaceholder="Search users…"
-                  emptyText="No users found."
+                  placeholder={t("keepAssignee")}
+                  searchPlaceholder={tAssignee("searchPlaceholder")}
+                  emptyText={tAssignee("empty")}
                   clearable
-                  clearLabel="Keep current"
+                  clearLabel={t("keepCurrent")}
                 />
               </div>
             </li>
