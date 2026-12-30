@@ -25,7 +25,8 @@ or lets the user follow the existing email link.
   before sign-in (see [navigation](../navigation/README.md)).
 - After a successful code or link verification, a valid `wardly_locale` cookie
   (language picked before sign-in) is saved to the profile when the profile has
-  no language yet; an existing profile language is never overwritten.
+  no language yet; an existing profile language is never overwritten. See
+  [languages](../languages/README.md) for the full resolution order.
 - The login email (subject, body and HTML) uses the profile language; for a
   profile without one, the browser's language (`wardly_locale` cookie, then
   `Accept-Language`); else the ward content language when it is a UI language;
