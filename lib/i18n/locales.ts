@@ -11,9 +11,11 @@ export function isUiLocale(value: unknown): value is UiLocale {
   );
 }
 
-/** BCP 47 tag for `lang` attributes; our Portuguese is Brazilian. */
+/** BCP 47 tag for `lang` attributes; our German is Swiss Standard German and our Portuguese is Brazilian. */
 export function htmlLang(locale: string): string {
-  return locale === "pt" ? "pt-BR" : locale;
+  if (locale === "de") return "de-CH";
+  if (locale === "pt") return "pt-BR";
+  return locale;
 }
 
 export type UiLanguageFlag = "GB" | "DE" | "FR" | "IT" | "ES" | "PT";

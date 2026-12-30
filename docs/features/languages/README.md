@@ -16,6 +16,9 @@ setting. Wardly uses next-intl without locale routing: URLs never contain a loca
 - Flags are inline SVGs ([FlagIcon](../../../components/flag-icon.tsx)), no emoji.
   Portuguese is Brazilian (pt-BR, the Church's standard) but shows the Portugal flag;
   `<html lang>` and email `lang` use `pt-BR` ([htmlLang](../../../lib/i18n/locales.ts)).
+  German uses Swiss Standard German spelling (`ss` instead of `ß`, «guillemets») with the
+  official Church terms of the German General Handbook, shows the Germany flag and uses `de-CH`
+  for `<html lang>` and email `lang`.
 
 ## Locale resolution
 
