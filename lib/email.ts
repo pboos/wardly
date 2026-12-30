@@ -36,7 +36,7 @@ export async function sendLoginEmail(opts: {
   locale: UiLocale;
 }) {
   const baseUrl = process.env.APP_URL ?? "http://localhost:3000";
-  const link = `${baseUrl}/login/verify?token=${opts.token}`;
+  const link = `${baseUrl}/login/verify?token=${encodeURIComponent(opts.token)}`;
   const email = await renderLoginEmail({
     name: opts.name,
     code: opts.code,

@@ -82,7 +82,8 @@
     "invalidLink": "Lien invalide.",
     "linkUsed": "Ce lien est invalide ou a déjà été utilisé.",
     "linkExpired": "Ce lien a expiré. Veuillez demander un nouveau code.",
-    "backToLogin": "Retour à la connexion"
+    "backToLogin": "Retour à la connexion",
+    "tooManyRequests": "Trop de demandes de connexion. Veuillez patienter quelques minutes puis réessayer."
   },
   "setup": {
     "title": "Configurez votre paroisse",
@@ -101,7 +102,11 @@
     "invalidWardLanguage": "Veuillez choisir une langue de paroisse prise en charge.",
     "invalidTimeZone": "Veuillez choisir un fuseau horaire IANA valide.",
     "invalidStartTime": "Veuillez saisir une heure de début valide pour la réunion de Sainte-Cène.",
-    "invalidEmail": "Veuillez saisir une adresse e-mail valide."
+    "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
+    "setupToken": "Jeton de configuration",
+    "invalidSetupToken": "Jeton de configuration non valide.",
+    "lockedTitle": "Configuration verrouillée",
+    "lockedDescription": "Définissez la variable d’environnement SETUP_TOKEN avec un secret d’au moins 16 caractères, puis redémarrez Wardly pour continuer."
   },
   "session": {
     "expiredTitle": "Votre session a expiré",

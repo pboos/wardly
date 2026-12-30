@@ -19,7 +19,13 @@ import { MeetingFields } from "./meeting-fields";
 
 const initialState: SetupState = { error: null };
 
-export function SetupForm({ timeZones }: { timeZones: string[] }) {
+export function SetupForm({
+  requireToken,
+  timeZones,
+}: {
+  requireToken: boolean;
+  timeZones: string[];
+}) {
   const t = useTranslations("setup");
   const [state, dispatch, pending] = useActionState(setupInitialWard, initialState);
 
@@ -33,6 +39,18 @@ export function SetupForm({ timeZones }: { timeZones: string[] }) {
   return (
     <form onSubmit={submit} className="w-full">
       <FieldGroup>
+        {requireToken && (
+          <Field>
+            <FieldLabel htmlFor="setupToken">{t("setupToken")}</FieldLabel>
+            <Input
+              id="setupToken"
+              name="setupToken"
+              type="password"
+              required
+              autoComplete="off"
+            />
+          </Field>
+        )}
         <Field>
           <FieldLabel htmlFor="wardName">{t("wardName")}</FieldLabel>
           <Input

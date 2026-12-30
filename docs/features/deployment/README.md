@@ -49,3 +49,22 @@ Pulling a newer image does not replace a running container: recreate it with the
 same environment and volume. Use a commit tag for a fixed deployment.
 The existing [Compose file](../../../docker-compose.yml) builds locally; it does
 not pull from GHCR.
+
+## Security settings
+
+- **First-run setup:** production `/setup` stays locked until `SETUP_TOKEN` is
+  set to a secret of at least 16 characters; the setup form then asks for it.
+  Remove the variable after creating the ward if desired. In development the
+  token is only required when set.
+- **Cron:** `/api/cron/*` requires `Authorization: Bearer <CRON_SECRET>` and
+  rejects every request while `CRON_SECRET` is unset or shorter than 16
+  characters.
+- **Runtime user:** the [entrypoint](../../../entrypoint.sh) starts as root only
+  to hand the SQLite directory and database files to the `node` user (including
+  volumes created by older images), then runs migrations and Next.js as `node`.
+- **Headers:** [next.config.ts](../../../next.config.ts) sends a baseline
+  Content-Security-Policy (`frame-ancestors 'none'`, `object-src 'none'`,
+  `base-uri`/`form-action 'self'`), `X-Frame-Options: DENY`, `nosniff`, a
+  referrer policy, a permissions policy, and HSTS in production. Scripts and
+  styles are not restricted by CSP (that would need per-request nonces).
+- The Dockerfile pins the Bun version used for lockfile installs.

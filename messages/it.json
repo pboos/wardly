@@ -82,7 +82,8 @@
     "invalidLink": "Link non valido.",
     "linkUsed": "Questo link non è valido o è già stato usato.",
     "linkExpired": "Questo link è scaduto. Richiedi un nuovo codice.",
-    "backToLogin": "Torna all’accesso"
+    "backToLogin": "Torna all’accesso",
+    "tooManyRequests": "Troppe richieste di accesso. Attendi qualche minuto e riprova."
   },
   "setup": {
     "title": "Configura il tuo rione",
@@ -101,7 +102,11 @@
     "invalidWardLanguage": "Seleziona una lingua del rione supportata.",
     "invalidTimeZone": "Seleziona un fuso orario IANA valido.",
     "invalidStartTime": "Inserisci un orario di inizio valido per la riunione sacramentale.",
-    "invalidEmail": "Inserisci un indirizzo email valido."
+    "invalidEmail": "Inserisci un indirizzo email valido.",
+    "setupToken": "Token di configurazione",
+    "invalidSetupToken": "Token di configurazione non valido.",
+    "lockedTitle": "Configurazione bloccata",
+    "lockedDescription": "Imposta la variabile d’ambiente SETUP_TOKEN con un segreto di almeno 16 caratteri e riavvia Wardly per continuare."
   },
   "session": {
     "expiredTitle": "La tua sessione è scaduta",

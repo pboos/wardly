@@ -4,7 +4,7 @@
 # Base image — Node.js + bun (bun is used for lockfile-based installs)
 # -----------------------------------------------------------------------------
 FROM node:24-bookworm-slim AS base
-RUN npm install -g bun
+RUN npm install -g bun@1.5.0
 
 # -----------------------------------------------------------------------------
 # deps stage — install all dependencies (including devDependencies)
@@ -43,7 +43,8 @@ ENV DATABASE_URL="file:/data/wardly.db"
 # node_modules (includes next CLI, prisma CLI, better-sqlite3 native bindings, etc.)
 COPY --from=builder /app/node_modules ./node_modules
 # Next.js build output + static assets
-COPY --from=builder /app/.next ./.next
+# .next/cache must stay writable by the unprivileged runtime user (image cache)
+COPY --from=builder --chown=node:node /app/.next ./.next
 COPY --from=builder /app/public ./public
 # Config files
 COPY --from=builder /app/next.config.ts ./
@@ -57,8 +58,9 @@ COPY --from=builder /app/generated ./generated
 COPY entrypoint.sh ./
 RUN chmod +x ./entrypoint.sh
 
-# Persistent data directory for the SQLite database file
-RUN mkdir -p /data
+# Persistent data directory for the SQLite database file. The entrypoint starts
+# as root only to fix ownership of existing volumes, then drops to the node user.
+RUN mkdir -p /data && chown node:node /data
 VOLUME /data
 
 EXPOSE 3000

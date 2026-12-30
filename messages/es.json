@@ -82,7 +82,8 @@
     "invalidLink": "Enlace no válido.",
     "linkUsed": "Este enlace no es válido o ya se ha usado.",
     "linkExpired": "Este enlace ha caducado. Solicita un código nuevo.",
-    "backToLogin": "Volver al inicio de sesión"
+    "backToLogin": "Volver al inicio de sesión",
+    "tooManyRequests": "Demasiadas solicitudes de inicio de sesión. Espera unos minutos e inténtalo de nuevo."
   },
   "setup": {
     "title": "Configura tu barrio",
@@ -101,7 +102,11 @@
     "invalidWardLanguage": "Selecciona un idioma del barrio compatible.",
     "invalidTimeZone": "Selecciona una zona horaria IANA válida.",
     "invalidStartTime": "Introduce una hora de inicio válida para la reunión sacramental.",
-    "invalidEmail": "Introduce un correo electrónico válido."
+    "invalidEmail": "Introduce un correo electrónico válido.",
+    "setupToken": "Token de configuración",
+    "invalidSetupToken": "Token de configuración no válido.",
+    "lockedTitle": "Configuración bloqueada",
+    "lockedDescription": "Define la variable de entorno SETUP_TOKEN con un secreto de al menos 16 caracteres y reinicia Wardly para continuar."
   },
   "session": {
     "expiredTitle": "Tu sesión ha caducado",

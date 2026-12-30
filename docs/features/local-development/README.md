@@ -1,8 +1,9 @@
 # Local demo and email-free login
 
 Use `npm run dev:demo` (or `bun run dev:demo`) for a local playground with
-fictional data and the real login/session flow, without SMTP setup. Requires
-installed dependencies and Node 22.18+/24+. No `.env` setup is needed for demo mode.
+fictional data and the real login/session flow, without SMTP setup. Follow the
+[first-time setup](../../../README.md#getting-started) to install dependencies
+with npm and use Node.js 24 LTS. No `.env` setup is needed for demo mode.
 
 ## Commands and accounts
 
@@ -17,6 +18,21 @@ Log in with `demo@example.test` (Martin Keller), `anna@example.test` (Anna Meier
 or `lukas@example.test` (Lukas Weber). Submit the email, then enter **123456**.
 The login screen explains that no email is sent. Existing users added to this
 database can also use the fixed code; unknown email addresses cannot log in.
+
+## Rebuild SQLite after changing Node.js versions
+
+Use the same Node.js version to install dependencies and run Wardly. If startup
+reports a `NODE_MODULE_VERSION` mismatch for `better_sqlite3.node`, open a
+terminal using the Node.js version you intend to run (24 LTS is recommended),
+then rebuild the existing native dependency:
+
+```bash
+node --version
+npm rebuild better-sqlite3
+npm run dev:demo
+```
+
+The rebuild does not reset your demo database.
 
 ## Isolation and persistence
 

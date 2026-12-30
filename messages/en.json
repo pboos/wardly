@@ -82,7 +82,8 @@
     "invalidLink": "Invalid link.",
     "linkUsed": "This link is invalid or has already been used.",
     "linkExpired": "This link has expired. Please request a new code.",
-    "backToLogin": "Back to login"
+    "backToLogin": "Back to login",
+    "tooManyRequests": "Too many login requests. Please wait a few minutes and try again."
   },
   "setup": {
     "title": "Set up your ward",
@@ -101,7 +102,11 @@
     "invalidWardLanguage": "Please select a supported ward language.",
     "invalidTimeZone": "Please select a valid IANA time zone.",
     "invalidStartTime": "Please enter a valid sacrament meeting start time.",
-    "invalidEmail": "Please enter a valid email address."
+    "invalidEmail": "Please enter a valid email address.",
+    "setupToken": "Setup token",
+    "invalidSetupToken": "Invalid setup token.",
+    "lockedTitle": "Setup is locked",
+    "lockedDescription": "Set the SETUP_TOKEN environment variable to a secret of at least 16 characters and restart Wardly to continue."
   },
   "session": {
     "expiredTitle": "Your session expired",

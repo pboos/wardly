@@ -6,6 +6,11 @@ import { isHymnLocale } from "@/lib/hymns/locales";
 import { isIanaTimeZone, isMeetingTime } from "@/lib/tasks/reminder-schedule";
 import type { Messages } from "@/lib/i18n/messages";
 import { getServerTranslator } from "@/lib/i18n/server-translator";
+import {
+  isValidEmailAddress,
+  normalizeEmailAddress,
+} from "@/lib/email-address";
+import { setupTokenMatches } from "@/lib/auth/setup-token";
 
 export type SetupState = { error: string | null };
 
@@ -18,6 +23,10 @@ export async function setupInitialWard(
   _previous: SetupState,
   formData: FormData,
 ): Promise<SetupState> {
+  if (!setupTokenMatches(formData.get("setupToken"))) {
+    return setupError("invalidSetupToken");
+  }
+
   // Guard: if a ward already exists, refuse to create another
   const existing = await prisma.ward.count();
   if (existing > 0) {
@@ -29,9 +38,7 @@ export async function setupInitialWard(
   const timeZone = formData.get("timeZone");
   const sacramentStartTime = formData.get("sacramentStartTime");
   const userName = String(formData.get("userName") ?? "").trim();
-  const userEmail = String(formData.get("userEmail") ?? "")
-    .trim()
-    .toLowerCase();
+  const userEmail = normalizeEmailAddress(formData.get("userEmail"));
 
   // Basic validation
   if (!wardName || !userName || !userEmail) {
@@ -48,9 +55,7 @@ export async function setupInitialWard(
     return setupError("invalidStartTime");
   }
 
-  // Email format check (simple)
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(userEmail)) {
+  if (!isValidEmailAddress(userEmail)) {
     return setupError("invalidEmail");
   }
 

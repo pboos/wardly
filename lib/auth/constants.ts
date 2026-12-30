@@ -12,6 +12,9 @@ export const CLAIM_WARD_ID = `${CLAIM_NAMESPACE}/ward_id`;
 export const LOGIN_TTL_MS = 5 * 60 * 1000; // 5 minutes
 export const MAX_LOGIN_ATTEMPTS = 3;
 export const LOCAL_LOGIN_CODE = "123456";
+// Per-email cap on code requests; each code allows MAX_LOGIN_ATTEMPTS guesses.
+export const LOGIN_REQUEST_LIMIT = 10;
+export const LOGIN_REQUEST_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 
 // --- JWT session lifetime + refresh window ---
 export const JWT_LIFETIME = "24h"; // jose setExpirationTime string

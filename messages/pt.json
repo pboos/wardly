@@ -82,7 +82,8 @@
     "invalidLink": "Link inválido.",
     "linkUsed": "Este link é inválido ou já foi usado.",
     "linkExpired": "Este link expirou. Solicite um novo código.",
-    "backToLogin": "Voltar para o login"
+    "backToLogin": "Voltar para o login",
+    "tooManyRequests": "Muitas solicitações de login. Aguarde alguns minutos e tente novamente."
   },
   "setup": {
     "title": "Configure sua ala",
@@ -101,7 +102,11 @@
     "invalidWardLanguage": "Selecione um idioma da ala compatível.",
     "invalidTimeZone": "Selecione um fuso horário IANA válido.",
     "invalidStartTime": "Digite um horário de início válido para a reunião sacramental.",
-    "invalidEmail": "Digite um endereço de e-mail válido."
+    "invalidEmail": "Digite um endereço de e-mail válido.",
+    "setupToken": "Token de configuração",
+    "invalidSetupToken": "Token de configuração inválido.",
+    "lockedTitle": "Configuração bloqueada",
+    "lockedDescription": "Defina a variável de ambiente SETUP_TOKEN com um segredo de pelo menos 16 caracteres e reinicie o Wardly para continuar."
   },
   "session": {
     "expiredTitle": "Sua sessão expirou",

@@ -1,5 +1,5 @@
 import { LOGIN_TTL_MS } from "@/lib/auth/constants";
-import { escapeHtml } from "@/lib/html-escape";
+import { escapeHtml } from "@/lib/escape-html";
 import { getEmailTranslator } from "@/lib/i18n/email-translator";
 import { htmlLang, type UiLocale } from "@/lib/i18n/locales";
 

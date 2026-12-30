@@ -54,15 +54,23 @@ export function SessionRecoveryDialog({
           >
             {checking ? t("checking") : t("checkLogin")}
           </Button>
-          <Button asChild>
-            <a
-              href={changed ? "/logout" : "/login?redirect=%2Fauth%2Fcomplete"}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {changed ? t("switchAccount") : t("logInNewTab")}
-            </a>
-          </Button>
+          {changed ? (
+            <form action="/logout" method="post" target="_blank">
+              <Button type="submit" className="w-full">
+                {t("switchAccount")}
+              </Button>
+            </form>
+          ) : (
+            <Button asChild>
+              <a
+                href="/login?redirect=%2Fauth%2Fcomplete"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("logInNewTab")}
+              </a>
+            </Button>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>

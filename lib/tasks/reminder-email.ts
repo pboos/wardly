@@ -1,4 +1,4 @@
-import { escapeHtml } from "@/lib/html-escape";
+import { escapeHtml } from "@/lib/escape-html";
 import { getEmailTranslator, type EmailTranslator } from "@/lib/i18n/email-translator";
 import { formatCalendarDate, formatTimeOfDay } from "@/lib/i18n/format-date";
 import { htmlLang, type DateFormat, type UiLocale } from "@/lib/i18n/locales";

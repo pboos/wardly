@@ -82,7 +82,8 @@
     "invalidLink": "Ungültiger Link.",
     "linkUsed": "Dieser Link ist ungültig oder wurde bereits verwendet.",
     "linkExpired": "Dieser Link ist abgelaufen. Bitte fordere einen neuen Code an.",
-    "backToLogin": "Zurück zur Anmeldung"
+    "backToLogin": "Zurück zur Anmeldung",
+    "tooManyRequests": "Zu viele Anmeldeanfragen. Bitte warte einige Minuten und versuche es erneut."
   },
   "setup": {
     "title": "Richte deine Gemeinde ein",
@@ -101,7 +102,11 @@
     "invalidWardLanguage": "Bitte wähle eine unterstützte Sprache für die Gemeinde.",
     "invalidTimeZone": "Bitte wähle eine gültige IANA-Zeitzone.",
     "invalidStartTime": "Bitte gib eine gültige Anfangszeit für den Abendmahlsgottesdienst ein.",
-    "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein."
+    "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "setupToken": "Einrichtungstoken",
+    "invalidSetupToken": "Ungültiges Einrichtungstoken.",
+    "lockedTitle": "Einrichtung gesperrt",
+    "lockedDescription": "Setze die Umgebungsvariable SETUP_TOKEN auf ein Geheimnis mit mindestens 16 Zeichen und starte Wardly neu, um fortzufahren."
   },
   "session": {
     "expiredTitle": "Deine Sitzung ist abgelaufen",

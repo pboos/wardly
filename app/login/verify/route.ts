@@ -6,7 +6,7 @@ import { deleteExpiredLogins } from "@/lib/auth/cleanup";
 import { verifyRouteTarget, absoluteRedirectUrl } from "@/lib/auth/redirect";
 import { adoptLocaleCookieOnSignIn } from "@/lib/i18n/sign-in-locale";
 import type { Messages } from "@/lib/i18n/messages";
-import { escapeHtml } from "@/lib/html-escape";
+import { escapeHtml } from "@/lib/escape-html";
 import { htmlLang } from "@/lib/i18n/locales";
 import { getServerLocale, getServerTranslator } from "@/lib/i18n/server-translator";
 
@@ -34,7 +34,11 @@ export async function GET(req: Request) {
 
   const target = verifyRouteTarget(login);
 
-  await prisma.login.delete({ where: { user_id: login.user_id } });
+  const consumed = await prisma.login.deleteMany({
+    where: { user_id: login.user_id, token_hash: login.token_hash },
+  });
+  if (consumed.count !== 1)
+    return errorResponse("linkUsed");
   await createSession({
     id: user.id,
     email: user.email,

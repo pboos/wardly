@@ -5,6 +5,10 @@ import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
 import { getServerTranslator } from "@/lib/i18n/server-translator";
+import {
+  isValidEmailAddress,
+  normalizeEmailAddress,
+} from "@/lib/email-address";
 
 export type WardUser = {
   id: string;
@@ -22,15 +26,14 @@ export async function addUser(
     identity,
     async (user): Promise<{ ok: true } | { ok: false; error: string }> => {
       const t = await getServerTranslator("admin.users");
-      const normalizedEmail = email.trim().toLowerCase();
+      const normalizedEmail = normalizeEmailAddress(email);
       const normalizedName = name.trim();
 
       if (!normalizedEmail || !normalizedName) {
         return { ok: false, error: t("fieldsRequired") };
       }
 
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(normalizedEmail)) {
+      if (!isValidEmailAddress(normalizedEmail)) {
         return { ok: false, error: t("invalidEmail") };
       }
 

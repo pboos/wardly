@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { LanguageSelector } from "@/components/language-selector";
+import { setupTokenStatus } from "@/lib/auth/setup-token";
 import { SetupForm } from "./setup-form";
 
 export default async function SetupPage() {
@@ -18,6 +19,20 @@ export default async function SetupPage() {
     notFound();
   }
   const t = await getTranslations("setup");
+
+  const tokenStatus = setupTokenStatus();
+  if (tokenStatus === "missing") {
+    return (
+      <main className="flex min-h-svh items-center justify-center px-4 py-6">
+        <Card className="w-full max-w-sm">
+          <CardHeader>
+            <CardTitle className="text-2xl">{t("lockedTitle")}</CardTitle>
+            <CardDescription>{t("lockedDescription")}</CardDescription>
+          </CardHeader>
+        </Card>
+      </main>
+    );
+  }
 
   return (
     <main className="relative flex min-h-svh items-center justify-center px-4 py-16">
@@ -33,6 +48,7 @@ export default async function SetupPage() {
         </CardHeader>
         <CardContent>
           <SetupForm
+            requireToken={tokenStatus === "required"}
             timeZones={["UTC", ...Intl.supportedValuesOf("timeZone")]}
           />
         </CardContent>
