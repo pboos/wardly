@@ -65,5 +65,9 @@ follows the ward content language, not this table. Native speakers should review
 | agenda item | Tagesordnungspunkt | point de l’ordre du jour | punto all’ordine del giorno | tema de la agenda | item da pauta |
 | discussion (agenda item in a meeting) | Besprechung | discussion | discussione | deliberación | discussão |
 | follow-up task | Folgeaufgabe | tâche de suivi | attività di follow-up | tarea de seguimiento | tarefa de acompanhamento |
+| General Handbook | Allgemeines Handbuch | Manuel général | Manuale generale | Manual General | Manual Geral |
+| ministering | Dienen | service pastoral | ministero | ministración | ministração |
+| clerk | Sekretär | greffier | archivista | secretario | secretário |
+| tithing declaration | Zehntenerklärung | règlement de la dîme | dichiarazione della decima | declaración de diezmos | declaração de dízimo |
 
 Keep “LCR” (Leader and Clerk Resources) and JSON field names such as `externalUuid` untranslated.

@@ -138,11 +138,16 @@ The UI follows the user’s language (`leadershipMeetings` messages). Lib servic
 [`LeadershipError`](../../../lib/leadership-meetings/error.ts) with a message key and an
 English message; [server actions](../../../app/meetings/leadership/translate-error.ts)
 rethrow it translated, and Prisma “record not found” becomes a translated refresh hint.
-Recurrence labels ([`useRuleLabel`](../../../app/meetings/leadership/use-rule-label.ts)),
+Recurrence labels ([`formatRuleLabel`](../../../lib/leadership-meetings/rule-label.ts),
+wrapped by [`useRuleLabel`](../../../app/meetings/leadership/use-rule-label.ts)),
 weekday/month names and clock times ([`useClockTime`](../../../app/meetings/leadership/use-clock-time.ts))
-come from Intl in the user’s locale. Agenda titles, instructions, notes and the
-suggested-agenda catalog (titles, instructions and the English rule text they embed)
-are stored content and stay as written.
+come from Intl in the user’s locale. The suggested-agenda catalog is built-in UI:
+its titles, details, frequency and recurrence text and Handbook link
+(`leadershipMeetings.catalog`, keyed by suggestion id, see
+[`suggestionText`](../../../lib/leadership-meetings/suggestion-text.ts)) show in the
+user’s language. Adding a suggestion stores its title and instructions in the adding
+user’s language, resolved on the server; from then on, like other agenda titles,
+instructions and notes, it is user content and is never re-translated.
 
 ## Implementation and verification
 

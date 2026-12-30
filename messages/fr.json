@@ -1338,6 +1338,103 @@
       "alreadyScheduled": "Déjà prévu",
       "addItem": "Ajouter le point"
     },
-    "meetingStatus": "{status, select, planned {Prévue} active {En cours} closed {Clôturée} cancelled {Annulée} other {{status}}}"
+    "meetingStatus": "{status, select, planned {Prévue} active {En cours} closed {Clôturée} cancelled {Annulée} other {{status}}}",
+    "catalog": {
+      "instructions": "{detail}\n\n{frequency, select, handbook {Fréquence selon le manuel} other {Rythme suggéré}} : {rule}. Modifiez le calendrier pour choisir les réunions dans lesquelles ce sujet apparaît.\n\n[Manuel général {reference}]({url})",
+      "items": {
+        "prayer": {
+          "title": "Prière",
+          "detail": "Invitez quelqu’un à faire une prière. Les réunions peuvent commencer et se terminer par une prière."
+        },
+        "spiritual-thought": {
+          "title": "Pensée spirituelle",
+          "detail": "Partagez une brève pensée tirée de l’Évangile pour vous préparer à tenir conseil ensemble."
+        },
+        "assignments": {
+          "title": "Décisions et tâches précédentes",
+          "detail": "Faites le point sur les progrès et débloquez les tâches confiées."
+        },
+        "upcoming-sundays": {
+          "title": "Dimanches à venir",
+          "detail": "Coordonnez les prochaines réunions du dimanche, l’enseignement et les responsabilités des organisations."
+        },
+        "youth": {
+          "title": "Enfants et jeunes",
+          "detail": "Identifiez les personnes qui ont besoin de soutien, la préparation aux ordonnances et la préparation missionnaire."
+        },
+        "council-youth": {
+          "title": "Enfants, jeunes et apprentissage de l’Évangile",
+          "detail": "Coordonnez le soutien entre les organisations et traitez les besoins d’enseignement qui profitent de l’ensemble du conseil."
+        },
+        "people": {
+          "title": "Personnes et familles ayant besoin d’une aide coordonnée",
+          "detail": "Choisissez la prochaine action et un responsable. Évitez les détails confidentiels des entretiens."
+        },
+        "callings": {
+          "title": "Appels",
+          "detail": "Tenez conseil sur les appels et relèves nécessaires, et attribuez le suivi."
+        },
+        "ordinances": {
+          "title": "Ordonnances",
+          "detail": "Faites le point sur la préparation aux ordonnances et attribuez le suivi nécessaire. Gardez confidentiels les détails des entretiens."
+        },
+        "finance": {
+          "title": "Confirmer l’examen financier mensuel",
+          "detail": "L’évêque et le greffier examinent les relevés chaque mois. Discutez ici des exceptions ; cet ordre du jour ne remplace pas leur examen. Le 15 est une date suggérée modifiable."
+        },
+        "report": {
+          "title": "Préparation du rapport trimestriel",
+          "detail": "Passez-le en revue avec le greffier avant de le soumettre. Choisissez une date suffisamment tôt pour faire des corrections avant le 15 qui suit chaque trimestre."
+        },
+        "ministering": {
+          "title": "Suivi de la coordination trimestrielle du service pastoral",
+          "detail": "Organisez et assurez le suivi des réunions trimestrielles séparées avec le président du collège des anciens et la présidente de la Société de Secours."
+        },
+        "budget": {
+          "title": "Préparation du budget annuel",
+          "detail": "Préparez le budget annuel avec les dirigeants des organisations et mettez-vous d’accord sur les priorités et les ressources."
+        },
+        "annual-calendar": {
+          "title": "Préparation du calendrier annuel",
+          "detail": "Coordonnez les activités de l’année à venir avec les dirigeants des organisations et attribuez les responsabilités de préparation."
+        },
+        "tithing": {
+          "title": "Organisation du règlement de la dîme",
+          "detail": "Préparez l’organisation et les tâches annuelles."
+        },
+        "audit": {
+          "title": "Suivi de la vérification financière",
+          "detail": "Préparez les vérifications semestrielles et effectuez les corrections. Adaptez localement les dates suggérées."
+        },
+        "gospel": {
+          "title": "Faire connaître l’Évangile et fortifier les membres",
+          "detail": "Coordonnez le soutien aux personnes instruites ainsi qu’aux nouveaux membres et à ceux qui reviennent. Le manuel prévoit des discussions régulières ; une fréquence hebdomadaire est une suggestion."
+        },
+        "temple": {
+          "title": "Plan pour le temple et l’histoire familiale",
+          "detail": "Faites état des progrès, déterminez le soutien nécessaire et mettez à jour les actions."
+        },
+        "self-reliance": {
+          "title": "Autonomie, service et préparation",
+          "detail": "Coordonnez l’aide en matière d’emploi, d’études et de soutien pratique entre les organisations."
+        },
+        "priorities": {
+          "title": "Examiner les priorités locales et les plans de paroisse",
+          "detail": "Utilisez les informations utiles des rapports et les besoins du service pastoral pour adapter le soutien. Concentrez-vous sur les questions qui demandent un effort commun."
+        },
+        "presentation": {
+          "title": "Préparation de la présentation de la Primaire",
+          "detail": "Coordonnez une présentation annuelle avec la présidence de la Primaire et attribuez la préparation. Choisissez la date localement."
+        },
+        "conference": {
+          "title": "Préparation de la conférence de paroisse ou de branche",
+          "detail": "Préparez-la avec les dirigeants de pieu et adaptez cette date suggérée au calendrier de la conférence."
+        },
+        "annual-plans": {
+          "title": "Actualiser les plans et les activités importantes",
+          "detail": "Coordonnez les priorités et la préparation de l’année à venir."
+        }
+      }
+    }
   }
 }

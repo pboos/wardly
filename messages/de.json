@@ -1338,6 +1338,103 @@
       "alreadyScheduled": "Bereits geplant",
       "addItem": "Punkt hinzufügen"
     },
-    "meetingStatus": "{status, select, planned {Geplant} active {Läuft} closed {Abgeschlossen} cancelled {Abgesagt} other {{status}}}"
+    "meetingStatus": "{status, select, planned {Geplant} active {Läuft} closed {Abgeschlossen} cancelled {Abgesagt} other {{status}}}",
+    "catalog": {
+      "instructions": "{detail}\n\n{frequency, select, handbook {Häufigkeit laut Handbuch} other {Empfohlener Rhythmus}}: {rule} – bearbeite den Zeitplan, um festzulegen, in welchen Sitzungen dieses Thema erscheint.\n\n[Allgemeines Handbuch {reference}]({url})",
+      "items": {
+        "prayer": {
+          "title": "Gebet",
+          "detail": "Bitte jemanden, ein Gebet zu sprechen. Sitzungen können mit einem Gebet beginnen und enden."
+        },
+        "spiritual-thought": {
+          "title": "Geistiger Gedanke",
+          "detail": "Teile einen kurzen Gedanken aus dem Evangelium, um euch auf die gemeinsame Beratung vorzubereiten."
+        },
+        "assignments": {
+          "title": "Frühere Beschlüsse und Aufträge",
+          "detail": "Besprecht den Fortschritt und räumt Hindernisse bei zugewiesenen Aufgaben aus dem Weg."
+        },
+        "upcoming-sundays": {
+          "title": "Kommende Sonntage",
+          "detail": "Stimmt die kommenden Sonntagsversammlungen, den Unterricht und die Aufgaben der Organisationen ab."
+        },
+        "youth": {
+          "title": "Kinder und Jugendliche",
+          "detail": "Erkennt, wer Unterstützung braucht, und besprecht die Vorbereitung auf heilige Handlungen und auf eine Mission."
+        },
+        "council-youth": {
+          "title": "Kinder, Jugendliche und Lernen im Evangelium",
+          "detail": "Stimmt die Unterstützung über alle Organisationen hinweg ab und befasst euch mit Unterrichtsanliegen, bei denen der ganze Rat helfen kann."
+        },
+        "people": {
+          "title": "Einzelne und Familien, die abgestimmte Hilfe brauchen",
+          "detail": "Legt den nächsten Schritt und eine verantwortliche Person fest. Vermeidet vertrauliche Einzelheiten aus Beratungsgesprächen."
+        },
+        "callings": {
+          "title": "Berufungen",
+          "detail": "Beratet über nötige Berufungen und Entlassungen und vergebt Folgeaufgaben."
+        },
+        "ordinances": {
+          "title": "Heilige Handlungen",
+          "detail": "Besprecht die Vorbereitung auf heilige Handlungen und vergebt nötige Folgeaufgaben. Behaltet vertrauliche Einzelheiten aus Beratungsgesprächen für euch."
+        },
+        "finance": {
+          "title": "Monatliche Finanzprüfung bestätigen",
+          "detail": "Der Bischof und der Sekretär prüfen die Abrechnungen monatlich. Besprecht hier Ausnahmen; diese Tagesordnung ersetzt ihre Prüfung nicht. Der 15. ist ein vorgeschlagenes Datum, das du ändern kannst."
+        },
+        "report": {
+          "title": "Vorbereitung des Quartalsberichts",
+          "detail": "Geht den Bericht vor dem Einreichen mit dem Sekretär durch. Wähle ein Datum, das früh genug liegt, um vor dem 15. nach jedem Quartal noch Korrekturen vorzunehmen."
+        },
+        "ministering": {
+          "title": "Nachbereitung der vierteljährlichen Abstimmung zum Dienen",
+          "detail": "Plane die separaten vierteljährlichen Besprechungen mit dem Ältestenkollegiumspräsidenten und der FHV-Leiterin und fasse danach nach."
+        },
+        "budget": {
+          "title": "Vorbereitung des Jahresbudgets",
+          "detail": "Erstellt das Jahresbudget mit den Leitern der Organisationen und einigt euch auf Prioritäten und Mittel."
+        },
+        "annual-calendar": {
+          "title": "Vorbereitung des Jahreskalenders",
+          "detail": "Stimmt die Aktivitäten des kommenden Jahres mit den Leitern der Organisationen ab und verteilt die Vorbereitungsaufgaben."
+        },
+        "tithing": {
+          "title": "Vorbereitung der Zehntenerklärung",
+          "detail": "Bereitet die jährlichen Abläufe und Aufgaben vor."
+        },
+        "audit": {
+          "title": "Nachbereitung der Finanzprüfung",
+          "detail": "Bereitet die halbjährlichen Prüfungen vor und behebt Beanstandungen. Passe die vorgeschlagenen Daten vor Ort an."
+        },
+        "gospel": {
+          "title": "Das Evangelium verbreiten und die Mitglieder stärken",
+          "detail": "Stimmt die Unterstützung für Menschen ab, die belehrt werden, sowie für neue und zurückkehrende Mitglieder. Das Handbuch sieht regelmäßige Besprechungen vor; wöchentlich ist ein Vorschlag."
+        },
+        "temple": {
+          "title": "Plan für Tempel und Familiengeschichte",
+          "detail": "Berichtet über den Fortschritt, erkennt, wo Unterstützung nötig ist, und aktualisiert die Maßnahmen."
+        },
+        "self-reliance": {
+          "title": "Eigenständigkeit, Dienst und Vorsorge",
+          "detail": "Stimmt Hilfe bei Arbeit, Ausbildung und praktischen Anliegen über die Organisationen hinweg ab."
+        },
+        "priorities": {
+          "title": "Örtliche Prioritäten und Gemeindepläne überprüfen",
+          "detail": "Nutzt hilfreiche Erkenntnisse aus Berichten und Bedürfnisse beim Dienen, um die Unterstützung anzupassen. Konzentriert euch auf Anliegen, die gemeinsame Anstrengung erfordern."
+        },
+        "presentation": {
+          "title": "Vorbereitung der PV-Darbietung",
+          "detail": "Stimmt mit der PV-Leitung eine jährliche Darbietung ab und verteilt die Vorbereitung. Wähle das Datum vor Ort."
+        },
+        "conference": {
+          "title": "Vorbereitung der Gemeinde- oder Zweigkonferenz",
+          "detail": "Bereitet euch mit den Pfahlführern vor und passe dieses vorgeschlagene Datum an den Konferenzplan an."
+        },
+        "annual-plans": {
+          "title": "Pläne und wichtige Aktivitäten erneuern",
+          "detail": "Stimmt die Prioritäten und die Vorbereitung für das kommende Jahr ab."
+        }
+      }
+    }
   }
 }

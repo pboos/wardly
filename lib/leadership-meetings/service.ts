@@ -4,6 +4,7 @@ import "server-only";
 import { assignAgenda } from "./assignment";
 import { saveFutureOrder } from "./ordering";
 import { addSuggestions } from "./suggestion-service";
+import type { SuggestionLocalizer } from "./suggestion-localizer";
 import { removeAgenda, restoreAgenda } from "./removal";
 import { prisma } from "@/lib/prisma";
 import { loadTaskTypes } from "@/lib/tasks/loader";
@@ -38,6 +39,7 @@ async function linkTask(
 export async function executeMeetingCommand(
   wardId: string,
   input: MeetingCommand,
+  context: { localizeSuggestion?: SuggestionLocalizer } = {},
 ) {
   object(input);
   return prisma.$transaction(
@@ -74,6 +76,7 @@ export async function executeMeetingCommand(
             text(input.meetingId),
             input.requestId,
             { kind: "one", key: text(input.suggestionKey) },
+            context.localizeSuggestion,
           );
           break;
         case "add-all-suggestions":
@@ -83,6 +86,7 @@ export async function executeMeetingCommand(
             text(input.meetingId),
             input.requestId,
             { kind: "all" },
+            context.localizeSuggestion,
           );
           break;
         case "add":

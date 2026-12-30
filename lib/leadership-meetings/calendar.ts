@@ -195,28 +195,3 @@ export function assignMeeting(
   if (before?.status === "planned") return before;
   return available.find((m) => m.date > due && m.status === "planned");
 }
-export function ruleLabel(rule: CalendarRule): string {
-  const weekdays = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
-  switch (rule.kind) {
-    case "once":
-      return "One-time";
-    case "every_meeting":
-      return "Every meeting";
-    case "weeks":
-      return `Every ${rule.interval} week(s), ${weekdays[rule.weekday]}`;
-    case "months":
-      return `Every ${rule.interval} month(s), day ${rule.day}`;
-    case "ordinal":
-      return `Every ${rule.interval} month(s), ${rule.ordinal === -1 ? "last" : rule.ordinal} ${weekdays[rule.weekday]}`;
-    case "annual":
-      return `Yearly, ${rule.month}/${rule.day}`;
-  }
-}

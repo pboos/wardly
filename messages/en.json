@@ -1338,6 +1338,103 @@
       "alreadyScheduled": "Already scheduled",
       "addItem": "Add item"
     },
-    "meetingStatus": "{status, select, planned {Planned} active {In progress} closed {Closed} cancelled {Cancelled} other {{status}}}"
+    "meetingStatus": "{status, select, planned {Planned} active {In progress} closed {Closed} cancelled {Cancelled} other {{status}}}",
+    "catalog": {
+      "instructions": "{detail}\n\n{frequency, select, handbook {Handbook frequency} other {Suggested rhythm}}: {rule}. Edit the schedule to control which meetings this topic appears in.\n\n[General Handbook {reference}]({url})",
+      "items": {
+        "prayer": {
+          "title": "Prayer",
+          "detail": "Invite someone to offer a prayer. Meetings may begin and end with prayer."
+        },
+        "spiritual-thought": {
+          "title": "Spiritual thought",
+          "detail": "Share a brief gospel thought to prepare to counsel together."
+        },
+        "assignments": {
+          "title": "Previous decisions and assignments",
+          "detail": "Review progress and unblock assigned work."
+        },
+        "upcoming-sundays": {
+          "title": "Upcoming Sundays",
+          "detail": "Coordinate upcoming Sunday meetings, teaching, and organization responsibilities."
+        },
+        "youth": {
+          "title": "Children and youth",
+          "detail": "Identify individuals needing support, ordinance preparation, and missionary preparation."
+        },
+        "council-youth": {
+          "title": "Children, youth, and gospel learning",
+          "detail": "Coordinate support across organizations and address teaching needs that benefit from the whole council."
+        },
+        "people": {
+          "title": "Individuals and families needing coordinated help",
+          "detail": "Choose the next action and an owner. Avoid confidential counseling details."
+        },
+        "callings": {
+          "title": "Callings",
+          "detail": "Counsel about needed callings and releases, and assign follow-up."
+        },
+        "ordinances": {
+          "title": "Ordinances",
+          "detail": "Review ordinance preparation and assign needed follow-up. Keep confidential counseling details private."
+        },
+        "finance": {
+          "title": "Confirm monthly financial review",
+          "detail": "The bishop and clerk review statements monthly. Discuss exceptions here; this agenda does not replace their review. The 15th is an editable suggested date."
+        },
+        "report": {
+          "title": "Quarterly Report preparation",
+          "detail": "Review with the clerk before submission. Choose a date early enough for corrections before the 15th after each quarter."
+        },
+        "ministering": {
+          "title": "Quarterly ministering coordination follow-up",
+          "detail": "Arrange and follow up on the separate quarterly meetings with elders quorum and Relief Society presidents."
+        },
+        "budget": {
+          "title": "Annual budget preparation",
+          "detail": "Prepare the annual budget with organization leaders and agree priorities and resources."
+        },
+        "annual-calendar": {
+          "title": "Annual calendar preparation",
+          "detail": "Coordinate the coming year’s activities with organization leaders and assign preparation responsibilities."
+        },
+        "tithing": {
+          "title": "Tithing declaration arrangements",
+          "detail": "Prepare the annual arrangements and assignments."
+        },
+        "audit": {
+          "title": "Financial audit follow-up",
+          "detail": "Prepare for twice-yearly audits and resolve corrections. Adjust the suggested dates locally."
+        },
+        "gospel": {
+          "title": "Sharing the gospel and strengthening members",
+          "detail": "Coordinate support for people being taught and new or returning members. The Handbook calls for regular discussion; weekly is a suggestion."
+        },
+        "temple": {
+          "title": "Temple and family history plan",
+          "detail": "Report progress, identify needed support, and update actions."
+        },
+        "self-reliance": {
+          "title": "Self-reliance, service, and preparedness",
+          "detail": "Coordinate employment, education, and practical support across organizations."
+        },
+        "priorities": {
+          "title": "Review local priorities and ward plans",
+          "detail": "Use useful report insights and ministering needs to adjust support. Focus on matters needing combined effort."
+        },
+        "presentation": {
+          "title": "Primary presentation preparation",
+          "detail": "Coordinate an annual presentation with the Primary presidency and assign preparation. Choose the local date."
+        },
+        "conference": {
+          "title": "Ward or branch conference preparation",
+          "detail": "Prepare with stake leaders and adjust this suggested date to the conference schedule."
+        },
+        "annual-plans": {
+          "title": "Refresh plans and major activities",
+          "detail": "Coordinate the coming year's priorities and preparation."
+        }
+      }
+    }
   }
 }

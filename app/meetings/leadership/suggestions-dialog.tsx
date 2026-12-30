@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { CircleHelp, LoaderCircle, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,10 +15,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import {
-  suggestionsForKind,
-  suggestionInstructions,
-} from "@/lib/leadership-meetings/suggestions";
+import { suggestionsForKind } from "@/lib/leadership-meetings/suggestions";
+import type { LeadershipTranslate } from "@/lib/leadership-meetings/rule-label";
+import { suggestionText } from "@/lib/leadership-meetings/suggestion-text";
 import type { LeadershipData } from "@/lib/leadership-meetings/loaders";
 import type { MeetingKind } from "@/lib/leadership-meetings/types";
 import { MarkdownInstructions } from "./markdown-instructions";
@@ -37,6 +36,7 @@ export function SuggestionsDialog({
   onClose: () => void;
 }) {
   const t = useTranslations("leadershipMeetings");
+  const locale = useLocale();
   const ruleLabel = useRuleLabel();
   const catalog = suggestionsForKind(kind);
   const rows = catalog.map((suggestion) => ({
@@ -105,6 +105,11 @@ export function SuggestionsDialog({
               matches.find((item) => item.restoreItemId) ?? matches[0];
             const disabled =
               !suggestion.repeatable && !!active && !active.restoreItemId;
+            const text = suggestionText(
+              suggestion,
+              t as unknown as LeadershipTranslate,
+              locale,
+            );
             return (
               <div
                 key={rowKey}
@@ -112,7 +117,7 @@ export function SuggestionsDialog({
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className="text-sm font-medium">
-                    {suggestion.title}
+                    {text.title}
                   </span>
                   <div className="flex gap-2 text-xs text-muted-foreground">
                     <span className="w-12 shrink-0 tabular-nums">
@@ -126,16 +131,16 @@ export function SuggestionsDialog({
                     <Button
                       size="icon-sm"
                       variant="ghost"
-                      aria-label={t("suggestions.about", { title: suggestion.title })}
+                      aria-label={t("suggestions.about", { title: text.title })}
                     >
                       <CircleHelp />
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="max-h-[65dvh] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto">
                     <div className="flex flex-col gap-3">
-                      <h3 className="font-medium">{suggestion.title}</h3>
+                      <h3 className="font-medium">{text.title}</h3>
                       <MarkdownInstructions>
-                        {suggestionInstructions(suggestion)}
+                        {text.instructions}
                       </MarkdownInstructions>
                       <p className="text-sm text-muted-foreground">
                         {t("minutes", { minutes: suggestion.duration })}
@@ -162,7 +167,7 @@ export function SuggestionsDialog({
                 <Button
                   size="icon-sm"
                   variant="outline"
-                  aria-label={t("suggestions.add", { title: suggestion.title })}
+                  aria-label={t("suggestions.add", { title: text.title })}
                   title={
                     active?.restoreItemId
                       ? t("suggestions.restore")

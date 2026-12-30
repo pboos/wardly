@@ -1338,6 +1338,103 @@
       "alreadyScheduled": "Ya programado",
       "addItem": "Agregar tema"
     },
-    "meetingStatus": "{status, select, planned {Programada} active {En curso} closed {Cerrada} cancelled {Cancelada} other {{status}}}"
+    "meetingStatus": "{status, select, planned {Programada} active {En curso} closed {Cerrada} cancelled {Cancelada} other {{status}}}",
+    "catalog": {
+      "instructions": "{detail}\n\n{frequency, select, handbook {Frecuencia según el manual} other {Ritmo sugerido}}: {rule}. Edita el calendario para decidir en qué reuniones aparece este tema.\n\n[Manual General {reference}]({url})",
+      "items": {
+        "prayer": {
+          "title": "Oración",
+          "detail": "Invita a alguien a ofrecer una oración. Las reuniones pueden comenzar y terminar con una oración."
+        },
+        "spiritual-thought": {
+          "title": "Pensamiento espiritual",
+          "detail": "Comparte un breve pensamiento del Evangelio para prepararse a deliberar juntos."
+        },
+        "assignments": {
+          "title": "Decisiones y asignaciones anteriores",
+          "detail": "Revisen el progreso y desbloqueen el trabajo asignado."
+        },
+        "upcoming-sundays": {
+          "title": "Próximos domingos",
+          "detail": "Coordinen las próximas reuniones dominicales, la enseñanza y las responsabilidades de las organizaciones."
+        },
+        "youth": {
+          "title": "Niños y jóvenes",
+          "detail": "Identifiquen a las personas que necesitan apoyo, la preparación para las ordenanzas y la preparación misional."
+        },
+        "council-youth": {
+          "title": "Niños, jóvenes y aprendizaje del Evangelio",
+          "detail": "Coordinen el apoyo entre las organizaciones y atiendan las necesidades de enseñanza que se benefician de todo el consejo."
+        },
+        "people": {
+          "title": "Personas y familias que necesitan ayuda coordinada",
+          "detail": "Elijan la siguiente acción y un responsable. Eviten los detalles confidenciales de las entrevistas."
+        },
+        "callings": {
+          "title": "Llamamientos",
+          "detail": "Deliberen sobre los llamamientos y relevos necesarios, y asignen el seguimiento."
+        },
+        "ordinances": {
+          "title": "Ordenanzas",
+          "detail": "Revisen la preparación para las ordenanzas y asignen el seguimiento necesario. Mantengan en privado los detalles confidenciales de las entrevistas."
+        },
+        "finance": {
+          "title": "Confirmar la revisión financiera mensual",
+          "detail": "El obispo y el secretario revisan los estados de cuenta cada mes. Hablen aquí de las excepciones; esta agenda no reemplaza su revisión. El día 15 es una fecha sugerida que se puede editar."
+        },
+        "report": {
+          "title": "Preparación del Informe Trimestral",
+          "detail": "Revísalo con el secretario antes de enviarlo. Elige una fecha con suficiente antelación para hacer correcciones antes del día 15 posterior a cada trimestre."
+        },
+        "ministering": {
+          "title": "Seguimiento de la coordinación trimestral de la ministración",
+          "detail": "Organiza y da seguimiento a las reuniones trimestrales por separado con el presidente del cuórum de élderes y la presidenta de la Sociedad de Socorro."
+        },
+        "budget": {
+          "title": "Preparación del presupuesto anual",
+          "detail": "Preparen el presupuesto anual con los líderes de las organizaciones y acuerden las prioridades y los recursos."
+        },
+        "annual-calendar": {
+          "title": "Preparación del calendario anual",
+          "detail": "Coordinen las actividades del próximo año con los líderes de las organizaciones y asignen las responsabilidades de preparación."
+        },
+        "tithing": {
+          "title": "Preparativos para la declaración de diezmos",
+          "detail": "Preparen la organización y las asignaciones anuales."
+        },
+        "audit": {
+          "title": "Seguimiento de la auditoría financiera",
+          "detail": "Prepárense para las auditorías semestrales y resuelvan las correcciones. Ajusta las fechas sugeridas localmente."
+        },
+        "gospel": {
+          "title": "Compartir el Evangelio y fortalecer a los miembros",
+          "detail": "Coordinen el apoyo a las personas que reciben las lecciones y a los miembros nuevos o que regresan. El manual pide deliberar con regularidad; semanalmente es una sugerencia."
+        },
+        "temple": {
+          "title": "Plan del templo y de historia familiar",
+          "detail": "Informen del progreso, identifiquen el apoyo necesario y actualicen las acciones."
+        },
+        "self-reliance": {
+          "title": "Autosuficiencia, servicio y preparación",
+          "detail": "Coordinen el apoyo con el empleo, la educación y la ayuda práctica entre las organizaciones."
+        },
+        "priorities": {
+          "title": "Revisar las prioridades locales y los planes del barrio",
+          "detail": "Usen la información útil de los informes y las necesidades de ministración para ajustar el apoyo. Concéntrense en los asuntos que requieren un esfuerzo conjunto."
+        },
+        "presentation": {
+          "title": "Preparación de la presentación de la Primaria",
+          "detail": "Coordinen una presentación anual con la presidencia de la Primaria y asignen la preparación. Elige la fecha localmente."
+        },
+        "conference": {
+          "title": "Preparación de la conferencia de barrio o de rama",
+          "detail": "Prepárense con los líderes de estaca y ajusta esta fecha sugerida al calendario de la conferencia."
+        },
+        "annual-plans": {
+          "title": "Actualizar los planes y las actividades principales",
+          "detail": "Coordinen las prioridades y la preparación del próximo año."
+        }
+      }
+    }
   }
 }

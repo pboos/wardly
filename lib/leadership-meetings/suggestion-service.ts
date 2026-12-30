@@ -9,17 +9,22 @@ import { orderSuggestions } from "./suggestion-order";
 import {
   canonicalSuggestionKey,
   suggestionAnchor,
-  suggestionInstructions,
   suggestionsForKind,
   type Suggestion,
 } from "./suggestions";
+import {
+  englishSuggestionText,
+  type SuggestionLocalizer,
+} from "./suggestion-localizer";
 
+/** `localize` decides the stored title and instructions; added items are user content afterwards. */
 export async function addSuggestions(
   db: Db,
   wardId: string,
   meetingId: string,
   requestId: string,
   selection: { kind: "one"; key: string } | { kind: "all" },
+  localize: SuggestionLocalizer = englishSuggestionText,
 ) {
   const meeting = await meetingForWard(db, wardId, meetingId, false);
   const id = requestUuid(requestId);
@@ -76,13 +81,14 @@ export async function addSuggestions(
         additions.push(suggestion);
         continue;
       }
+      const text = localize(suggestion);
       await addAgenda(
         db,
         wardId,
         meeting.id,
         {
-          title: suggestion.title,
-          instructions: suggestionInstructions(suggestion),
+          title: text.title,
+          instructions: text.instructions,
           durationMinutes: suggestion.duration,
           anchorDate: suggestionAnchor(suggestion.key, meeting.date),
           recurrence: suggestion.recurrence,
@@ -97,7 +103,7 @@ export async function addSuggestions(
       (suggestion) => suggestion.key === "prayer",
     );
     if (closingPrayer >= 0) additions.push(...additions.splice(closingPrayer, 1));
-    await createSuggestedAgenda(db, meeting, additions);
+    await createSuggestedAgenda(db, meeting, additions, localize);
     await orderSuggestions(db, meeting);
   }
 }
