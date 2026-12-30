@@ -34,11 +34,17 @@ RUN bun run build
 # -----------------------------------------------------------------------------
 FROM base AS runner
 WORKDIR /app
+# rclone uploads backups to cloud storage (Dropbox, OneDrive, Google Drive, SMB, …)
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends rclone ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 # Default SQLite path — mount a volume at /data so the database persists
 ENV DATABASE_URL="file:/data/wardly.db"
+# Operator-managed rclone remotes for backup destinations (see docs/features/backup)
+ENV RCLONE_CONFIG="/data/rclone/rclone.conf"
 
 # node_modules (includes next CLI, prisma CLI, better-sqlite3 native bindings, etc.)
 COPY --from=builder /app/node_modules ./node_modules

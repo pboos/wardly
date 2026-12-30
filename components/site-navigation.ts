@@ -37,6 +37,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
     items: [
       { kind: "link", labelKey: "nav.users", href: "/admin/users" },
       { kind: "link", labelKey: "nav.wardSettings", href: "/admin/ward" },
+      { kind: "link", labelKey: "nav.backup", href: "/admin/backup" },
       { kind: "link", labelKey: "nav.sync", href: "/admin/sync" },
     ],
   },

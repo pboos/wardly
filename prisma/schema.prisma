@@ -30,6 +30,36 @@ model ward {
   sunday_meeting             sunday_meeting[]
   leadership_meeting_series  leadership_meeting_series[]
   task_digest_delivery       task_digest_delivery[]
+  backup_setting             backup_setting?
+  backup_target              backup_target[]
+}
+
+model backup_setting {
+  id             String   @id @default(uuid())
+  ward_id        String   @unique
+  schedule       String   @default("off") // off | hourly | daily | weekly | on_change
+  time           String   @default("02:00") // ward-local HH:mm (daily, weekly)
+  weekday        Int      @default(0) // 0 = Sunday … 6 = Saturday (weekly)
+  retention      Int      @default(14) // newest backups kept per target
+  created_at     DateTime @default(now())
+  updated_at     DateTime @default(now())
+
+  ward ward @relation(fields: [ward_id], references: [id], onDelete: Cascade)
+}
+
+model backup_target {
+  id         String   @id @default(uuid())
+  ward_id    String
+  kind       String // directory | rclone
+  location   String
+  enabled    Boolean  @default(true)
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
+
+  ward ward @relation(fields: [ward_id], references: [id], onDelete: Cascade)
+
+  @@unique([ward_id, kind, location])
+  @@index([ward_id])
 }
 
 model user {

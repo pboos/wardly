@@ -71,5 +71,7 @@ export default async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest\\.webmanifest$|.*\\.png$).*)"],
+  // The backup upload streams large bodies, which the proxy would buffer and cap;
+  // the route authenticates the session itself.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest\\.webmanifest$|api/backup/restore$|.*\\.png$).*)"],
 };
