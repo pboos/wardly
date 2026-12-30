@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 import { MAX_AGENDA_MINUTES } from "@/lib/leadership-meetings/types";
 import { Input } from "@/components/ui/input";
@@ -21,6 +22,7 @@ export function QuickAdd({
     requestId: string,
   ) => Promise<boolean>;
 }) {
+  const t = useTranslations("leadershipMeetings.quickAdd");
   const [title, setTitle] = useState("");
   const [requestId, setRequestId] = useState(() => crypto.randomUUID());
   const [minutes, setMinutes] = useState("5");
@@ -39,8 +41,8 @@ export function QuickAdd({
     >
       <Input
         disabled={pending}
-        aria-label="Agenda item title"
-        placeholder="Add agenda item"
+        aria-label={t("titleLabel")}
+        placeholder={t("placeholder")}
         required
         maxLength={200}
         value={title}
@@ -50,7 +52,7 @@ export function QuickAdd({
       <InputGroup className="w-24 shrink-0" data-disabled={pending}>
         <InputGroupInput
           disabled={pending}
-          aria-label="Planned minutes"
+          aria-label={t("minutesLabel")}
           type="number"
           min={1}
           max={MAX_AGENDA_MINUTES}
@@ -60,13 +62,13 @@ export function QuickAdd({
           className="min-w-0 text-right"
         />
         <InputGroupAddon align="inline-end">
-          <InputGroupText>min</InputGroupText>
+          <InputGroupText>{t("minutesUnit")}</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
       <Button disabled={pending} type="submit">
         <Plus data-icon="inline-start" />
-        <span className="hidden sm:inline">Add</span>
-        <span className="sr-only sm:hidden">Add item</span>
+        <span className="hidden sm:inline">{t("add")}</span>
+        <span className="sr-only sm:hidden">{t("addItem")}</span>
       </Button>
     </form>
   );

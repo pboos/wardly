@@ -1,5 +1,7 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { Field, FieldLabel } from "@/components/ui/field";
+import { useFormatDate } from "@/components/use-format-date";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import {
@@ -31,6 +33,8 @@ export function AgendaSetupFields({
   editing: boolean;
   data: LeadershipData;
 }) {
+  const t = useTranslations("leadershipMeetings.editor");
+  const formatDate = useFormatDate();
   let preview: { due: string; assigned?: string }[] = [];
   try {
     const rule = parseRule(draft.recurrence);
@@ -62,7 +66,7 @@ export function AgendaSetupFields({
   return (
     <>
       <Field>
-        <FieldLabel htmlFor="agenda-title">Topic or question</FieldLabel>
+        <FieldLabel htmlFor="agenda-title">{t("topic")}</FieldLabel>
         <Input
           id="agenda-title"
           autoFocus
@@ -74,7 +78,7 @@ export function AgendaSetupFields({
       </Field>
       <Field>
         <FieldLabel htmlFor="agenda-instructions">
-          Instructions (Markdown)
+          {t("instructions")}
         </FieldLabel>
         <Textarea
           id="agenda-instructions"
@@ -87,7 +91,7 @@ export function AgendaSetupFields({
         />
       </Field>
       <Field>
-        <FieldLabel htmlFor="agenda-minutes">Planned minutes</FieldLabel>
+        <FieldLabel htmlFor="agenda-minutes">{t("plannedMinutes")}</FieldLabel>
         <Input
           id="agenda-minutes"
           type="number"
@@ -106,12 +110,12 @@ export function AgendaSetupFields({
       {editing && (
         <ChoiceField
           id="agenda-scope"
-          label="Edit scope"
+          label={t("editScope")}
           value={scope}
           onChange={(v) => setScope(v === "future" ? "future" : "this")}
           options={[
-            { value: "this", label: "Edit this occurrence" },
-            { value: "future", label: "Edit recurring series" },
+            { value: "this", label: t("editThis") },
+            { value: "future", label: t("editSeries") },
           ]}
         />
       )}
@@ -119,7 +123,7 @@ export function AgendaSetupFields({
         <>
           <Field>
             <FieldLabel htmlFor="agenda-anchor">
-              First due date / recurrence starts
+              {t("anchorDate")}
             </FieldLabel>
             <Input
               id="agenda-anchor"
@@ -135,8 +139,8 @@ export function AgendaSetupFields({
             id="agenda-default-assignee"
             label={
               draft.recurrence.kind === "once"
-                ? "Assigned to"
-                : "Default assignee"
+                ? t("assignedTo")
+                : t("defaultAssignee")
             }
             value={draft.defaultAssignedUserId ?? "unassigned"}
             onChange={(value) =>
@@ -146,7 +150,7 @@ export function AgendaSetupFields({
               })
             }
             options={[
-              { value: "unassigned", label: "Unassigned" },
+              { value: "unassigned", label: t("unassigned") },
               ...data.users.map((user) => ({
                 value: user.id,
                 label: user.name,
@@ -159,16 +163,17 @@ export function AgendaSetupFields({
           />
           <div className="text-sm text-muted-foreground">
             <p>
-              Due items go to the last scheduled meeting on or before their due
-              date. Missed items go to the next available meeting.
+              {t("placementHelp")}
             </p>
             <ul className="mt-2 list-disc pl-5">
               {preview.map((p) => (
                 <li key={p.due}>
-                  Due {p.due} ·{" "}
                   {p.assigned
-                    ? `meeting ${p.assigned}`
-                    : "meeting assigned when scheduled"}
+                    ? t("previewAssigned", {
+                        due: formatDate.calendar(p.due),
+                        meeting: formatDate.calendar(p.assigned),
+                      })
+                    : t("previewUnassigned", { due: formatDate.calendar(p.due) })}
                 </li>
               ))}
             </ul>

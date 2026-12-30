@@ -132,6 +132,18 @@ becomes the task owner; later workflow assignments preserve that owner. Retrying
 creation reuses the task and preserves any owner edits. Discussion completion never
 changes task completion, and notes are not automatically copied into tasks.
 
+## Languages
+
+The UI follows the user’s language (`leadershipMeetings` messages). Lib services throw
+[`LeadershipError`](../../../lib/leadership-meetings/error.ts) with a message key and an
+English message; [server actions](../../../app/meetings/leadership/translate-error.ts)
+rethrow it translated, and Prisma “record not found” becomes a translated refresh hint.
+Recurrence labels ([`useRuleLabel`](../../../app/meetings/leadership/use-rule-label.ts)),
+weekday/month names and clock times ([`useClockTime`](../../../app/meetings/leadership/use-clock-time.ts))
+come from Intl in the user’s locale. Agenda titles, instructions, notes and the
+suggested-agenda catalog (titles, instructions and the English rule text they embed)
+are stored content and stay as written.
+
 ## Implementation and verification
 
 [Calendar rules](../../../lib/leadership-meetings/calendar.ts) are pure.

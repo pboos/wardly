@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { CircleHelp, LoaderCircle, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,10 +19,10 @@ import {
   suggestionsForKind,
   suggestionInstructions,
 } from "@/lib/leadership-meetings/suggestions";
-import { ruleLabel } from "@/lib/leadership-meetings/calendar";
 import type { LeadershipData } from "@/lib/leadership-meetings/loaders";
 import type { MeetingKind } from "@/lib/leadership-meetings/types";
 import { MarkdownInstructions } from "./markdown-instructions";
+import { useRuleLabel } from "./use-rule-label";
 export function SuggestionsDialog({
   kind,
   activeSuggestions,
@@ -35,6 +36,8 @@ export function SuggestionsDialog({
   onAdd: (key?: string) => Promise<boolean>;
   onClose: () => void;
 }) {
+  const t = useTranslations("leadershipMeetings");
+  const ruleLabel = useRuleLabel();
   const catalog = suggestionsForKind(kind);
   const rows = catalog.map((suggestion) => ({
     rowKey: suggestion.key,
@@ -50,19 +53,19 @@ export function SuggestionsDialog({
     if (submitting.current || pending) return;
     submitting.current = true;
     setOperation(key ? "one" : "all");
-    setStatus("Adding…");
+    setStatus(t("suggestions.adding"));
     try {
       const saved = await onAdd(key);
       setStatus(
         saved
           ? key
-            ? "Agenda item added."
-            : "Suggested agenda added."
-          : "Unable to add. Try again to finish the same request.",
+            ? t("suggestions.itemAdded")
+            : t("suggestions.agendaAdded")
+          : t("suggestions.addFailed"),
       );
       if (saved && !key) onClose();
     } catch {
-      setStatus("Unable to add. Try again to finish the same request.");
+      setStatus(t("suggestions.addFailed"));
     } finally {
       submitting.current = false;
       setOperation(null);
@@ -77,11 +80,9 @@ export function SuggestionsDialog({
     >
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>Suggested agenda</DialogTitle>
+          <DialogTitle>{t("suggestions.title")}</DialogTitle>
           <DialogDescription>
-            Use this suggested schedule or select individual items. Adjust each
-            schedule as needed; monthly and annual topics appear only when
-            scheduled, rather than at every meeting.
+            {t("suggestions.description")}
           </DialogDescription>
         </DialogHeader>
         <Button
@@ -93,7 +94,7 @@ export function SuggestionsDialog({
           {operation === "all" && (
             <LoaderCircle className="animate-spin" data-icon="inline-start" />
           )}
-          Add entire agenda
+          {t("suggestions.addAll")}
         </Button>
         <div className="flex flex-col gap-1">
           {rows.map(({ rowKey, suggestion }) => {
@@ -115,7 +116,7 @@ export function SuggestionsDialog({
                   </span>
                   <div className="flex gap-2 text-xs text-muted-foreground">
                     <span className="w-12 shrink-0 tabular-nums">
-                      {suggestion.duration} min
+                      {t("minutes", { minutes: suggestion.duration })}
                     </span>
                     <span>{ruleLabel(suggestion.recurrence)}</span>
                   </div>
@@ -125,7 +126,7 @@ export function SuggestionsDialog({
                     <Button
                       size="icon-sm"
                       variant="ghost"
-                      aria-label={`About ${suggestion.title}`}
+                      aria-label={t("suggestions.about", { title: suggestion.title })}
                     >
                       <CircleHelp />
                     </Button>
@@ -137,20 +138,22 @@ export function SuggestionsDialog({
                         {suggestionInstructions(suggestion)}
                       </MarkdownInstructions>
                       <p className="text-sm text-muted-foreground">
-                        {suggestion.duration} min
+                        {t("minutes", { minutes: suggestion.duration })}
                       </p>
                       {active && (
                         <p className="text-sm text-muted-foreground">
-                          Your item “{active.title}” uses{" "}
-                          {ruleLabel(active.recurrence)}.{" "}
+                          {t("suggestions.activeItem", {
+                            title: active.title,
+                            rule: ruleLabel(active.recurrence),
+                          })}{" "}
                           {active.restoreItemId
-                            ? "Adding restores its saved edits and schedule."
-                            : "Edit its setup on the agenda."}
+                            ? t("suggestions.restoreHint")
+                            : t("suggestions.editHint")}
                         </p>
                       )}
                       {disabled && (
                         <p className="text-sm text-muted-foreground">
-                          Already scheduled.
+                          {t("suggestions.alreadyScheduledHint")}
                         </p>
                       )}
                     </div>
@@ -159,13 +162,13 @@ export function SuggestionsDialog({
                 <Button
                   size="icon-sm"
                   variant="outline"
-                  aria-label={`Add ${suggestion.title}`}
+                  aria-label={t("suggestions.add", { title: suggestion.title })}
                   title={
                     active?.restoreItemId
-                      ? "Restore saved item"
+                      ? t("suggestions.restore")
                       : disabled
-                        ? "Already scheduled"
-                        : "Add item"
+                        ? t("suggestions.alreadyScheduled")
+                        : t("suggestions.addItem")
                   }
                   disabled={busy || pending || disabled}
                   onClick={() => void add(suggestion.key)}

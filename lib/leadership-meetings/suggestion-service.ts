@@ -1,3 +1,4 @@
+import { leadershipError } from "./error-messages";
 import { createSuggestedAgenda } from "./suggestion-batch";
 import { randomUUID } from "node:crypto";
 import { addAgenda, requestUuid } from "./item-service";
@@ -31,22 +32,20 @@ export async function addSuggestions(
       receipt.meeting_id !== meeting.id ||
       receipt.fingerprint !== fingerprint
     )
-      throw new Error(
-        "Invalid request identifier: this identifier was used for a different suggestion command.",
-      );
+      throw leadershipError("requestIdReused");
     return;
   }
   await meetingForWard(db, wardId, meeting.id);
   const kind = meeting.series.kind;
   if (kind !== "bishopric" && kind !== "ward_council")
-    throw new Error("Unknown meeting type.");
+    throw leadershipError("unknownMeetingType");
   const catalog = suggestionsForKind(kind);
   const suggestions =
     selection.kind === "all"
       ? catalog
       : catalog.filter((s) => s.key === canonicalSuggestionKey(selection.key));
   if (!suggestions.length)
-    throw new Error("Suggestion not available for this meeting.");
+    throw leadershipError("suggestionUnavailable");
   await db.meeting_suggestion_receipt.create({
     data: { id, meeting_id: meeting.id, fingerprint },
   });

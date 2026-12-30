@@ -1,3 +1,4 @@
+import { leadershipError } from "./error-messages";
 import { topicId } from "./topics";
 import "server-only";
 import { canMergeInstructions, mergedInstructions } from "./instructions";
@@ -17,7 +18,7 @@ export async function seriesForWard(db: Db, wardId: string, id: string) {
   const series = await db.leadership_meeting_series.findFirst({
     where: { id, ward_id: wardId },
   });
-  if (!series) throw new Error("Meeting series not found.");
+  if (!series) throw leadershipError("seriesNotFound");
   return series;
 }
 export async function meetingForWard(
@@ -30,9 +31,9 @@ export async function meetingForWard(
     where: { id, series: { ward_id: wardId } },
     include: { series: true },
   });
-  if (!meeting) throw new Error("Meeting not found.");
+  if (!meeting) throw leadershipError("meetingNotFound");
   if (editable && !["planned", "active"].includes(meeting.status))
-    throw new Error("This meeting is read-only.");
+    throw leadershipError("meetingReadOnly");
   return meeting;
 }
 export async function itemForWard(
@@ -49,14 +50,14 @@ export async function itemForWard(
       successor: true,
     },
   });
-  if (!item) throw new Error("Agenda item not found.");
+  if (!item) throw leadershipError("itemNotFound");
   if (
     !editable &&
     (item.outcome === "removed" || item.meeting.status === "superseded")
   )
-    throw new Error("This discussion is no longer visible.");
+    throw leadershipError("discussionNotVisible");
   if (editable && !["planned", "active"].includes(item.meeting.status))
-    throw new Error("This meeting is read-only.");
+    throw leadershipError("meetingReadOnly");
   return item;
 }
 export async function createAppearance(
@@ -206,7 +207,7 @@ export async function nextMeeting(db: Db, seriesId: string, after: string) {
     break;
   }
   if (!next)
-    throw new Error("Schedule a future meeting before moving this item.");
+    throw leadershipError("scheduleFutureMeetingFirst");
   return next;
 }
 

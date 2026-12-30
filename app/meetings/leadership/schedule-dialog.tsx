@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -24,6 +25,7 @@ export function ScheduleDialog({
   onClose: () => void;
   onSave: (command: MeetingCommand) => Promise<void>;
 }) {
+  const t = useTranslations("leadershipMeetings.schedule");
   const [anchorDate, setAnchorDate] = useState(
     data.series?.anchor ?? data.today,
   );
@@ -47,16 +49,10 @@ export function ScheduleDialog({
       <DialogContent className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {data.series
-              ? "Meeting schedule"
-              : `Set up ${data.title.toLowerCase()} meetings`}
+            {data.series ? t("title") : t("setupTitle", { kind: data.titleKey })}
           </DialogTitle>
           <DialogDescription>
-            Dates and times use {data.timeZone}. Opening this page automatically
-            prepares the next three calendar months. Changes affect unstarted
-            meetings in that window; later saved meetings are kept. Individual
-            cancellations remain exceptions. Keep the schedule start date to
-            preserve the current recurrence pattern.
+            {t("description", { timeZone: data.timeZone })}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -85,7 +81,7 @@ export function ScheduleDialog({
         >
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="schedule-anchor">Schedule starts</FieldLabel>
+              <FieldLabel htmlFor="schedule-anchor">{t("starts")}</FieldLabel>
               <Input
                 id="schedule-anchor"
                 type="date"
@@ -105,7 +101,7 @@ export function ScheduleDialog({
               scheduleOnly
             />
             <Field>
-              <FieldLabel htmlFor="schedule-time">Start time</FieldLabel>
+              <FieldLabel htmlFor="schedule-time">{t("startTime")}</FieldLabel>
               <Input
                 id="schedule-time"
                 type="time"
@@ -115,7 +111,7 @@ export function ScheduleDialog({
               />
             </Field>
             <Button disabled={pending} type="submit">
-              {pending ? "Saving…" : "Save schedule"}
+              {pending ? t("saving") : t("save")}
             </Button>
           </FieldGroup>
         </form>

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -26,15 +27,16 @@ export function MeetingControlsDialog({
   onClose: () => void;
   onSave: (command: MeetingCommand) => Promise<void>;
 }) {
+  const t = useTranslations("leadershipMeetings.controls");
   const [date, setDate] = useState(meeting.date),
     [time, setTime] = useState(meeting.start_time),
     [unfinished, setUnfinished] = useState<"defer" | "skip">("defer");
   const label =
     mode === "reschedule"
-      ? "Reschedule meeting"
+      ? t("reschedule")
       : mode === "close"
-        ? "Close meeting"
-        : "Cancel meeting";
+        ? t("close")
+        : t("cancel");
   return (
     <Dialog
       open
@@ -47,8 +49,8 @@ export function MeetingControlsDialog({
           <DialogTitle>{label}</DialogTitle>
           <DialogDescription>
             {mode === "reschedule"
-              ? "Change this meeting only. Its agenda is retained."
-              : "Resolved items remain in history. Choose what happens to any unfinished discussions."}
+              ? t("rescheduleDescription")
+              : t("closeDescription")}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -76,7 +78,7 @@ export function MeetingControlsDialog({
               <>
                 <Field>
                   <FieldLabel htmlFor="reschedule-date">
-                    Meeting date
+                    {t("date")}
                   </FieldLabel>
                   <Input
                     id="reschedule-date"
@@ -87,7 +89,7 @@ export function MeetingControlsDialog({
                   />
                 </Field>
                 <Field>
-                  <FieldLabel htmlFor="reschedule-time">Start time</FieldLabel>
+                  <FieldLabel htmlFor="reschedule-time">{t("startTime")}</FieldLabel>
                   <Input
                     id="reschedule-time"
                     type="time"
@@ -100,17 +102,17 @@ export function MeetingControlsDialog({
             ) : (
               <ChoiceField
                 id="unfinished"
-                label="Unfinished items"
+                label={t("unfinished")}
                 value={unfinished}
                 onChange={(v) => setUnfinished(v === "skip" ? "skip" : "defer")}
                 options={[
-                  { value: "defer", label: "Move to next meeting" },
-                  { value: "skip", label: "Skip these occurrences" },
+                  { value: "defer", label: t("defer") },
+                  { value: "skip", label: t("skip") },
                 ]}
               />
             )}
             <Button type="submit" disabled={pending}>
-              {pending ? "Saving…" : label}
+              {pending ? t("saving") : label}
             </Button>
           </FieldGroup>
         </form>

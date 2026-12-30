@@ -1,3 +1,4 @@
+import { leadershipError } from "./error-messages";
 import { saveDiscussionNotes } from "./notes-service";
 import "server-only";
 import { assignAgenda } from "./assignment";
@@ -27,7 +28,7 @@ async function linkTask(
   const task = await db.task.findFirst({
     where: { id: text(taskId), ward_id: wardId },
   });
-  if (!task) throw new Error("Task not found.");
+  if (!task) throw leadershipError("taskNotFound");
   await db.meeting_agenda_item_task.upsert({
     where: { item_id_task_id: { item_id: itemId, task_id: taskId } },
     create: { item_id: itemId, task_id: taskId },
@@ -137,7 +138,7 @@ export async function executeMeetingCommand(
             new Set(input.itemIds).size !== rows.length ||
             rows.some((row) => !input.itemIds.includes(row.id))
           )
-            throw new Error("The agenda changed. Refresh before reordering.");
+            throw leadershipError("agendaChangedReorder");
           for (const [position, id] of input.itemIds.entries())
             await db.meeting_agenda_item.update({
               where: { id },
@@ -165,7 +166,7 @@ export async function executeMeetingCommand(
         case "move": {
           const item = await itemForWard(db, wardId, text(input.itemId));
           if (input.direction !== -1 && input.direction !== 1)
-            throw new Error("Invalid direction.");
+            throw leadershipError("invalidDirection");
           const items = await db.meeting_agenda_item.findMany({
             where: { meeting_id: item.meeting_id, outcome: { not: "removed" } },
             orderBy: [{ position: "asc" }, { id: "asc" }],
@@ -191,7 +192,7 @@ export async function executeMeetingCommand(
           const existing = await db.task.findUnique({ where: { id } });
           if (existing) {
             if (existing.ward_id !== wardId)
-              throw new Error("Invalid request identifier.");
+              throw leadershipError("invalidRequestId");
             await linkTask(db, wardId, input.itemId, id);
             break;
           }
@@ -204,9 +205,7 @@ export async function executeMeetingCommand(
             !initial ||
             !definition.configuration.showTaskTitle
           )
-            throw new Error(
-              "Enable the Task type with a title and initial state in task settings first.",
-            );
+            throw leadershipError("taskTypeUnavailable");
           const assignee = input.assignedUserId || null;
           if (
             assignee &&
@@ -214,7 +213,7 @@ export async function executeMeetingCommand(
               where: { id: text(assignee), ward_id: wardId },
             }))
           )
-            throw new Error("Assignee not found.");
+            throw leadershipError("assigneeNotFound");
           await db.task.create({
             data: {
               id,
@@ -236,7 +235,7 @@ export async function executeMeetingCommand(
           break;
         }
         default:
-          throw new Error("Unknown meeting action.");
+          throw leadershipError("unknownMeetingAction");
       }
     },
     { timeout: 30000 },

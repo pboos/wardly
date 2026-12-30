@@ -59,5 +59,11 @@ follows the ward content language, not this table. Native speakers should review
 | Melchizedek Priesthood | Melchisedekisches Priestertum | Prêtrise de Melchisédek | Sacerdozio di Melchisedec | Sacerdocio de Melquisedec | Sacerdócio de Melquisedeque |
 | deacon / teacher / priest | Diakon / Lehrer / Priester | diacre / instructeur / prêtre | diacono / insegnante / sacerdote | diácono / maestro / presbítero | diácono / mestre / sacerdote |
 | sustain (verb) | bestätigen | soutenir | sostenere | sostener | apoiar |
+| branch council | Zweigrat | conseil de branche | consiglio di ramo | consejo de rama | conselho do ramo |
+| leadership meeting | Sitzung | réunion | riunione | reunión | reunião |
+| agenda | Tagesordnung | ordre du jour | ordine del giorno | agenda | pauta |
+| agenda item | Tagesordnungspunkt | point de l’ordre du jour | punto all’ordine del giorno | tema de la agenda | item da pauta |
+| discussion (agenda item in a meeting) | Besprechung | discussion | discussione | deliberación | discussão |
+| follow-up task | Folgeaufgabe | tâche de suivi | attività di follow-up | tarea de seguimiento | tarefa de acompanhamento |
 
 Keep “LCR” (Leader and Clerk Resources) and JSON field names such as `externalUuid` untranslated.

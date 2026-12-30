@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { ChoiceField } from "./choice-field";
 
@@ -12,6 +13,7 @@ export function RemovalChoice({
   pending: boolean;
   onRemove: (scope: "this" | "future") => Promise<void>;
 }) {
+  const t = useTranslations("leadershipMeetings.removal");
   const [open, setOpen] = useState(false);
   const [scope, setScope] = useState<"this" | "future">("this");
   if (!open)
@@ -22,27 +24,27 @@ export function RemovalChoice({
         disabled={pending}
         onClick={() => setOpen(true)}
       >
-        Remove item
+        {t("remove")}
       </Button>
     );
   return (
     <div className="flex w-full flex-col gap-3 rounded-md border p-3">
       <ChoiceField
         id="removal-scope"
-        label="Remove item from"
+        label={t("scope")}
         value={scope}
         onChange={(value) => setScope(value === "future" ? "future" : "this")}
         options={[
-          { value: "this", label: "This meeting only" },
+          { value: "this", label: t("thisMeeting") },
           ...(repeating
-            ? [{ value: "future", label: "This and future meetings" }]
+            ? [{ value: "future", label: t("future") }]
             : []),
         ]}
       />
       <p className="text-sm text-muted-foreground">
         {scope === "future"
-          ? "Stops this recurring item and removes its pending discussions from this and future meetings. Past discussions, notes, and tasks are kept."
-          : "Removes this appearance. Future recurring appearances, discussion history, notes, and tasks are kept."}
+          ? t("futureHint")
+          : t("thisHint")}
       </p>
       <div className="flex flex-wrap gap-2">
         <Button
@@ -51,7 +53,7 @@ export function RemovalChoice({
           disabled={pending}
           onClick={() => void onRemove(scope)}
         >
-          Confirm removal
+          {t("confirm")}
         </Button>
         <Button
           variant="ghost"
@@ -59,7 +61,7 @@ export function RemovalChoice({
           disabled={pending}
           onClick={() => setOpen(false)}
         >
-          Keep item
+          {t("keep")}
         </Button>
       </div>
     </div>

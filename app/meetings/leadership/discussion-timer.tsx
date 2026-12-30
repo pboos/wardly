@@ -1,5 +1,6 @@
 "use client";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import type { AgendaRow } from "@/lib/leadership-meetings/loaders";
 import { formatTimer, type MeetingTimer } from "./use-meeting-timer";
@@ -14,20 +15,21 @@ export function DiscussionTimer({
   pending: boolean;
   onStart: () => void;
 }) {
+  const t = useTranslations("leadershipMeetings.timer");
   const remaining = timer.remainingMs(item.id, item.durationMinutes),
     running = timer.runningId === item.id;
   return (
     <div className="flex flex-col items-center gap-2 rounded-lg bg-muted p-3 sm:flex-row sm:flex-wrap sm:justify-between">
       <span
         className="font-mono text-3xl tabular-nums"
-        aria-label="Remaining discussion time"
+        aria-label={t("remaining")}
         role="timer"
       >
         {formatTimer(remaining)}
       </span>
       {remaining <= 0 && (
         <p role="status" className="text-center font-medium text-destructive">
-          Time is up. Extend or finish the discussion.
+          {t("timeUp")}
         </p>
       )}
       <div className="flex flex-wrap justify-center gap-2">
@@ -37,7 +39,7 @@ export function DiscussionTimer({
           ) : (
             <Play data-icon="inline-start" />
           )}
-          {running ? "Pause" : timer.hasStarted(item.id) ? "Resume" : "Start"}
+          {running ? t("pause") : timer.hasStarted(item.id) ? t("resume") : t("start")}
         </Button>
         {[1, 2, 5].map((minutes) => (
           <Button
@@ -45,9 +47,9 @@ export function DiscussionTimer({
             size="sm"
             variant="outline"
             onClick={() => timer.extend(item.id, item.durationMinutes, minutes)}
-            aria-label={`Extend by ${minutes} minutes`}
+            aria-label={t("extendLabel", { minutes })}
           >
-            +{minutes} min
+            {t("extend", { minutes })}
           </Button>
         ))}
       </div>
@@ -63,10 +65,10 @@ export function DiscussionTimer({
           ) : (
             <Volume2 data-icon="inline-start" />
           )}
-          {timer.muted ? "Unmute alarm" : "Mute alarm"}
+          {timer.muted ? t("unmute") : t("mute")}
         </Button>
         <Button size="sm" variant="ghost" onClick={timer.testSound}>
-          Test sound
+          {t("testSound")}
         </Button>
       </div>
       {timer.soundError && (

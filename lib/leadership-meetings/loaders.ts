@@ -98,7 +98,7 @@ export async function loadLeadershipMeeting(
           )?.supportsTasks !== false,
         tasks: row.tasks.map((t) => ({
           id: t.task.id,
-          title: t.task.title ?? "Member task",
+          title: t.task.title,
           completed: !!t.task.completed_at,
         })),
       };
@@ -126,14 +126,17 @@ export async function loadLeadershipMeeting(
   return {
     kind,
     today,
-    title:
-      kind === "bishopric"
-        ? ward.type === "branch"
-          ? "Branch presidency"
-          : "Bishopric"
-        : ward.type === "branch"
-          ? "Branch council"
-          : "Ward council",
+    titleKey: (kind === "bishopric"
+      ? ward.type === "branch"
+        ? "branchPresidency"
+        : "bishopric"
+      : ward.type === "branch"
+        ? "branchCouncil"
+        : "wardCouncil") as
+      | "bishopric"
+      | "branchPresidency"
+      | "wardCouncil"
+      | "branchCouncil",
     timeZone: ward.time_zone,
     series:
       series && schedule
