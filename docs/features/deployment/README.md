@@ -58,7 +58,8 @@ Building on the ARM board itself needs about 4 GB of RAM (plus swap); prefer
 the published image or cross-build elsewhere with
 `docker buildx build --platform linux/arm64 -t wardly:arm64 --load .`.
 In production the session cookie is `Secure`, so serve the app over HTTPS
-(reverse proxy or tunnel) and set `APP_URL` to that origin.
+(reverse proxy or tunnel) and set `APP_URL` to that origin. For ARM boards with
+a Cloudflare Tunnel, see [Raspberry Pi / ARM deployment](./raspberry-pi.md).
 
 Pulling a newer image does not replace a running container: recreate it with the
 same environment and volume. Use a commit tag for a fixed deployment.

@@ -66,6 +66,9 @@ secret is needed.
 
 See [Docker publishing and deployment](docs/features/deployment/README.md) for
 package visibility, private-registry login, and running the image on your server.
+For a Raspberry Pi or similar ARM board behind a Cloudflare Tunnel, use the
+ready-made [`deploy/raspberry-pi/`](deploy/raspberry-pi/) Compose setup and its
+[guide](docs/features/deployment/raspberry-pi.md).
 
 To build and transfer an image manually:
 
