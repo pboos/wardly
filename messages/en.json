@@ -1762,5 +1762,41 @@
       "welcomeReasonMissing": "Set the welcome reason in Tasks first.",
       "welcomeRecorded": "This welcome is already recorded."
     }
+  },
+  "emails": {
+    "login": {
+      "subject": "Your Wardly login code",
+      "greeting": "Hi {name},",
+      "codeIntro": "Use this code to log in to Wardly:",
+      "linkIntro": "Or click this link to log in directly:",
+      "expiry": "{minutes, plural, one {The code and link expire in # minute.} other {The code and link expire in # minutes.}}",
+      "ignore": "If you didn't request this, you can ignore this email."
+    },
+    "taskDigest": {
+      "subject": "Your Sunday tasks — {ward} — {date}",
+      "heading": "Your Sunday tasks",
+      "schedule": "Sunday {date} · {time} ({timeZone})",
+      "intro": "{ward} — Sunday {date}. Sacrament meeting starts at {time} ({timeZone}).",
+      "greeting": "Hi {name},",
+      "summary": "{count, plural, one {You have # unfinished task.} other {You have # unfinished tasks.}}",
+      "meetingStart": "Sacrament meeting starts at {time}.",
+      "viewTasks": "View tasks",
+      "viewTasksText": "View tasks: {url}",
+      "due": "Due: {date}",
+      "type": "Type: {type}",
+      "status": "Status: {state} ({progress})",
+      "progress": "{percent}%",
+      "assignedTo": "Assigned to {name}",
+      "unassigned": "Unassigned",
+      "footer": "Tasks are grouped by topic, with the most progress first in each group.",
+      "groups": {
+        "temple": "Temple",
+        "priesthood": "Priesthood",
+        "callings": "Callings",
+        "interviews": "Interviews & recommendations",
+        "children": "Children & ordinances",
+        "other": "Other tasks"
+      }
+    }
   }
 }

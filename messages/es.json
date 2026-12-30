@@ -1762,5 +1762,41 @@
       "welcomeReasonMissing": "Primero define el motivo de la bienvenida en Tareas.",
       "welcomeRecorded": "Esta bienvenida ya está registrada."
     }
+  },
+  "emails": {
+    "login": {
+      "subject": "Tu código de acceso a Wardly",
+      "greeting": "Hola, {name}:",
+      "codeIntro": "Usa este código para iniciar sesión en Wardly:",
+      "linkIntro": "O haz clic en este enlace para iniciar sesión directamente:",
+      "expiry": "{minutes, plural, one {El código y el enlace caducan en # minuto.} other {El código y el enlace caducan en # minutos.}}",
+      "ignore": "Si no lo solicitaste, puedes ignorar este correo."
+    },
+    "taskDigest": {
+      "subject": "Tus tareas del domingo — {ward} — {date}",
+      "heading": "Tus tareas del domingo",
+      "schedule": "Domingo {date} · {time} ({timeZone})",
+      "intro": "{ward} — domingo {date}. La reunión sacramental comienza a las {time} ({timeZone}).",
+      "greeting": "Hola, {name}:",
+      "summary": "{count, plural, one {Tienes # tarea sin terminar.} other {Tienes # tareas sin terminar.}}",
+      "meetingStart": "La reunión sacramental comienza a las {time}.",
+      "viewTasks": "Ver tareas",
+      "viewTasksText": "Ver tareas: {url}",
+      "due": "Vence: {date}",
+      "type": "Tipo: {type}",
+      "status": "Estado: {state} ({progress})",
+      "progress": "{percent} %",
+      "assignedTo": "Asignada a {name}",
+      "unassigned": "Sin asignar",
+      "footer": "Las tareas se agrupan por tema, con las más avanzadas primero en cada grupo.",
+      "groups": {
+        "temple": "Templo",
+        "priesthood": "Sacerdocio",
+        "callings": "Llamamientos",
+        "interviews": "Entrevistas y recomendaciones",
+        "children": "Niños y ordenanzas",
+        "other": "Otras tareas"
+      }
+    }
   }
 }

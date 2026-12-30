@@ -1762,5 +1762,41 @@
       "welcomeReasonMissing": "Lege zuerst unter Aufgaben den Grund für die Begrüßung fest.",
       "welcomeRecorded": "Diese Begrüßung ist bereits erfasst."
     }
+  },
+  "emails": {
+    "login": {
+      "subject": "Dein Wardly-Anmeldecode",
+      "greeting": "Hallo {name},",
+      "codeIntro": "Melde dich mit diesem Code bei Wardly an:",
+      "linkIntro": "Oder klicke auf diesen Link, um dich direkt anzumelden:",
+      "expiry": "{minutes, plural, one {Code und Link laufen in # Minute ab.} other {Code und Link laufen in # Minuten ab.}}",
+      "ignore": "Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren."
+    },
+    "taskDigest": {
+      "subject": "Deine Sonntagsaufgaben — {ward} — {date}",
+      "heading": "Deine Sonntagsaufgaben",
+      "schedule": "Sonntag, {date} · {time} ({timeZone})",
+      "intro": "{ward} — Sonntag, {date}. Die Abendmahlsversammlung beginnt um {time} ({timeZone}).",
+      "greeting": "Hallo {name},",
+      "summary": "{count, plural, one {Du hast # offene Aufgabe.} other {Du hast # offene Aufgaben.}}",
+      "meetingStart": "Die Abendmahlsversammlung beginnt um {time}.",
+      "viewTasks": "Aufgaben anzeigen",
+      "viewTasksText": "Aufgaben anzeigen: {url}",
+      "due": "Fällig: {date}",
+      "type": "Typ: {type}",
+      "status": "Status: {state} ({progress})",
+      "progress": "{percent} %",
+      "assignedTo": "Zugewiesen an {name}",
+      "unassigned": "Nicht zugewiesen",
+      "footer": "Die Aufgaben sind nach Thema gruppiert, in jeder Gruppe mit dem größten Fortschritt zuerst.",
+      "groups": {
+        "temple": "Tempel",
+        "priesthood": "Priestertum",
+        "callings": "Berufungen",
+        "interviews": "Interviews und Empfehlungen",
+        "children": "Kinder und heilige Handlungen",
+        "other": "Weitere Aufgaben"
+      }
+    }
   }
 }

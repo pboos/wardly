@@ -26,6 +26,11 @@ or lets the user follow the existing email link.
 - After a successful code or link verification, a valid `wardly_locale` cookie
   (language picked before sign-in) is saved to the profile when the profile has
   no language yet; an existing profile language is never overwritten.
+- The login email (subject, body and HTML) uses the profile language; for a
+  profile without one, the browser's language (`wardly_locale` cookie, then
+  `Accept-Language`); else the ward content language when it is a UI language;
+  else English. Unknown addresses still receive no email and get the same
+  response as known ones.
 - See [local development](../local-development/README.md) for email-free demo login.
 
 ## Session recovery
@@ -58,6 +63,8 @@ redirects. The session endpoint is uncached and returns only user/ward IDs.
   a request.
 - [Sign-in locale adoption](../../../lib/i18n/sign-in-locale.ts): cookie → profile
   language on sign-in, also used by the [link route](../../../app/login/verify/route.ts).
+- [Login email](../../../lib/auth/login-email.ts): localized `emails.login`
+  rendering, sent via [SMTP](../../../lib/email.ts).
 - [Auth constants](../../../lib/auth/constants.ts): login/session lifetimes.
 
 Verify keyboard entry, single-character deletion, complete/partial paste,

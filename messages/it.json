@@ -1762,5 +1762,41 @@
       "welcomeReasonMissing": "Imposta prima il motivo del benvenuto in Attività.",
       "welcomeRecorded": "Questo benvenuto è già registrato."
     }
+  },
+  "emails": {
+    "login": {
+      "subject": "Il tuo codice di accesso a Wardly",
+      "greeting": "Ciao {name},",
+      "codeIntro": "Usa questo codice per accedere a Wardly:",
+      "linkIntro": "Oppure fai clic su questo link per accedere direttamente:",
+      "expiry": "{minutes, plural, one {Il codice e il link scadono tra # minuto.} other {Il codice e il link scadono tra # minuti.}}",
+      "ignore": "Se non hai richiesto l’accesso, puoi ignorare questa email."
+    },
+    "taskDigest": {
+      "subject": "Le tue attività della domenica — {ward} — {date}",
+      "heading": "Le tue attività della domenica",
+      "schedule": "Domenica {date} · {time} ({timeZone})",
+      "intro": "{ward} — domenica {date}. La riunione sacramentale inizia alle {time} ({timeZone}).",
+      "greeting": "Ciao {name},",
+      "summary": "{count, plural, one {Hai # attività non completata.} other {Hai # attività non completate.}}",
+      "meetingStart": "La riunione sacramentale inizia alle {time}.",
+      "viewTasks": "Visualizza attività",
+      "viewTasksText": "Visualizza attività: {url}",
+      "due": "Scadenza: {date}",
+      "type": "Tipo: {type}",
+      "status": "Stato: {state} ({progress})",
+      "progress": "{percent}%",
+      "assignedTo": "Assegnata a {name}",
+      "unassigned": "Non assegnata",
+      "footer": "Le attività sono raggruppate per argomento, con quelle più avanzate per prime in ogni gruppo.",
+      "groups": {
+        "temple": "Tempio",
+        "priesthood": "Sacerdozio",
+        "callings": "Chiamate",
+        "interviews": "Colloqui e raccomandazioni",
+        "children": "Bambini e ordinanze",
+        "other": "Altre attività"
+      }
+    }
   }
 }

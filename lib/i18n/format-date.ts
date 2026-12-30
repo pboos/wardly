@@ -94,12 +94,32 @@ export function formatInstant(
   );
   if (!opts.withTime) return datePart;
 
-  const twelveHour = uses12HourClock(opts.locale, opts.dateFormat);
-  const time = new Intl.DateTimeFormat(opts.locale, {
+  return `${datePart}, ${formatTime(date, opts.locale, opts.dateFormat, opts.timeZone)}`;
+}
+
+function formatTime(
+  date: Date,
+  locale: UiLocale,
+  dateFormat: DateFormat,
+  timeZone: string,
+): string {
+  const twelveHour = uses12HourClock(locale, dateFormat);
+  const time = new Intl.DateTimeFormat(locale, {
     hour: twelveHour ? "numeric" : "2-digit",
     minute: "2-digit",
     hourCycle: twelveHour ? "h12" : "h23",
-    timeZone: opts.timeZone,
+    timeZone,
   }).format(date);
-  return `${datePart}, ${normalizeSpaces(time)}`;
+  return normalizeSpaces(time);
+}
+
+/** Formats a stored `HH:mm` wall-clock time (e.g. a meeting start) in the user's clock style. */
+export function formatTimeOfDay(
+  time: string,
+  opts: { locale: UiLocale; dateFormat: DateFormat },
+): string {
+  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);
+  if (!match) return time;
+  const date = new Date(Date.UTC(2000, 0, 1, Number(match[1]), Number(match[2])));
+  return formatTime(date, opts.locale, opts.dateFormat, "UTC");
 }

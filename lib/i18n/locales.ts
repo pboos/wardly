@@ -42,3 +42,13 @@ export function isDateFormat(value: unknown): value is DateFormat {
     (DATE_FORMATS as readonly string[]).includes(value)
   );
 }
+
+/** Language of an email: the recipient's saved language, then the ward content language, then English. */
+export function emailLocale(
+  user: { locale: string | null },
+  ward: { content_locale: string },
+): UiLocale {
+  if (isUiLocale(user.locale)) return user.locale;
+  if (isUiLocale(ward.content_locale)) return ward.content_locale;
+  return DEFAULT_UI_LOCALE;
+}

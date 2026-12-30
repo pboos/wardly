@@ -1762,5 +1762,41 @@
       "welcomeReasonMissing": "Primeiro defina o motivo das boas-vindas em Tarefas.",
       "welcomeRecorded": "Estas boas-vindas já foram registradas."
     }
+  },
+  "emails": {
+    "login": {
+      "subject": "Seu código de acesso ao Wardly",
+      "greeting": "Olá, {name},",
+      "codeIntro": "Use este código para entrar no Wardly:",
+      "linkIntro": "Ou clique neste link para entrar diretamente:",
+      "expiry": "{minutes, plural, =0 {O código e o link expiram agora.} one {O código e o link expiram em # minuto.} other {O código e o link expiram em # minutos.}}",
+      "ignore": "Se você não fez esta solicitação, pode ignorar este e-mail."
+    },
+    "taskDigest": {
+      "subject": "Suas tarefas de domingo — {ward} — {date}",
+      "heading": "Suas tarefas de domingo",
+      "schedule": "Domingo, {date} · {time} ({timeZone})",
+      "intro": "{ward} — domingo, {date}. A reunião sacramental começa às {time} ({timeZone}).",
+      "greeting": "Olá, {name},",
+      "summary": "{count, plural, =0 {Você não tem tarefas pendentes.} one {Você tem # tarefa pendente.} other {Você tem # tarefas pendentes.}}",
+      "meetingStart": "A reunião sacramental começa às {time}.",
+      "viewTasks": "Ver tarefas",
+      "viewTasksText": "Ver tarefas: {url}",
+      "due": "Prazo: {date}",
+      "type": "Tipo: {type}",
+      "status": "Status: {state} ({progress})",
+      "progress": "{percent}%",
+      "assignedTo": "Atribuída a {name}",
+      "unassigned": "Não atribuída",
+      "footer": "As tarefas são agrupadas por tema, com as mais avançadas primeiro em cada grupo.",
+      "groups": {
+        "temple": "Templo",
+        "priesthood": "Sacerdócio",
+        "callings": "Chamados",
+        "interviews": "Entrevistas e recomendações",
+        "children": "Crianças e ordenanças",
+        "other": "Outras tarefas"
+      }
+    }
   }
 }

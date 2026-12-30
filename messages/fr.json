@@ -1762,5 +1762,41 @@
       "welcomeReasonMissing": "Définissez d’abord le motif de l’accueil dans Tâches.",
       "welcomeRecorded": "Cet accueil est déjà enregistré."
     }
+  },
+  "emails": {
+    "login": {
+      "subject": "Votre code de connexion Wardly",
+      "greeting": "Bonjour {name},",
+      "codeIntro": "Utilisez ce code pour vous connecter à Wardly :",
+      "linkIntro": "Ou cliquez sur ce lien pour vous connecter directement :",
+      "expiry": "{minutes, plural, one {Le code et le lien expirent dans # minute.} other {Le code et le lien expirent dans # minutes.}}",
+      "ignore": "Si vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer cet e-mail."
+    },
+    "taskDigest": {
+      "subject": "Vos tâches du dimanche — {ward} — {date}",
+      "heading": "Vos tâches du dimanche",
+      "schedule": "Dimanche {date} · {time} ({timeZone})",
+      "intro": "{ward} — dimanche {date}. La réunion de Sainte-Cène commence à {time} ({timeZone}).",
+      "greeting": "Bonjour {name},",
+      "summary": "{count, plural, one {Vous avez # tâche non terminée.} other {Vous avez # tâches non terminées.}}",
+      "meetingStart": "La réunion de Sainte-Cène commence à {time}.",
+      "viewTasks": "Voir les tâches",
+      "viewTasksText": "Voir les tâches : {url}",
+      "due": "Échéance : {date}",
+      "type": "Type : {type}",
+      "status": "Statut : {state} ({progress})",
+      "progress": "{percent} %",
+      "assignedTo": "Attribuée à {name}",
+      "unassigned": "Non attribuée",
+      "footer": "Les tâches sont regroupées par thème, les plus avancées en premier dans chaque groupe.",
+      "groups": {
+        "temple": "Temple",
+        "priesthood": "Prêtrise",
+        "callings": "Appels",
+        "interviews": "Entretiens et recommandations",
+        "children": "Enfants et ordonnances",
+        "other": "Autres tâches"
+      }
+    }
   }
 }

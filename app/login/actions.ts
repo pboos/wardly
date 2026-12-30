@@ -18,12 +18,25 @@ import { LOCAL_LOGIN_CODE, MAX_LOGIN_ATTEMPTS } from "@/lib/auth/constants";
 import { localAuthBypassEnabled } from "@/lib/auth/local-development";
 import { adoptLocaleCookieOnSignIn } from "@/lib/i18n/sign-in-locale";
 import type { Messages } from "@/lib/i18n/messages";
-import { getServerTranslator } from "@/lib/i18n/server-translator";
+import { emailLocale, isUiLocale, type UiLocale } from "@/lib/i18n/locales";
+import {
+  getRequestLocalePreference,
+  getServerTranslator,
+} from "@/lib/i18n/server-translator";
 
 export type LoginState =
   | { status: "idle" }
   | { status: "email_sent"; email: string }
   | { status: "error"; message: string };
+
+// The person requesting the code sits at this browser, so its language beats the ward default.
+async function loginEmailLocale(user: {
+  locale: string | null;
+  ward: { content_locale: string };
+}): Promise<UiLocale> {
+  if (isUiLocale(user.locale)) return user.locale;
+  return (await getRequestLocalePreference()) ?? emailLocale(user, user.ward);
+}
 
 async function loginError(key: keyof Messages["login"]): Promise<LoginState> {
   const t = await getServerTranslator("login");
@@ -46,7 +59,10 @@ export async function requestLogin(
 
   await deleteExpiredLogins(); // lazy cleanup
 
-  const user = await prisma.user.findUnique({ where: { email } });
+  const user = await prisma.user.findUnique({
+    where: { email },
+    include: { ward: { select: { content_locale: true } } },
+  });
 
   if (user) {
     const token = generateToken();
@@ -71,7 +87,13 @@ export async function requestLogin(
     });
     try {
       if (!localLogin) {
-        await sendLoginEmail({ to: user.email, name: user.name, token, code });
+        await sendLoginEmail({
+          to: user.email,
+          name: user.name,
+          token,
+          code,
+          locale: await loginEmailLocale(user),
+        });
       }
     } catch {
       // Log server-side; still tell the user "email sent" to avoid leaking.

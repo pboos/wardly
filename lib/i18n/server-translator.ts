@@ -4,9 +4,9 @@ import * as nextHeaders from "next/headers";
 import * as nextNavigation from "next/navigation";
 import { getSessionUser } from "@/lib/auth/dal";
 import { LOCALE_COOKIE_NAME } from "./constants";
-import { DEFAULT_UI_LOCALE, type UiLocale } from "./locales";
+import { DEFAULT_UI_LOCALE, isUiLocale, type UiLocale } from "./locales";
 import { englishFallback, loadMessages, type Messages } from "./messages";
-import { resolveLocale } from "./resolve-locale";
+import { matchAcceptLanguage, resolveLocale } from "./resolve-locale";
 
 // Namespace imports: test stubs of these modules may export only part of the API.
 function rethrowNextInternal(error: unknown) {
@@ -44,6 +44,14 @@ export async function getServerLocale(): Promise<UiLocale> {
   const preferences = await readRequestPreferences();
   if (!preferences) return DEFAULT_UI_LOCALE;
   return resolveLocale({ userLocale: await readUserLocale(), ...preferences });
+}
+
+/** Language the browser asks for (cookie, then Accept-Language); undefined when it states none or outside a request. */
+export async function getRequestLocalePreference(): Promise<UiLocale | undefined> {
+  const preferences = await readRequestPreferences();
+  if (!preferences) return undefined;
+  if (isUiLocale(preferences.cookieLocale)) return preferences.cookieLocale;
+  return matchAcceptLanguage(preferences.acceptLanguage);
 }
 
 /** Translator for server actions and route handlers; falls back to English outside a request (e.g. node:test). */

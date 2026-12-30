@@ -13,6 +13,7 @@ import {
   MAX_LOGIN_ATTEMPTS,
   SESSION_COOKIE_NAME,
 } from "../../lib/auth/constants.ts";
+import { renderLoginEmail } from "../../lib/auth/login-email.ts";
 
 globalThis.loginTest = { emails: [], cookies: [], localeCookie: undefined };
 registerHooks({
@@ -121,6 +122,46 @@ test("local login uses real hashed codes and sessions, skips email, and enforces
       verify(globalThis.loginTest.emails[0].code),
       /redirect:\/members/,
     );
+
+    // Login emails use the profile language, then the request language, then the ward's.
+    const germanWard = await prisma.ward.create({ data: { name: "Bern", content_locale: "de" } });
+    const newcomer = await prisma.user.create({
+      data: { ward_id: germanWard.id, name: "Neu", email: "new@example.test" },
+    });
+    const lastEmail = () => globalThis.loginTest.emails.at(-1);
+    globalThis.loginTest.localeCookie = "fr";
+    assert.deepEqual(await requestLogin(idle, form(newcomer.email)), {
+      status: "email_sent",
+      email: newcomer.email,
+    });
+    assert.equal(lastEmail().to, newcomer.email);
+    assert.equal(lastEmail().locale, "fr");
+    const sent = globalThis.loginTest.emails.length;
+    assert.deepEqual(await requestLogin(idle, form("unknown@example.test")), {
+      status: "email_sent",
+      email: "unknown@example.test",
+    });
+    assert.equal(globalThis.loginTest.emails.length, sent); // Still no email for unknown addresses.
+    await request(); // Profile language "it" (adopted above) wins over the cookie.
+    assert.equal(lastEmail().locale, "it");
+    globalThis.loginTest.localeCookie = undefined;
+    await requestLogin(idle, form(newcomer.email));
+    assert.equal(lastEmail().locale, "de");
+
+    const french = await renderLoginEmail({
+      name: "<Zoé>",
+      code: "AB12CD",
+      link: "https://ward.test/login/verify?token=abc",
+      locale: "fr",
+    });
+    assert.equal(french.subject, "Votre code de connexion Wardly");
+    assert.match(french.text, /^Bonjour <Zoé>,/);
+    assert.match(french.text, /AB12CD/);
+    assert.match(french.text, /5 minutes/);
+    assert.match(french.html, /<html lang="fr">/);
+    assert.match(french.html, /Bonjour &lt;Zoé&gt;,/);
+    assert.doesNotMatch(french.html, /<Zoé>/);
+    assert.doesNotMatch(french.text, /Use this code|expire in/);
   } finally {
     await prisma.$disconnect();
     rmSync(directory, { recursive: true, force: true });
