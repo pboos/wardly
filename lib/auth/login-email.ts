@@ -1,7 +1,7 @@
 import { LOGIN_TTL_MS } from "@/lib/auth/constants";
 import { escapeHtml } from "@/lib/html-escape";
 import { getEmailTranslator } from "@/lib/i18n/email-translator";
-import type { UiLocale } from "@/lib/i18n/locales";
+import { htmlLang, type UiLocale } from "@/lib/i18n/locales";
 
 export async function renderLoginEmail(opts: {
   name: string;
@@ -30,7 +30,7 @@ export async function renderLoginEmail(opts: {
   ].join("\n");
 
   // Translations and names are escaped as a whole, so neither can inject markup.
-  const html = `<!doctype html><html lang="${opts.locale}"><body style="font-family:sans-serif;line-height:1.5">
+  const html = `<!doctype html><html lang="${htmlLang(opts.locale)}"><body style="font-family:sans-serif;line-height:1.5">
     <p>${escapeHtml(greeting)}</p>
     <p>${escapeHtml(codeIntro)}</p>
     <p style="font-size:24px;letter-spacing:4px;font-weight:bold">${escapeHtml(opts.code)}</p>

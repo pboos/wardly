@@ -3,7 +3,7 @@ import { createTranslator, type NamespaceKeys, type NestedKeyOf } from "next-int
 import * as nextHeaders from "next/headers";
 import * as nextNavigation from "next/navigation";
 import { getSessionUser } from "@/lib/auth/dal";
-import { LOCALE_COOKIE_NAME } from "./constants";
+import { LOCALE_COOKIE_NAME } from "@/lib/auth/constants";
 import { DEFAULT_UI_LOCALE, isUiLocale, type UiLocale } from "./locales";
 import { englishFallback, loadMessages, type Messages } from "./messages";
 import { matchAcceptLanguage, resolveLocale } from "./resolve-locale";
@@ -13,20 +13,25 @@ function rethrowNextInternal(error: unknown) {
   nextNavigation.unstable_rethrow?.(error);
 }
 
+// Next.js tags this error with code E251; the docs slug and wording are fallbacks.
 function isOutsideRequestScope(error: unknown) {
-  return error instanceof Error && error.message.includes("outside a request scope");
+  if (!(error instanceof Error)) return false;
+  if ((error as { __NEXT_ERROR_CODE?: unknown }).__NEXT_ERROR_CODE === "E251") return true;
+  return /next-dynamic-api-wrong-context|outside a request scope/.test(error.message);
 }
 
 async function readRequestPreferences() {
+  // Probe with headers() alone so only "no request" errors can select the fallback.
+  let requestHeaders: Awaited<ReturnType<typeof nextHeaders.headers>>;
   try {
-    const cookieLocale = (await nextHeaders.cookies()).get(LOCALE_COOKIE_NAME)?.value;
-    const acceptLanguage = (await nextHeaders.headers()).get("accept-language");
-    return { cookieLocale, acceptLanguage };
+    requestHeaders = await nextHeaders.headers();
   } catch (error) {
     rethrowNextInternal(error);
     if (isOutsideRequestScope(error)) return null;
     throw error;
   }
+  const cookieLocale = (await nextHeaders.cookies()).get(LOCALE_COOKIE_NAME)?.value;
+  return { cookieLocale, acceptLanguage: requestHeaders.get("accept-language") };
 }
 
 async function readUserLocale() {
@@ -54,11 +59,14 @@ export async function getRequestLocalePreference(): Promise<UiLocale | undefined
   return matchAcceptLanguage(preferences.acceptLanguage);
 }
 
-/** Translator for server actions and route handlers; falls back to English outside a request (e.g. node:test). */
+/**
+ * Translator for server actions and route handlers. Pass `locale` when it is already known
+ * or there is no request; otherwise it is resolved from the request (English outside one).
+ */
 export async function getServerTranslator<
   Namespace extends NamespaceKeys<Messages, NestedKeyOf<Messages>> = never,
->(namespace?: Namespace) {
-  const locale = await getServerLocale();
+>(namespace?: Namespace, locale?: UiLocale) {
+  locale ??= await getServerLocale();
   return createTranslator<Messages, Namespace>({
     locale,
     messages: await loadMessages(locale),

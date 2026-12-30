@@ -9,7 +9,7 @@ import { getSessionUser } from "@/lib/auth/dal";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTimeZone, getTranslations } from "next-intl/server";
 import { DateFormatProvider } from "@/components/date-format-provider";
-import { isDateFormat } from "@/lib/i18n/locales";
+import { htmlLang, isDateFormat } from "@/lib/i18n/locales";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -36,7 +36,7 @@ export default async function RootLayout({
   const dateFormat = isDateFormat(user?.date_format) ? user.date_format : "auto";
 
   return (
-    <html lang={locale} className={cn("h-full", "antialiased", geistSans.variable)}>
+    <html lang={htmlLang(locale)} className={cn("h-full", "antialiased", geistSans.variable)}>
       <body className="min-h-svh flex flex-col has-[[data-sunday-schedule]]:h-dvh has-[[data-callings]]:h-dvh">
         <NextIntlClientProvider>
           <DateFormatProvider dateFormat={dateFormat} timeZone={timeZone}>

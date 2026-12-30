@@ -1,7 +1,7 @@
 import { escapeHtml } from "@/lib/html-escape";
 import { getEmailTranslator, type EmailTranslator } from "@/lib/i18n/email-translator";
 import { formatCalendarDate, formatTimeOfDay } from "@/lib/i18n/format-date";
-import type { DateFormat, UiLocale } from "@/lib/i18n/locales";
+import { htmlLang, type DateFormat, type UiLocale } from "@/lib/i18n/locales";
 import { digestProgress, groupDigestTasks } from "./reminder-groups";
 
 /** `type` and `state` are display labels, already translated for the recipient. */
@@ -182,7 +182,7 @@ export async function renderTaskDigest(digest: TaskDigest) {
       ),
       t("emails.taskDigest.viewTasksText", { url: digest.tasksUrl }),
     ].join("\n\n"),
-    html: `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+    html: `<!doctype html><html lang="${htmlLang(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
     <body style="margin:0;padding:0;background:${palette.background};font-family:Arial,Helvetica,sans-serif;line-height:1.5;color:${palette.foreground};overflow-wrap:anywhere;word-break:break-word">
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td style="padding:24px 12px">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" align="center" style="max-width:640px;table-layout:fixed"><tr><td>

@@ -10,7 +10,7 @@ import Database from "better-sqlite3";
 import {
   LOCALE_COOKIE_MAX_AGE_SECONDS,
   LOCALE_COOKIE_NAME,
-} from "../../lib/i18n/constants.ts";
+} from "../../lib/auth/constants.ts";
 
 globalThis.profileTest = { user: null, cookies: new Map(), sets: [] };
 registerHooks({

@@ -6,6 +6,8 @@ import { deleteExpiredLogins } from "@/lib/auth/cleanup";
 import { verifyRouteTarget, absoluteRedirectUrl } from "@/lib/auth/redirect";
 import { adoptLocaleCookieOnSignIn } from "@/lib/i18n/sign-in-locale";
 import type { Messages } from "@/lib/i18n/messages";
+import { escapeHtml } from "@/lib/html-escape";
+import { htmlLang } from "@/lib/i18n/locales";
 import { getServerLocale, getServerTranslator } from "@/lib/i18n/server-translator";
 
 export async function GET(req: Request) {
@@ -44,9 +46,10 @@ export async function GET(req: Request) {
 }
 
 async function errorResponse(key: keyof Messages["login"]) {
-  const t = await getServerTranslator("login");
+  const locale = await getServerLocale();
+  const t = await getServerTranslator("login", locale);
   const message = escapeHtml(t(key));
-  const html = `<!doctype html><html lang="${await getServerLocale()}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:system-ui,sans-serif;line-height:1.5;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:1rem;background:#ffffff;color:#0c0a09">
+  const html = `<!doctype html><html lang="${htmlLang(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:system-ui,sans-serif;line-height:1.5;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:1rem;background:#ffffff;color:#0c0a09">
     <div style="width:100%;max-width:24rem;display:flex;flex-direction:column;gap:1rem;padding:1.5rem;border:1px solid #e7e5e4;border-radius:0.5rem;background:#ffffff;box-shadow:0 1px 2px 0 rgba(0,0,0,0.05)">
       <h1 style="font-size:1.5rem;font-weight:600;margin:0">${escapeHtml(t("title"))}</h1>
       <p style="font-size:0.875rem;color:#dc2626;margin:0">${message}</p>
@@ -56,8 +59,4 @@ async function errorResponse(key: keyof Messages["login"]) {
   return new NextResponse(html, {
     headers: { "content-type": "text/html; charset=utf-8" },
   });
-}
-
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 }

@@ -97,7 +97,8 @@ export function formatInstant(
   return `${datePart}, ${formatTime(date, opts.locale, opts.dateFormat, opts.timeZone)}`;
 }
 
-function formatTime(
+/** Formats the time of day of an instant in the given time zone and the user's clock style. */
+export function formatTime(
   date: Date,
   locale: UiLocale,
   dateFormat: DateFormat,

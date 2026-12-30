@@ -6,7 +6,7 @@ import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { getSessionUser } from "@/lib/auth/dal";
 import { prisma } from "@/lib/prisma";
-import { LOCALE_COOKIE_NAME } from "@/lib/i18n/constants";
+import { LOCALE_COOKIE_NAME } from "@/lib/auth/constants";
 import { isDateFormat, isUiLocale } from "@/lib/i18n/locales";
 import {
   localeCookieOptions,

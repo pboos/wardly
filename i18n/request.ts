@@ -3,7 +3,7 @@ import { IntlErrorCode } from "next-intl";
 import { cookies, headers } from "next/headers";
 import { getSessionUser } from "@/lib/auth/dal";
 import { prisma } from "@/lib/prisma";
-import { LOCALE_COOKIE_NAME } from "@/lib/i18n/constants";
+import { LOCALE_COOKIE_NAME } from "@/lib/auth/constants";
 import { englishFallback, loadMessages } from "@/lib/i18n/messages";
 import { resolveLocale } from "@/lib/i18n/resolve-locale";
 

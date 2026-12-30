@@ -1,5 +1,5 @@
 import type { PrismaClient } from "@/generated/prisma/client";
-import { LOCALE_COOKIE_MAX_AGE_SECONDS } from "./constants";
+import { LOCALE_COOKIE_MAX_AGE_SECONDS } from "@/lib/auth/constants";
 import { isUiLocale, type DateFormat, type UiLocale } from "./locales";
 
 type UserDb = Pick<PrismaClient, "user">;
