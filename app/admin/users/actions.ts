@@ -4,6 +4,10 @@ import { revalidatePath } from "next/cache";
 import { authenticatedAction } from "@/lib/auth/action";
 import type { SessionIdentity } from "@/lib/auth/action-result";
 import { prisma } from "@/lib/prisma";
+import {
+  isValidEmailAddress,
+  normalizeEmailAddress,
+} from "@/lib/email-address";
 
 export type WardUser = {
   id: string;
@@ -20,15 +24,14 @@ export async function addUser(
   return authenticatedAction(
     identity,
     async (user): Promise<{ ok: true } | { ok: false; error: string }> => {
-      const normalizedEmail = email.trim().toLowerCase();
+      const normalizedEmail = normalizeEmailAddress(email);
       const normalizedName = name.trim();
 
       if (!normalizedEmail || !normalizedName) {
         return { ok: false, error: "Email and name are required." };
       }
 
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(normalizedEmail)) {
+      if (!isValidEmailAddress(normalizedEmail)) {
         return { ok: false, error: "Please enter a valid email address." };
       }
 

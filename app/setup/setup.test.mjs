@@ -60,6 +60,30 @@ test("setup persists supported ward languages and rejects invalid input", async 
       await assert.rejects(setupInitialWard(invalid), /valid/);
       assert.equal(await prisma.ward.count(), 0);
     }
+    for (const email of ['a"b@example.com', "a;b@example.com", "a@b.com>"]) {
+      const invalid = form("en");
+      invalid.set("userEmail", email);
+      await assert.rejects(setupInitialWard(invalid), /valid email/);
+    }
+    const nodeEnv = process.env.NODE_ENV;
+    try {
+      process.env.NODE_ENV = "production";
+      await assert.rejects(setupInitialWard(form("en")), /setup token/);
+      process.env.SETUP_TOKEN = "short";
+      await assert.rejects(setupInitialWard(form("en")), /setup token/);
+      process.env.SETUP_TOKEN = "correct-horse-battery-staple";
+      const wrong = form("en");
+      wrong.set("setupToken", "incorrect-horse-battery");
+      await assert.rejects(setupInitialWard(wrong), /setup token/);
+      assert.equal(await prisma.ward.count(), 0);
+      const right = form("en");
+      right.set("setupToken", "correct-horse-battery-staple");
+      await assert.rejects(setupInitialWard(right), /redirect:\/login/);
+      await prisma.ward.deleteMany();
+    } finally {
+      process.env.NODE_ENV = nodeEnv;
+      delete process.env.SETUP_TOKEN;
+    }
     for (const locale of ["en", "de"]) {
       await assert.rejects(setupInitialWard(form(locale)), /redirect:\/login/);
       const ward = await prisma.ward.findFirstOrThrow();

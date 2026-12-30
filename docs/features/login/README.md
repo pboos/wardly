@@ -23,6 +23,25 @@ or lets the user follow the existing email link.
 - Verification errors currently return to the email step to request another code.
 - See [local development](../local-development/README.md) for email-free demo login.
 
+## Security rules
+
+- Each email address can request at most `LOGIN_REQUEST_LIMIT` codes per
+  `LOGIN_REQUEST_WINDOW_MS` (in-process, per email, applied to unknown addresses
+  too so responses never reveal accounts). Restarting the server resets the count.
+- Each code allows `MAX_LOGIN_ATTEMPTS` guesses. Attempts are reserved atomically
+  before verification, so parallel guesses cannot exceed the cap; the exhausting
+  guess deletes the login. Codes and email links are consumed exactly once.
+- Email addresses are validated by a conservative shared rule
+  ([email-address.ts](../../../lib/email-address.ts)) that rejects quotes,
+  angle brackets, semicolons and whitespace. Login email HTML escapes user data.
+- Log out is a same-origin `POST /logout`; cross-site requests get 403. It
+  redirects to the relative `/login`, which CSP `form-action 'self'` allows on
+  any host. Logout
+  clears the cookie only; an already-issued JWT stays valid until it expires.
+- Opening an emailed login link signs in that browser. Sending someone your own
+  link would sign them into your account; links are not bound to the requesting
+  browser so they keep working across devices.
+
 ## Session recovery
 
 Expired sessions during edits show one shared dialog and preserve mounted inputs.
@@ -48,6 +67,8 @@ redirects. The session endpoint is uncached and returns only user/ward IDs.
 - [Login form](../../../app/login/login-form.tsx): steps, focus, and submission.
 - [Code input](../../../app/login/login-code-input.tsx): slots and paste handling.
 - [Server actions](../../../app/login/actions.ts): request and verification.
+- [Login request limit](../../../lib/auth/login-rate-limit.ts) and
+  [logout route](../../../app/logout/route.ts).
 - [Auth constants](../../../lib/auth/constants.ts): login/session lifetimes.
 
 Verify keyboard entry, single-character deletion, complete/partial paste,
