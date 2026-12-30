@@ -7,9 +7,12 @@ import {
   CLAIM_EMAIL,
   CLAIM_NAME,
   CLAIM_WARD_ID,
+  CLAIM_SESSION_VERSION,
+  CLAIM_AUTH_TIME,
   JWT_LIFETIME,
   JWT_REFRESH_THRESHOLD_MS,
   SESSION_COOKIE_MAX_AGE_S,
+  SESSION_MAX_LIFETIME_S,
 } from "@/lib/auth/constants";
 
 const secret = new TextEncoder().encode(process.env.JWT_SECRET!);
@@ -20,6 +23,8 @@ export type SessionPayload = {
   [CLAIM_EMAIL]: string;
   [CLAIM_NAME]: string;
   [CLAIM_WARD_ID]: string;
+  [CLAIM_SESSION_VERSION]: number;
+  [CLAIM_AUTH_TIME]: number; // seconds since epoch of the original login
   exp?: number;
 };
 
@@ -29,6 +34,8 @@ export async function signJwt(p: Omit<SessionPayload, "exp">): Promise<string> {
     [CLAIM_EMAIL]: p[CLAIM_EMAIL],
     [CLAIM_NAME]: p[CLAIM_NAME],
     [CLAIM_WARD_ID]: p[CLAIM_WARD_ID],
+    [CLAIM_SESSION_VERSION]: p[CLAIM_SESSION_VERSION],
+    [CLAIM_AUTH_TIME]: p[CLAIM_AUTH_TIME],
   })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(p.sub)
@@ -45,7 +52,12 @@ export async function verifyJwt(
     const { payload } = await jwtVerify(token, secret, {
       algorithms: ["HS256"],
     });
-    return payload as unknown as SessionPayload;
+    const session = payload as unknown as SessionPayload;
+    const version = session[CLAIM_SESSION_VERSION];
+    const authTime = session[CLAIM_AUTH_TIME];
+    if (!Number.isInteger(version) || !Number.isInteger(authTime)) return null;
+    if (Date.now() / 1000 - authTime > SESSION_MAX_LIFETIME_S) return null;
+    return session;
   } catch {
     return null;
   }
@@ -64,6 +76,7 @@ export async function createSession(user: {
   email: string;
   name: string;
   ward_id: string;
+  session_version: number;
 }) {
   const token = await signJwt({
     sub: user.id,
@@ -71,6 +84,8 @@ export async function createSession(user: {
     [CLAIM_EMAIL]: user.email,
     [CLAIM_NAME]: user.name,
     [CLAIM_WARD_ID]: user.ward_id,
+    [CLAIM_SESSION_VERSION]: user.session_version,
+    [CLAIM_AUTH_TIME]: Math.floor(Date.now() / 1000),
   });
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE_NAME, token, sessionCookieOptions);
@@ -99,5 +114,7 @@ export async function refreshTokenIfNeeded(
     [CLAIM_EMAIL]: payload[CLAIM_EMAIL],
     [CLAIM_NAME]: payload[CLAIM_NAME],
     [CLAIM_WARD_ID]: payload[CLAIM_WARD_ID],
+    [CLAIM_SESSION_VERSION]: payload[CLAIM_SESSION_VERSION],
+    [CLAIM_AUTH_TIME]: payload[CLAIM_AUTH_TIME],
   });
 }

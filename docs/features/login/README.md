@@ -47,8 +47,17 @@ or lets the user follow the existing email link.
   angle brackets, semicolons and whitespace. Login email HTML escapes user data.
 - Log out is a same-origin `POST /logout`; cross-site requests get 403. It
   redirects to the relative `/login`, which CSP `form-action 'self'` allows on
-  any host. Logout
-  clears the cookie only; an already-issued JWT stays valid until it expires.
+  any host. Logout clears the cookie and increments `user.session_version`, which
+  revokes every earlier session token of that user, including copies on other
+  devices ("log out everywhere").
+- Session JWTs carry `session_version` and the original login time
+  (`auth_time`). The database-backed session check rejects outdated versions;
+  sliding refresh never extends a session beyond `SESSION_MAX_LIFETIME_S`
+  (30 days), after which the user logs in again. Tokens without these claims
+  are rejected.
+- Login requests take the same time for known and unknown addresses: unknown
+  addresses pay an equivalent code hash, and the email is sent with Next.js
+  `after()` once the response is complete (best effort, not retried).
 - Opening an emailed login link signs in that browser. Sending someone your own
   link would sign them into your account; links are not bound to the requesting
   browser so they keep working across devices.

@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sanitizeRedirect, verifyRouteTarget } from "@/lib/auth/redirect";
 import {
@@ -92,19 +93,20 @@ export async function requestLogin(
         redirect_path: redirect,
       },
     });
-    try {
-      if (!localLogin) {
-        await sendLoginEmail({
-          to: user.email,
-          name: user.name,
-          token,
-          code,
-          locale: await loginEmailLocale(user),
-        });
-      }
-    } catch {
-      // Log server-side; still tell the user "email sent" to avoid leaking.
+    if (!localLogin) {
+      const locale = await loginEmailLocale(user);
+      // Send after responding so SMTP latency does not reveal that the user exists.
+      after(async () => {
+        try {
+          await sendLoginEmail({ to: user.email, name: user.name, token, code, locale });
+        } catch {
+          // Still tell the user "email sent" to avoid leaking.
+        }
+      });
     }
+  } else {
+    // Match the hashing cost of the known-user path to keep timing uniform.
+    await hashCode(generateCode(), generateToken());
   }
 
   // Identical response whether or not the user exists.
@@ -174,6 +176,7 @@ export async function verifyCode(
     email: user.email,
     name: user.name,
     ward_id: user.ward_id,
+    session_version: user.session_version,
   });
   await adoptLocaleCookieOnSignIn(user.id);
   redirect(target);

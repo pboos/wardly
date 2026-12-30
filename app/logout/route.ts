@@ -1,5 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE_NAME } from "@/lib/auth/constants";
+import {
+  SESSION_COOKIE_NAME,
+  CLAIM_USER_ID,
+  CLAIM_SESSION_VERSION,
+} from "@/lib/auth/constants";
+import { verifyJwt } from "@/lib/auth/session";
+import { prisma } from "@/lib/prisma";
 
 // Logout is a POST so other sites cannot sign users out with a link or image.
 function sameOriginRequest(req: NextRequest): boolean {
@@ -23,6 +29,17 @@ function sameOriginRequest(req: NextRequest): boolean {
 export async function POST(req: NextRequest) {
   if (!sameOriginRequest(req)) {
     return new NextResponse("Forbidden", { status: 403 });
+  }
+  // Revoke every token of this user, including copies on other devices.
+  const session = await verifyJwt(req.cookies.get(SESSION_COOKIE_NAME)?.value);
+  if (session) {
+    await prisma.user.updateMany({
+      where: {
+        id: session[CLAIM_USER_ID],
+        session_version: session[CLAIM_SESSION_VERSION],
+      },
+      data: { session_version: { increment: 1 } },
+    });
   }
   // A relative Location keeps the redirect on the origin the browser used, so
   // CSP `form-action 'self'` allows it even when APP_URL names another host.
