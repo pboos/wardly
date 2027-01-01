@@ -25,6 +25,7 @@ export const organisations = [
   { value: "temple_and_family_history", label: "Temple and Family History", color: "var(--org-teal)" },
   { value: "young_single_adult", label: "Young Single Adult", color: "var(--org-sky)" },
   { value: "other", label: "Other Callings", color: "var(--org-gray)" },
+  { value: "stake", label: "Stake", color: "var(--org-stone)" },
 ] satisfies (Choice & { color: string })[];
 
 export const youthGroups = [
@@ -101,6 +102,15 @@ const rolesByOrganisation = new Map<string, Role[]>([
     ["leader", "leader"], ["consultant", "consultant"],
   ])],
   ["young_single_adult", roles("Young single adult", [["leader", "leader"]])],
+  ["stake", [
+    { value: "president", label: "Stake president", audience: "ward" },
+    { value: "first_counselor", label: "Stake presidency first counselor", audience: "ward" },
+    { value: "second_counselor", label: "Stake presidency second counselor", audience: "ward" },
+    { value: "clerk", label: "Stake clerk", audience: "ward" },
+    { value: "executive_secretary", label: "Stake executive secretary", audience: "ward" },
+    { value: "high_councilor", label: "High councilor", audience: "ward" },
+    { value: "patriarch", label: "Stake patriarch", audience: "ward" },
+  ]],
 ]);
 
 function rolesFor(organisation: string, quorum?: string): Role[] {

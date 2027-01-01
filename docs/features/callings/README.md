@@ -9,6 +9,12 @@ width, scroll sideways or use the arrow keys to move between plans.
 The Bishopric sits above the organisation cards. Each card shows the presidency
 first, then its classes, quorums or other subgroups under separate headings.
 The card headers and the Tasks picker share the same organisation colours.
+A **Stake** card for members serving outside the ward sits above the Bishopric,
+separated by a dashed line. It appears once a stake calling is imported or
+planned. Presets cover the stake presidency, clerk, executive secretary, high
+councilor and patriarch (adult men). Use a custom title for other stake roles,
+such as a stake Relief Society counselor. Stake calling tasks use the ward
+sustaining workflow.
 
 **Current** shows the latest confirmed import plus calls and releases recorded
 through Tasks. The badge at the right shows time

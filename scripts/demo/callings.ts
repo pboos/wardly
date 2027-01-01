@@ -143,6 +143,8 @@ const roster: Seat[] = [
   [{ organisation: "young_single_adult", role: "leader" }, 50, 81],
   [{ organisation: "other", group: "Music", title: "Organist" }, 44, 180],
   [{ organisation: "other", group: "Facilities", title: "Cleaning coordinator" }],
+  [{ organisation: "stake", role: "high_councilor" }, 51, 96],
+  [{ organisation: "stake", title: "Stake Relief Society first counselor" }, 52, 58],
 ];
 
 export async function seedCallings(tx: Prisma.TransactionClient, wardId: string, today: string) {

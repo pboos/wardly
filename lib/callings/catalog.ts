@@ -227,6 +227,8 @@ function requirements({ organisation, quorum, group, role = "" }: Position): Eli
     case "bishopric":
     case "elders_quorum":
       return adultMen;
+    case "stake":
+      return role ? adultMen : undefined;
     case "relief_society":
       return adultWomen;
     case "aaronic_priesthood_quorums": {
@@ -282,6 +284,9 @@ const singleRoles = new Set([
 
 export function singleton({ organisation, role }: Position): boolean {
   return Boolean(
-    role && (singleRoles.has(role) || (organisation === "temple_and_family_history" && role === "leader")),
+    role &&
+      (singleRoles.has(role) ||
+        (organisation === "temple_and_family_history" && role === "leader") ||
+        (organisation === "stake" && role === "clerk")),
   );
 }
