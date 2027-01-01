@@ -59,9 +59,7 @@ export type Board = {
   variants: Variant[];
 };
 
-export type PlanCommand =
-  | { action: "variant"; year: number; name: string; copyId?: string }
-  | { action: "deleteVariant"; variantId: string }
+export type PlanStep =
   | {
       action: "plan";
       variantId: string;
@@ -70,7 +68,13 @@ export type PlanCommand =
       kind: "call" | "release";
       replaceId?: string;
     }
-  | { action: "reset"; changeId: string }
+  | { action: "reset"; changeId: string };
+export type PlanCommand =
+  | { action: "variant"; year: number; name: string; copyId?: string }
+  | { action: "deleteVariant"; variantId: string }
+  | PlanStep
+  /** Applies up to three plan/reset steps atomically, e.g. moving a member by drag and drop. */
+  | { action: "batch"; steps: PlanStep[] }
   | { action: "note"; changeId: string; memo: string; pray: boolean }
   | { action: "task"; changeId: string; assigneeId: string; memo: string };
 export type Run = (command: PlanCommand) => Promise<boolean>;

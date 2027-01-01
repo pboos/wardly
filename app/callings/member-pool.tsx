@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { positionLabel } from "@/lib/callings/catalog";
 import type { Assignment, Member, Run } from "@/lib/callings/types";
 import { fullName, memberGroups, type BoardView } from "./board-view";
+import { DraggableMember } from "./draggable-member";
 
 export function MemberPool({
   data,
@@ -17,8 +18,10 @@ export function MemberPool({
   pending,
   submit,
   clear,
+  draggable,
 }: {
   clear?: () => void;
+  draggable?: boolean;
   data: BoardView;
   assignment?: Assignment;
   variantId?: string;
@@ -59,6 +62,7 @@ export function MemberPool({
                 : t("selectCalling")}{" "}
           {t("agesFor", { year: String(year) })} {position && t("verify")}
         </p>
+        {draggable && variantId && <p className="text-xs text-muted-foreground">{t("dragHint")}</p>}
       </div>
       <Field>
         <FieldLabel htmlFor="member-search" className="sr-only">
@@ -122,7 +126,7 @@ export function MemberPool({
                       )}
                     </span>
                   );
-                  return position && variantId ? (
+                  const item = position && variantId ? (
                     <Button
                       key={member.id}
                       disabled={pending}
@@ -137,6 +141,13 @@ export function MemberPool({
                     <div key={member.id} className="px-2 py-2">
                       {content}
                     </div>
+                  );
+                  return draggable && variantId ? (
+                    <DraggableMember key={member.id} memberId={member.id}>
+                      {item}
+                    </DraggableMember>
+                  ) : (
+                    item
                   );
                 })}
             </div>
