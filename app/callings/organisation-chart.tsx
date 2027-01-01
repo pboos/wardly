@@ -44,7 +44,9 @@ export function OrganisationChart(props: ChartProps) {
     }))
     .filter((card) => card.groups.length);
   const bishopric = cards.find((c) => c.organisation === "bishopric");
-  const branches = cards.filter((c) => c !== bishopric);
+  // Stake callings sit outside the ward hierarchy, so they are not connected to the bishopric.
+  const stake = cards.find((c) => c.organisation === "stake");
+  const branches = cards.filter((c) => c !== bishopric && c !== stake);
 
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -175,6 +177,11 @@ export function OrganisationChart(props: ChartProps) {
           </p>
         ) : (
           <div className={styles.tree}>
+            {stake && (
+              <div className={styles.stake}>
+                <OrganisationCard card={stake} {...props} />
+              </div>
+            )}
             {bishopric && (
               <div className={styles.root}>
                 <OrganisationCard card={bishopric} {...props} />

@@ -57,6 +57,12 @@ const titles: Record<string, Record<string, string>> = {
     consultant: "Berater für Tempel und Familiengeschichte in der Gemeinde",
   },
   young_single_adult: { leader: "JAE-Gruppenleiter" },
+  stake: {
+    president: "Pfahlpräsident", first_counselor: "Erster Ratgeber in der Pfahlpräsidentschaft",
+    second_counselor: "Zweiter Ratgeber in der Pfahlpräsidentschaft", clerk: "Pfahlsekretär",
+    executive_secretary: "Pfahl-Führungssekretär", high_councilor: "Mitglied des Hohen Rates",
+    patriarch: "Pfahlpatriarch",
+  },
   bishopric: {
     bishop: "Bischof", first_counselor: "Erster Ratgeber in der Bischofschaft",
     second_counselor: "Zweiter Ratgeber in der Bischofschaft", ward_clerk: "Gemeindeschreiber",

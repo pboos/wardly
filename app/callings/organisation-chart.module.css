@@ -27,11 +27,18 @@
 @container (width >= 144rem) { .tree { --columns: 9; } }
 @container (width >= 160rem) { .tree { --columns: 10; } }
 
-.root {
+.root,
+.stake {
   --root-width: min(42rem, 100cqw - 2 * var(--gap));
   width: var(--root-width);
   position: sticky;
   left: calc((100cqw - var(--root-width)) / 2);
+}
+
+.stake:not(:last-child) {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1.5px dashed var(--line);
 }
 
 .branches {

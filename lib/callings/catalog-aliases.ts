@@ -12,6 +12,9 @@ export const organisationNames = [
   ["Tempel und Familiengeschichte", "temple_and_family_history"],
   ["Junger Alleinstehender Erwachsener", "young_single_adult"],
   ["Sonstige Berufungen", "other"],
+  ["Pfahl", "stake"],
+  ["Stake Callings", "stake"],
+  ["Pfahlberufungen", "stake"],
 ] as const;
 
 export const classNames = [
@@ -91,6 +94,9 @@ export const roleAliases: [Position, ...string[]][] = [
   [{ organisation: "temple_and_family_history", role: "leader" }, "Leitender Gemeindeberater für Tempel und Familiengeschichte"],
   [{ organisation: "temple_and_family_history", role: "consultant" }, "Gemeindeberater für Tempel und Familiengeschichte"],
   [{ organisation: "young_single_adult", role: "leader" }, "Führungsbeamter der jungen Alleinstehenden"],
+  [{ organisation: "stake", role: "clerk" }, "Pfahlschreiber"],
+  [{ organisation: "stake", role: "executive_secretary" }, "Pfahlführungssekretär"],
+  [{ organisation: "stake", role: "high_councilor" }, "Hoher Rat", "Hohe Rat", "Member of the High Council"],
 ];
 
 export const titleAliases: Record<string, readonly (readonly [string, ...string[]])[]> = {
