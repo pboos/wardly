@@ -76,6 +76,17 @@ row has no separate assignment, count or task.
   always targets one member. The [projection](../../../lib/callings/projection.ts)
   applies pending changes over the latest roster. Fulfilled changes and conflicts
   stay visible for review. An unexpected replacement never inherits a release.
+- In a variant, drag to plan instead of clicking. Drop a member from the list on a
+  calling to propose them; an existing holder gets a release. Drag a calling onto
+  another to move that person, or hold Ctrl or Alt while dropping to keep the
+  original calling. Drag a calling onto the member list to reset its change or
+  propose releasing the holder. Callings with a pending change and mirrored rows
+  are not drop targets, and ineligible targets stay unhighlighted. A move sends one
+  atomic `batch` command, so a failed step rolls back the whole drop. Member
+  dragging needs the desktop layout; on touch, hold a calling briefly before
+  dragging. Clicking stays available as the keyboard path. See the
+  [drop rules](../../../app/callings/drag-drop.ts) and
+  [drag provider](../../../app/callings/drag-plan-provider.tsx).
 - Add a memo, mark a change for prayer, or assign a [task](../tasks/workflows.md#calling)
   to a ward user. Follow the link to manage it in Tasks. Resetting a change leaves
   the task intact and disconnects it from the roster.

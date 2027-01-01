@@ -1,3 +1,5 @@
+import { useId } from "react";
+import { useDndContext, useDraggable, useDroppable } from "@dnd-kit/core";
 import { IconLock, IconNotes, IconPray } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
@@ -7,6 +9,8 @@ import { callingTaskStatus } from "@/lib/callings/task-status";
 import { useFormatDate } from "@/components/use-format-date";
 import { cn } from "@/lib/utils";
 import { fullName, shortTitle, tenure, type BoardView, type Panel, type Row } from "./board-view";
+import { draggableRow, type DragSource } from "./drag-drop";
+import { useDragPlan } from "./drag-plan-context";
 
 export function CallingRow({
   row,
@@ -25,6 +29,16 @@ export function CallingRow({
   const tRoot = useTranslations();
   const { calendar } = useFormatDate();
   const { position, memberId, change, sustained, mirrored } = row;
+  const id = useId();
+  const plan = useDragPlan();
+  const drag = useDraggable({
+    id: "drag" + id,
+    data: { type: "row", row } satisfies DragSource,
+    disabled: !plan.enabled || !draggableRow(row),
+  });
+  const drop = useDroppable({ id: "drop" + id, data: { type: "row", row }, disabled: !plan.enabled || !!mirrored });
+  const source = useDndContext().active?.data.current as DragSource | undefined;
+  const accepted = !!source && plan.accepts(source, { type: "row", row });
   const assignments = memberId ? data.serving.get(memberId) : null;
   const age = sustained && tenure(sustained, today);
   const name = memberId ? fullName(data.members.get(memberId), t("unknownMember")) : t("vacant");
@@ -75,9 +89,18 @@ export function CallingRow({
       !memberId && "border-dashed border-foreground/25 bg-card/65",
       selected && "bg-accent ring-1 ring-inset ring-primary",
       change && "member-tag border-current/15",
+      plan.enabled && draggableRow(row) && "cursor-grab touch-manipulation",
+      drag.isDragging && "opacity-50",
+      accepted && "outline-2 -outline-offset-1 outline-dashed outline-primary/60",
+      accepted && drop.isOver && "bg-primary/10 outline-solid outline-primary",
     ),
     title: mirrored ? "President (bishop)" : positionLabel(position),
     "data-color": release ? "rose" : "blue",
+    ref: (node: HTMLElement | null) => {
+      drag.setNodeRef(node);
+      drop.setNodeRef(node);
+    },
+    ...drag.listeners,
   };
   return open && !mirrored ? (
     <Button

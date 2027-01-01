@@ -16,7 +16,7 @@ import { taskFields } from "./calling-task";
 import { reconcileReleases } from "./reconcile";
 import { loadBoard } from "./load";
 import { effective, status, schoolPresidentGender } from "./projection";
-import type { Assignment, Board, Command, PlanCommand, Position } from "./types";
+import type { Assignment, Board, Command, PlanCommand, PlanStep, Position } from "./types";
 
 type Tx = Prisma.TransactionClient;
 export type PlanErrorKey = keyof Messages["callings"]["errors"];
@@ -246,6 +246,24 @@ async function editChange(
   await tx.calling_change.update({ where, data: { task_id: task.id, pray: false } });
 }
 
+async function batch(tx: Tx, wardId: string, board: Board, steps: PlanStep[]) {
+  check(Array.isArray(steps) && steps.length > 0 && steps.length <= 3, "unknownAction");
+  const variantIds = new Set(
+    steps.map((step) =>
+      step?.action === "plan"
+        ? step.variantId
+        : board.variants.find((v) => v.changes.some((c) => c.id === step?.changeId))?.id,
+    ),
+  );
+  check(variantIds.size === 1 && !variantIds.has(undefined), "unknownAction");
+  for (const [index, step] of steps.entries()) {
+    const latest = index ? await loadBoard(tx, wardId) : board;
+    if (step?.action === "plan") await plan(tx, wardId, latest, step);
+    else if (step?.action === "reset") await editChange(tx, wardId, latest, step);
+    else throw new PlanError("unknownAction");
+  }
+}
+
 export async function savePlan(wardId: string, revision: number, input: Command) {
   return prisma.$transaction(async (tx) => {
     check(Number.isSafeInteger(revision), "invalidRevision");
@@ -271,6 +289,8 @@ export async function savePlan(wardId: string, revision: number, input: Command)
       }
       case "plan":
         return plan(tx, wardId, board, input);
+      case "batch":
+        return batch(tx, wardId, board, input.steps);
       case "reset":
       case "note":
       case "task":
