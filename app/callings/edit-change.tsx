@@ -15,9 +15,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { positionLabel } from "@/lib/callings/catalog";
 import { callingTaskStatus } from "@/lib/callings/task-status";
 import type { Board, Change, Run, Status } from "@/lib/callings/types";
+import { useCallingLabels } from "./use-calling-labels";
 
 export function EditChange({
   name,
@@ -39,6 +39,7 @@ export function EditChange({
   const t = useTranslations("callings");
   const tCommon = useTranslations("common");
   const tRoot = useTranslations();
+  const labels = useCallingLabels();
   const [mode, setMode] = useState<"details" | "task" | "reset">("details");
   const [memo, setMemo] = useState(change.memo);
   const [pray, setPray] = useState(change.pray);
@@ -53,7 +54,7 @@ export function EditChange({
         <DialogTitle>
           {t(change.kind === "call" ? "edit.callTitle" : "edit.releaseTitle", { name })}
         </DialogTitle>
-        <DialogDescription>{positionLabel(change.position)}</DialogDescription>
+        <DialogDescription>{labels.position(change.position)}</DialogDescription>
       </DialogHeader>
       {mode === "reset" ? (
         <>

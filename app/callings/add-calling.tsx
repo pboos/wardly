@@ -11,7 +11,8 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { planningPositions, positionKey, singleton } from "@/lib/callings/catalog";
 import type { Assignment, Position } from "@/lib/callings/types";
 import { organisations } from "@/lib/tasks/calling-details";
-import { sectionKey, sections, shortTitle } from "./board-view";
+import { sectionKey, sections } from "./board-view";
+import { useCallingLabels } from "./use-calling-labels";
 
 export function AddCalling({
   assigned,
@@ -26,6 +27,7 @@ export function AddCalling({
 }) {
   const t = useTranslations("callings");
   const tCommon = useTranslations("common");
+  const labels = useCallingLabels();
   const [organisation, setOrganisation] = useState(initial ?? "");
   const [section, setSection] = useState("main");
   const [mode, setMode] = useState("preset");
@@ -67,7 +69,7 @@ export function AddCalling({
       >
         <TaskDetailSelect
           label={t("add.organisation")}
-          options={organisations}
+          options={organisations.map(({ value }) => ({ value, label: labels.organisation(value) }))}
           value={organisation}
           onChange={(value) => {
             setOrganisation(value);
@@ -82,7 +84,7 @@ export function AddCalling({
               { value: "main", label: t("add.organisationLevel") },
               ...groups.map((g) => ({
                 value: g.value,
-                label: g.age ? g.label + " · " + t("ageRange", g.age) : g.label,
+                label: labels.section(g.placement) + (g.age ? " · " + t("ageRange", g.age) : ""),
               })),
             ]}
             value={section}
@@ -123,7 +125,7 @@ export function AddCalling({
                 </FieldLabel>
                 <Combobox
                   id="select-calling"
-                  items={options.map((p) => ({ value: positionKey(p), label: shortTitle(p) }))}
+                  items={options.map((p) => ({ value: positionKey(p), label: labels.short(p) }))}
                   value={selected}
                   placeholder={t("add.choose")}
                   searchPlaceholder={t("add.search")}

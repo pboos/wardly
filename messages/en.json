@@ -727,6 +727,175 @@
       "invalidRevision": "Invalid plan revision.",
       "staleRevision": "Another leader updated callings. Refresh to review the latest changes.",
       "unknownAction": "Unknown plan action."
+    },
+    "catalog": {
+      "organisations": {
+        "bishopric": "Bishopric",
+        "elders_quorum": "Elders Quorum",
+        "relief_society": "Relief Society",
+        "aaronic_priesthood_quorums": "Aaronic Priesthood Quorums",
+        "young_women": "Young Women",
+        "sunday_school": "Sunday School",
+        "primary": "Primary",
+        "ward_missionaries": "Ward Missionaries",
+        "temple_and_family_history": "Temple and Family History",
+        "young_single_adult": "Young Single Adult",
+        "other": "Other Callings",
+        "stake": "Stake"
+      },
+      "aaronicHeading": "Aaronic Priesthood",
+      "quorums": {
+        "deacons": "Deacons quorum",
+        "teachers": "Teachers quorum",
+        "priests": "Priests quorum"
+      },
+      "roles": {
+        "bishopric": {
+          "bishop": "Bishop",
+          "first_counselor": "Bishopric first counselor",
+          "second_counselor": "Bishopric second counselor",
+          "ward_clerk": "Ward clerk",
+          "executive_secretary": "Ward executive secretary"
+        },
+        "elders_quorum": {
+          "president": "Elders quorum president",
+          "first_counselor": "Elders quorum first counselor",
+          "second_counselor": "Elders quorum second counselor",
+          "secretary": "Elders quorum secretary",
+          "teacher": "Elders quorum teacher",
+          "ministering_secretary": "Elders quorum ministering secretary"
+        },
+        "relief_society": {
+          "president": "Relief Society president",
+          "first_counselor": "Relief Society first counselor",
+          "second_counselor": "Relief Society second counselor",
+          "secretary": "Relief Society secretary",
+          "teacher": "Relief Society teacher"
+        },
+        "aaronic_priesthood_quorums": {
+          "adviser": "Aaronic Priesthood quorum adviser",
+          "specialist": "Aaronic Priesthood quorum specialist"
+        },
+        "young_women": {
+          "president": "Young Women class president",
+          "first_counselor": "Young Women class first counselor",
+          "second_counselor": "Young Women class second counselor",
+          "secretary": "Young Women class secretary",
+          "adult_president": "Young Women president",
+          "adult_first_counselor": "Young Women first counselor",
+          "adult_second_counselor": "Young Women second counselor",
+          "adult_secretary": "Young Women secretary",
+          "adviser": "Young Women adviser",
+          "specialist": "Young Women specialist"
+        },
+        "sunday_school": {
+          "president": "Sunday School president",
+          "first_counselor": "Sunday School first counselor",
+          "second_counselor": "Sunday School second counselor",
+          "secretary": "Sunday School secretary",
+          "teacher": "Sunday School teacher"
+        },
+        "primary": {
+          "president": "Primary president",
+          "first_counselor": "Primary first counselor",
+          "second_counselor": "Primary second counselor",
+          "secretary": "Primary secretary",
+          "teacher": "Primary teacher",
+          "music_leader": "Primary music leader",
+          "pianist": "Primary pianist",
+          "nursery_leader": "Primary nursery leader",
+          "activity_leader": "Primary activity leader"
+        },
+        "ward_missionaries": {
+          "mission_leader": "Ward mission leader",
+          "missionary": "Ward missionary"
+        },
+        "temple_and_family_history": {
+          "leader": "Ward temple and family history leader",
+          "consultant": "Ward temple and family history consultant"
+        },
+        "young_single_adult": {
+          "leader": "Young single adult leader"
+        },
+        "stake": {
+          "president": "Stake president",
+          "first_counselor": "Stake presidency first counselor",
+          "second_counselor": "Stake presidency second counselor",
+          "clerk": "Stake clerk",
+          "executive_secretary": "Stake executive secretary",
+          "high_councilor": "High councilor",
+          "patriarch": "Stake patriarch"
+        }
+      },
+      "quorumRoles": {
+        "deacons": {
+          "president": "Deacons quorum president",
+          "first_counselor": "Deacons quorum first counselor",
+          "second_counselor": "Deacons quorum second counselor",
+          "secretary": "Deacons quorum secretary",
+          "adviser": "Deacons quorum adviser",
+          "specialist": "Deacons quorum specialist"
+        },
+        "teachers": {
+          "president": "Teachers quorum president",
+          "first_counselor": "Teachers quorum first counselor",
+          "second_counselor": "Teachers quorum second counselor",
+          "secretary": "Teachers quorum secretary",
+          "adviser": "Teachers quorum adviser",
+          "specialist": "Teachers quorum specialist"
+        },
+        "priests": {
+          "first_assistant": "Priests quorum first assistant",
+          "second_assistant": "Priests quorum second assistant",
+          "secretary": "Priests quorum secretary",
+          "adviser": "Priests quorum adviser",
+          "specialist": "Priests quorum specialist"
+        }
+      },
+      "short": {
+        "president": "{gender, select, female {President} other {President}}",
+        "first_counselor": "{gender, select, female {First counselor} other {First counselor}}",
+        "second_counselor": "{gender, select, female {Second counselor} other {Second counselor}}",
+        "secretary": "{gender, select, female {Secretary} other {Secretary}}",
+        "teacher": "{gender, select, female {Teacher} other {Teacher}}",
+        "ministering_secretary": "{gender, select, female {Ministering secretary} other {Ministering secretary}}",
+        "adviser": "{gender, select, female {Adviser} other {Adviser}}",
+        "specialist": "{gender, select, female {Specialist} other {Specialist}}",
+        "music_leader": "{gender, select, female {Music leader} other {Music leader}}",
+        "pianist": "{gender, select, female {Pianist} other {Pianist}}",
+        "nursery_leader": "{gender, select, female {Nursery leader} other {Nursery leader}}",
+        "activity_leader": "{gender, select, female {Activity leader} other {Activity leader}}",
+        "leader": "{gender, select, female {Leader} other {Leader}}",
+        "consultant": "{gender, select, female {Consultant} other {Consultant}}",
+        "first_assistant": "{gender, select, female {First assistant} other {First assistant}}",
+        "second_assistant": "{gender, select, female {Second assistant} other {Second assistant}}"
+      },
+      "groups": {
+        "teachers": "Teachers",
+        "ministering": "Ministering",
+        "activities": "Activities",
+        "service": "Service",
+        "adult_sunday_school": "Adult Sunday School",
+        "gospel_foundations": "Gospel Foundations",
+        "unassigned_teachers": "Unassigned Teachers",
+        "nursery": "Nursery",
+        "sunbeams": "Sunbeams",
+        "primary_activities_boys": "Primary Activities - Boys",
+        "primary_activities_girls": "Primary Activities - Girls",
+        "resource_center": "Resource Center",
+        "church_magazines": "Church Magazines",
+        "facilities": "Facilities",
+        "for_the_strength_of_youth": "For the Strength of Youth",
+        "history": "History",
+        "music": "Music",
+        "technology": "Technology",
+        "welfare_and_self_reliance": "Welfare and Self-Reliance",
+        "additional_callings": "Additional Callings",
+        "builders_of_faith": "Builders of Faith",
+        "messengers_of_hope": "Messengers of Hope",
+        "gatherers_of_light": "Gatherers of Light"
+      },
+      "priestsPresident": "President (bishop)"
     }
   },
   "tasks": {

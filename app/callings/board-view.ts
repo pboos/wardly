@@ -2,7 +2,7 @@ import { eligible, positionKey, positionLabel, presets } from "@/lib/callings/ca
 import { effective, status, schoolPresidentGender } from "@/lib/callings/projection";
 import type { Assignment, Board, Change, Member, Position, Status, Variant } from "@/lib/callings/types";
 import { memberBirthYear } from "@/lib/tasks/details";
-import { callingRole, organisations, quorums, youthGroups } from "@/lib/tasks/calling-details";
+import { organisations, quorums, youthGroups } from "@/lib/tasks/calling-details";
 
 export type Row = Assignment & { change?: Change; state?: Status; mirrored?: boolean };
 export type Panel =
@@ -25,11 +25,6 @@ export function tenure(start: string, today: string) {
     years: Math.floor(months / 12),
     months: months % 12,
   };
-}
-
-export function shortTitle(position: Position) {
-  const role = callingRole({ kind: "calling", ...position });
-  return position.title || role?.shortLabel || role?.label || positionLabel(position);
 }
 
 export function sectionKey({ quorum, group }: Position) {

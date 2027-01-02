@@ -727,6 +727,175 @@
       "invalidRevision": "Version du plan invalide.",
       "staleRevision": "Un autre dirigeant a modifié les appels. Actualisez pour voir les derniers changements.",
       "unknownAction": "Action de plan inconnue."
+    },
+    "catalog": {
+      "organisations": {
+        "bishopric": "Épiscopat",
+        "elders_quorum": "Collège d'anciens",
+        "relief_society": "Société de Secours",
+        "aaronic_priesthood_quorums": "Collèges de la Prêtrise d'Aaron",
+        "young_women": "Jeunes Filles",
+        "sunday_school": "École du Dimanche",
+        "primary": "Primaire",
+        "ward_missionaries": "Missionnaires de paroisse",
+        "temple_and_family_history": "Temple et histoire familiale",
+        "young_single_adult": "Jeunes adultes seuls",
+        "other": "Autres appels",
+        "stake": "Pieu"
+      },
+      "aaronicHeading": "Prêtrise d'Aaron",
+      "quorums": {
+        "deacons": "Collège des diacres",
+        "teachers": "Collège des instructeurs",
+        "priests": "Collège des prêtres"
+      },
+      "roles": {
+        "bishopric": {
+          "bishop": "Évêque",
+          "first_counselor": "Premier conseiller dans l'épiscopat",
+          "second_counselor": "Deuxième conseiller dans l'épiscopat",
+          "ward_clerk": "Greffier de paroisse",
+          "executive_secretary": "Secrétaire exécutif de paroisse"
+        },
+        "elders_quorum": {
+          "president": "Président du collège d'anciens",
+          "first_counselor": "Premier conseiller dans la présidence du collège d'anciens",
+          "second_counselor": "Deuxième conseiller dans la présidence du collège d'anciens",
+          "secretary": "Secrétaire du collège d'anciens",
+          "teacher": "Instructeur du collège d'anciens",
+          "ministering_secretary": "Secrétaire de l'œuvre pastorale du collège d'anciens"
+        },
+        "relief_society": {
+          "president": "Présidente de la Société de Secours",
+          "first_counselor": "Première conseillère dans la présidence de la Société de Secours",
+          "second_counselor": "Deuxième conseillère dans la présidence de la Société de Secours",
+          "secretary": "Secrétaire de la Société de Secours",
+          "teacher": "Instructrice de la Société de Secours"
+        },
+        "aaronic_priesthood_quorums": {
+          "adviser": "Conseiller des collèges de la Prêtrise d'Aaron",
+          "specialist": "Spécialiste des collèges de la Prêtrise d'Aaron"
+        },
+        "young_women": {
+          "president": "Présidente de classe des Jeunes Filles",
+          "first_counselor": "Première conseillère dans la présidence de classe des Jeunes Filles",
+          "second_counselor": "Deuxième conseillère dans la présidence de classe des Jeunes Filles",
+          "secretary": "Secrétaire de classe des Jeunes Filles",
+          "adult_president": "Présidente des Jeunes Filles",
+          "adult_first_counselor": "Première conseillère dans la présidence des Jeunes Filles",
+          "adult_second_counselor": "Deuxième conseillère dans la présidence des Jeunes Filles",
+          "adult_secretary": "Secrétaire des Jeunes Filles",
+          "adviser": "Conseillère des Jeunes Filles",
+          "specialist": "Spécialiste des Jeunes Filles"
+        },
+        "sunday_school": {
+          "president": "Président de l'École du Dimanche",
+          "first_counselor": "Premier conseiller dans la présidence de l'École du Dimanche",
+          "second_counselor": "Deuxième conseiller dans la présidence de l'École du Dimanche",
+          "secretary": "Secrétaire de l'École du Dimanche",
+          "teacher": "Instructeur de l'École du Dimanche"
+        },
+        "primary": {
+          "president": "Présidente de la Primaire",
+          "first_counselor": "Première conseillère dans la présidence de la Primaire",
+          "second_counselor": "Deuxième conseillère dans la présidence de la Primaire",
+          "secretary": "Secrétaire de la Primaire",
+          "teacher": "Instructeur de la Primaire",
+          "music_leader": "Responsable de la musique de la Primaire",
+          "pianist": "Pianiste de la Primaire",
+          "nursery_leader": "Responsable de la garderie",
+          "activity_leader": "Responsable des activités de la Primaire"
+        },
+        "ward_missionaries": {
+          "mission_leader": "Responsable de mission de paroisse",
+          "missionary": "Missionnaire de paroisse"
+        },
+        "temple_and_family_history": {
+          "leader": "Responsable du temple et de l'histoire familiale de paroisse",
+          "consultant": "Consultant du temple et de l'histoire familiale de paroisse"
+        },
+        "young_single_adult": {
+          "leader": "Responsable des jeunes adultes seuls"
+        },
+        "stake": {
+          "president": "Président de pieu",
+          "first_counselor": "Premier conseiller dans la présidence de pieu",
+          "second_counselor": "Deuxième conseiller dans la présidence de pieu",
+          "clerk": "Greffier de pieu",
+          "executive_secretary": "Secrétaire exécutif de pieu",
+          "high_councilor": "Membre du grand conseil",
+          "patriarch": "Patriarche de pieu"
+        }
+      },
+      "quorumRoles": {
+        "deacons": {
+          "president": "Président du collège des diacres",
+          "first_counselor": "Premier conseiller dans la présidence du collège des diacres",
+          "second_counselor": "Deuxième conseiller dans la présidence du collège des diacres",
+          "secretary": "Secrétaire du collège des diacres",
+          "adviser": "Conseiller du collège des diacres",
+          "specialist": "Spécialiste du collège des diacres"
+        },
+        "teachers": {
+          "president": "Président du collège des instructeurs",
+          "first_counselor": "Premier conseiller dans la présidence du collège des instructeurs",
+          "second_counselor": "Deuxième conseiller dans la présidence du collège des instructeurs",
+          "secretary": "Secrétaire du collège des instructeurs",
+          "adviser": "Conseiller du collège des instructeurs",
+          "specialist": "Spécialiste du collège des instructeurs"
+        },
+        "priests": {
+          "first_assistant": "Premier assistant du collège des prêtres",
+          "second_assistant": "Deuxième assistant du collège des prêtres",
+          "secretary": "Secrétaire du collège des prêtres",
+          "adviser": "Conseiller du collège des prêtres",
+          "specialist": "Spécialiste du collège des prêtres"
+        }
+      },
+      "short": {
+        "president": "{gender, select, female {Présidente} other {Président}}",
+        "first_counselor": "{gender, select, female {Première conseillère} other {Premier conseiller}}",
+        "second_counselor": "{gender, select, female {Deuxième conseillère} other {Deuxième conseiller}}",
+        "secretary": "{gender, select, female {Secrétaire} other {Secrétaire}}",
+        "teacher": "{gender, select, female {Instructrice} other {Instructeur}}",
+        "ministering_secretary": "{gender, select, female {Secrétaire de l'œuvre pastorale} other {Secrétaire de l'œuvre pastorale}}",
+        "adviser": "{gender, select, female {Conseillère} other {Conseiller}}",
+        "specialist": "{gender, select, female {Spécialiste} other {Spécialiste}}",
+        "music_leader": "{gender, select, female {Responsable de la musique} other {Responsable de la musique}}",
+        "pianist": "{gender, select, female {Pianiste} other {Pianiste}}",
+        "nursery_leader": "{gender, select, female {Responsable de la garderie} other {Responsable de la garderie}}",
+        "activity_leader": "{gender, select, female {Responsable des activités} other {Responsable des activités}}",
+        "leader": "{gender, select, female {Responsable} other {Responsable}}",
+        "consultant": "{gender, select, female {Consultante} other {Consultant}}",
+        "first_assistant": "{gender, select, female {Première assistante} other {Premier assistant}}",
+        "second_assistant": "{gender, select, female {Deuxième assistante} other {Deuxième assistant}}"
+      },
+      "groups": {
+        "teachers": "Instructeurs",
+        "ministering": "Œuvre pastorale",
+        "activities": "Activités",
+        "service": "Service",
+        "adult_sunday_school": "École du Dimanche des adultes",
+        "gospel_foundations": "Fondements de l'Évangile",
+        "unassigned_teachers": "Instructeurs non affectés",
+        "nursery": "Garderie",
+        "sunbeams": "Rayons de soleil",
+        "primary_activities_boys": "Activités de la Primaire – garçons",
+        "primary_activities_girls": "Activités de la Primaire – filles",
+        "resource_center": "Centre de documentation",
+        "church_magazines": "Magazines de l'Église",
+        "facilities": "Bâtiments",
+        "for_the_strength_of_youth": "Jeunes, soyez forts",
+        "history": "Histoire",
+        "music": "Musique",
+        "technology": "Technologie",
+        "welfare_and_self_reliance": "Bien-être et autonomie",
+        "additional_callings": "Appels supplémentaires",
+        "builders_of_faith": "Bâtisseuses de foi",
+        "messengers_of_hope": "Messagères d'espérance",
+        "gatherers_of_light": "Rassembleuses de lumière"
+      },
+      "priestsPresident": "Président (évêque)"
     }
   },
   "tasks": {

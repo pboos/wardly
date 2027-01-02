@@ -11,13 +11,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { positionLabel } from "@/lib/callings/catalog";
 import { changeCards, fullName } from "./board-view";
 import { OrganisationCard, type ChartProps } from "./organisation-card";
 import styles from "./organisation-chart.module.css";
+import { useCallingLabels } from "./use-calling-labels";
 
 export function OrganisationChart(props: ChartProps) {
   const t = useTranslations("callings");
+  const labels = useCallingLabels();
   const { data, variant } = props;
   const viewport = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
@@ -34,7 +35,7 @@ export function OrganisationChart(props: ChartProps) {
             if (!row.memberId && hideVacancies) return false;
             if (!query) return true;
             const person = row.memberId ? fullName(data.members.get(row.memberId), t("unknownMember")) : t("vacant");
-            return [card.label, group.label, positionLabel(row.position), person]
+            return [labels.organisation(card.organisation), labels.section(group.placement), labels.position(row.position), person]
               .join(" ")
               .toLowerCase()
               .includes(query);
@@ -137,7 +138,7 @@ export function OrganisationChart(props: ChartProps) {
               {cards.map((c) => (
                 <DropdownMenuItem key={c.organisation} onSelect={() => jump(c.organisation)}>
                   <span className="size-3 rounded-sm" style={{ backgroundColor: c.color }} />
-                  {c.label}
+                  {labels.organisation(c.organisation)}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>

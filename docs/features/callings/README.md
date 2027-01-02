@@ -111,8 +111,16 @@ dates use the user's date format. Plan validation throws `PlanError` with a
 message key, which the [action](../../../app/callings/actions.ts) translates via
 `callings.errors`. The [PDF parser](../../../lib/callings/pdf.ts) throws
 `CallingReportError` with a key and page number, which the import dialog
-translates via `callings.import.errors`. Calling titles, organisation and group
-names, and member names are ward content and are never translated. Task states
+translates via `callings.import.errors`. Built-in catalogue labels are translated
+by [labels.ts](../../../lib/callings/labels.ts) from `callings.catalog`: organisations,
+quorums, roles (full titles and gendered short labels inside cards), the mirrored
+priests quorum president, and the known group and Young Women class names. German
+uses the official titles from [calling-title.ts](../../../lib/tasks/calling-title.ts);
+other languages use the Church's terminology for that language. The same helpers
+label the calling details in Tasks. Custom and imported (`*`) calling titles,
+other group names, and member names are ward content and are never translated.
+Matching and sorting still use the English catalogue ([catalog.ts](../../../lib/callings/catalog.ts)
+`positionLabel`). Task states
 shown on a change come from Tasks and use the same [built-in label translation](../tasks/README.md#translation).
 
 ## Implementation and verification
