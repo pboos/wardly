@@ -727,6 +727,175 @@
       "invalidRevision": "Versão do plano inválida.",
       "staleRevision": "Outro líder atualizou os chamados. Atualize para revisar as mudanças mais recentes.",
       "unknownAction": "Ação do plano desconhecida."
+    },
+    "catalog": {
+      "organisations": {
+        "bishopric": "Bispado",
+        "elders_quorum": "Quórum de élderes",
+        "relief_society": "Sociedade de Socorro",
+        "aaronic_priesthood_quorums": "Quóruns do Sacerdócio Aarônico",
+        "young_women": "Moças",
+        "sunday_school": "Escola Dominical",
+        "primary": "Primária",
+        "ward_missionaries": "Missionários da ala",
+        "temple_and_family_history": "Templo e história da família",
+        "young_single_adult": "Jovens adultos solteiros",
+        "other": "Outros chamados",
+        "stake": "Estaca"
+      },
+      "aaronicHeading": "Sacerdócio Aarônico",
+      "quorums": {
+        "deacons": "Quórum de diáconos",
+        "teachers": "Quórum de mestres",
+        "priests": "Quórum de sacerdotes"
+      },
+      "roles": {
+        "bishopric": {
+          "bishop": "Bispo",
+          "first_counselor": "Primeiro conselheiro do bispado",
+          "second_counselor": "Segundo conselheiro do bispado",
+          "ward_clerk": "Secretário da ala",
+          "executive_secretary": "Secretário executivo da ala"
+        },
+        "elders_quorum": {
+          "president": "Presidente do quórum de élderes",
+          "first_counselor": "Primeiro conselheiro na presidência do quórum de élderes",
+          "second_counselor": "Segundo conselheiro na presidência do quórum de élderes",
+          "secretary": "Secretário do quórum de élderes",
+          "teacher": "Professor do quórum de élderes",
+          "ministering_secretary": "Secretário de ministração do quórum de élderes"
+        },
+        "relief_society": {
+          "president": "Presidente da Sociedade de Socorro",
+          "first_counselor": "Primeira conselheira na presidência da Sociedade de Socorro",
+          "second_counselor": "Segunda conselheira na presidência da Sociedade de Socorro",
+          "secretary": "Secretária da Sociedade de Socorro",
+          "teacher": "Professora da Sociedade de Socorro"
+        },
+        "aaronic_priesthood_quorums": {
+          "adviser": "Consultor dos quóruns do Sacerdócio Aarônico",
+          "specialist": "Especialista dos quóruns do Sacerdócio Aarônico"
+        },
+        "young_women": {
+          "president": "Presidente de classe das Moças",
+          "first_counselor": "Primeira conselheira na presidência de classe das Moças",
+          "second_counselor": "Segunda conselheira na presidência de classe das Moças",
+          "secretary": "Secretária de classe das Moças",
+          "adult_president": "Presidente das Moças",
+          "adult_first_counselor": "Primeira conselheira na presidência das Moças",
+          "adult_second_counselor": "Segunda conselheira na presidência das Moças",
+          "adult_secretary": "Secretária das Moças",
+          "adviser": "Consultora das Moças",
+          "specialist": "Especialista das Moças"
+        },
+        "sunday_school": {
+          "president": "Presidente da Escola Dominical",
+          "first_counselor": "Primeiro conselheiro na presidência da Escola Dominical",
+          "second_counselor": "Segundo conselheiro na presidência da Escola Dominical",
+          "secretary": "Secretário da Escola Dominical",
+          "teacher": "Professor da Escola Dominical"
+        },
+        "primary": {
+          "president": "Presidente da Primária",
+          "first_counselor": "Primeira conselheira na presidência da Primária",
+          "second_counselor": "Segunda conselheira na presidência da Primária",
+          "secretary": "Secretária da Primária",
+          "teacher": "Professor da Primária",
+          "music_leader": "Líder de música da Primária",
+          "pianist": "Pianista da Primária",
+          "nursery_leader": "Líder do berçário",
+          "activity_leader": "Líder de atividades da Primária"
+        },
+        "ward_missionaries": {
+          "mission_leader": "Líder da missão da ala",
+          "missionary": "Missionário da ala"
+        },
+        "temple_and_family_history": {
+          "leader": "Líder de templo e história da família da ala",
+          "consultant": "Consultor de templo e história da família da ala"
+        },
+        "young_single_adult": {
+          "leader": "Líder dos jovens adultos solteiros"
+        },
+        "stake": {
+          "president": "Presidente da estaca",
+          "first_counselor": "Primeiro conselheiro na presidência da estaca",
+          "second_counselor": "Segundo conselheiro na presidência da estaca",
+          "clerk": "Secretário da estaca",
+          "executive_secretary": "Secretário executivo da estaca",
+          "high_councilor": "Membro do sumo conselho",
+          "patriarch": "Patriarca da estaca"
+        }
+      },
+      "quorumRoles": {
+        "deacons": {
+          "president": "Presidente do quórum de diáconos",
+          "first_counselor": "Primeiro conselheiro na presidência do quórum de diáconos",
+          "second_counselor": "Segundo conselheiro na presidência do quórum de diáconos",
+          "secretary": "Secretário do quórum de diáconos",
+          "adviser": "Consultor do quórum de diáconos",
+          "specialist": "Especialista do quórum de diáconos"
+        },
+        "teachers": {
+          "president": "Presidente do quórum de mestres",
+          "first_counselor": "Primeiro conselheiro na presidência do quórum de mestres",
+          "second_counselor": "Segundo conselheiro na presidência do quórum de mestres",
+          "secretary": "Secretário do quórum de mestres",
+          "adviser": "Consultor do quórum de mestres",
+          "specialist": "Especialista do quórum de mestres"
+        },
+        "priests": {
+          "first_assistant": "Primeiro assistente do quórum de sacerdotes",
+          "second_assistant": "Segundo assistente do quórum de sacerdotes",
+          "secretary": "Secretário do quórum de sacerdotes",
+          "adviser": "Consultor do quórum de sacerdotes",
+          "specialist": "Especialista do quórum de sacerdotes"
+        }
+      },
+      "short": {
+        "president": "{gender, select, female {Presidente} other {Presidente}}",
+        "first_counselor": "{gender, select, female {Primeira conselheira} other {Primeiro conselheiro}}",
+        "second_counselor": "{gender, select, female {Segunda conselheira} other {Segundo conselheiro}}",
+        "secretary": "{gender, select, female {Secretária} other {Secretário}}",
+        "teacher": "{gender, select, female {Professora} other {Professor}}",
+        "ministering_secretary": "{gender, select, female {Secretária de ministração} other {Secretário de ministração}}",
+        "adviser": "{gender, select, female {Consultora} other {Consultor}}",
+        "specialist": "{gender, select, female {Especialista} other {Especialista}}",
+        "music_leader": "{gender, select, female {Líder de música} other {Líder de música}}",
+        "pianist": "{gender, select, female {Pianista} other {Pianista}}",
+        "nursery_leader": "{gender, select, female {Líder do berçário} other {Líder do berçário}}",
+        "activity_leader": "{gender, select, female {Líder de atividades} other {Líder de atividades}}",
+        "leader": "{gender, select, female {Líder} other {Líder}}",
+        "consultant": "{gender, select, female {Consultora} other {Consultor}}",
+        "first_assistant": "{gender, select, female {Primeira assistente} other {Primeiro assistente}}",
+        "second_assistant": "{gender, select, female {Segunda assistente} other {Segundo assistente}}"
+      },
+      "groups": {
+        "teachers": "Professores",
+        "ministering": "Ministração",
+        "activities": "Atividades",
+        "service": "Serviço",
+        "adult_sunday_school": "Escola Dominical para adultos",
+        "gospel_foundations": "Fundamentos do Evangelho",
+        "unassigned_teachers": "Professores não designados",
+        "nursery": "Berçário",
+        "sunbeams": "Raios de Sol",
+        "primary_activities_boys": "Atividades da Primária – meninos",
+        "primary_activities_girls": "Atividades da Primária – meninas",
+        "resource_center": "Centro de recursos",
+        "church_magazines": "Revistas da Igreja",
+        "facilities": "Instalações",
+        "for_the_strength_of_youth": "Para o Vigor da Juventude",
+        "history": "História",
+        "music": "Música",
+        "technology": "Tecnologia",
+        "welfare_and_self_reliance": "Bem-estar e autossuficiência",
+        "additional_callings": "Chamados adicionais",
+        "builders_of_faith": "Construtoras da Fé",
+        "messengers_of_hope": "Mensageiras da Esperança",
+        "gatherers_of_light": "Coletoras de Luz"
+      },
+      "priestsPresident": "Presidente (bispo)"
     }
   },
   "tasks": {

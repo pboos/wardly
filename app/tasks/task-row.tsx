@@ -2,7 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { organisations, quorums, type TaskDetails } from "@/lib/tasks/details";
+import { groupLabel, organisationLabel, quorumLabel, type Translator } from "@/lib/callings/labels";
+import type { TaskDetails } from "@/lib/tasks/details";
 import { taskTypeName } from "@/lib/tasks/labels";
 import type { Task, TaskType } from "@/lib/tasks/types";
 import { cn } from "@/lib/utils";
@@ -34,12 +35,13 @@ type TaskRowProps = {
   ) => void;
 };
 
-function detailsSummary(details: TaskDetails | null, t: (key: string) => string) {
+function detailsSummary(details: TaskDetails | null, t: (key: string) => string, tRoot: Translator) {
   if (!details) return null;
   if (details.kind === "calling") {
-    const organisation = organisations.find((option) => option.value === details.organisation)?.label;
-    const quorum = quorums.find((option) => option.value === details.quorum)?.label;
-    return [organisation, quorum, details.ageGroup].filter(Boolean).join(" · ");
+    const organisation = organisationLabel(details.organisation, tRoot);
+    const quorum = details.quorum && quorumLabel(details.quorum, tRoot);
+    const ageGroup = details.ageGroup && groupLabel(details.ageGroup, tRoot);
+    return [organisation, quorum, ageGroup].filter(Boolean).join(" · ");
   }
   if (details.kind === "priesthood_aaronic") {
     return [t(`details.offices.${details.office}`), details.ordinationYear, details.firstConferral ? t("row.firstConferral") : null]
@@ -56,7 +58,7 @@ export function TaskRow({
   const tRoot = useTranslations();
   const typeName = taskType ? taskTypeName(taskType, tRoot) : task.type;
   const taskName = memberName || task.title || typeName;
-  const summary = detailsSummary(task.details, t);
+  const summary = detailsSummary(task.details, t, tRoot as Translator);
   const status = taskType ? (
     <StatePicker
       typeDef={taskType}

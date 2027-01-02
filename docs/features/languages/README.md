@@ -46,7 +46,7 @@ time zone, and stored `HH:mm` times in the user's clock style.
 ## Built-in text versus ward data
 
 Built-in defaults are UI text and are translated: task types and states, suggested
-leadership agenda items, and labels. Ward-entered data (names, task text, agenda
+leadership agenda items, the calling catalogue ([labels.ts](../../../lib/callings/labels.ts)), and labels. Ward-entered data (names, task text, agenda
 items, tags, custom types) is shown as entered.
 
 - A built-in state stored or renamed by the ward is not translated.

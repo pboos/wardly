@@ -6,10 +6,11 @@ import { Combobox } from "@/components/ui/combobox";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useFormatDate } from "@/components/use-format-date";
-import { positionKey, positionLabel, presets } from "@/lib/callings/catalog";
+import { positionKey, presets } from "@/lib/callings/catalog";
 import type { Match } from "@/lib/callings/import";
 import type { Member } from "@/lib/callings/types";
 import { fullName } from "./board-view";
+import { useCallingLabels } from "./use-calling-labels";
 
 export function MatchList({
   matches,
@@ -22,6 +23,7 @@ export function MatchList({
 }) {
   const t = useTranslations("callings");
   const { calendar } = useFormatDate();
+  const labels = useCallingLabels();
   const unknown = t("unknownMember");
   const [search, setSearch] = useState("");
   const [edit, setEdit] = useState<number>();
@@ -33,7 +35,7 @@ export function MatchList({
       label: fullName(m, unknown) + (m.birth ? " · " + calendar(m.birth) : ""),
     }));
   const positions = new Map([...presets(), ...matches.map((m) => m.position)].map((p) => [positionKey(p), p]));
-  const options = Array.from(positions, ([value, p]) => ({ value, label: positionLabel(p) }));
+  const options = Array.from(positions, ([value, p]) => ({ value, label: labels.position(p) }));
   const unresolved = (m: Match) => !!m.source.name && !m.memberId && !m.skipped;
   const [indices] = useState(() =>
     matches.map((_, i) => i).sort((a, b) => Number(unresolved(matches[b])) - Number(unresolved(matches[a]))),
@@ -44,7 +46,7 @@ export function MatchList({
       source.name,
       source.title,
       source.organisation,
-      positionLabel(position),
+      labels.position(position),
       memberId && fullName(byId.get(memberId), unknown),
     ]
       .join(" ")
@@ -94,7 +96,7 @@ export function MatchList({
                           memberId && fullName(byId.get(memberId), unknown)
                         )}
                         {source.name && " · "}
-                        {positionLabel(position)}
+                        {labels.position(position)}
                       </>
                     )}
                   </p>

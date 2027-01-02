@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { youthGroups } from "@/lib/tasks/calling-details";
+import { groupLabel, organisationLabel, positionName, quorumLabel, type Translator } from "@/lib/callings/labels";
 import { suggestedCallingTitle } from "@/lib/tasks/calling-title";
 import { callingAudience, callingRoles, organisations, quorums, type CallingDetails } from "@/lib/tasks/details";
 import { AARONIC_QUORUMS } from "./task-details-draft";
@@ -30,6 +31,7 @@ export function CallingDetailsFields({
   const roles = callingRoles(draft.organisation, draft.quorum);
   const audience = callingAudience(draft);
   const t = useTranslations("tasks.details.calling");
+  const tRoot = useTranslations() as Translator;
 
   function changeDetails(next: CallingDetails) {
     if (!title.trim() || title === suggestedCallingTitle(draft, language)) {
@@ -42,7 +44,7 @@ export function CallingDetailsFields({
     <FieldGroup className="gap-4">
       <TaskDetailSelect
         label={t("organisation")}
-        options={organisations}
+        options={organisations.map(({ value }) => ({ value, label: organisationLabel(value, tRoot) }))}
         value={draft.organisation}
         onChange={(organisation) => changeDetails({ kind: "calling", organisation })}
         autoFocus={autoFocus}
@@ -50,7 +52,7 @@ export function CallingDetailsFields({
       {showQuorum && (
         <TaskDetailSelect
           label={t("quorum")}
-          options={[{ value: "none", label: t("noQuorum") }, ...quorums]}
+          options={[{ value: "none", label: t("noQuorum") }, ...quorums.map(({ value }) => ({ value, label: quorumLabel(value, tRoot) }))]}
           value={draft.quorum ?? "none"}
           onChange={(value) => {
             const quorum = value === "none" ? undefined : value;
@@ -62,7 +64,9 @@ export function CallingDetailsFields({
       {roles.length > 0 && (
         <TaskDetailSelect
           label={t("role")}
-          options={[{ value: "none", label: t("noRole") }, ...roles]}
+          options={[{ value: "none", label: t("noRole") }, ...roles.map(({ value }) => ({
+            value, label: positionName({ organisation: draft.organisation, quorum: draft.quorum, role: value }, tRoot),
+          }))]}
           value={draft.role ?? "none"}
           onChange={(value) => changeDetails({
             ...draft, role: value === "none" ? undefined : value,
@@ -74,7 +78,7 @@ export function CallingDetailsFields({
         <TaskDetailSelect
           label={t("ageGroup")}
           options={[{ value: "none", label: t("noAgeGroup") },
-            ...youthGroups.map(g => ({ value: g.name, label: g.name }))]}
+            ...youthGroups.map(g => ({ value: g.name, label: groupLabel(g.name, tRoot) }))]}
           value={draft.ageGroup ?? "none"}
           onChange={value => changeDetails({ ...draft, ageGroup: value === "none" ? undefined : value })}
         />

@@ -5,9 +5,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { positionLabel } from "@/lib/callings/catalog";
 import type { Assignment, Member, Run } from "@/lib/callings/types";
 import { fullName, memberGroups, type BoardView } from "./board-view";
+import { useCallingLabels } from "./use-calling-labels";
 
 export function MemberPool({
   data,
@@ -29,6 +29,7 @@ export function MemberPool({
   const t = useTranslations("callings.members");
   const tCallings = useTranslations("callings");
   const unknown = tCallings("unknownMember");
+  const labels = useCallingLabels();
   const [search, setSearch] = useState("");
   const listId = useId();
   const [expanded, setExpanded] = useState({ available: true, serving: true, hidden: false });
@@ -42,7 +43,7 @@ export function MemberPool({
     <>
       <div className="flex flex-col gap-1">
         <div className="flex items-start justify-between gap-2">
-          <h2 className="text-base font-semibold">{position ? positionLabel(position) : t("title")}</h2>
+          <h2 className="text-base font-semibold">{position ? labels.position(position) : t("title")}</h2>
           {clear && position && (
             <Button size="icon-sm" variant="ghost" aria-label={t("showAll")} onClick={clear}>
               <IconX />
@@ -117,7 +118,7 @@ export function MemberPool({
                       </span>
                       {roles && (
                         <span className="col-span-full text-xs font-normal text-muted-foreground">
-                          {roles.map(positionLabel).join(" · ")}
+                          {roles.map(labels.position).join(" · ")}
                         </span>
                       )}
                     </span>

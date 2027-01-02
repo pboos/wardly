@@ -3,13 +3,14 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { positionLabel } from "@/lib/callings/catalog";
 import { callingTaskStatus } from "@/lib/callings/task-status";
 import { fullName, type BoardView } from "./board-view";
+import { useCallingLabels } from "./use-calling-labels";
 
 export function ReviewChanges({ data, edit }: { data: BoardView; edit: (id: string) => void }) {
   const t = useTranslations("callings");
   const tRoot = useTranslations();
+  const labels = useCallingLabels();
   return (
     <>
       <DialogHeader className="pr-7">
@@ -41,7 +42,7 @@ export function ReviewChanges({ data, edit }: { data: BoardView; edit: (id: stri
                   <span className="min-w-0 wrap-anywhere">
                     {fullName(data.members.get(change.memberId), t("unknownMember"))}
                     <span className="block text-xs font-normal text-muted-foreground">
-                      {positionLabel(change.position)}
+                      {labels.position(change.position)}
                     </span>
                   </span>
                   <span className="flex max-w-[43%] flex-wrap items-center justify-end gap-1 text-right text-xs">

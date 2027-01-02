@@ -727,6 +727,175 @@
       "invalidRevision": "Ungültige Planversion.",
       "staleRevision": "Jemand anderes hat die Berufungen geändert. Lade neu, um die neuesten Änderungen zu prüfen.",
       "unknownAction": "Unbekannte Planaktion."
+    },
+    "catalog": {
+      "organisations": {
+        "bishopric": "Bischofschaft",
+        "elders_quorum": "Ältestenkollegium",
+        "relief_society": "Frauenhilfsvereinigung",
+        "aaronic_priesthood_quorums": "Kollegien des Aaronischen Priestertums",
+        "young_women": "Junge Damen",
+        "sunday_school": "Sonntagsschule",
+        "primary": "Primarvereinigung",
+        "ward_missionaries": "Gemeindemissionare",
+        "temple_and_family_history": "Tempel und Familiengeschichte",
+        "young_single_adult": "Junge alleinstehende Erwachsene",
+        "other": "Sonstige Berufungen",
+        "stake": "Pfahl"
+      },
+      "aaronicHeading": "Aaronisches Priestertum",
+      "quorums": {
+        "deacons": "Diakonskollegium",
+        "teachers": "Lehrerkollegium",
+        "priests": "Priesterkollegium"
+      },
+      "roles": {
+        "bishopric": {
+          "bishop": "Bischof",
+          "first_counselor": "Erster Ratgeber in der Bischofschaft",
+          "second_counselor": "Zweiter Ratgeber in der Bischofschaft",
+          "ward_clerk": "Gemeindeschreiber",
+          "executive_secretary": "Gemeindeführungssekretär"
+        },
+        "elders_quorum": {
+          "president": "Präsident des Ältestenkollegiums",
+          "first_counselor": "Erster Ratgeber in der Präsidentschaft des Ältestenkollegiums",
+          "second_counselor": "Zweiter Ratgeber in der Präsidentschaft des Ältestenkollegiums",
+          "secretary": "Sekretär des Ältestenkollegiums",
+          "teacher": "Lehrer des Ältestenkollegiums",
+          "ministering_secretary": "Betreuungssekretär des Ältestenkollegiums"
+        },
+        "relief_society": {
+          "president": "FHV-Präsidentin",
+          "first_counselor": "Erste Ratgeberin in der FHV-Präsidentschaft",
+          "second_counselor": "Zweite Ratgeberin in der FHV-Präsidentschaft",
+          "secretary": "FHV-Sekretärin",
+          "teacher": "FHV-Lehrerin"
+        },
+        "aaronic_priesthood_quorums": {
+          "adviser": "Berater der Kollegien des Aaronischen Priestertums",
+          "specialist": "Spezialist für die Kollegien des Aaronischen Priestertums"
+        },
+        "young_women": {
+          "president": "JD-Klassenpräsidentin",
+          "first_counselor": "Erste Ratgeberin in der JD-Klassenpräsidentschaft",
+          "second_counselor": "Zweite Ratgeberin in der JD-Klassenpräsidentschaft",
+          "secretary": "JD-Klassensekretärin",
+          "adult_president": "JD-Präsidentin",
+          "adult_first_counselor": "Erste Ratgeberin in der JD-Präsidentschaft",
+          "adult_second_counselor": "Zweite Ratgeberin in der JD-Präsidentschaft",
+          "adult_secretary": "JD-Sekretärin",
+          "adviser": "JD-Beraterin",
+          "specialist": "JD-Spezialistin"
+        },
+        "sunday_school": {
+          "president": "Sonntagsschulpräsident",
+          "first_counselor": "Erster Ratgeber in der Sonntagsschulpräsidentschaft",
+          "second_counselor": "Zweiter Ratgeber in der Sonntagsschulpräsidentschaft",
+          "secretary": "Sonntagsschulsekretär",
+          "teacher": "Lehrkraft in der Sonntagsschule"
+        },
+        "primary": {
+          "president": "PV-Präsidentin",
+          "first_counselor": "Erste Ratgeberin in der PV-Präsidentschaft",
+          "second_counselor": "Zweite Ratgeberin in der PV-Präsidentschaft",
+          "secretary": "PV-Sekretärin",
+          "teacher": "Lehrkraft in der Primarvereinigung",
+          "music_leader": "Musikleitung in der Primarvereinigung",
+          "pianist": "Klavierbegleitung in der Primarvereinigung",
+          "nursery_leader": "Leitung der Kindergartenklasse",
+          "activity_leader": "Leitung der PV-Aktivitäten"
+        },
+        "ward_missionaries": {
+          "mission_leader": "Gemeindemissionsleiter",
+          "missionary": "Gemeindemissionar"
+        },
+        "temple_and_family_history": {
+          "leader": "Leiter für Tempel und Familiengeschichte in der Gemeinde",
+          "consultant": "Berater für Tempel und Familiengeschichte in der Gemeinde"
+        },
+        "young_single_adult": {
+          "leader": "JAE-Gruppenleiter"
+        },
+        "stake": {
+          "president": "Pfahlpräsident",
+          "first_counselor": "Erster Ratgeber in der Pfahlpräsidentschaft",
+          "second_counselor": "Zweiter Ratgeber in der Pfahlpräsidentschaft",
+          "clerk": "Pfahlsekretär",
+          "executive_secretary": "Pfahl-Führungssekretär",
+          "high_councilor": "Mitglied des Hohen Rates",
+          "patriarch": "Pfahlpatriarch"
+        }
+      },
+      "quorumRoles": {
+        "deacons": {
+          "president": "Präsident des Diakonskollegiums",
+          "first_counselor": "Erster Ratgeber in der Präsidentschaft des Diakonskollegiums",
+          "second_counselor": "Zweiter Ratgeber in der Präsidentschaft des Diakonskollegiums",
+          "secretary": "Sekretär des Diakonskollegiums",
+          "adviser": "Berater des Diakonskollegiums",
+          "specialist": "Spezialist des Diakonskollegiums"
+        },
+        "teachers": {
+          "president": "Präsident des Lehrerkollegiums",
+          "first_counselor": "Erster Ratgeber in der Präsidentschaft des Lehrerkollegiums",
+          "second_counselor": "Zweiter Ratgeber in der Präsidentschaft des Lehrerkollegiums",
+          "secretary": "Sekretär des Lehrerkollegiums",
+          "adviser": "Berater des Lehrerkollegiums",
+          "specialist": "Spezialist des Lehrerkollegiums"
+        },
+        "priests": {
+          "first_assistant": "Erster Assistent des Präsidenten des Priesterkollegiums",
+          "second_assistant": "Zweiter Assistent des Präsidenten des Priesterkollegiums",
+          "secretary": "Sekretär des Priesterkollegiums",
+          "adviser": "Berater des Priesterkollegiums",
+          "specialist": "Spezialist des Priesterkollegiums"
+        }
+      },
+      "short": {
+        "president": "{gender, select, female {Präsidentin} other {Präsident}}",
+        "first_counselor": "{gender, select, female {Erste Ratgeberin} other {Erster Ratgeber}}",
+        "second_counselor": "{gender, select, female {Zweite Ratgeberin} other {Zweiter Ratgeber}}",
+        "secretary": "{gender, select, female {Sekretärin} other {Sekretär}}",
+        "teacher": "{gender, select, female {Lehrerin} other {Lehrkraft}}",
+        "ministering_secretary": "{gender, select, female {Betreuungssekretärin} other {Betreuungssekretär}}",
+        "adviser": "{gender, select, female {Beraterin} other {Berater}}",
+        "specialist": "{gender, select, female {Spezialistin} other {Spezialist}}",
+        "music_leader": "{gender, select, female {Musikleitung} other {Musikleitung}}",
+        "pianist": "{gender, select, female {Klavierbegleitung} other {Klavierbegleitung}}",
+        "nursery_leader": "{gender, select, female {Kindergartenleitung} other {Kindergartenleitung}}",
+        "activity_leader": "{gender, select, female {Aktivitätenleitung} other {Aktivitätenleitung}}",
+        "leader": "{gender, select, female {Leiterin} other {Leiter}}",
+        "consultant": "{gender, select, female {Beraterin} other {Berater}}",
+        "first_assistant": "{gender, select, female {Erste Assistentin} other {Erster Assistent}}",
+        "second_assistant": "{gender, select, female {Zweite Assistentin} other {Zweiter Assistent}}"
+      },
+      "groups": {
+        "teachers": "Lehrkräfte",
+        "ministering": "Betreuung",
+        "activities": "Aktivitäten",
+        "service": "Dienst am Nächsten",
+        "adult_sunday_school": "Sonntagsschule für Erwachsene",
+        "gospel_foundations": "Grundlagen des Evangeliums",
+        "unassigned_teachers": "Nicht eingeteilte Lehrkräfte",
+        "nursery": "Kindergarten",
+        "sunbeams": "Sonnenstrahlen",
+        "primary_activities_boys": "PV-Aktivitäten – Jungen",
+        "primary_activities_girls": "PV-Aktivitäten – Mädchen",
+        "resource_center": "Materialstelle",
+        "church_magazines": "Zeitschriften der Kirche",
+        "facilities": "Einrichtungen",
+        "for_the_strength_of_youth": "Für eine starke Jugend",
+        "history": "Geschichte",
+        "music": "Musik",
+        "technology": "Technik",
+        "welfare_and_self_reliance": "Wohlfahrt und Eigenständigkeit",
+        "additional_callings": "Zusätzliche Berufungen",
+        "builders_of_faith": "Junge Damen des Glaubens",
+        "messengers_of_hope": "Junge Damen der Hoffnung",
+        "gatherers_of_light": "Junge Damen des Lichts"
+      },
+      "priestsPresident": "Präsident (Bischof)"
     }
   },
   "tasks": {

@@ -7,6 +7,7 @@ import type { Assignment } from "@/lib/callings/types";
 import { cn } from "@/lib/utils";
 import type { BoardView, Panel } from "./board-view";
 import { CallingRow } from "./calling-row";
+import { useCallingLabels } from "./use-calling-labels";
 import styles from "./organisation-chart.module.css";
 
 export type ChartProps = {
@@ -28,7 +29,9 @@ export function OrganisationCard({
   selected,
 }: ChartProps & { card: BoardView["cards"][number] }) {
   const t = useTranslations("callings");
-  const { label, organisation, color, groups } = card;
+  const labels = useCallingLabels();
+  const { organisation, color, groups } = card;
+  const label = labels.organisation(organisation);
   const bishopric = organisation === "bishopric";
   return (
     <Card
@@ -45,7 +48,7 @@ export function OrganisationCard({
         )}
       >
         <CardTitle className="text-[15px] font-semibold tracking-tight wrap-anywhere">
-          <h2>{organisation === "aaronic_priesthood_quorums" ? "Aaronic Priesthood" : label}</h2>
+          <h2>{labels.heading(organisation)}</h2>
         </CardTitle>
         {variant && (
           <CardAction className="row-span-1 self-center">
@@ -64,11 +67,11 @@ export function OrganisationCard({
       <CardContent
         className={cn("grid min-w-0 grid-cols-1 gap-1.5 p-1.5", bishopric && "@min-[39rem]:grid-cols-3")}
       >
-        {groups.map(({ value, label, age, rows }) => (
+        {groups.map(({ value, label, placement, age, rows }) => (
           <Fragment key={value}>
             {label && (
               <h3 className="col-span-full flex items-center gap-2 px-1 pt-2 text-[13px] font-semibold first:pt-0.5">
-                <span className="min-w-0 wrap-anywhere">{label}</span>
+                <span className="min-w-0 wrap-anywhere">{labels.section(placement)}</span>
                 <span className={cn(styles.divider, "h-px flex-1")} />
                 {age && <span className="text-xs font-normal text-muted-foreground">{t("ageRange", age)}</span>}
               </h3>

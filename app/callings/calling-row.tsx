@@ -2,11 +2,11 @@ import { IconLock, IconNotes, IconPray } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { positionLabel } from "@/lib/callings/catalog";
 import { callingTaskStatus } from "@/lib/callings/task-status";
 import { useFormatDate } from "@/components/use-format-date";
 import { cn } from "@/lib/utils";
-import { fullName, shortTitle, tenure, type BoardView, type Panel, type Row } from "./board-view";
+import { fullName, tenure, type BoardView, type Panel, type Row } from "./board-view";
+import { useCallingLabels } from "./use-calling-labels";
 
 export function CallingRow({
   row,
@@ -24,6 +24,7 @@ export function CallingRow({
   const t = useTranslations("callings");
   const tRoot = useTranslations();
   const { calendar } = useFormatDate();
+  const labels = useCallingLabels();
   const { position, memberId, change, sustained, mirrored } = row;
   const assignments = memberId ? data.serving.get(memberId) : null;
   const age = sustained && tenure(sustained, today);
@@ -33,11 +34,11 @@ export function CallingRow({
     <>
       <span className="min-w-0 flex-1 wrap-anywhere">
         <span className={cn("block text-xs font-normal", !change && "text-muted-foreground")}>
-          {mirrored ? "President" : shortTitle(position)}
+          {mirrored ? labels.priestsPresident.short : labels.short(position)}
         </span>
         <span className={cn(!memberId && "text-muted-foreground italic", release && "line-through")}>{name}</span>
         {assignments && assignments.length > 1 && !release && (
-          <Badge variant="secondary" className="ml-1" title={assignments.map(positionLabel).join(", ")}>
+          <Badge variant="secondary" className="ml-1" title={assignments.map(labels.position).join(", ")}>
             ×{assignments.length}
           </Badge>
         )}
@@ -76,7 +77,7 @@ export function CallingRow({
       selected && "bg-accent ring-1 ring-inset ring-primary",
       change && "member-tag border-current/15",
     ),
-    title: mirrored ? "President (bishop)" : positionLabel(position),
+    title: mirrored ? labels.priestsPresident.full : labels.position(position),
     "data-color": release ? "rose" : "blue",
   };
   return open && !mirrored ? (

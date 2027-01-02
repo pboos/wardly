@@ -1,11 +1,11 @@
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { useFormatDate } from "@/components/use-format-date";
-import { positionLabel } from "@/lib/callings/catalog";
 import type { compareRoster } from "@/lib/callings/import";
 import { status, withRoster } from "@/lib/callings/projection";
 import type { Assignment, Board } from "@/lib/callings/types";
 import { fullName } from "./board-view";
+import { useCallingLabels } from "./use-calling-labels";
 
 export function ImportChanges({
   board,
@@ -19,6 +19,7 @@ export function ImportChanges({
   skipped: number;
 }) {
   const t = useTranslations("callings");
+  const labels = useCallingLabels();
   const { calendar } = useFormatDate();
   const members = new Map(board.members.map((m) => [m.id, m]));
   const next = withRoster(board, rows);
@@ -43,7 +44,7 @@ export function ImportChanges({
               <div>
                 <p className="font-medium">{row.memberId ? fullName(members.get(row.memberId), t("unknownMember")) : t("vacant")}</p>
                 <p className="text-xs text-muted-foreground">
-                  {positionLabel(row.position)}
+                  {labels.position(row.position)}
                   {row.sustained && " · " + calendar(row.sustained)}
                 </p>
               </div>
